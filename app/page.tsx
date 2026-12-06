@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const SERVICES = [
   {
@@ -45,20 +45,26 @@ const LOTTIE_EXAMPLES = [
   {
     emoji: "✓",
     title: "Supplier paid",
-    desc: "Success screen style — a green checkmark celebration for a completed payment.",
+    desc: "Success animation for a payments app.",
     url: "https://lottiefiles.com/free-animation/supplier-paid-lottie-json-animation-6ZpJRGzYmz",
+    year: "2025",
+    client: "LottieFiles",
   },
   {
     emoji: "👆",
     title: "Buyer click",
-    desc: "Micro-interaction — a playful click animation for buttons and cards.",
+    desc: "Buyer click micro-interaction.",
     url: "https://lottiefiles.com/free-animation/buyer-click-lottie-json-animation-sy5nK0PeKm",
+    year: "2025",
+    client: "LottieFiles",
   },
   {
     emoji: "🎓",
     title: "Captain English logo",
     desc: "Logo animation — a captain hat and open book that brings a brand to life.",
     url: "https://lottiefiles.com/free-animation/captain-english-logo-lottie-json-animation-F6znnENN4T",
+    year: "2025",
+    client: "LottieFiles",
   },
 ];
 
@@ -131,6 +137,24 @@ const TIERS = [
     cta: "Start with Scale",
   },
 ];
+
+/* Gooey pill button — their exact shape: pill + circular arrow chip merged by the SVG filter */
+function GooeyButton({
+  href,
+  dark,
+  children,
+}: {
+  href: string;
+  dark?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <a href={href} className={`gooey-btn${dark ? " dark" : ""}`}>
+      <span className="gooey-pill">{children}</span>
+      <span className="gooey-chip">↗</span>
+    </a>
+  );
+}
 
 function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -210,8 +234,60 @@ function ContactForm() {
 }
 
 export default function Home() {
+  const [theme, setTheme] = useState("light");
+  const [openService, setOpenService] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("weblodge-theme");
+      if (saved === "dark" || saved === "light") {
+        setTheme(saved);
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("weblodge-theme", next);
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
   return (
     <>
+      {/* Gooey filter (their exact technique: blur + alpha threshold merges pill + chip) */}
+      <svg
+        width="0"
+        height="0"
+        style={{ position: "absolute" }}
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="gooey-filter" colorInterpolationFilters="sRGB">
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation="5"
+              result="blur"
+            />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+              result="gooey"
+            />
+            <feComposite in="SourceGraphic" in2="gooey" operator="atop" />
+            <feBlend in="SourceGraphic" in2="gooey" />
+          </filter>
+        </defs>
+      </svg>
+
       {/* ---------- NAV ---------- */}
       <header className="nav">
         <div className="container nav-inner">
@@ -219,111 +295,161 @@ export default function Home() {
             WebLodge.
           </a>
           <nav className="nav-links">
-            <a href="#services">Services</a>
+            <a href="#services">
+              Services
+              <span className="nav-count">6</span>
+            </a>
             <a href="#work">Work</a>
             <a href="#process">Process</a>
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a href="#contact" className="btn btn-primary">
-            Start a project ↗
-          </a>
+          <div className="nav-right">
+            <button
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+              }
+              title={theme === "light" ? "Dark mode" : "Light mode"}
+            >
+              {theme === "light" ? (
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg>
+              )}
+            </button>
+            <GooeyButton href="#contact">Start a project</GooeyButton>
+          </div>
         </div>
       </header>
 
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="container">
-          <div className="hero-eyebrow">• Hiya, we&apos;re WebLodge 👋</div>
-          <h1>
-            We build web apps &amp; SaaS products that{" "}
-            <span className="accent">scale</span>
-          </h1>
-          <p>
-            Next.js and Node.js product development for funded startups and
-            enterprises. Built for reliability, security, and scale.
-          </p>
-          <div className="hero-actions">
-            <a href="#work" className="btn btn-dark">
-              See our work ↗
-            </a>
-            <a href="#contact" className="btn btn-primary">
-              Start a project ↗
-            </a>
-          </div>
+          <div className="hero-panel-wrap">
+            <div className="hero-panel">
+              <div className="pill pill-web">
+                <span className="dot" /> Web App Development
+              </div>
+              <div className="pill pill-saas">SaaS Platform</div>
 
-          <div className="hero-visual">
-            <div className="pill pill-web">
-              <span className="dot" /> Web App Development
-            </div>
-            <div className="pill pill-saas">SaaS Platform</div>
+              <div className="dashboard">
+                <h3>Dashboard</h3>
+                <div className="stat-row">
+                  <div className="stat">
+                    <div className="stat-label">Revenue</div>
+                    <div className="stat-value">$248.3k</div>
+                    <div className="stat-delta">+12.4%</div>
+                  </div>
+                  <div className="stat">
+                    <div className="stat-label">Active Users</div>
+                    <div className="stat-value">3,142</div>
+                    <div className="stat-delta">+8.1%</div>
+                  </div>
+                  <div className="stat">
+                    <div className="stat-label">MRR</div>
+                    <div className="stat-value">$32.1k</div>
+                    <div className="stat-delta">+5.2%</div>
+                  </div>
+                </div>
+                <div className="chart-wrap">
+                  <div className="chart-title">Revenue Trend</div>
+                  <svg viewBox="0 0 600 140" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient
+                        id="chartFill"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stopColor="#d0ff71" stopOpacity="0.35" />
+                        <stop offset="100%" stopColor="#d0ff71" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,110 L50,96 L100,104 L150,78 L200,88 L250,60 L300,72 L350,44 L400,56 L450,34 L500,46 L550,22 L600,30 L600,140 L0,140 Z"
+                      fill="url(#chartFill)"
+                    />
+                    <polyline
+                      points="0,110 50,96 100,104 150,78 200,88 250,60 300,72 350,44 400,56 450,34 500,46 550,22 600,30"
+                      fill="none"
+                      stroke="#d0ff71"
+                      strokeWidth="3"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div className="chart-labels">
+                    <span>Jan</span>
+                    <span>Mar</span>
+                    <span>May</span>
+                    <span>Jul</span>
+                    <span>Sep</span>
+                    <span>Nov</span>
+                  </div>
+                </div>
+              </div>
 
-            <div className="dashboard">
-              <h3>Dashboard</h3>
-              <div className="stat-row">
-                <div className="stat">
-                  <div className="stat-label">Revenue</div>
-                  <div className="stat-value">$248.3k</div>
-                  <div className="stat-delta">+12.4%</div>
+              <div className="ai-card">
+                <div className="ai-card-head">
+                  <span>AI Assistant</span>
+                  <span>✦</span>
                 </div>
-                <div className="stat">
-                  <div className="stat-label">Active Users</div>
-                  <div className="stat-value">3,142</div>
-                  <div className="stat-delta">+8.1%</div>
-                </div>
-                <div className="stat">
-                  <div className="stat-label">MRR</div>
-                  <div className="stat-value">$32.1k</div>
-                  <div className="stat-delta">+5.2%</div>
+                <div className="ai-card-body">
+                  <strong>Summary:</strong>
+                  <br />
+                  Revenue up 12% MoM. Top region: North America.
+                  Recommendation: increase email automation for dormant users.
                 </div>
               </div>
-              <div className="chart-wrap">
-                <div className="chart-title">Revenue Trend</div>
-                <svg viewBox="0 0 600 140" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#c6f135" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#c6f135" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0,110 L50,96 L100,104 L150,78 L200,88 L250,60 L300,72 L350,44 L400,56 L450,34 L500,46 L550,22 L600,30 L600,140 L0,140 Z"
-                    fill="url(#chartFill)"
-                  />
-                  <polyline
-                    points="0,110 50,96 100,104 150,78 200,88 250,60 300,72 350,44 400,56 450,34 500,46 550,22 600,30"
-                    fill="none"
-                    stroke="#c6f135"
-                    strokeWidth="3"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div className="chart-labels">
-                  <span>Jan</span>
-                  <span>Mar</span>
-                  <span>May</span>
-                  <span>Jul</span>
-                  <span>Sep</span>
-                  <span>Nov</span>
-                </div>
-              </div>
-            </div>
 
-            <div className="ai-card">
-              <div className="ai-card-head">
-                <span>AI Assistant</span>
-                <span>✦</span>
-              </div>
-              <div className="ai-card-body">
-                <strong>Summary:</strong>
-                <br />
-                Revenue up 12% MoM. Top region: North America.
-                Recommendation: increase email automation for dormant users.
-              </div>
+              <div className="pill pill-ai">AI Integration</div>
             </div>
 
-            <div className="pill pill-ai">AI Integration</div>
+            <div className="hero-copy">
+              <div className="hero-eyebrow">
+                <span className="dot" />
+                Hiya, we&apos;re WebLodge <span className="wave">👋</span>
+              </div>
+              <h1>
+                <span className="h1-line">We build web apps &amp;</span>
+                <span className="h1-line">SaaS products that</span>
+                <span className="h1-line">
+                  scale
+                </span>
+              </h1>
+              <p>
+                Next.js and Node.js product development for funded startups
+                and enterprises. Built for reliability, security, and scale.
+              </p>
+              <div className="hero-actions">
+                <GooeyButton href="#work" dark>
+                  See our work
+                </GooeyButton>
+                <GooeyButton href="#contact">Start a project</GooeyButton>
+              </div>
+              <svg
+                className="notch notch-br"
+                viewBox="0 0 40 40"
+                aria-hidden="true"
+              >
+                <path d="M40 0H0V40C22 40 40 22 40 0Z" />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
@@ -332,16 +458,16 @@ export default function Home() {
       <section className="statement">
         <div className="container">
           <div className="statement-grid">
-            <div className="statement-label">• Who are we?</div>
+            <div className="statement-label">
+              <span className="dot" /> Who are we?
+            </div>
             <div>
               <p className="statement-text">
                 An independent web app studio that builds products people love
                 to use — reliable, secure, and built to scale.
               </p>
               <div className="statement-actions">
-                <a href="#services" className="btn btn-primary">
-                  About WebLodge ↗
-                </a>
+                <GooeyButton href="#services">About WebLodge</GooeyButton>
                 <a href="#contact" className="text-link">
                   Meet the team ↗
                 </a>
@@ -364,99 +490,112 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- SERVICES ---------- */}
-      <section id="services" className="services">
-        <div className="container">
-          <span className="section-label">• Services</span>
-          <h2 className="section-title">What we build</h2>
-          <p className="section-sub">
-            Product development for teams that need software that works — not
-            just a website that looks good.
-          </p>
-          <div className="services-grid">
-            {SERVICES.map((s) => (
-              <div key={s.title} className="service-card">
-                <div className="service-icon">{s.icon}</div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-                <div className="tags">
-                  {s.tags.map((t) => (
-                    <span key={t} className="tag">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ---------- WORK ---------- */}
       <section id="work">
         <div className="container">
-          <span className="section-label">• Our Work</span>
-          <h2 className="section-title">Take a look at our projects</h2>
-          <p className="section-sub">
-            Real products, built for real clients — reviewed, fixed, and
-            launched.
-          </p>
-
-          <div className="case-study">
-            <div>
-              <div className="eyebrow">Featured project</div>
-              <h3>PromptToInvoice — AI-powered invoicing SaaS</h3>
-              <p>
-                An AI invoicing platform built with Next.js 16, Express,
-                MongoDB, and Gemini AI, with JWT auth and subscription tiers.
-                We reviewed the codebase, fixed security and architecture, and
-                prepared it for launch — payments, subscriptions, email and
-                PDF export.
-              </p>
-              <div className="case-stats">
-                <div className="case-stat">
-                  <div className="num">Next.js 16</div>
-                  <div className="lbl">App Router frontend</div>
-                </div>
-                <div className="case-stat">
-                  <div className="num">Express + MongoDB</div>
-                  <div className="lbl">API &amp; database</div>
-                </div>
-                <div className="case-stat">
-                  <div className="num">Gemini AI</div>
-                  <div className="lbl">Invoice generation</div>
-                </div>
-              </div>
-            </div>
-            <div className="case-mock">
-              <div className="mock-bar">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="mock-line" style={{ width: "70%" }} />
-              <div className="mock-line short" />
-              <div className="mock-line" style={{ width: "85%" }} />
-              <div className="mock-line short" />
-              <div className="mock-line accent" />
-            </div>
+          <div className="work-head">
+            <span className="section-label">
+              <span className="dot" /> Our Work
+            </span>
+            <h2 className="work-title">Take a look at our projects</h2>
           </div>
 
-          <div className="lottie-grid">
-            {LOTTIE_EXAMPLES.map((ex) => (
+          <div className="work-grid">
+            <div className="work-col-left">
+              <div className="work-card">
+                <div className="work-media">
+                  <div className="work-mock">
+                    <div className="case-mock">
+                      <div className="mock-bar">
+                        <i />
+                        <i />
+                        <i />
+                      </div>
+                      <div className="mock-line" style={{ width: "70%" }} />
+                      <div className="mock-line short" />
+                      <div className="mock-line" style={{ width: "85%" }} />
+                      <div className="mock-line short" />
+                      <div className="mock-line accent" />
+                    </div>
+                  </div>
+                </div>
+                <div className="work-meta">
+                  <span>2026</span>
+                  <span className="dot" />
+                  <span>PromptToInvoice</span>
+                </div>
+                <h3>AI-powered invoicing SaaS, built and finished for launch</h3>
+                <p className="work-desc">
+                  An AI invoicing platform built with Next.js 16, Express,
+                  MongoDB, and Gemini AI, with JWT auth and subscription
+                  tiers. We reviewed the codebase, fixed security and
+                  architecture, and prepared it for launch — payments,
+                  subscriptions, email and PDF export.
+                </p>
+                <div className="tags">
+                  <span className="tag">Next.js</span>
+                  <span className="tag">Express</span>
+                  <span className="tag">MongoDB</span>
+                  <span className="tag">Gemini AI</span>
+                </div>
+              </div>
+
               <a
-                key={ex.title}
-                href={ex.url}
+                href={LOTTIE_EXAMPLES[1].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lottie-card"
+                className="work-card"
               >
-                <div className="lottie-thumb">{ex.emoji}</div>
-                <h4>{ex.title}</h4>
-                <p>{ex.desc}</p>
-                <span className="link">View on LottieFiles →</span>
+                <div className="work-media">
+                  <span className="work-emoji">{LOTTIE_EXAMPLES[1].emoji}</span>
+                </div>
+                <div className="work-meta">
+                  <span>{LOTTIE_EXAMPLES[1].year}</span>
+                  <span className="dot" />
+                  <span>{LOTTIE_EXAMPLES[1].client}</span>
+                </div>
+                <h3>{LOTTIE_EXAMPLES[1].title}</h3>
+                <p className="work-desc">{LOTTIE_EXAMPLES[1].desc}</p>
               </a>
-            ))}
+            </div>
+
+            <div className="work-col-right">
+              <a
+                href={LOTTIE_EXAMPLES[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="work-card"
+              >
+                <div className="work-media">
+                  <span className="work-emoji">{LOTTIE_EXAMPLES[0].emoji}</span>
+                </div>
+                <div className="work-meta">
+                  <span>{LOTTIE_EXAMPLES[0].year}</span>
+                  <span className="dot" />
+                  <span>{LOTTIE_EXAMPLES[0].client}</span>
+                </div>
+                <h3>{LOTTIE_EXAMPLES[0].title}</h3>
+                <p className="work-desc">{LOTTIE_EXAMPLES[0].desc}</p>
+              </a>
+
+              <a
+                href={LOTTIE_EXAMPLES[2].url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="work-card"
+              >
+                <div className="work-media">
+                  <span className="work-emoji">{LOTTIE_EXAMPLES[2].emoji}</span>
+                </div>
+                <div className="work-meta">
+                  <span>{LOTTIE_EXAMPLES[2].year}</span>
+                  <span className="dot" />
+                  <span>{LOTTIE_EXAMPLES[2].client}</span>
+                </div>
+                <h3>{LOTTIE_EXAMPLES[2].title}</h3>
+                <p className="work-desc">{LOTTIE_EXAMPLES[2].desc}</p>
+              </a>
+            </div>
           </div>
 
           <div className="work-links">
@@ -478,10 +617,77 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- LIKE WHAT YOU SEE? ---------- */}
+      <section className="like">
+        <div className="container">
+          <h2>Like what you see?</h2>
+          <GooeyButton href="#contact">Contact us</GooeyButton>
+        </div>
+      </section>
+
+      {/* ---------- BLACK EXPERTISE / SERVICES ---------- */}
+      <section id="services" className="expertise">
+        <div className="container">
+          <div className="expertise-inner">
+            <div className="container">
+              <div className="expertise-head">
+                <div className="expertise-label">
+                  <span className="dot" /> Our Expertise
+                </div>
+                <div className="expertise-intro">
+                  <h2>How we take your business to the next level</h2>
+                  <div>
+                    <p>
+                      We are a web app and SaaS studio with deep product
+                      expertise, and we&apos;re on a mission to help you take
+                      the next step in your business.
+                    </p>
+                    <GooeyButton href="#services">See all services</GooeyButton>
+                  </div>
+                </div>
+              </div>
+
+              <div className="expertise-list">
+                {SERVICES.map((s) => (
+                  <div key={s.title}>
+                    <button
+                      type="button"
+                      className="expertise-row"
+                      onClick={() =>
+                        setOpenService(
+                          openService === s.title ? null : s.title
+                        )
+                      }
+                      aria-expanded={openService === s.title}
+                    >
+                      <span className="expertise-name">{s.title}</span>
+                    </button>
+                    {openService === s.title && (
+                      <div className="expertise-detail">
+                        <p>{s.desc}</p>
+                        <div className="tags">
+                          {s.tags.map((t) => (
+                            <span key={t} className="tag">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- PROCESS ---------- */}
       <section id="process" className="process">
         <div className="container">
-          <span className="section-label">• Process</span>
+          <span className="section-label">
+            <span className="dot" /> Process
+          </span>
           <h2 className="section-title">How we work</h2>
           <p className="section-sub">
             A fixed price, a clear plan, and a demo every week — no surprises.
@@ -501,7 +707,9 @@ export default function Home() {
       {/* ---------- PRICING ---------- */}
       <section id="pricing">
         <div className="container center">
-          <span className="section-label">• Pricing</span>
+          <span className="section-label">
+            <span className="dot" /> Pricing
+          </span>
           <h2 className="section-title">Simple, fixed pricing</h2>
           <p className="section-sub">
             One price for the whole project. No hourly billing, no hidden
@@ -547,7 +755,9 @@ export default function Home() {
       {/* ---------- CONTACT ---------- */}
       <section id="contact" className="contact">
         <div className="container">
-          <span className="section-label">• Contact</span>
+          <span className="section-label">
+            <span className="dot" /> Contact
+          </span>
           <h2 className="section-title">Tell us about your project</h2>
           <div className="contact-wrap">
             <div className="contact-info">
@@ -580,63 +790,68 @@ export default function Home() {
       {/* ---------- FOOTER ---------- */}
       <footer className="footer">
         <div className="container">
-          <div className="footer-inner">
-            <div>
-              <span className="wordmark">WebLodge.</span>
-              <p>Web apps &amp; SaaS products that scale.</p>
+          <div className="footer-panel">
+            <div className="container">
+              <div className="footer-wordmark">WebLodge.</div>
+              <div className="footer-cols">
+                <div>
+                  <h4>WebLodge</h4>
+                  <p>Web apps &amp; SaaS products that scale.</p>
+                </div>
+                <div>
+                  <h4>Site</h4>
+                  <ul>
+                    <li>
+                      <a href="#services">Services</a>
+                    </li>
+                    <li>
+                      <a href="#work">Work</a>
+                    </li>
+                    <li>
+                      <a href="#process">Process</a>
+                    </li>
+                    <li>
+                      <a href="#pricing">Pricing</a>
+                    </li>
+                    <li>
+                      <a href="#contact">Contact</a>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Elsewhere</h4>
+                  <ul>
+                    <li>
+                      <a
+                        href="https://lottiefiles.com/weblodge"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        LottieFiles
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.fiverr.com/graphicsgenisys/finish-fix-and-launch-your-ai-generated-web-app-or-saas"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Fiverr
+                      </a>
+                    </li>
+                    <li>
+                      <a href="mailto:mezbah@weblodge.agency">
+                        mezbah@weblodge.agency
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div className="footer-bottom">
+                <span>© 2026 WebLodge. All rights reserved.</span>
+                <span>Built with Next.js &amp; Node.js.</span>
+              </div>
             </div>
-            <div>
-              <h4>Site</h4>
-              <ul>
-                <li>
-                  <a href="#services">Services</a>
-                </li>
-                <li>
-                  <a href="#work">Work</a>
-                </li>
-                <li>
-                  <a href="#process">Process</a>
-                </li>
-                <li>
-                  <a href="#pricing">Pricing</a>
-                </li>
-                <li>
-                  <a href="#contact">Contact</a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4>Elsewhere</h4>
-              <ul>
-                <li>
-                  <a
-                    href="https://lottiefiles.com/weblodge"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    LottieFiles
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.fiverr.com/graphicsgenisys/finish-fix-and-launch-your-ai-generated-web-app-or-saas"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Fiverr
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:mezbah@weblodge.agency">
-                    mezbah@weblodge.agency
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>© 2026 WebLodge. All rights reserved.</span>
-            <span>Built with Next.js &amp; Node.js.</span>
           </div>
         </div>
       </footer>
