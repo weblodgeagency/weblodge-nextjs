@@ -390,8 +390,23 @@ section {
   .hero-panel {
     border-radius: 24px;
     /* top padding reserves the white headline box's space so the
-       dashboard sits fully below it, never hidden behind it */
-    padding: 470px 48px 48px;
+       dashboard sits fully below it, never hidden behind it.
+       The box grows taller as the headline wraps to more lines
+       at wider viewports (measured: 447px @1024, 483px @1440,
+       587px @1600, 747px @1920), so the reserve grows with it. */
+    padding: 500px 48px 48px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .hero-panel {
+    padding-top: 620px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-panel {
+    padding-top: 780px;
   }
 }
 
