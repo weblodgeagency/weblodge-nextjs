@@ -216,7 +216,7 @@ export default function Home() {
       <header className="nav">
         <div className="container nav-inner">
           <a href="#" className="wordmark">
-            WebLodge
+            WebLodge.
           </a>
           <nav className="nav-links">
             <a href="#services">Services</a>
@@ -226,7 +226,7 @@ export default function Home() {
             <a href="#contact">Contact</a>
           </nav>
           <a href="#contact" className="btn btn-primary">
-            Get Started
+            Start a project ↗
           </a>
         </div>
       </header>
@@ -234,6 +234,7 @@ export default function Home() {
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="container">
+          <div className="hero-eyebrow">• Hiya, we&apos;re WebLodge 👋</div>
           <h1>
             We build web apps &amp; SaaS products that{" "}
             <span className="accent">scale</span>
@@ -243,11 +244,11 @@ export default function Home() {
             enterprises. Built for reliability, security, and scale.
           </p>
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-primary">
-              Start Your Project
+            <a href="#work" className="btn btn-dark">
+              See our work ↗
             </a>
-            <a href="#work" className="btn btn-outline">
-              See Our Work
+            <a href="#contact" className="btn btn-primary">
+              Start a project ↗
             </a>
           </div>
 
@@ -281,8 +282,8 @@ export default function Home() {
                 <svg viewBox="0 0 600 140" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#ff4d00" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#ff4d00" stopOpacity="0" />
+                      <stop offset="0%" stopColor="#c6f135" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#c6f135" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path
@@ -292,7 +293,7 @@ export default function Home() {
                   <polyline
                     points="0,110 50,96 100,104 150,78 200,88 250,60 300,72 350,44 400,56 450,34 500,46 550,22 600,30"
                     fill="none"
-                    stroke="#ff4d00"
+                    stroke="#c6f135"
                     strokeWidth="3"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -327,10 +328,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- STATEMENT ---------- */}
+      <section className="statement">
+        <div className="container">
+          <div className="statement-grid">
+            <div className="statement-label">• Who are we?</div>
+            <div>
+              <p className="statement-text">
+                An independent web app studio that builds products people love
+                to use — reliable, secure, and built to scale.
+              </p>
+              <div className="statement-actions">
+                <a href="#services" className="btn btn-primary">
+                  About WebLodge ↗
+                </a>
+                <a href="#contact" className="text-link">
+                  Meet the team ↗
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="trust-row" style={{ marginTop: 64 }}>
+            <span>Next.js</span>
+            <span className="sep">•</span>
+            <span>Node.js</span>
+            <span className="sep">•</span>
+            <span>MongoDB</span>
+            <span className="sep">•</span>
+            <span>Gemini AI</span>
+            <span className="sep">•</span>
+            <span>Lottie</span>
+            <span className="sep">•</span>
+            <span>Stripe</span>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- SERVICES ---------- */}
       <section id="services" className="services">
         <div className="container">
-          <span className="section-label">Services</span>
+          <span className="section-label">• Services</span>
           <h2 className="section-title">What we build</h2>
           <p className="section-sub">
             Product development for teams that need software that works — not
@@ -358,8 +395,8 @@ export default function Home() {
       {/* ---------- WORK ---------- */}
       <section id="work">
         <div className="container">
-          <span className="section-label">Work</span>
-          <h2 className="section-title">Recent work</h2>
+          <span className="section-label">• Our Work</span>
+          <h2 className="section-title">Take a look at our projects</h2>
           <p className="section-sub">
             Real products, built for real clients — reviewed, fixed, and
             launched.
@@ -444,7 +481,7 @@ export default function Home() {
       {/* ---------- PROCESS ---------- */}
       <section id="process" className="process">
         <div className="container">
-          <span className="section-label">Process</span>
+          <span className="section-label">• Process</span>
           <h2 className="section-title">How we work</h2>
           <p className="section-sub">
             A fixed price, a clear plan, and a demo every week — no surprises.
@@ -464,7 +501,7 @@ export default function Home() {
       {/* ---------- PRICING ---------- */}
       <section id="pricing">
         <div className="container center">
-          <span className="section-label">Pricing</span>
+          <span className="section-label">• Pricing</span>
           <h2 className="section-title">Simple, fixed pricing</h2>
           <p className="section-sub">
             One price for the whole project. No hourly billing, no hidden
@@ -491,7 +528,10 @@ export default function Home() {
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <a href="#contact" className="btn btn-primary">
+                <a
+                  href="#contact"
+                  className={`btn ${t.featured ? "btn-primary" : "btn-dark"}`}
+                >
                   {t.cta}
                 </a>
               </div>
@@ -507,7 +547,7 @@ export default function Home() {
       {/* ---------- CONTACT ---------- */}
       <section id="contact" className="contact">
         <div className="container">
-          <span className="section-label">Contact</span>
+          <span className="section-label">• Contact</span>
           <h2 className="section-title">Tell us about your project</h2>
           <div className="contact-wrap">
             <div className="contact-info">
@@ -542,7 +582,7 @@ export default function Home() {
         <div className="container">
           <div className="footer-inner">
             <div>
-              <span className="wordmark">WebLodge</span>
+              <span className="wordmark">WebLodge.</span>
               <p>Web apps &amp; SaaS products that scale.</p>
             </div>
             <div>
