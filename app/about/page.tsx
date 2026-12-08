@@ -20,6 +20,17 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
+// The five further "MadeByShape" links that follow the AI buttons on the
+// live homepage (the live site's social links, in live order): LinkedIn,
+// X/Twitter, GitHub, Instagram, Behance.
+const AI_MADEBYSHAPE_LINKS = [
+  { name: "MadeByShape", href: "https://www.linkedin.com/company/madebyshape/mycompany/" },
+  { name: "MadeByShape", href: "https://twitter.com/madebyshape" },
+  { name: "MadeByShape", href: "https://github.com/madebyshape/" },
+  { name: "MadeByShape", href: "https://instagram.com/madebyshape" },
+  { name: "MadeByShape", href: "https://www.behance.net/madebyshape" },
+];
+
 const HERO_PHOTOS = [
   `${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-201.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142747&s=ac2c8013dee87f79b22c4e0c0aae7dab`,
   `${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-200.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142745&s=babedcc3fa45f9af1a08b9a9062682f7`,
@@ -89,13 +100,12 @@ export default function AboutPage() {
       <section>
         <div className="container">
           <span className="section-label">
-            <span className="dot" /> Learn about us
+            <span className="dot" /> About us
           </span>
-          <h2 className="section-title">About us</h2>
-          <p className="section-sub">
+          <h2 className="section-title">
             Expert web designers and web developers trained in the digital
             industry who offer a bespoke, professional and trustworthy service.
-          </p>
+          </h2>
           <p>
             We are an Award-Winning <a href="/branding/">Branding</a> and Web
             Design Agency based in Manchester, UK specialising in{" "}
@@ -115,15 +125,17 @@ export default function AboutPage() {
             management system of choice is{" "}
             <a href="/craft-cms/">Craft CMS</a>.
           </p>
-          <div className="hero-panel-video" style={{ marginTop: 32 }}>
-            <video
+          {/* Inline looping showreel player right after the intro, as on
+              live /about/ (x-data="videoFile", autoplay/muted/loop with
+              Play/Pause + volume controls) — the VideoPlayer component
+              renders exactly those controls. */}
+          <div style={{ marginTop: 32 }}>
+            <VideoPlayer
               src={`${SERVD}/videos/shape-showreel-2024_looping-v3.mp4`}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="none"
               poster="/showreel-poster.jpg"
+              loop
+              autoPlay
+              className="hero-panel-video"
             />
           </div>
         </div>
@@ -142,9 +154,11 @@ export default function AboutPage() {
               (fun photos under the portrait, portrait fades on hover,
               white chip with first name + role, "+" and LinkedIn controls),
               looping with Previous / Next Slide buttons, ending on the
-              "You" want-to-work card like the live page. */}
+              "You" want-to-work card like the live page. It starts on Nick
+              (index 12) so the first visible set is Nick / Roxie / Kerry /
+              "You", as on the live page. */}
           <div style={{ marginTop: 32 }}>
-            <TeamCarousel members={ABOUT_TEAM} showYouCard />
+            <TeamCarousel members={ABOUT_TEAM} showYouCard initialIndex={12} />
           </div>
           <div className="faq-list" style={{ marginTop: 32 }}>
             <div className="faq-item">
@@ -268,7 +282,7 @@ export default function AboutPage() {
           <h2 className="section-title">Work hard. Play harder.</h2>
           <a href="/web-design-blog/our-workation-to-whalley-via-airbnb/" className="blog-card" style={{ display: "block", maxWidth: 640 }}>
             <div className="blog-card-body">
-              <h3>Our workation to Whalley via Airbnb</h3>
+              <h2>Our workation to Whalley via Airbnb</h2>
               <p>
                 We hired an Airbnb in Whalley for the whole team to work
                 together, and it was fantastic. In this blog post I&apos;ll
@@ -294,7 +308,7 @@ export default function AboutPage() {
             {TEAM_VIDEOS.map((v) => (
               <div key={v.q}>
                 <h3 style={{ fontSize: 18, marginBottom: 12 }}>{v.q}</h3>
-                <VideoPlayer src={v.src} autoPlay={false} />
+                <VideoPlayer src={v.src} poster={v.thumb} portrait autoPlay={false} />
               </div>
             ))}
           </div>
@@ -394,6 +408,13 @@ export default function AboutPage() {
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
+            ))}
+          </div>
+          <div className="ai-buttons" style={{ marginTop: 16 }}>
+            {AI_MADEBYSHAPE_LINKS.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.name}
               </a>
             ))}

@@ -1,54 +1,140 @@
-// Outcome carousel for case-study pages, matching the live site: the 6
-// Outcome images in a horizontal carousel with Previous / Next slide
-// controls. The images are repeated 3x so the carousel loops like the
-// live site's (which clones its slides for the loop).
+// Outcome carousel for case-study pages, matching the live site: the
+// first image renders as the big standalone panel above the carousel (the
+// Tram image on Rise at Seven, 16:9 in a grey rounded panel), and the
+// remaining images form a Swiper-style carousel — wide 4:3 slides
+// (w-10/12 | md:w-8/16 | xl:w-6/12) with real <img> elements (object-cover),
+// repeated 3x so the carousel loops like the live site's (5 slides × 3 =
+// 15 slides on Rise), with the live round Previous / Next slide buttons
+// (w-10 h-10, dark circle, sr-only "Previous Slide" / "Next Slide")
+// centred below.
 "use client";
 
 import { useRef } from "react";
 
+const ROUND_BTN: React.CSSProperties = {
+  width: 40,
+  height: 40,
+  borderRadius: 999,
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  background: "var(--text)",
+  color: "#fff",
+  border: 0,
+  cursor: "pointer",
+};
+
 export default function OutcomeCarousel({ images }: { images: string[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+
+  if (images.length === 0) return null;
+  const [hero, ...slides] = images;
 
   const scrollBy = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 336, behavior: "smooth" });
+    el.scrollBy({ left: dir * (el.clientWidth * 0.6), behavior: "smooth" });
   };
 
-  const slides = [...images, ...images, ...images];
+  // Live carousel clones its slides for the loop: 5 slides × 3 = 15.
+  const looped = [...slides, ...slides, ...slides];
 
   return (
     <div>
-      <div ref={trackRef} className="scroller" style={{ marginTop: 24 }}>
-        {slides.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={`${src}-${i}`}
-            src={src}
-            alt=""
-            loading="lazy"
-            style={{ flex: "0 0 auto", width: 320, borderRadius: 12 }}
-          />
-        ))}
+      {/* Big standalone image above the carousel (live: Tram, 16:9). */}
+      <div
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          width: "100%",
+          paddingTop: "66.5625%",
+          borderRadius: 24,
+          background: "var(--panel)",
+          marginTop: 24,
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={hero}
+          alt=""
+          loading="lazy"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
       </div>
-      <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
-        <button
-          type="button"
-          className="btn btn-dark"
-          onClick={() => scrollBy(-1)}
-          aria-label="Previous slide"
-        >
-          ← Previous slide
-        </button>
-        <button
-          type="button"
-          className="btn btn-dark"
-          onClick={() => scrollBy(1)}
-          aria-label="Next slide"
-        >
-          Next slide →
-        </button>
-      </div>
+
+      {looped.length > 0 && (
+        <>
+          <div ref={trackRef} className="scroller" style={{ marginTop: 24 }}>
+            {looped.map((src, i) => (
+              <div key={`${src}-${i}`} className="outcome-slide">
+                <div
+                  style={{
+                    position: "relative",
+                    overflow: "hidden",
+                    width: "100%",
+                    paddingTop: "75%",
+                    borderRadius: 16,
+                    background: "var(--panel)",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 8,
+              marginTop: 40,
+            }}
+          >
+            <button
+              type="button"
+              style={ROUND_BTN}
+              onClick={() => scrollBy(-1)}
+              aria-label="Previous Slide"
+            >
+              <span className="sr-only">Previous Slide</span>
+              <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              style={ROUND_BTN}
+              onClick={() => scrollBy(1)}
+              aria-label="Next Slide"
+            >
+              <span className="sr-only">Next Slide</span>
+              <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
+              </svg>
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

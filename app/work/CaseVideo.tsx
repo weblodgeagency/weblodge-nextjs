@@ -1,12 +1,54 @@
 // Case-study video block, exactly as on the live case pages: an inline
 // background Vimeo iframe (autoplay=1&background=1) with a "Play video"
-// overlay covering it, plus a "Play video" button below that opens a modal
-// with the same video (autoplay=0) and Play/Pause + Mute/Unmute controls
-// and a progress bar, like the live modal player. The modal controls drive
-// the Vimeo iframe through the player postMessage API (no extra library).
+// overlay covering it (big lime play button bottom-left, as live), plus a
+// "Play video" button below that opens a modal with the same video
+// (autoplay=0) and the live modal's round Play/Pause + Mute/Unmute buttons
+// (bottom-6 left-4 / right-4, w-10 h-10, dark translucent circle, sr-only
+// "Play/Pause video" / "Mute/Unmute video") and a lime progress bar at the
+// very bottom, like the live modal player. Both players are driven through
+// the Vimeo postMessage API (no extra library), and the modal starts the
+// video when it opens, as on the live site. The inline background video
+// carries the same two round buttons, wired to its own iframe.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
+const ROUND_BTN: React.CSSProperties = {
+  position: "absolute",
+  bottom: 24,
+  zIndex: 20,
+  width: 40,
+  height: 40,
+  background: "rgba(1,2,2,0.7)",
+  color: "#fff",
+  border: 0,
+  borderRadius: 999,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  cursor: "pointer",
+};
+
+const PLAY_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M384 256L0 32v448l384-224z" />
+  </svg>
+);
+const PAUSE_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
+  </svg>
+);
+const VOLUME_ON_ICON = (
+  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
+  </svg>
+);
+const VOLUME_OFF_ICON = (
+  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+  </svg>
+);
 
 export default function CaseVideo({
   vimeo,
@@ -18,8 +60,11 @@ export default function CaseVideo({
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [inlinePlaying, setInlinePlaying] = useState(true);
+  const [inlineMuted, setInlineMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const inlineRef = useRef<HTMLIFrameElement>(null);
 
   const post = (method: string, value?: unknown) => {
     iframeRef.current?.contentWindow?.postMessage(
@@ -28,8 +73,16 @@ export default function CaseVideo({
     );
   };
 
+  const postInline = (method: string, value?: unknown) => {
+    inlineRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ method, value }),
+      "https://player.vimeo.com"
+    );
+  };
+
   // Subscribe to player events once the modal iframe is ready, and keep
-  // the Play/Pause + progress state in sync with the player.
+  // the Play/Pause + progress state in sync with the player. The live
+  // modal starts the video when it opens.
   useEffect(() => {
     if (!open) return;
     const onMsg = (e: MessageEvent) => {
@@ -52,9 +105,38 @@ export default function CaseVideo({
       }
     };
     window.addEventListener("message", onMsg);
-    return () => window.removeEventListener("message", onMsg);
+    const t = window.setTimeout(() => {
+      post("play");
+      setPlaying(true);
+    }, 400);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("message", onMsg);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open ]);
+
+  // Keep the inline player's Play/Pause state in sync too.
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.origin !== "https://player.vimeo.com") return;
+      let data: { event?: string };
+      try {
+        data = JSON.parse(e.data);
+      } catch {
+        return;
+      }
+      if (data.event === "ready") {
+        postInline("addEventListener", "play");
+        postInline("addEventListener", "pause");
+      }
+      if (data.event === "play") setInlinePlaying(true);
+      if (data.event === "pause") setInlinePlaying(false);
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const close = () => {
     post("pause");
@@ -72,6 +154,18 @@ export default function CaseVideo({
     setMuted(!muted);
   };
 
+  const toggleInlinePlay = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    postInline(inlinePlaying ? "pause" : "play");
+    setInlinePlaying(!inlinePlaying);
+  };
+
+  const toggleInlineMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    postInline("setVolume", inlineMuted ? 1 : 0);
+    setInlineMuted(!inlineMuted);
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -85,12 +179,14 @@ export default function CaseVideo({
     <>
       <div className="hero-panel-video" style={{ marginTop: 32 }}>
         <iframe
+          ref={inlineRef}
           src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
           allow="autoplay; fullscreen"
           title={`${title} video`}
         />
-        {/* Live: the whole video is a "Play video" overlay that opens the modal. */}
+        {/* Live: the whole video is a "Play video" overlay that opens the
+            modal, with the big lime play button bottom-left. */}
         <button
           type="button"
           className="case-video-overlay"
@@ -98,6 +194,44 @@ export default function CaseVideo({
           aria-label="Play video"
         >
           <span className="case-video-sr-only">Play video</span>
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: 24,
+              bottom: 24,
+              width: 56,
+              height: 56,
+              borderRadius: 999,
+              background: "var(--lime)",
+              color: "var(--text)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+              <path d="M384 256L0 32v448l384-224z" />
+            </svg>
+          </span>
+        </button>
+        <button
+          type="button"
+          style={{ ...ROUND_BTN, left: 16, bottom: 96 }}
+          onClick={toggleInlinePlay}
+          aria-label="Play/Pause video"
+        >
+          <span className="sr-only">Play/Pause video</span>
+          {inlinePlaying ? PAUSE_ICON : PLAY_ICON}
+        </button>
+        <button
+          type="button"
+          style={{ ...ROUND_BTN, right: 16, bottom: 96 }}
+          onClick={toggleInlineMute}
+          aria-label="Mute/Unmute video"
+        >
+          <span className="sr-only">Mute/Unmute video</span>
+          {inlineMuted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
         </button>
       </div>
       <div style={{ marginTop: 16 }}>
@@ -133,16 +267,45 @@ export default function CaseVideo({
               allow="autoplay; fullscreen"
               title={`${title} video`}
             />
-            <div className="case-video-controls">
-              <button type="button" className="btn btn-dark" onClick={togglePlay} aria-label="Play/Pause video">
-                {playing ? "❚❚ Pause" : "▶ Play"}
-              </button>
-              <button type="button" className="btn btn-dark" onClick={toggleMute} aria-label="Mute/Unmute video">
-                {muted ? "Unmute" : "Mute"}
-              </button>
-              <div className="case-video-progress" aria-hidden="true">
-                <div className="case-video-progress-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
-              </div>
+            <button
+              type="button"
+              style={{ ...ROUND_BTN, left: 16 }}
+              onClick={togglePlay}
+              aria-label="Play/Pause video"
+            >
+              <span className="sr-only">Play/Pause video</span>
+              {playing ? PAUSE_ICON : PLAY_ICON}
+            </button>
+            <button
+              type="button"
+              style={{ ...ROUND_BTN, right: 16 }}
+              onClick={toggleMute}
+              aria-label="Mute/Unmute video"
+            >
+              <span className="sr-only">Mute/Unmute video</span>
+              {muted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
+            </button>
+            {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                zIndex: 20,
+                height: 6,
+                width: "100%",
+                background: "rgba(255,255,255,0.2)",
+              }}
+            >
+              <div
+                style={{
+                  height: 6,
+                  background: "var(--lime)",
+                  width: `${Math.round(progress * 100)}%`,
+                  transition: "width 0.3s linear",
+                }}
+              />
             </div>
           </div>
         </div>

@@ -110,6 +110,16 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
+      {/* Live contact hero H2: text-11vw | md:text-10vw | lg:text-9vw,
+          leading-0.9, lg:indent-32 | xl:indent-48. Green scroll circle:
+          w-9 h-9 | md:w-16 md:h-16 | lg:w-6vw lg:h-6vw, with the live
+          diagonal arrow. */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            ".contact-hero-h2{font-size:11vw;line-height:.9}@media(min-width:768px){.contact-hero-h2{font-size:10vw}}@media(min-width:1024px){.contact-hero-h2{font-size:9vw;text-indent:8rem}}@media(min-width:1280px){.contact-hero-h2{text-indent:12rem}}.contact-scroll-circle{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;padding:0;vertical-align:middle;position:relative;top:8px}.contact-scroll-circle svg{width:20px;height:20px;fill:currentColor}@media(min-width:768px){.contact-scroll-circle{width:64px;height:64px}.contact-scroll-circle svg{width:24px;height:24px}}@media(min-width:1024px){.contact-scroll-circle{width:6vw;height:6vw;top:12px}.contact-scroll-circle svg{width:32px;height:32px}}",
+        }}
+      />
       <section className="page-hero">
         <div className="container">
           {/* Live contact hero: the H1 is the SMALL "• Contact" eyebrow
@@ -123,16 +133,17 @@ export default function ContactPage() {
           </h1>
           <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
             <div style={{ flex: "1 1 420px" }}>
-              <h2 style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1 }}>
+              <h2 className="contact-hero-h2">
                 It&apos;s nice to <br /> meet ya{" "}
                 <a
                   href="#contact-form"
-                  className="btn btn-primary"
+                  className="btn btn-primary contact-scroll-circle"
                   aria-label="Scroll to next section"
-                  style={{ display: "inline-flex", width: 48, height: 48, borderRadius: "50%", alignItems: "center", justifyContent: "center", padding: 0, verticalAlign: "middle" }}
                 >
                   <span className="sr-only">Scroll to next section</span>
-                  ↓
+                  <svg viewBox="0 0 384 512" aria-hidden="true">
+                    <path d="M344 416h8V160h-16v228.7L53.7 106.3l-5.7-5.6L36.7 112l5.7 5.7L324.7 400H96v16h248z" />
+                  </svg>
                 </a>
               </h2>
             </div>

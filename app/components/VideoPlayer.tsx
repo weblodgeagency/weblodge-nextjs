@@ -91,6 +91,16 @@ export default function VideoPlayer({
           </span>
         </button>
       )}
+      {playing && (
+        <button
+          type="button"
+          className="r8-video-pause-overlay"
+          onClick={togglePlay}
+          aria-label="Toggle play/pause"
+        >
+          <span className="sr-only">Toggle play/pause</span>
+        </button>
+      )}
       <div className="video-player-controls">
         <button
           type="button"
@@ -114,7 +124,7 @@ export default function VideoPlayer({
           type="button"
           className="video-player-btn"
           onClick={toggleSound}
-          aria-label={muted ? "Unmute video" : "Mute video"}
+          aria-label="Toggle sound"
         >
           {muted ? (
             <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
@@ -125,7 +135,7 @@ export default function VideoPlayer({
               <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
             </svg>
           )}
-          <span className="sr-only">{muted ? "Unmute video" : "Mute video"}</span>
+          <span className="sr-only">Toggle sound</span>
         </button>
       </div>
     </div>

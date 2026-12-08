@@ -1,7 +1,9 @@
 import WorkGrid from "./WorkGrid";
 import CtaBand from "../components/CtaBand";
 import PhotoStrip from "../components/PhotoStrip";
+import WorkStrip from "../components/WorkStrip";
 import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
+import AiSocialLinks from "../components/AiSocialLinks";
 import { ARCHIVE_IMAGES } from "../data/site";
 
 export const metadata = {
@@ -13,20 +15,25 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Our Work
-          </span>
-          <h1>Our Work</h1>
-        </div>
-      </section>
+      {/* Live /work/ heading: the H1 is SMALL and sits INLINE with the
+          category cloud — a dot + "Our Work" label (font-light text-sm /
+          lg:text-base), absolutely positioned at the top-left of the
+          filters row on desktop, above it on mobile — NOT a huge
+          standalone heading. */}
+      <div className="work-index-head">
+        <h1 className="work-index-label">
+          <span className="dot" aria-hidden="true" />
+          Our Work
+        </h1>
+        <WorkGrid />
+      </div>
 
-      <WorkGrid />
-
-      {/* Live /work order: ticker → photo strip → "Sexy stuff" → CTA band
-          (no AI section on the /work page). */}
+      {/* Live /work order: ticker → 7-image work strip → studio photo
+          strip → "Sexy stuff" → CTA band (no AI section on the /work
+          page, as live). */}
       <WorkTogetherMarquee href="/project-planner/" />
+
+      <WorkStrip />
 
       <PhotoStrip />
 
@@ -68,6 +75,13 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
+
+      {/* Live: five "MadeByShape" social links follow the page content
+          (LinkedIn, X, GitHub, Instagram, Behance). The live /work page
+          has no AI section, so they sit here above the CTA band. */}
+      <div className="container">
+        <AiSocialLinks />
+      </div>
 
       <CtaBand />
     </>

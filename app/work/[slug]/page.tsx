@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
 import CtaBand from "../../components/CtaBand";
 import PhotoStrip from "../../components/PhotoStrip";
+import WorkStrip from "../../components/WorkStrip";
+import AiSocialLinks from "../../components/AiSocialLinks";
 import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
 import CaseVideo, { CaseVisitButton } from "../CaseVideo";
@@ -143,6 +145,9 @@ function CaseFooter() {
               </a>
             ))}
           </div>
+          {/* Live: five "MadeByShape" social links follow the four AI
+              buttons (LinkedIn, X, GitHub, Instagram, Behance). */}
+          <AiSocialLinks />
         </div>
       </section>
     </>
@@ -188,15 +193,16 @@ export default async function CaseStudyPage({
     ).filter((p): p is NonNullable<typeof p> => Boolean(p));
     return (
       <>
-        <section className="page-hero">
-          <div className="container">
-            <span className="section-label">
-              <span className="dot" /> Our Work
-            </span>
-            <h1>Our Work</h1>
-          </div>
-        </section>
-        <WorkFilters active={activeLabel} />
+        {/* Live filter-page heading: the H1 is SMALL and sits INLINE with
+            the category cloud — a dot + "Our Work" label, absolutely
+            positioned at the top-left of the filters row on desktop. */}
+        <div className="work-index-head">
+          <h1 className="work-index-label">
+            <span className="dot" aria-hidden="true" />
+            Our Work
+          </h1>
+          <WorkFilters active={activeLabel} />
+        </div>
         <section>
           <div className="container" style={{ paddingBottom: 96 }}>
             <div className="work-grid">
@@ -243,9 +249,11 @@ export default async function CaseStudyPage({
         </section>
 
         {/* Live filter pages: the "Let's work together." ticker sits
-            mid-page before the "Sexy stuff" sneak strip, and the 6-photo
-            strip sits after it. */}
+            mid-page, then the 7-image work strip, then the "Sexy stuff"
+            sneak strip, then the 6-photo studio strip. */}
         <WorkTogetherMarquee href="/project-planner/" />
+
+        <WorkStrip />
 
         <section>
           <div className="container center" style={{ paddingBottom: 96 }}>
@@ -299,6 +307,9 @@ export default async function CaseStudyPage({
                 </a>
               ))}
             </div>
+            {/* Live: five "MadeByShape" social links follow the four AI
+                buttons (LinkedIn, X, GitHub, Instagram, Behance). */}
+            <AiSocialLinks />
           </div>
         </section>
 

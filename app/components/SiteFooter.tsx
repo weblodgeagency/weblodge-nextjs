@@ -4,12 +4,29 @@ export default function SiteFooter() {
   // The "Let's work together." ticker is NOT in the footer on the live
   // site — it sits mid-page (before the photo strip / sneak strip) and is
   // rendered per page by WorkTogetherMarquee. The footer holds the
-  // wordmark, columns, copyright and back-to-top button only.
+  // back-to-top link, wordmark, columns and copyright only.
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-panel">
           <div className="container">
+            {/* Live footer: the back-to-top is a LINK at the TOP of the
+                footer panel ("Sh*t I've gone too far, send me back up" +
+                bouncing 👆), before the wordmark/columns — not a button
+                at the bottom. */}
+            <a
+              href="#"
+              className="footer-backtotop"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              Sh*t I&apos;ve gone too far, send me back up
+              <span className="bounce" aria-hidden="true">
+                👆
+              </span>
+            </a>
             <div className="footer-wordmark">MadeByShape</div>
             <div className="footer-cols">
               <div>
@@ -28,7 +45,7 @@ export default function SiteFooter() {
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Explore</p>
                 <ul>
                   <li><a href="/">Home</a></li>
-                  <li><a href="/work/">Work <span className="nav-count">NEW</span></a></li>
+                  <li><a href="/work/">Work</a></li>
                   <li><a href="/services/">Services</a></li>
                   <li><a href="/careers/">Careers</a></li>
                   <li><a href="/sectors/">Sectors</a></li>
@@ -65,13 +82,6 @@ export default function SiteFooter() {
                 <a href="/privacy-policy/">Privacy Policy (you really care?)</a>
               </span>
             </div>
-            <button
-              type="button"
-              className="back-to-top"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            >
-              Sh*t I&apos;ve gone too far, send me back up 👆
-            </button>
           </div>
         </div>
       </div>

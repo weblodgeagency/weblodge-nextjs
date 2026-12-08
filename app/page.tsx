@@ -6,6 +6,7 @@ import WorkCard from "./components/WorkCard";
 import CtaBand from "./components/CtaBand";
 import PhotoStrip from "./components/PhotoStrip";
 import VimeoModal from "./components/VimeoModal";
+import AiSocialLinks from "./components/AiSocialLinks";
 import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 
@@ -30,6 +31,32 @@ export default function Home() {
   const [andyOpen, setAndyOpen] = useState(false);
   const [testimonialOpen, setTestimonialOpen] = useState(false);
   const blogTrackRef = useRef<HTMLDivElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const [heroPlaying, setHeroPlaying] = useState(true);
+  const [heroMuted, setHeroMuted] = useState(true);
+
+  // Live hero video controls: the live showreel modal's round Play/Pause
+  // and Mute/Unmute buttons (bottom-6, w-10 h-10, dark translucent circle,
+  // sr-only "Play/Pause video" / "Mute/Unmute video"), wired to the hero
+  // <video>. Both sit bottom-left so they never cover the "Hear from
+  // Andy" pill at bottom-right.
+  const toggleHeroPlay = () => {
+    const v = heroVideoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play();
+      setHeroPlaying(true);
+    } else {
+      v.pause();
+      setHeroPlaying(false);
+    }
+  };
+  const toggleHeroMute = () => {
+    const v = heroVideoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setHeroMuted(v.muted);
+  };
 
   // Open the showreel modal when arriving via the nav "Watch our Showreel" link.
   useEffect(() => {
@@ -57,20 +84,83 @@ export default function Home() {
       <section className="hero" id="showreel">
         <div className="container">
           <div className="hero-panel-wrap">
-            <div className="hero-panel-video">
+            <div
+              className="hero-panel-video"
+              style={{
+                // First-paint frame: both showreel files have their moov
+                // atom at the END of the file (desktop moov at byte
+                // 23,937,320 of 24,003,795; portrait moov at 4,610,420 of
+                // 4,622,276), so the browser cannot play a single frame
+                // until it has fetched the file tail — on a fresh load the
+                // <video> sat on its blank panel background for ~10s while
+                // the poster was dropped once autoplay started. Painting
+                // the poster frame as the container background puts the
+                // "BRINGING IDEAS TO LIFE" frame on screen at first paint
+                // no matter how long the video takes to start moving.
+                backgroundImage: "url(/showreel-poster.jpg)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            >
               {/* Live hero video markup: plain autoplay/muted/loop video
                   with two <source> children (portrait ≤1023px, desktop
                   ≥1024px), no controls — exactly as live. preload="auto"
                   (the live loading="lazy" attribute is not emittable by
                   React; preload="none" stalls autoplay and leaves the hero
-                  stuck on its first frame). The poster is frame 1 of the
+                  stuck on its first frame). The poster is frame ~1s of the
                   desktop showreel itself, so the hero shows content
                   immediately while the 24 MB video buffers instead of a
                   blank beige box. */}
-              <video autoPlay muted loop playsInline preload="auto" poster="/showreel-poster.jpg">
+              <video
+                ref={heroVideoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster="/showreel-poster.jpg"
+                onPlay={() => setHeroPlaying(true)}
+                onPause={() => setHeroPlaying(false)}
+              >
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
               </video>
+              <button
+                type="button"
+                className="hero-video-btn"
+                style={{ left: 16 }}
+                onClick={toggleHeroPlay}
+                aria-label="Play/Pause video"
+              >
+                <span className="sr-only">Play/Pause video</span>
+                {heroPlaying ? (
+                  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                    <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
+                  </svg>
+                ) : (
+                  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                    <path d="M384 256L0 32v448l384-224z" />
+                  </svg>
+                )}
+              </button>
+              <button
+                type="button"
+                className="hero-video-btn"
+                style={{ left: 68 }}
+                onClick={toggleHeroMute}
+                aria-label="Mute/Unmute video"
+              >
+                <span className="sr-only">Mute/Unmute video</span>
+                {heroMuted ? (
+                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+                    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+                  </svg>
+                ) : (
+                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+                    <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
+                  </svg>
+                )}
+              </button>
               <button
                 type="button"
                 className="hero-showreel-btn"
@@ -161,11 +251,11 @@ export default function Home() {
             <div className="work-grid-item">
               <a href="/contact/" className="work-card like-tile">
                 <div className="work-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 320, background: "var(--lime)", borderRadius: 24 }}>
-                  <h3 style={{ fontSize: 32, textAlign: "center", padding: 32 }}>
+                  <h2 style={{ fontSize: 32, textAlign: "center", padding: 32 }}>
                     Like what you see?
                     <br />
                     Contact us
-                  </h3>
+                  </h2>
                 </div>
               </a>
             </div>
@@ -315,8 +405,18 @@ export default function Home() {
             </h2>
           </div>
           <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
-            <button type="button" className="btn btn-dark" onClick={() => scrollBlog(-1)} aria-label="Previous posts">← Prev</button>
-            <button type="button" className="btn btn-dark" onClick={() => scrollBlog(1)} aria-label="Next posts">Next →</button>
+            <button type="button" className="carousel-nav-btn" onClick={() => scrollBlog(-1)} aria-label="Previous Slide">
+              <span className="sr-only">Previous Slide</span>
+              <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
+              </svg>
+            </button>
+            <button type="button" className="carousel-nav-btn" onClick={() => scrollBlog(1)} aria-label="Next Slide">
+              <span className="sr-only">Next Slide</span>
+              <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
+              </svg>
+            </button>
           </div>
           <div
             ref={blogTrackRef}
@@ -342,7 +442,7 @@ export default function Home() {
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
-                  <h3>{post.title}</h3>
+                  <h2>{post.title}</h2>
                   <p>{post.excerpt}</p>
                 </div>
               </a>
@@ -372,6 +472,9 @@ export default function Home() {
               </a>
             ))}
           </div>
+          {/* Live: five "MadeByShape" social links follow the four AI
+              buttons (LinkedIn, X, GitHub, Instagram, Behance). */}
+          <AiSocialLinks />
         </div>
       </section>
 

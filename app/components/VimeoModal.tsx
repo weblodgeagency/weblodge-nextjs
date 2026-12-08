@@ -39,12 +39,41 @@ export default function VimeoModal({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [progress, setProgress] = useState(0);
 
-  const post = (method: string, value?: number) => {
+  const post = (method: string, value?: unknown) => {
     const w = iframeRef.current?.contentWindow;
     if (!w) return;
     w.postMessage(JSON.stringify({ method, value }), "https://player.vimeo.com");
   };
+
+  // Keep the Play/Pause icon and the live-style progress bar in sync with
+  // the player, exactly as the live modal does (js-modal-video-progress).
+  useEffect(() => {
+    if (!visible) return;
+    const onMsg = (e: MessageEvent) => {
+      if (e.origin !== "https://player.vimeo.com") return;
+      let data: { event?: string; data?: { seconds?: number; duration?: number } };
+      try {
+        data = JSON.parse(e.data);
+      } catch {
+        return;
+      }
+      if (data.event === "ready") {
+        post("addEventListener", "play");
+        post("addEventListener", "pause");
+        post("addEventListener", "timeupdate");
+      }
+      if (data.event === "play") setPlaying(true);
+      if (data.event === "pause") setPlaying(false);
+      if (data.event === "timeupdate" && data.data?.duration) {
+        setProgress((data.data.seconds ?? 0) / data.data.duration);
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
 
   useEffect(() => {
     if (!visible) {
@@ -117,7 +146,7 @@ export default function VimeoModal({
           type="button"
           style={{ ...ROUND_BTN, left: 16 }}
           onClick={togglePlay}
-          aria-label={playing ? "Pause video" : "Play video"}
+          aria-label="Play/Pause video"
         >
           {playing ? (
             <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -128,13 +157,13 @@ export default function VimeoModal({
               <path d="M384 256L0 32v448l384-224z" />
             </svg>
           )}
-          <span className="sr-only">{playing ? "Pause video" : "Play video"}</span>
+          <span className="sr-only">Play/Pause video</span>
         </button>
         <button
           type="button"
           style={{ ...ROUND_BTN, right: 16 }}
           onClick={toggleMute}
-          aria-label={muted ? "Unmute video" : "Mute video"}
+          aria-label="Mute/Unmute video"
         >
           {muted ? (
             <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
@@ -145,8 +174,30 @@ export default function VimeoModal({
               <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
             </svg>
           )}
-          <span className="sr-only">{muted ? "Unmute video" : "Mute video"}</span>
+          <span className="sr-only">Mute/Unmute video</span>
         </button>
+        {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            zIndex: 20,
+            height: 6,
+            width: "100%",
+            background: "rgba(255,255,255,0.2)",
+          }}
+        >
+          <div
+            style={{
+              height: 6,
+              background: "var(--lime)",
+              width: `${Math.round(progress * 100)}%`,
+              transition: "width 0.3s linear",
+            }}
+          />
+        </div>
       </div>
     </div>
   );

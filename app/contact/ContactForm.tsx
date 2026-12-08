@@ -31,21 +31,17 @@ export default function ContactForm() {
     >
       <div className="form-row">
         <div className="form-field">
-          <label htmlFor="name">Name</label>
-          <input id="name" name="name" type="text" required placeholder="Name" />
+          <input id="name" name="name" type="text" required placeholder="Name" aria-label="Name" />
         </div>
         <div className="form-field">
-          <label htmlFor="email">Email Address</label>
-          <input id="email" name="email" type="email" required placeholder="Email Address" />
+          <input id="email" name="email" type="email" required placeholder="Email Address" aria-label="Email Address" />
         </div>
       </div>
       <div className="form-field">
-        <label htmlFor="phone">Phone (Optional)</label>
-        <input id="phone" name="phone" type="tel" placeholder="Phone (Optional)" />
+        <input id="phone" name="phone" type="tel" placeholder="Phone (Optional)" aria-label="Phone (Optional)" />
       </div>
       <div className="form-field">
-        <label htmlFor="how">How did you hear about Shape?</label>
-        <select id="how" name="how" required defaultValue="">
+        <select id="how" name="how" required defaultValue="" aria-label="How did you hear about Shape?">
           <option value="" disabled>
             How did you hear about Shape?
           </option>
@@ -58,12 +54,12 @@ export default function ContactForm() {
         </select>
       </div>
       <div className="form-field">
-        <label htmlFor="message">Tell us about your project</label>
         <textarea
           id="message"
           name="message"
           required
           placeholder="Tell us about your project"
+          aria-label="Tell us about your project"
         />
       </div>
       <div className="form-field">

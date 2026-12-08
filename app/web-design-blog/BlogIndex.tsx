@@ -57,8 +57,13 @@ export default function BlogIndex({
           )}
         </div>
         <div className="blog-card-body">
-          {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
-          <h3>{post.title}</h3>
+          {post.readTime && (
+            <div className="blog-card-read">
+              <span className="blog-card-dot" />
+              {post.readTime}
+            </div>
+          )}
+          <h2>{post.title}</h2>
         </div>
       </a>
     </article>

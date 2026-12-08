@@ -27,7 +27,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
   { slug: "dipper", name: "Dipper", short: "Dipper", role: "Client Relations", portrait: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-451.jpg?w=400&h=533&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050202&s=313c8abddd89c09d8e659ef34a9ed448", hover: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/hover-images/dipper/28f469bb-4cc1-43fa-b02b-72f367f1f64e.JPG?w=600&q=70&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704891872&s=bd615b8108cc24c960a56b3e86a4f7a0", hoverImages: [{ src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/hover-images/dipper/28f469bb-4cc1-43fa-b02b-72f367f1f64e.JPG?w=600&q=70&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704891872&s=bd615b8108cc24c960a56b3e86a4f7a0", alt: "28f469bb 4cc1 43fa b02b 72f367f1f64e" }, { src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/hover-images/dipper/IMG_3341.jpeg?w=600&q=70&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704892280&s=80dde2dad2e268e1cf10e78a5f2bc7f6", alt: "IMG 3341" }, { src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/hover-images/dipper/IMG_3465.jpeg?w=600&q=70&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704892334&s=09ac10450ea92b81d0209232a240c921", alt: "IMG 3465" }, { src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/hover-images/dipper/IMG_3207.jpeg?w=600&q=70&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704892350&s=b93d6efc28c9baa112e4d4d4924a4221", alt: "IMG 3207" }, { src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/hover-images/dipper/IMG_3565.jpeg?w=600&q=70&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704892374&s=c58fd66de4d1a414cc012368f70daf54", alt: "IMG 3565" }], profile: "/about/dipper/" },
 ];
 
-// The About-page team carousel order (live /about/ page).
+// The About-page team carousel order (live /about/ page, verified
+// 2026-12-09 from the live HTML: 15 profile cards in this DOM order, then
+// the "You" want-to-work card; Sully is on /meet-the-team/ but has no card
+// in the live /about/ carousel).
 export const ABOUT_TEAM_ORDER = ["andy-golpys", "jason-mayo", "tom-pickering", "jo-edwards", "mike-ashurst", "ella-dawson", "mark-hayes", "natasia-rubin", "joe-buckley", "chris-golpys", "ruby-jayne", "dipper", "nick-kingan", "roxie-rose", "kerry-hounslea"];
 
 // Named award/certificate images from the live /about/ page (26, signed URLs).
@@ -61,12 +64,13 @@ export const AWARD_IMAGES: { src: string; alt: string }[] = [
 ];
 
 // Video Q&A — the four questions from the live About/Team pages, with
-// the live servd MP4s.
-export const TEAM_QA_VIDEOS: { q: string; src: string }[] = [
-  { q: "Describe working at MadeByShape in three words", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q1-Working-at-Shape-in-3-words-v3.mp4#t=0.001" },
-  { q: "Which CMS do you prefer? Wordpress or Craft CMS?", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q2-Which-CMS-do-you-prefer-v2.mp4#t=0.001" },
-  { q: "What\u2019s your favourite thing about working at Shape?", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q3-Favourite-thing-about-working-at-Shape-v2.mp4#t=0.001" },
-  { q: "Describe your perfect client to work with", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q4-Describe-your-perfect-client-to-work-with-v2.mp4#t=0.001" },
+// the live servd MP4s. thumb is the live per-question portrait thumbnail
+// (Ella/Tom/Kerry/Mike) shown before each video plays on the live pages.
+export const TEAM_QA_VIDEOS: { q: string; src: string; thumb: string }[] = [
+  { q: "Describe working at MadeByShape in three words", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q1-Working-at-Shape-in-3-words-v3.mp4#t=0.001", thumb: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/ella-thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709133886&s=a0a9a5642acca66d227e9a4e3907ecc2" },
+  { q: "Which CMS do you prefer? Wordpress or Craft CMS?", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q2-Which-CMS-do-you-prefer-v2.mp4#t=0.001", thumb: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/tom-thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709131547&s=9e0c3e1a217d3b42a76f7f441d031fac" },
+  { q: "What\u2019s your favourite thing about working at Shape?", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q3-Favourite-thing-about-working-at-Shape-v2.mp4#t=0.001", thumb: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/kerry-thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709131499&s=5adebe6e8346d0ad5d26615e68bd78a1" },
+  { q: "Describe your perfect client to work with", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/Q4-Describe-your-perfect-client-to-work-with-v2.mp4#t=0.001", thumb: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/mike-thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709131524&s=1be3f6c2947aa365a22558c5e56da729" },
 ];
 
 // The 6-photo strip used on the live About / Sectors / Privacy pages.

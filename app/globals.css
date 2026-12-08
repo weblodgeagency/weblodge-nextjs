@@ -3618,3 +3618,240 @@ section {
   border-radius: 999px;
   transition: width 0.3s linear;
 }
+
+/* ---------- Repair round 9 (2026-12-09): live-verified overrides ---------- */
+
+/* Blog index categories: live active word is near-black (#010202, the
+   live text-gray-600) and inactive words are light grey (#999a9a, the
+   live text-gray-200) — never green. Counts inherit the word colour. */
+.blog-category {
+  color: #999a9a;
+}
+.blog-category:hover {
+  color: #010202;
+}
+.blog-category.active {
+  color: #010202;
+}
+.blog-category-count {
+  color: inherit;
+}
+
+/* Blog-card titles are H2s now (were H3); same live metrics (20px). */
+.blog-card h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+/* Live card photo is 16/9 (was 16/10). */
+.blog-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+/* Live read time: a 6px near-black dot + "N min read" in near-black,
+   14px, light — like the live blog cards. */
+.blog-card-read {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 300;
+  color: #010202;
+}
+.blog-card-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #010202;
+  flex-shrink: 0;
+}
+
+/* AI section social links: the five "MadeByShape" links that follow the
+   four AI buttons on the live site — lime-green 32px circles with the
+   brand icon and sr-only "MadeByShape" text. */
+.ai-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.ai-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #d0ff71;
+  color: #010202;
+}
+.ai-socials svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Footer back-to-top link (top of the footer panel, live structure):
+   light 12px text (16px on lg) + bouncing 👆. */
+.footer-backtotop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 300;
+  font-size: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  padding-top: 12px;
+  padding-bottom: 6px;
+}
+@media (min-width: 1024px) {
+  .footer-backtotop {
+    font-size: 16px;
+    padding-top: 6px;
+    padding-bottom: 12px;
+  }
+}
+.footer-backtotop .bounce {
+  display: inline-block;
+  animation: footer-bounce 1s infinite;
+}
+@keyframes footer-bounce {
+  0%,
+  100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* ---------- Repair round 9 (worker 1: videos + work pages) ---------- */
+
+/* Hero video Play/Pause + Mute/Unmute buttons: the live showreel modal's
+   round buttons (bottom-6, w-10 h-10, dark translucent circle). */
+.hero-video-btn {
+  position: absolute;
+  bottom: 24px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  background: rgba(1, 2, 2, 0.7);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Work-card tagline is an H2 on the live site; same title sizing as H3. */
+.work-card h2 {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  padding-right: 40px;
+}
+
+@media (min-width: 1280px) {
+  .work-card h2 {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .work-card h2 {
+    font-size: 48px;
+  }
+}
+
+/* /work + /work/<filter> heading: the H1 is SMALL and sits INLINE with the
+   category cloud — a dot + "Our Work" label (live: font-light text-sm /
+   lg:text-base, lg:absolute lg:top-3 lg:left-4). On mobile it sits above
+   the filters; on desktop it is absolutely positioned at the top-left of
+   the filters row and the first filter link is indented past it
+   (live lg:indent-32 = 128px). */
+.work-index-head {
+  position: relative;
+  padding-top: 64px;
+}
+
+.work-index-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 300;
+  color: var(--muted);
+  margin: 0 0 8px 24px;
+}
+
+.work-index-label .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .work-index-head {
+    padding-top: 96px;
+  }
+
+  .work-index-label {
+    position: absolute;
+    top: 140px;
+    left: 32px;
+    margin: 0;
+    font-size: 16px;
+    z-index: 2;
+  }
+
+  .work-index-head .work-filters .work-filter:first-child {
+    margin-left: 128px;
+  }
+}
+
+/* Work strip: two images are hidden below md on the live site. */
+@media (max-width: 767px) {
+  .work-strip-hide-mobile {
+    display: none;
+  }
+}
+
+/* Outcome carousel slides: live Swiper widths (w-10/12 | md:w-8/12 |
+   xl:w-6/12), 4:3, real <img> inside. */
+.outcome-slide {
+  flex: 0 0 83.333%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .outcome-slide {
+    flex-basis: 66.666%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .outcome-slide {
+    flex-basis: 50%;
+  }
+}
+
+/* Round 9 coordinator fixes (2026-12-09): live-style carousel nav buttons
+   (40px grey circle, lime on hover, sr-only "Previous Slide"/"Next Slide")
+   and the full-area pause overlay while a VideoPlayer is playing (live
+   videoFile players toggle pause on the whole video area; sits under the
+   bottom control bar, z-5). */
+.carousel-nav-btn { width: 40px; height: 40px; border-radius: 999px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: #f5f5f5; color: #010202; cursor: pointer; flex: none; }
+.carousel-nav-btn:hover { background: var(--lime); }
+.r8-video-pause-overlay { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; background: transparent; border: 0; padding: 0; cursor: pointer; }

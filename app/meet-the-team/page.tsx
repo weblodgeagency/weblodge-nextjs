@@ -18,6 +18,17 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
+// The five further "MadeByShape" links that follow the AI buttons on the
+// live homepage (the live site's social links, in live order): LinkedIn,
+// X/Twitter, GitHub, Instagram, Behance.
+const AI_MADEBYSHAPE_LINKS = [
+  { name: "MadeByShape", href: "https://www.linkedin.com/company/madebyshape/mycompany/" },
+  { name: "MadeByShape", href: "https://twitter.com/madebyshape" },
+  { name: "MadeByShape", href: "https://github.com/madebyshape/" },
+  { name: "MadeByShape", href: "https://instagram.com/madebyshape" },
+  { name: "MadeByShape", href: "https://www.behance.net/madebyshape" },
+];
+
 // Live team-page blog carousel, in live order (from the live
 // /meet-the-team/ page and the live blog index).
 const TEAM_BLOG_SLUGS = [
@@ -139,33 +150,94 @@ export function TeamCard({ member }: { member: TeamMember }) {
   );
 }
 
-// "You" card that ends the live /about team carousel (want-to-work card).
+// "You" card that ends the live /about team carousel (want-to-work card):
+// live it links to /about/want-to-work-at-madebyshape/, shows the
+// Male-Profile-Placeholder portrait, a "+" control top-right (no LinkedIn)
+// and the "You / Want to work at Shape?" chip — no fun photos.
+const YOU_PLACEHOLDER =
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Male-Profile-Placeholder.jpg?w=400&h=533&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706004348&s=347928037c7bcb7846e8fd704a321982";
+
 function YouCard() {
   return (
     <div className="r8-team-card">
-      <a href="/careers/" className="r8-team-card-link" aria-label="Want to work at Shape?">
-        <span className="sr-only">Want to work at Shape?</span>
+      <a href="/about/want-to-work-at-madebyshape/" className="r8-team-card-link" aria-label="Want to work at Shape?">
+        <span className="sr-only">You&apos;s profile</span>
       </a>
-      <div className="r8-team-media r8-team-you">
-        <span className="r8-team-you-plus" aria-hidden="true">+</span>
+      <div className="r8-team-card-controls">
+        <a href="/about/want-to-work-at-madebyshape/" className="r8-team-plus" aria-label="You's profile">
+          <span className="sr-only">You&apos;s profile</span>
+          <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+            <path d={PLUS_SVG_PATH} />
+          </svg>
+        </a>
+      </div>
+      <div className="r8-team-media">
+        <div className="r8-team-portrait-wrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={YOU_PLACEHOLDER} alt="Male Profile Placeholder" loading="lazy" />
+        </div>
       </div>
       <TeamChip short="You" role="Want to work at Shape?" />
     </div>
   );
 }
 
+// "This could be you..." cell that ends the live /meet-the-team/ grid: a
+// lime 3/4 cell with the centred heading and a dark "Browse positions"
+// button to /careers/.
+function MeetYouCell() {
+  return (
+    <div
+      style={{
+        background: "var(--lime)",
+        borderRadius: 24,
+        position: "relative",
+        aspectRatio: "3 / 4",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        padding: 20,
+        gap: 24,
+      }}
+    >
+      <h2
+        style={{
+          fontSize: "clamp(20px, 2.5vw, 40px)",
+          lineHeight: 1,
+          letterSpacing: "-0.025em",
+          fontWeight: 700,
+          color: "#010202",
+          margin: 0,
+        }}
+      >
+        This could be you...
+      </h2>
+      <GooeyButton href="/careers/" dark>
+        Browse positions
+      </GooeyButton>
+    </div>
+  );
+}
+
 // Real looping carousel: "Previous Slide" / "Next Slide" buttons step one
 // card at a time; the set is rendered twice so it cycles seamlessly.
+// initialIndex sets the first visible slide: the live /about/ carousel's
+// first visible set is Nick / Roxie / Kerry / "You", so the About page
+// passes initialIndex 12 (Nick) with the "You" card as the 16th slide.
 export function TeamCarousel({
   members,
   showYouCard = false,
+  initialIndex = 0,
 }: {
   members: TeamMember[];
   showYouCard?: boolean;
+  initialIndex?: number;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex);
   const [animate, setAnimate] = useState(true);
   const [slideW, setSlideW] = useState(0);
 
@@ -283,29 +355,42 @@ export default function TeamPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="container">
-          <span className="section-label">
+        <div className="container" style={{ textAlign: "center" }}>
+          {/* Live /meet-the-team/ hero: the H1 is the small "• Meet the
+              Team" eyebrow and the huge centred heading is "Experts at
+              Branding, Websites and SEO" — the live page has no intro
+              paragraph between the heading and the grid. */}
+          <h1
+            className="section-label"
+            style={{ justifyContent: "center", fontSize: 15, fontWeight: 300, margin: "0 0 20px" }}
+          >
             <span className="dot" /> Meet the Team
-          </span>
-          <h1>Meet the Team</h1>
-          <p className="section-sub" style={{ fontSize: 28, fontWeight: 700, color: "var(--text)", maxWidth: 720 }}>
+          </h1>
+          <h2
+            className="section-title"
+            style={{
+              textAlign: "center",
+              fontSize: "clamp(40px, 6vw, 88px)",
+              lineHeight: 1,
+              maxWidth: 768,
+              margin: "0 auto",
+            }}
+          >
             Experts at Branding, Websites and SEO
-          </p>
-          <p>
-            Our team spans Branding, Web Design, Web Development and Organic
-            and Technical SEO — all from our Manchester office.
-          </p>
+          </h2>
         </div>
       </section>
 
       <section>
         <div className="container">
           {/* Live /meet-the-team is a 4-column portrait grid of the same
-              cards as /about (2 cols mobile, 3 cols tablet, 4 cols xl). */}
+              cards as /about (2 cols mobile, 3 cols tablet, 4 cols xl),
+              ending on the lime "This could be you..." cell. */}
           <div className="team-grid">
             {TEAM_MEMBERS.map((m) => (
               <TeamCard key={m.slug} member={m} />
             ))}
+            <MeetYouCell />
           </div>
         </div>
       </section>
@@ -324,7 +409,7 @@ export default function TeamPage() {
             {TEAM_QA_VIDEOS.map((v) => (
               <div key={v.q}>
                 <h3 style={{ fontSize: 18, marginBottom: 12 }}>{v.q}</h3>
-                <VideoPlayer src={v.src} autoPlay={false} />
+                <VideoPlayer src={v.src} poster={v.thumb} portrait autoPlay={false} />
               </div>
             ))}
           </div>
@@ -355,6 +440,13 @@ export default function TeamPage() {
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
+            ))}
+          </div>
+          <div className="ai-buttons" style={{ marginTop: 16 }}>
+            {AI_MADEBYSHAPE_LINKS.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.name}
               </a>
             ))}
