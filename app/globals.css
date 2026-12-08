@@ -900,6 +900,19 @@ section {
   line-height: 1;
 }
 
+/* Real Lottie animation playing inside a work card (square, sized
+   to the 4:3 media area so it never overflows). */
+.work-media .work-lottie {
+  height: 88%;
+  aspect-ratio: 1 / 1;
+}
+
+.work-media .work-lottie svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .work-media .work-mock {
   width: 100%;
   height: 100%;

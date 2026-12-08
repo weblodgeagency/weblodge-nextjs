@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LottiePlayer from "./LottiePlayer";
 
 const SERVICES = [
   {
     icon: "</>",
     title: "Web App Development",
-    desc: "Custom dashboards and platforms built with Next.js and Node.js — fast, secure, and ready to grow with your users.",
-    tags: ["Next.js", "Node.js", "Dashboards"],
+    desc: "We finish, fix and launch your AI-generated web app — code review, bug fixes, security, and deployment, built with Next.js and Node.js.",
+    tags: ["Code review", "Bug fixes", "Deployment"],
   },
   {
     icon: "S",
     title: "SaaS Platforms",
-    desc: "Subscription products with billing, user accounts, and multi-tenant architecture — built to charge from day one.",
+    desc: "We finish and launch your SaaS product — subscription billing, user accounts, and payments, built to charge from day one.",
     tags: ["Subscriptions", "Stripe", "Multi-tenant"],
   },
   {
@@ -35,15 +36,16 @@ const SERVICES = [
   },
   {
     icon: "▦",
-    title: "Website Development",
-    desc: "Fast marketing sites that turn visitors into customers — built with the same care as our products.",
-    tags: ["Next.js", "SEO", "Performance"],
+    title: "Website Fix & Optimisation",
+    desc: "We fix, clean up and optimise your AI-generated website — bugs fixed, speed improved, and polished to look professional.",
+    tags: ["Bug fixes", "Speed", "Clean-up"],
   },
 ];
 
 const LOTTIE_EXAMPLES = [
   {
     emoji: "✓",
+    file: "/lottie/supplier-paid.json",
     title: "Supplier paid",
     desc: "Success animation for a payments app.",
     url: "https://lottiefiles.com/free-animation/supplier-paid-lottie-json-animation-6ZpJRGzYmz",
@@ -52,6 +54,7 @@ const LOTTIE_EXAMPLES = [
   },
   {
     emoji: "👆",
+    file: "/lottie/buyer-click.json",
     title: "Buyer click",
     desc: "Buyer click micro-interaction.",
     url: "https://lottiefiles.com/free-animation/buyer-click-lottie-json-animation-sy5nK0PeKm",
@@ -60,6 +63,7 @@ const LOTTIE_EXAMPLES = [
   },
   {
     emoji: "🎓",
+    file: "/lottie/captain-english-logo.json",
     title: "Captain English logo",
     desc: "Logo animation — a captain hat and open book that brings a brand to life.",
     url: "https://lottiefiles.com/free-animation/captain-english-logo-lottie-json-animation-F6znnENN4T",
@@ -204,7 +208,8 @@ function ContactForm() {
             <option>SaaS Platform</option>
             <option>AI Integration</option>
             <option>In-App Animation</option>
-            <option>Website</option>
+            <option>UI/UX Design</option>
+            <option>Website fix &amp; optimisation</option>
           </select>
         </div>
         <div className="form-field">
@@ -426,15 +431,16 @@ export default function Home() {
                 Hiya, we&apos;re WebLodge <span className="wave">👋</span>
               </div>
               <h1>
-                <span className="h1-line">We build web apps &amp;</span>
-                <span className="h1-line">SaaS products that</span>
+                <span className="h1-line">We finish, fix &amp; launch</span>
+                <span className="h1-line">web apps &amp; SaaS products</span>
                 <span className="h1-line">
-                  scale
+                  that scale
                 </span>
               </h1>
               <p>
-                Next.js and Node.js product development for funded startups
-                and enterprises. Built for reliability, security, and scale.
+                Next.js and Node.js — we take your AI-generated web app or
+                SaaS from broken to launched. Built for reliability,
+                security, and scale.
               </p>
               <div className="hero-actions">
                 <GooeyButton href="#work" dark>
@@ -463,8 +469,9 @@ export default function Home() {
             </div>
             <div>
               <p className="statement-text">
-                An independent web app studio that builds products people love
-                to use — reliable, secure, and built to scale.
+                An independent web app studio that finishes, fixes and
+                launches products people love to use — reliable, secure, and
+                built to scale.
               </p>
               <div className="statement-actions">
                 <GooeyButton href="#services">About WebLodge</GooeyButton>
@@ -547,7 +554,10 @@ export default function Home() {
                 className="work-card"
               >
                 <div className="work-media">
-                  <span className="work-emoji">{LOTTIE_EXAMPLES[1].emoji}</span>
+                  <LottiePlayer
+                    src={LOTTIE_EXAMPLES[1].file}
+                    label={LOTTIE_EXAMPLES[1].title}
+                  />
                 </div>
                 <div className="work-meta">
                   <span>{LOTTIE_EXAMPLES[1].year}</span>
@@ -567,7 +577,10 @@ export default function Home() {
                 className="work-card"
               >
                 <div className="work-media">
-                  <span className="work-emoji">{LOTTIE_EXAMPLES[0].emoji}</span>
+                  <LottiePlayer
+                    src={LOTTIE_EXAMPLES[0].file}
+                    label={LOTTIE_EXAMPLES[0].title}
+                  />
                 </div>
                 <div className="work-meta">
                   <span>{LOTTIE_EXAMPLES[0].year}</span>
@@ -585,7 +598,10 @@ export default function Home() {
                 className="work-card"
               >
                 <div className="work-media">
-                  <span className="work-emoji">{LOTTIE_EXAMPLES[2].emoji}</span>
+                  <LottiePlayer
+                    src={LOTTIE_EXAMPLES[2].file}
+                    label={LOTTIE_EXAMPLES[2].title}
+                  />
                 </div>
                 <div className="work-meta">
                   <span>{LOTTIE_EXAMPLES[2].year}</span>
