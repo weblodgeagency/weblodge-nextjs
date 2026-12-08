@@ -401,7 +401,7 @@ export default function WebDesignPage() {
                 {post.image ? (
                   <div className="blog-card-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.image} alt="" loading="lazy" />
+                    <img src={post.image} alt="" loading="eager" />
                   </div>
                 ) : (
                   <div className="blog-thumb" />

@@ -47,7 +47,7 @@ export default function BlogIndex({
       <a href={`/web-design-blog/${post.slug}/`} style={{ display: "block", textDecoration: "none", color: "inherit" }}>
         <div className="blog-card-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.image} alt="" loading="lazy" />
+          <img src={post.image} alt="" loading="eager" />
           {post.authorImg && (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
@@ -109,40 +109,40 @@ export default function BlogIndex({
         <p style={{ marginTop: 32 }}>No posts in this category yet.</p>
       )}
 
-      {/* Pagination — 27 pages on the real site. */}
+      {/* Pagination — the live site's page-aware window: a 5-page window
+          centred on the current page, plus page 1 and page 27 when they sit
+          more than one page away from the window (with "…" separators),
+          "Previous page" when not on page 1, "Next page" when not on 27.
+          Verified against the live p1/p2/p3/p4/p14/p26/p27 pages. */}
       <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
-        {page === 1 ? (
-          <span className="work-filter active" aria-current="page">
-            <span>1</span>
-          </span>
-        ) : (
-          <a className="work-filter" href="/web-design-blog/">
-            <span>1</span>
+        {page > 1 && (
+          <a className="work-filter" href={pageHref(page - 1)}>
+            <span>Previous page</span>
           </a>
         )}
-        {[2, 3].map((n) =>
-          n === page ? (
-            <span key={n} className="work-filter active" aria-current="page">
-              <span>{n}</span>
-            </span>
-          ) : (
-            <a key={n} className="work-filter" href={pageHref(n)}>
-              <span>{n}</span>
-            </a>
-          )
-        )}
-        <span className="work-filter" aria-hidden="true">
-          <span>…</span>
-        </span>
-        {page === TOTAL_PAGES ? (
-          <span className="work-filter active" aria-current="page">
-            <span>27</span>
-          </span>
-        ) : (
-          <a className="work-filter" href="/web-design-blog/p27/">
-            <span>27</span>
-          </a>
-        )}
+        {(() => {
+          const lo = Math.max(1, page - 2);
+          const hi = Math.min(TOTAL_PAGES, page + 2);
+          const items: (number | "…")[] = [];
+          if (lo > 2) items.push(1, "…");
+          for (let n = lo; n <= hi; n++) items.push(n);
+          if (hi < TOTAL_PAGES - 1) items.push("…", TOTAL_PAGES);
+          return items.map((item, i) =>
+            item === "…" ? (
+              <span key={`ellipsis-${i}`} className="work-filter" aria-hidden="true">
+                <span>…</span>
+              </span>
+            ) : item === page ? (
+              <span key={item} className="work-filter active" aria-current="page">
+                <span>{item}</span>
+              </span>
+            ) : (
+              <a key={item} className="work-filter" href={pageHref(item)}>
+                <span>{item}</span>
+              </a>
+            )
+          );
+        })()}
         {page < TOTAL_PAGES && (
           <a className="work-filter" href={pageHref(page + 1)}>
             <span>Next page</span>

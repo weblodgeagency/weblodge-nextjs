@@ -1,5 +1,6 @@
 import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
+import CtaBand from "../components/CtaBand";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -113,12 +114,13 @@ export default function ContactPage() {
       <section className="page-hero">
         <div className="container">
           <div className="hero-panel-video">
+            {/* Live contact hero: with-sound video, autoplay, NO loop. */}
             <video
               src={`${SERVD}/videos/C-240304%20-%20Shape%20-%20P1.mp4`}
               autoPlay
               muted
-              loop
               playsInline
+              preload="auto"
             />
           </div>
         </div>
@@ -210,7 +212,7 @@ export default function ContactPage() {
           </p>
           <p>
             <a
-              href="https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1"
+              href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -241,6 +243,8 @@ export default function ContactPage() {
           <FaqAccordion faqs={FAQS} />
         </div>
       </section>
+
+      <CtaBand />
     </>
   );
 }

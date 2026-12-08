@@ -20,7 +20,7 @@ export default function WorkCard({ project }: { project: WorkProject }) {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
           />
         ) : project.media?.type === "image" ? (
           // eslint-disable-next-line @next/next/no-img-element

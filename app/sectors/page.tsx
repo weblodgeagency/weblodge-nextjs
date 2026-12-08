@@ -1,5 +1,4 @@
 import CtaBand from "../components/CtaBand";
-import GooeyButton from "../components/GooeyButton";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -111,34 +110,19 @@ export default function SectorsPage() {
               <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
             ))}
           </div>
-
-          <div style={{ marginTop: 40 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${CDN}/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3`}
-              alt="Google Review Badge White"
-              loading="lazy"
-              style={{ maxWidth: 220 }}
-            />
-          </div>
         </div>
       </section>
 
       <section className="ai-section">
         <div className="container" style={{ paddingBottom: 96 }}>
           <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-          <h2>See what AI has to say about us</h2>
+          <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} className="btn btn-dark" href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.name}
               </a>
             ))}
-          </div>
-          <div style={{ marginTop: 24 }}>
-            <GooeyButton href="/project-planner/">
-              Do you like what you&apos;ve seen so far? Start a project
-            </GooeyButton>
           </div>
         </div>
       </section>

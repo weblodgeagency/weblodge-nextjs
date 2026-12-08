@@ -9,7 +9,8 @@ export default function FaqAccordion({
 }: {
   faqs: { q: string; a: React.ReactNode }[];
 }) {
-  const [open, setOpen] = useState<number | null>(0);
+  // All FAQs load collapsed on the live contact page (none expanded).
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="faq-list">
       {faqs.map((f, i) => (

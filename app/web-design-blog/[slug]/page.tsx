@@ -1,12 +1,24 @@
 import { notFound } from "next/navigation";
 import CtaBand from "../../components/CtaBand";
-import GooeyButton from "../../components/GooeyButton";
 import BlogIndex from "../BlogIndex";
 import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
+import { BLOG_INDEX_POSTS } from "../../data/site";
 import { PHOTO_STRIP_6 } from "../../data/team";
+
+// Read time per post slug, from the live blog index data (the live post
+// page hero shows the read time as its eyebrow, e.g. "10 min read").
+const READ_TIMES: Record<string, string> = {};
+for (const p of BLOG_INDEX_POSTS) {
+  if (p.readTime) READ_TIMES[p.slug] = p.readTime;
+}
+for (const posts of Object.values(BLOG_PAGE_POSTS)) {
+  for (const p of posts) {
+    if (p.readTime) READ_TIMES[p.slug] = p.readTime;
+  }
+}
 
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
@@ -72,9 +84,6 @@ export default async function BlogPostPage({
       <>
         <section className="page-hero">
           <div className="container">
-            <span className="section-label">
-              <span className="dot" /> Web Design Blog
-            </span>
             <h1>The Blog</h1>
             <p>
               News, views and digital insights around the topics of Branding,
@@ -111,18 +120,13 @@ export default async function BlogPostPage({
         <section className="ai-section">
           <div className="container">
             <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-            <h2>See what AI has to say about us</h2>
+            <h1>See what AI has to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (
                 <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
                   {l.name}
                 </a>
               ))}
-            </div>
-            <div style={{ marginTop: 32 }}>
-              <GooeyButton href="/project-planner/">
-                Do you like what you&apos;ve seen so far? Start a project
-              </GooeyButton>
             </div>
           </div>
         </section>
@@ -141,9 +145,11 @@ export default async function BlogPostPage({
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Web Design Blog
-          </span>
+          {READ_TIMES[slug] && (
+            <span className="section-label">
+              <span className="dot" /> {READ_TIMES[slug]}
+            </span>
+          )}
           <h1>{post.title}</h1>
           {post.updated && <p>Updated on {post.updated}</p>}
         </div>

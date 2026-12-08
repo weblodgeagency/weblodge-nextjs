@@ -83,7 +83,7 @@ export default function Home() {
         <div className="container">
           <div className="hero-panel-wrap">
             <div className="hero-panel-video">
-              <video autoPlay muted loop playsInline preload="metadata">
+              <video autoPlay muted loop playsInline preload="auto">
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
               </video>
@@ -316,7 +316,6 @@ export default function Home() {
             support you with your branding or website design,{" "}
             <a href="/contact/">get in touch</a> with us today.
           </p>
-          <GooeyButton href="/contact/">Let&apos;s work together.</GooeyButton>
         </div>
       </section>
 
@@ -349,7 +348,7 @@ export default function Home() {
               >
                 <div className="blog-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={post.image} alt="" loading="lazy" />
+                  <img src={post.image} alt="" loading="eager" />
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
@@ -375,26 +374,14 @@ export default function Home() {
       {/* ---------- AI SECTION ---------- */}
       <section className="ai-section">
         <div className="container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://made-byshape.transforms.svdcdn.com/production/uploads/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3"
-            alt="Google Review Badge White"
-            loading="lazy"
-            style={{ maxWidth: 220, margin: "0 auto 40px", display: "block" }}
-          />
           <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-          <h2>See what AI has to say about us</h2>
+          <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.name}
               </a>
             ))}
-          </div>
-          <div style={{ marginTop: 32 }}>
-            <GooeyButton href="/project-planner/">
-              Do you like what you&apos;ve seen so far? Start a project
-            </GooeyButton>
           </div>
         </div>
       </section>

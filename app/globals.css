@@ -1092,6 +1092,49 @@ section {
   text-align: center;
 }
 
+/* Google Review badge inside the CTA band (live site: maps link wrapping
+   the badge, light + dark variants — only one visible per theme). */
+.cta-badge-link {
+  display: block;
+  width: 96px;
+  margin: 28px auto 0;
+}
+
+.cta-badge-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cta-badge-dark {
+  display: none;
+}
+
+[data-theme="dark"] .cta-badge-light {
+  display: none;
+}
+
+[data-theme="dark"] .cta-badge-dark {
+  display: block;
+}
+
+/* Horizontal scroller (work-case Outcome carousel, "More good stuff",
+   team blog carousel): flex row with native horizontal scroll + snap.
+   This class was previously unstyled, so scrollers rendered as grids. */
+.scroller {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.scroller > * {
+  scroll-snap-align: start;
+}
+
+
 .like h2 {
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1.05;
@@ -2379,6 +2422,7 @@ section {
   margin-bottom: 8px;
 }
 
+.ai-section h1,
 .ai-section h2 {
   font-size: clamp(32px, 4vw, 56px);
   line-height: 1.05;

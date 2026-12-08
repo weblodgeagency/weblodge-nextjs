@@ -118,6 +118,7 @@ export default function AboutPage() {
               muted
               loop
               playsInline
+              preload="auto"
             />
           </div>
         </div>
@@ -170,7 +171,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="faq-item">
-              <h3>Referrals — 55%+</h3>
+              <h3>Referrals</h3>
               <p>
                 Over 55% of our projects are referrals from clients already
                 with us. Our clients love to spread the love far and wide.
@@ -385,7 +386,7 @@ export default function AboutPage() {
                 {post.image ? (
                   <div className="blog-card-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.image} alt="" loading="lazy" />
+                    <img src={post.image} alt="" loading="eager" />
                   </div>
                 ) : (
                   <div className="blog-thumb" />
@@ -432,18 +433,13 @@ export default function AboutPage() {
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-          <h2>See what AI has to say about us</h2>
+          <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.name}
               </a>
             ))}
-          </div>
-          <div style={{ marginTop: 32 }}>
-            <GooeyButton href="/project-planner/">
-              Do you like what you&apos;ve seen so far? Start a project
-            </GooeyButton>
           </div>
         </div>
       </section>

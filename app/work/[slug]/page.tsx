@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
 import CtaBand from "../../components/CtaBand";
-import GooeyButton from "../../components/GooeyButton";
+import OutcomeCarousel from "../OutcomeCarousel";
 import { WorkFilters, FlatWorkGrid, FightLabel } from "../WorkGrid";
-import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS } from "../../data/site";
+import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS, ARCHIVE_IMAGES } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
 import { PHOTO_STRIP_6 } from "../../data/team";
@@ -52,13 +52,6 @@ function CaseFooter() {
     <>
       <section>
         <div className="container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${CDN}/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3`}
-            alt="Google Review Badge White"
-            loading="lazy"
-            style={{ maxWidth: 220 }}
-          />
           <div
             style={{
               display: "grid",
@@ -78,18 +71,13 @@ function CaseFooter() {
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-          <h2>See what AI has to say about us</h2>
+          <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.name}
               </a>
             ))}
-          </div>
-          <div style={{ marginTop: 32 }}>
-            <GooeyButton href="/project-planner/">
-              Do you like what you&apos;ve seen so far? Start a project
-            </GooeyButton>
           </div>
         </div>
       </section>
@@ -142,6 +130,62 @@ export default async function CaseStudyPage({
             <FlatWorkGrid items={items} />
           </div>
         </section>
+
+        {/* "Sexy stuff" sneak-preview strip + AI block, like the live
+            filter pages (and the /work page). */}
+        <section>
+          <div className="container center" style={{ paddingBottom: 96 }}>
+            <span className="section-label">
+              <span className="dot" /> Sexy stuff we&apos;re working on right now
+            </span>
+            <h1 className="section-title">
+              Sexy stuff we&apos;re working on right now
+            </h1>
+            <p className="section-sub">
+              Shhhh... sneak previews, don&apos;t tell anyone
+            </p>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                gap: 16,
+                marginTop: 40,
+                textAlign: "left",
+              }}
+            >
+              {ARCHIVE_IMAGES.map((src, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={i}
+                  src={src}
+                  alt="Sneak preview of work in progress"
+                  loading="lazy"
+                  style={{ width: "100%", borderRadius: 12 }}
+                />
+              ))}
+            </div>
+            <div style={{ marginTop: 40 }}>
+              <a className="btn btn-primary" href="/project-planner/">
+                Start your project
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="ai-section">
+          <div className="container">
+            <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+            <h1>See what AI has to say about us</h1>
+            <div className="ai-buttons">
+              {AI_LINKS.map((l) => (
+                <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <CtaBand />
       </>
     );
@@ -251,12 +295,7 @@ export default async function CaseStudyPage({
                 {s.heading && <h2 style={{ fontSize: 32, marginTop: s.label ? 12 : 48 }}>{s.heading}</h2>}
                 <p>{s.text}</p>
                 {s.images && s.label === "Outcome" ? (
-                  <div className="scroller" style={{ marginTop: 24 }}>
-                    {s.images.map((src) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={src} src={src} alt="" loading="lazy" style={{ flex: "0 0 auto", width: 320, borderRadius: 12 }} />
-                    ))}
-                  </div>
+                  <OutcomeCarousel images={s.images} />
                 ) : s.images ? (
                   <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
                     {s.images.map((src) => (
@@ -330,7 +369,7 @@ export default async function CaseStudyPage({
           <div className="container">
             <div className="hero-panel-video">
               {project.media.type === "video" ? (
-                <video src={project.media.src} autoPlay muted loop playsInline />
+                <video src={project.media.src} autoPlay muted loop playsInline preload="auto" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

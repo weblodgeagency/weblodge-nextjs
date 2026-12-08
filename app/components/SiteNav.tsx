@@ -121,6 +121,15 @@ export default function SiteNav() {
                 >
                   <span className="nav-drop-title">{s.title}</span>
                   <span className="nav-drop-desc">{s.desc}</span>
+                  {s.href === "/#showreel" && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src="https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=8aada66e324d89bda82f3f617af21d0e"
+                      alt=""
+                      loading="lazy"
+                      style={{ width: "100%", borderRadius: 12, marginTop: 8 }}
+                    />
+                  )}
                 </a>
               ))}
             </div>
