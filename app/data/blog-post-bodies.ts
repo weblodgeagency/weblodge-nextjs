@@ -234,7 +234,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "items": [
         "builds with real component libraries in Figma",
         "writes specs your engineers can act on without a translation meeting",
-        "shares a working prototype for complex interactions, so developers don’t have to guess"
+        "shares a working prototype for complex interactions, so developers don't have to guess"
       ]
     },
     {
@@ -255,7 +255,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "An agency that asks sharp questions about your users and constraints during the sales call shows you how they’ll operate once you’re a client. Vague, generic questions on a discovery call usually predict vague, generic design work later."
+      "html": "An agency that asks sharp questions about your users and constraints during the sales call shows you how they’ll operate once you're a client. Vague, generic questions on a discovery call usually predict vague, generic design work later."
     },
     {
       "tag": "h2",
@@ -330,7 +330,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "table",
-      "html": "<table><tbody><tr><td>Red flag</td><td>What it signals</td></tr><tr><td>Every project in the portfolio looks the same</td><td>Limited range, a template-driven approach</td></tr><tr><td>No metrics or measurable results shown</td><td>The agency can’t connect design to outcomes</td></tr><tr><td>Sales team can’t name who’ll work on your project</td><td>Bait-and-switch staffing once the contract is signed</td></tr><tr><td>No mention of user research or testing</td><td>Decisions are made on instinct, not evidence</td></tr><tr><td>Vague answers about revision policy or scope changes</td><td>Disputes over cost and timeline later in the project</td></tr><tr><td>No post-launch support offered</td><td>You’re on your own once real users hit real problems</td></tr></tbody></table>"
+      "html": "<table><tbody><tr><td>Red flag</td><td>What it signals</td></tr><tr><td>Every project in the portfolio looks the same</td><td>Limited range, a template-driven approach</td></tr><tr><td>No metrics or measurable results shown</td><td>The agency can’t connect design to outcomes</td></tr><tr><td>Sales team can’t name who’ll work on your project</td><td>Bait-and-switch staffing once the contract is signed</td></tr><tr><td>No mention of user research or testing</td><td>Decisions are made on instinct, not evidence</td></tr><tr><td>Vague answers about revision policy or scope changes</td><td>Disputes over cost and timeline later in the project</td></tr><tr><td>No post-launch support offered</td><td>You're on your own once real users hit real problems</td></tr></tbody></table>"
     },
     {
       "tag": "h2",
@@ -395,7 +395,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "So we picked a worked example and thought it through properly. Here’s how we’d approach an itinerary page for a river trip along the Rhine, with a few nights on land before or after the cruise, designed mobile first."
+      "html": "So we picked a worked example and thought it through properly. Here's how we’d approach an itinerary page for a river trip along the Rhine, with a few nights on land before or after the cruise, designed mobile first."
     },
     {
       "tag": "h2",
@@ -433,7 +433,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "From a design point of view, that changes the shape of the page. The itinerary isn’t \"a week on a ship\". It’s \"a couple of nights in a city, a week on the river, maybe a few more nights somewhere else\"."
+      "html": "From a design point of view, that changes the shape of the page. The itinerary isn’t \"a week on a ship\". It's \"a couple of nights in a city, a week on the river, maybe a few more nights somewhere else\"."
     },
     {
       "tag": "img",
@@ -447,7 +447,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Here’s the structure we’d sketch first."
+      "html": "Here's the structure we’d sketch first."
     },
     {
       "tag": "h3",
@@ -475,7 +475,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’d visually separate the land days from the river days. A different icon or background tint tells people instantly where they’ll be sleeping."
+      "html": "We'd visually separate the land days from the river days. A different icon or background tint tells people instantly where they’ll be sleeping."
     },
     {
       "tag": "h3",
@@ -487,7 +487,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’d use a static, simplified route map by default, with numbered stops that match the timeline. A clear \"Open interactive map\" button can launch the full version for people who want it."
+      "html": "We'd use a static, simplified route map by default, with numbered stops that match the timeline. A clear \"Open interactive map\" button can launch the full version for people who want it."
     },
     {
       "tag": "h3",
@@ -594,7 +594,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "How do you sell a port that most people have never heard of, can’t picture and might struggle to find on a map? We spent some time looking at how luxury cruise and travel sites handle small, unfamiliar harbours, and there’s a lot to learn from it, whatever you sell."
+      "html": "How do you sell a port that most people have never heard of, can’t picture and might struggle to find on a map? We spent some time looking at how luxury cruise and travel sites handle small, unfamiliar harbours, and there's a lot to learn from it, whatever you sell."
     },
     {
       "tag": "h2",
@@ -664,7 +664,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’d load a well-compressed poster image first, then bring in the video once the page is usable. The first impression should be beautiful and fast."
+      "html": "We'd load a well-compressed poster image first, then bring in the video once the page is usable. The first impression should be beautiful and fast."
     },
     {
       "tag": "h3",
@@ -706,7 +706,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
         "<strong>Every port looks the same.</strong> Generic sunset photos could be anywhere in the Mediterranean.",
         "<strong>The facts are buried.</strong> Visitors have to download a brochure to find out how long the ship stays.",
         "<strong>The page is too heavy.</strong> Beautiful assets that take ages to load lose visitors before the first scroll.",
-        "<strong>There’s no story.</strong> A list of ports isn’t an itinerary. The page should explain why this route makes sense."
+        "<strong>There's no story.</strong> A list of ports isn’t an itinerary. The page should explain why this route makes sense."
       ]
     },
     {
@@ -737,7 +737,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "You don’t need to sell cruises to learn from this. The same lessons apply to any product that’s unfamiliar, expensive or hard to picture."
+      "html": "You don't need to sell cruises to learn from this. The same lessons apply to any product that’s unfamiliar, expensive or hard to picture."
     },
     {
       "tag": "p",
@@ -767,11 +767,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "If you don’t have a website, you lose a lot of opportunities to get visible. Your website is like an authentic home for your small business. This is where you build your own voice, show what you offer, and explain what makes you different from other brands."
+      "html": "If you don't have a website, you lose a lot of opportunities to get visible. Your website is like an authentic home for your small business. This is where you build your own voice, show what you offer, and explain what makes you different from other brands."
     },
     {
       "tag": "p",
-      "html": "Besides, how can search engines and AI tools find your business if you don’t have a website for them to find?"
+      "html": "Besides, how can search engines and AI tools find your business if you don't have a website for them to find?"
     },
     {
       "tag": "p",
@@ -787,7 +787,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "So, <a href=\"https://madebyshape.co.uk/web-design-blog/what-makes-a-good-website-12-things-we-look-for-as-web-designers/\">build a website</a>. It doesn’t have to be perfect, but there are some basic things you should keep in mind if you want it to bring real SEO value:"
+      "html": "So, <a href=\"https://madebyshape.co.uk/web-design-blog/what-makes-a-good-website-12-things-we-look-for-as-web-designers/\">build a website</a>. It doesn't have to be perfect, but there are some basic things you should keep in mind if you want it to bring real SEO value:"
     },
     {
       "tag": "ul",
@@ -846,10 +846,10 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "ul",
       "items": [
-        "<strong>Make your content relevant to your niche.</strong> Don’t write about random topics just to get more traffic. Focus on things that are actually connected to your business and useful to your audience.",
+        "<strong>Make your content relevant to your niche.</strong> Don't write about random topics just to get more traffic. Focus on things that are actually connected to your business and useful to your audience.",
         "<strong>Make blog posts around queries people might search for.</strong> Think about what questions your potential customers may have and what information they are looking for.",
         "<strong>Write about real examples and real cases.</strong> Share your own experience, results, or insights when you can.",
-        "<strong>Do something unique that nobody else has done.</strong> Don’t just repeat the same information that already exists on dozens of other websites. Add your own research, examples, opinions, or data to make your content different."
+        "<strong>Do something unique that nobody else has done.</strong> Don't just repeat the same information that already exists on dozens of other websites. Add your own research, examples, opinions, or data to make your content different."
       ]
     },
     {
@@ -970,7 +970,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Building online brand visibility is not about doing one SEO trick and hoping people will find you. It’s about building a strong online presence from different sides."
+      "html": "Building online brand visibility is not about doing one SEO trick and hoping people will find you. It's about building a strong online presence from different sides."
     },
     {
       "tag": "p",
@@ -1243,7 +1243,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Designer fashion labels; healthcare governing bodies; award-winning skincare and cosmetics brands; national and international broadcasting and entertainment studios. We’ve worked with our fair share of household names. From retail to property investment, to interior design there’s not likely to be a sector we haven’t dipped our toes in. We’ve met challenging briefs from some of the most high-profile brands in the UK and beyond. We love to learn about different businesses, what they offer and how we can share it with people. It helps us to expand our creative perspective."
+      "html": "Designer fashion labels; healthcare governing bodies; award-winning skincare and cosmetics brands; national and international broadcasting and entertainment studios. We've worked with our fair share of household names. From retail to property investment, to interior design there’s not likely to be a sector we haven't dipped our toes in. We’ve met challenging briefs from some of the most high-profile brands in the UK and beyond. We love to learn about different businesses, what they offer and how we can share it with people. It helps us to expand our creative perspective."
     },
     {
       "tag": "p",
@@ -1251,7 +1251,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Our focus is on working with the right people. People who are passionate about their business, brand, or project like we are. You don’t need a vision to work with us, but we do want to collaborate with you, to find out how we fit into your goals and take the journey with you. When we get a brief, we don’t just disappear until deadline day."
+      "html": "Our focus is on working with the right people. People who are passionate about their business, brand, or project like we are. You don't need a vision to work with us, but we do want to collaborate with you, to find out how we fit into your goals and take the journey with you. When we get a brief, we don't just disappear until deadline day."
     },
     {
       "tag": "p",
@@ -1301,7 +1301,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Not only our staff use the space, but we also have clients and potential businessmen and women visiting our office frequently, making it even more important that our space is visually appealing and inviting. It’s a great opportunity to impress, reinforce our uniqueness and individual approach. We want to show how creative we are, but how we understand brands, direction, brand image, and also the comfort and purpose to our working environment."
+      "html": "Not only our staff use the space, but we also have clients and potential businessmen and women visiting our office frequently, making it even more important that our space is visually appealing and inviting. It's a great opportunity to impress, reinforce our uniqueness and individual approach. We want to show how creative we are, but how we understand brands, direction, brand image, and also the comfort and purpose to our working environment."
     },
     {
       "tag": "p",
@@ -1323,7 +1323,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The short version: <strong>every site we host has been patched, and you don’t need to do anything.</strong> Here’s how it played out."
+      "html": "The short version: <strong>every site we host has been patched, and you don't need to do anything.</strong> Here's how it played out."
     },
     {
       "tag": "h2",
@@ -1395,7 +1395,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Here’s the playbook for operating a remote-first creative studio that actually produces work you’ll love."
+      "html": "Here's the playbook for operating a remote-first creative studio that actually produces work you’ll love."
     },
     {
       "tag": "img",
@@ -1409,7 +1409,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h4",
-      "html": "<strong>Here’s what you’ll pick up:</strong>"
+      "html": "<strong>Here's what you’ll pick up:</strong>"
     },
     {
       "tag": "ul",
@@ -1481,7 +1481,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Cool, huh? You can’t just send an email to everyone telling them to \"work from home\". Magic. Systems."
+      "html": "Cool, huh? You can't just send an email to everyone telling them to \"work from home\". Magic. Systems."
     },
     {
       "tag": "h3",
@@ -1521,7 +1521,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The issue with remote-first: You don’t have an office address to mail stuff to. And using your home address just doesn’t feel right. It looks sketchy on contracts and violates your personal privacy."
+      "html": "The issue with remote-first: You don't have an office address to mail stuff to. And using your home address just doesn’t feel right. It looks sketchy on contracts and violates your personal privacy."
     },
     {
       "tag": "p",
@@ -1593,7 +1593,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<strong>Here’s a stack that works well:</strong>"
+      "html": "<strong>Here's a stack that works well:</strong>"
     },
     {
       "tag": "ul",
@@ -1679,7 +1679,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Here’s something most remote studios get wrong."
+      "html": "Here's something most remote studios get wrong."
     },
     {
       "tag": "p",
@@ -1739,7 +1739,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Don’t do that."
+      "html": "Don't do that."
     },
     {
       "tag": "p",
@@ -1876,7 +1876,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Let’s see some of the primary headaches that come up during the localisation process:"
+      "html": "Let's see some of the primary headaches that come up during the localisation process:"
     },
     {
       "tag": "ul",
@@ -1965,7 +1965,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The closer the day of the launch approaches, the more pressure builds within the team. A clear action plan organises the work, assuring a high-quality end product. Here’s a step‑by‑step checklist that web developers use to test websites properly before a release onto international markets."
+      "html": "The closer the day of the launch approaches, the more pressure builds within the team. A clear action plan organises the work, assuring a high-quality end product. Here's a step‑by‑step checklist that web developers use to test websites properly before a release onto international markets."
     },
     {
       "tag": "h3",
@@ -2364,7 +2364,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "It’s a listings job dressed up as a website. We think it should be a branding job. Here’s why."
+      "html": "It's a listings job dressed up as a website. We think it should be a branding job. Here's why."
     },
     {
       "tag": "img",
@@ -2596,7 +2596,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
   "shape-wrapped-2026-a-year-at-madebyshape": [
     {
       "tag": "p",
-      "html": "Inspired by <a href=\"https://www.spotify.com/uk/wrapped/\">Spotify Wrapped</a>, we thought we’d jump on the bandwagon this year and have a go at creating our own version. It’s our way of celebrating our year at <a href=\"https://madebyshape.co.uk/\">MadeByShape</a>, in the form of an interactive website designed and built by our very own team."
+      "html": "Inspired by <a href=\"https://www.spotify.com/uk/wrapped/\">Spotify Wrapped</a>, we thought we'd jump on the bandwagon this year and have a go at creating our own version. It’s our way of celebrating our year at <a href=\"https://madebyshape.co.uk/\">MadeByShape</a>, in the form of an interactive website designed and built by our very own team."
     },
     {
       "tag": "p",
@@ -2612,27 +2612,27 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Every year, we all look forward to the release of <a href=\"https://www.spotify.com/uk/wrapped/?utm_source=chatgpt.com\">Spotify Wrapped</a>. We get to find out how many hours we’ve spent listening to music, who our number one artist of the year is, and have all our guilty pleasures laid bare for everyone to see (if you’re brave enough to share it on <a href=\"https://www.instagram.com/madebyshape\">socials</a>, that is) 👀."
+      "html": "Every year, we all look forward to the release of <a href=\"https://www.spotify.com/uk/wrapped/?utm_source=chatgpt.com\">Spotify Wrapped</a>. We get to find out how many hours we've spent listening to music, who our number one artist of the year is, and have all our guilty pleasures laid bare for everyone to see (if you're brave enough to share it on <a href=\"https://www.instagram.com/madebyshape\">socials</a>, that is) 👀."
     },
     {
       "tag": "p",
-      "html": "People love it! Within minutes of Spotify Wrapped being released, the WhatsApp group chats are going off, Instagram stories are full of people’s top artists and we’re asking each other at work who made it into our top five. Even people who don’t use Spotify want to get involved in the conversation."
+      "html": "People love it! Within minutes of Spotify Wrapped being released, the WhatsApp group chats are going off, Instagram stories are full of people's top artists and we're asking each other at work who made it into our top five. Even people who don't use Spotify want to get involved in the conversation."
     },
     {
       "tag": "p",
-      "html": "But what’s really cool about Spotify Wrapped is how it makes people feel. It’s essentially a collection of data (which usually screams boring), yet Spotify has managed to turn it into something millions of people genuinely look forward to every year."
+      "html": "But what's really cool about Spotify Wrapped is how it makes people feel. It's essentially a collection of data (which usually screams boring), yet Spotify has managed to turn it into something millions of people genuinely look forward to every year."
     },
     {
       "tag": "p",
-      "html": "There’s something quite nostalgic about it too. You might see a song pop up and be taken back to a holiday you went on six months ago. Or you might be questioning how on earth you managed to listen to the same song 300 times without realising. It’s a little reminder of what your life looked like that year."
+      "html": "There's something quite nostalgic about it too. You might see a song pop up and be taken back to a holiday you went on six months ago. Or you might be questioning how on earth you managed to listen to the same song 300 times without realising. It's a little reminder of what your life looked like that year."
     },
     {
       "tag": "p",
-      "html": "And from a branding perspective, we really rate what Spotify has achieved here. They’ve created something that people actively want to be a part of. They don’t need to ask people to share it because we’re all quite happily doing their marketing for them. How many brands can say that?"
+      "html": "And from a branding perspective, we really rate what Spotify has achieved here. They've created something that people actively want to be a part of. They don't need to ask people to share it because we're all quite happily doing their marketing for them. How many brands can say that?"
     },
     {
       "tag": "p",
-      "html": "It’s an absolute masterclass in how design, storytelling and personalisation can come together and build an emotional connection between a brand and its audience. So that’s exactly what inspired us to create our own little version of it."
+      "html": "It’s an absolute masterclass in how design, storytelling and personalisation can come together and build an emotional connection between a brand and its audience. So that's exactly what inspired us to create our own little version of it."
     },
     {
       "tag": "img",
@@ -2650,27 +2650,27 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’ve worked on over 40 <a href=\"https://madebyshape.co.uk/work/\">projects</a> with clients all over the world this year, across <a href=\"https://madebyshape.co.uk/branding/\">branding</a>, <a href=\"https://madebyshape.co.uk/web-design/\">web design</a>, <a href=\"https://madebyshape.co.uk/web-development/\">development</a>, <a href=\"https://madebyshape.co.uk/content-writing/\">content</a> and <a href=\"https://madebyshape.co.uk/search-engine-optimisation-manchester/\">SEO</a>. We’ve welcomed some lovely new clients, continued working with familiar faces and produced some work we’re super proud of."
+      "html": "We've worked on over 40 <a href=\"https://madebyshape.co.uk/work/\">projects</a> with clients all over the world this year, across <a href=\"https://madebyshape.co.uk/branding/\">branding</a>, <a href=\"https://madebyshape.co.uk/web-design/\">web design</a>, <a href=\"https://madebyshape.co.uk/web-development/\">development</a>, <a href=\"https://madebyshape.co.uk/content-writing/\">content</a> and <a href=\"https://madebyshape.co.uk/search-engine-optimisation-manchester/\">SEO</a>. We've welcomed some lovely new clients, continued working with familiar faces and produced some work we're super proud of."
     },
     {
       "tag": "p",
-      "html": "But there’s a lot more that goes into a year at Shape than the work you see in our portfolio and we thought it’d be quite funny to give you an insight into that side of things too."
+      "html": "But there's a lot more that goes into a year at Shape than the work you see in our portfolio and we thought it'd be quite funny to give you an insight into that side of things too."
     },
     {
       "tag": "p",
-      "html": "Between us, we’ve sent 122,525 <a href=\"https://slack.com/\">Slack</a> messages this year (how many of those were actually work-related is another question), consumed a ridiculous amount of coffee and spent far too much time discussing what we’re having for lunch. So, naturally, we decided these were all things you definitely needed to know <a href=\"https://madebyshape.co.uk/about/\">about us</a>."
+      "html": "Between us, we've sent 122,525 <a href=\"https://slack.com/\">Slack</a> messages this year (how many of those were actually work-related is another question), consumed a ridiculous amount of coffee and spent far too much time discussing what we're having for lunch. So, naturally, we decided these were all things you definitely needed to know <a href=\"https://madebyshape.co.uk/about/\">about us</a>."
     },
     {
       "tag": "p",
-      "html": "We’ve even put together our very own <a href=\"https://open.spotify.com/playlist/4p6smqlE73lMBaUUQTgn16?si=GLa-36JSQa2ugPdzIkifvA\">Shape Spotify playlist</a> of our most-loved tracks in the studio, which is probably a fairly accurate representation of how different we all are as people."
+      "html": "We've even put together our very own <a href=\"https://open.spotify.com/playlist/4p6smqlE73lMBaUUQTgn16?si=GLa-36JSQa2ugPdzIkifvA\">Shape Spotify playlist</a> of our most-loved tracks in the studio, which is probably a fairly accurate representation of how different we all are as people."
     },
     {
       "tag": "p",
-      "html": "Trust us, even we were surprised by some of the stats! 😂When you’re in the <a href=\"https://madebyshape.co.uk/web-design-blog/a-peek-into-madebyshapes-environment/\">Shape studio</a> or WFH,  you don’t really think about all the little things that make up your year but seeing it all together made us notice just how much we’ve packed into the last 12 months, both professionally and socially 👶💒🥂🎶."
+      "html": "Trust us, even we were surprised by some of the stats! 😂When you're in the <a href=\"https://madebyshape.co.uk/web-design-blog/a-peek-into-madebyshapes-environment/\">Shape studio</a> or WFH,  you don't really think about all the little things that make up your year but seeing it all together made us notice just how much we've packed into the last 12 months, both professionally and socially 👶💒🥂🎶."
     },
     {
       "tag": "p",
-      "html": "There are some useful facts, some completely useless facts and some that literally no one asked for. But look, we’ve gone to the effort of finding them out, so the very least you can do is just take a look and have a nosey 😝."
+      "html": "There are some useful facts, some completely useless facts and some that literally no one asked for. But look, we've gone to the effort of finding them out, so the very least you can do is just take a look and have a nosey 😝."
     },
     {
       "tag": "video",
@@ -2682,23 +2682,23 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "As much as we love shouting about the work we’ve done for our clients, Shape wouldn’t be <a href=\"https://madebyshape.co.uk/web-design-blog/meet-madebyshape-a-web-design-branding-agency-in-manchester/\">Shape</a> without <a href=\"https://madebyshape.co.uk/meet-the-team/\">the people behind it</a> 😌. So we wanted to dedicate a little bit of our Wrapped to what we’ve all been up to outside of work too."
+      "html": "As much as we love shouting about the work we've done for our clients, Shape wouldn't be <a href=\"https://madebyshape.co.uk/web-design-blog/meet-madebyshape-a-web-design-branding-agency-in-manchester/\">Shape</a> without <a href=\"https://madebyshape.co.uk/meet-the-team/\">the people behind it</a> 😌. So we wanted to dedicate a little bit of our Wrapped to what we've all been up to outside of work too."
     },
     {
       "tag": "p",
-      "html": "We’re a pretty close team considering we spend the majority of our time working remotely. We know what’s going on in each other’s lives; we share the big news (and the less significant news like what food <a href=\"https://madebyshape.co.uk/about/nick-kingan/\">Nick’s</a> MIL has prepared for him for the week) on Slack 😂."
+      "html": "We're a pretty close team considering we spend the majority of our time working remotely. We know what's going on in each other's lives; we share the big news (and the less significant news like what food <a href=\"https://madebyshape.co.uk/about/nick-kingan/\">Nick’s</a> MIL has prepared for him for the week) on Slack 😂."
     },
     {
       "tag": "p",
-      "html": "We’re genuinely buzzin’ for each other when good things happen and this year, there’s been SO much to celebrate!! You don’t necessarily need to sit next to someone five days a week to build that sort of relationship."
+      "html": "We’re genuinely buzzin’ for each other when good things happen and this year, there’s been SO much to celebrate!! You don't necessarily need to sit next to someone five days a week to build that sort of relationship."
     },
     {
       "tag": "p",
-      "html": "We’ve had weddings, engagements, babies, new houses and, for others, successfully securing tickets to Glastonbury was up there with their biggest achievements of the year lol.  Guess you could say we’re all at <strong>very</strong> different stages of our lives! We’ve also had social nights out as a way of getting the team together in person."
+      "html": "We've had weddings, engagements, babies, new houses and, for others, successfully securing tickets to Glastonbury was up there with their biggest achievements of the year lol.  Guess you could say we're all at <strong>very</strong> different stages of our lives! We've also had social nights out as a way of getting the team together in person."
     },
     {
       "tag": "p",
-      "html": "We spend a lot of time begging our clients to show more personality on their websites, so it only seems right that we do the same with our own. We take the work we do seriously, but we’re also just a bunch of people with our own lives, who get on really well and enjoy working together."
+      "html": "We spend a lot of time begging our clients to show more personality on their websites, so it only seems right that we do the same with our own. We take the work we do seriously, but we're also just a bunch of people with our own lives, who get on really well and enjoy working together."
     },
     {
       "tag": "img",
@@ -2730,7 +2730,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "When you’re a busy web design and <a href=\"https://madebyshape.co.uk/web-design-blog/best-branding-agencies-in-manchester/\">branding agency,</a> it’s very easy to put your own brand on the back burner. You’re so focused on doing great work for your clients that finding the time to do something for yourselves isn’t always a #1 priority. We’re guilty of this too 🙄."
+      "html": "When you're a busy web design and <a href=\"https://madebyshape.co.uk/web-design-blog/best-branding-agencies-in-manchester/\">branding agency,</a> it's very easy to put your own brand on the back burner. You're so focused on doing great work for your clients that finding the time to do something for yourselves isn't always a #1 priority. We're guilty of this too 🙄."
     },
     {
       "tag": "p",
@@ -2742,11 +2742,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "What we love about this project is that there’s a little bit of everyone in it. We’ve all shared bits of our personal lives and as for pretty much everything we do at Shape, we all bring something different to the table. We wanted that to come across in the website. It wouldn’t be a true reflection of our year without a contribution from everyone."
+      "html": "What we love about this project is that there's a little bit of everyone in it. We've all shared bits of our personal lives and as for pretty much everything we do at Shape, we all bring something different to the table. We wanted that to come across in the website. It wouldn't be a true reflection of our year without a contribution from everyone."
     },
     {
       "tag": "p",
-      "html": "We’re really proud of this one, and we hope you have as much fun exploring it as we did putting it together. There are a few surprises dotted throughout the website but we’re not going to tell you where they are. You’ll have to find them yourselves 👀."
+      "html": "We're really proud of this one, and we hope you have as much fun exploring it as we did putting it together. There are a few surprises dotted throughout the website but we're not going to tell you where they are. You'll have to find them yourselves 👀."
     },
     {
       "tag": "video",
@@ -2758,7 +2758,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "If after getting to know us a little better, you’re dying to work with us in 2027, <a href=\"https://madebyshape.co.uk/project-planner/\">get those enquiries in</a>! We’d love to see your project feature in next year’s Shape Wrapped!"
+      "html": "If after getting to know us a little better, you're dying to work with us in 2027, <a href=\"https://madebyshape.co.uk/project-planner/\">get those enquiries in</a>! We'd love to see your project feature in next year's Shape Wrapped!"
     }
   ],
   "testing-shopify-currency-switching-from-toronto-and-sydney": [
@@ -2876,7 +2876,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "And if you’re building a new store rather than patching one, get the markets set up properly from the start. Our<a href=\"https://madebyshape.co.uk/shopify/\"> Shopify</a> team can help with that, and we’re always happy to<a href=\"https://madebyshape.co.uk/contact/\"> have a chat</a> about where your international checkout is leaking."
+      "html": "And if you're building a new store rather than patching one, get the markets set up properly from the start. Our<a href=\"https://madebyshape.co.uk/shopify/\"> Shopify</a> team can help with that, and we’re always happy to<a href=\"https://madebyshape.co.uk/contact/\"> have a chat</a> about where your international checkout is leaking."
     }
   ],
   "the-best-ai-tools-for-launching-a-new-business": [
@@ -2938,7 +2938,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Let’s view some of the best aspects the tool offers."
+      "html": "Let's view some of the best aspects the tool offers."
     },
     {
       "tag": "img",
@@ -3781,15 +3781,15 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’re a busy digital agency, so we do have to state a minimum spend - but if you’re idea is awesome and the requirements are realistic, we’ll listen for sure. Every enquiry we get, we consider and digest before making a decision on whether to take it to the next step or not."
+      "html": "We're a busy digital agency, so we do have to state a minimum spend - but if you're idea is awesome and the requirements are realistic, we’ll listen for sure. Every enquiry we get, we consider and digest before making a decision on whether to take it to the next step or not."
     },
     {
       "tag": "p",
-      "html": "If you have £50,000 to spend and it’s a very easy project - we will tell you how to spend your money more wisely. If you have a low budget but complicated requirements, we will tell you. If you don’t know how much a project costs - let us know what’s realistic from your side and we will tell you what functionality is realistic from the creative side. We wrote an article on <a href=\"https://madebyshape.co.uk/web-design-blog/the-importance-of-a-website-budget/\">budgets within web design projects</a> that may be useful to some of you reading this."
+      "html": "If you have £50,000 to spend and it's a very easy project - we will tell you how to spend your money more wisely. If you have a low budget but complicated requirements, we will tell you. If you don’t know how much a project costs - let us know what's realistic from your side and we will tell you what functionality is realistic from the creative side. We wrote an article on <a href=\"https://madebyshape.co.uk/web-design-blog/the-importance-of-a-website-budget/\">budgets within web design projects</a> that may be useful to some of you reading this."
     },
     {
       "tag": "p",
-      "html": "It’s also important to have realistic timeframes too. It’s not just about budget, it’s about when that can be delivered. If you have £80k to spend but want it done for tomorrow, somebody is going to be disappointed."
+      "html": "It's also important to have realistic timeframes too. It’s not just about budget, it’s about when that can be delivered. If you have £80k to spend but want it done for tomorrow, somebody is going to be disappointed."
     },
     {
       "tag": "h2",
@@ -3797,13 +3797,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "If we get a good vibe in the first meeting. If you’re a nice person. If you had good intentions. A bold vision. Want to be better than your competitors. Have realistic budgets and timeframes. And you’ve already spent the time to understand us and our agency, and you like what you see - and want to work with us... please do get in touch. You sound amazing : )<br><br>Email us: <a href=\"mailto:hello@madebyshape.co.uk\">hello@madebyshape.co.uk</a>"
+      "html": "If we get a good vibe in the first meeting. If you're a nice person. If you had good intentions. A bold vision. Want to be better than your competitors. Have realistic budgets and timeframes. And you’ve already spent the time to understand us and our agency, and you like what you see - and want to work with us... please do get in touch. You sound amazing : )<br><br>Email us: <a href=\"mailto:hello@madebyshape.co.uk\">hello@madebyshape.co.uk</a>"
     }
   ],
   "what-makes-a-good-website-12-things-we-look-for-as-web-designers": [
     {
       "tag": "p",
-      "html": "A good website can’t just be all looks and no substance. We’re a<a href=\"https://madebyshape.co.uk/web-design/\"> web design agency</a>, so we’re very much in favour of making things look nice. That said, if your website looks amazing but nobody can figure out what you do, it takes forever to load or generates absolutely nothing for your business, we can’t really call that good web design."
+      "html": "A good website can’t just be all looks and no substance. We're a<a href=\"https://madebyshape.co.uk/web-design/\"> web design agency</a>, so we’re very much in favour of making things look nice. That said, if your website looks amazing but nobody can figure out what you do, it takes forever to load or generates absolutely nothing for your business, we can’t really call that good web design."
     },
     {
       "tag": "p",
@@ -3829,7 +3829,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Yet we’ve all landed on websites, read the big fancy headline, scrolled through a couple of paragraphs and still thought:"
+      "html": "Yet we've all landed on websites, read the big fancy headline, scrolled through a couple of paragraphs and still thought:"
     },
     {
       "tag": "p",
@@ -3915,11 +3915,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’re a <a href=\"https://madebyshape.co.uk/web-design-blog/how-do-i-choose-a-web-design-agency/\">web design agency</a> after all.  It’d be weird if we didn’t care about the visual details when it comes to designing websites. Safe to say, we’re pretty obsessed with it. We’re all visual creatures and we form opinions about what we see ridiculously quickly. One study found that people can <a href=\"https://www.tandfonline.com/doi/abs/10.1080/01449290500330448\">form an impression of a website’s visual appeal in as little as 50 milliseconds</a>. So, yeah... first impressions really do count."
+      "html": "We're a <a href=\"https://madebyshape.co.uk/web-design-blog/how-do-i-choose-a-web-design-agency/\">web design agency</a> after all.  It’d be weird if we didn’t care about the visual details when it comes to designing websites. Safe to say, we’re pretty obsessed with it. We're all visual creatures and we form opinions about what we see ridiculously quickly. One study found that people can <a href=\"https://www.tandfonline.com/doi/abs/10.1080/01449290500330448\">form an impression of a website’s visual appeal in as little as 50 milliseconds</a>. So, yeah... first impressions really do count."
     },
     {
       "tag": "p",
-      "html": "There’s also a relationship between how a website looks and how credible it feels. In Stanford research into website credibility, <a href=\"https://simson.net/ref/2002/stanfordPTL.pdf\">46.1% of credibility-related comments referenced the site’s visual design</a>, including things like the layout, typography, font size and colour. We want the websites we design to look amazing. We want great typography, strong imagery, interesting layouts, thoughtful movement and those little details that make you want to keep scrolling. But there’s a difference between designing something that looks unreal and designing something complicated purely for the sake of looking cool."
+      "html": "There's also a relationship between how a website looks and how credible it feels. In Stanford research into website credibility, <a href=\"https://simson.net/ref/2002/stanfordPTL.pdf\">46.1% of credibility-related comments referenced the site’s visual design</a>, including things like the layout, typography, font size and colour. We want the websites we design to look amazing. We want great typography, strong imagery, interesting layouts, thoughtful movement and those little details that make you want to keep scrolling. But there's a difference between designing something that looks unreal and designing something complicated purely for the sake of looking cool."
     },
     {
       "tag": "p",
@@ -3939,7 +3939,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "That’s always what we’re aiming for at Shape: websites we’re ridiculously proud to look at, but that still feel completely seamless for the people actually using them. So yeah, we’ll obsess over the visuals all day long; we just won’t let them get in your customers’ way."
+      "html": "That’s always what we're aiming for at Shape: websites we’re ridiculously proud to look at, but that still feel completely seamless for the people actually using them. So yeah, we’ll obsess over the visuals all day long; we just won’t let them get in your customers’ way."
     },
     {
       "tag": "p",
@@ -3963,15 +3963,15 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "There’s a decent chance you’ll see the same colours, same stock photography, same layouts and maybe even similar headlines."
+      "html": "There's a decent chance you’ll see the same colours, same stock photography, same layouts and maybe even similar headlines."
     },
     {
       "tag": "p",
-      "html": "Templates aren’t inherently bad. They can be a perfectly sensible option if you’re working with a small budget and simply need something professional online quickly. But there comes a point where fitting neatly into your category starts making you invisible within it."
+      "html": "Templates aren’t inherently bad. They can be a perfectly sensible option if you're working with a small budget and simply need something professional online quickly. But there comes a point where fitting neatly into your category starts making you invisible within it."
     },
     {
       "tag": "p",
-      "html": "When we’re designing a bespoke website, we’re not looking at competitors and thinking, <em>“Oooh, that’s nice. Let’s do one of those.”</em>"
+      "html": "When we’re designing a bespoke website, we're not looking at competitors and thinking, <em>“Oooh, that’s nice. Let’s do one of those.”</em>"
     },
     {
       "tag": "p",
@@ -4037,7 +4037,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Notice we said <strong>consistency. </strong>That doesn’t mean everything needs to look exactly the same everywhere. There’s a difference. Your brand needs enough of a system behind it that you can adapt it to different places while still being recognisable and your website is where that really gets put to the test."
+      "html": "Notice we said <strong>consistency. </strong>That doesn’t mean everything needs to look exactly the same everywhere. There's a difference. Your brand needs enough of a system behind it that you can adapt it to different places while still being recognisable and your website is where that really gets put to the test."
     },
     {
       "tag": "p",
@@ -4057,7 +4057,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’ve all used a website where finding one basic bit of information somehow turns into a full-scale investigation."
+      "html": "We've all used a website where finding one basic bit of information somehow turns into a full-scale investigation."
     },
     {
       "tag": "ul",
@@ -4084,7 +4084,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "There’s room to be creative, of course, but navigation isn’t always the place for it."
+      "html": "There's room to be creative, of course, but navigation isn't always the place for it."
     },
     {
       "tag": "p",
@@ -4152,7 +4152,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<strong>👉 Get in touch.</strong><br><strong>👉 Book a demo.</strong><br><strong>👉 Request a quote.</strong><br><strong>👉 View our work.</strong><br><strong>👉 About Us.</strong><br><strong>👉 Buy now.</strong><br><strong>👉 Let’s talk.</strong>"
+      "html": "<strong>👉 Get in touch.</strong><br><strong>👉 Book a demo.</strong><br><strong>👉 Request a quote.</strong><br><strong>👉 View our work.</strong><br><strong>👉 About Us.</strong><br><strong>👉 Buy now.</strong><br><strong>👉 Let's talk.</strong>"
     },
     {
       "tag": "p",
@@ -4160,7 +4160,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We don’t need seventeen different buttons fighting for attention. We also don’t want to make the actual conversion unnecessarily painful."
+      "html": "We don't need seventeen different buttons fighting for attention. We also don’t want to make the actual conversion unnecessarily painful."
     },
     {
       "tag": "p",
@@ -4184,7 +4184,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "If you take a look at our Shape website , you’ll see what we mean. The social proof is there and it naturally increases customer trust. The likes of case studies are particularly great because they give any claims some context. Don’t just tell someone you increased sales, improved an experience or transformed a brand. Show them what you did."
+      "html": "If you take a look at our Shape website , you’ll see what we mean. The social proof is there and it naturally increases customer trust. The likes of case studies are particularly great because they give any claims some context. Don't just tell someone you increased sales, improved an experience or transformed a brand. Show them what you did."
     },
     {
       "tag": "p",
@@ -4316,7 +4316,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Launch day is exciting. Everyone celebrates. Maybe there’s a beer involved. Lovely stuff. But now you get to see what <em>people</em> actually do with it."
+      "html": "Launch day is exciting. Everyone celebrates. Maybe there's a beer involved. Lovely stuff. But now you get to see what <em>people</em> actually do with it."
     },
     {
       "tag": "p",
@@ -4336,7 +4336,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "It’s a working part of your business so you have to treat it like one."
+      "html": "It's a working part of your business so you have to treat it like one."
     },
     {
       "tag": "img",
@@ -4370,7 +4370,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "That’s what we spend our days doing at <a href=\"https://madebyshape.co.uk/web-design-blog/meet-madebyshape-a-web-design-branding-agency-in-manchester/\">MadeByShape</a>. We’re a Manchester-based<a href=\"https://madebyshape.co.uk/web-design/\"> web design and development agency</a> working across <a href=\"https://madebyshape.co.uk/branding/\">branding</a>, bespoke web design, development, eCommerce and SEO, so we get to look at websites from all of those different angles rather than focusing on one bit in isolation. We make them look good, obviously. But we also want them to be easy to use, easy to find, technically solid and, most importantly, actually useful for the businesses we’re building them for."
+      "html": "That’s what we spend our days doing at <a href=\"https://madebyshape.co.uk/web-design-blog/meet-madebyshape-a-web-design-branding-agency-in-manchester/\">MadeByShape</a>. We're a Manchester-based<a href=\"https://madebyshape.co.uk/web-design/\"> web design and development agency</a> working across <a href=\"https://madebyshape.co.uk/branding/\">branding</a>, bespoke web design, development, eCommerce and SEO, so we get to look at websites from all of those different angles rather than focusing on one bit in isolation. We make them look good, obviously. But we also want them to be easy to use, easy to find, technically solid and, most importantly, actually useful for the businesses we’re building them for."
     },
     {
       "tag": "p",
@@ -4696,7 +4696,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Not really, I’ve never changed - I give my honest opinion always - some people listen, some don’t. I met Carrie at a networking event and approached her, I said she deserves a better website. She trusted me, we got on from a personal level. It’s no deeper than that. If somebody trusts you, they will listen. It also was nice to hear that Carrie has been following MadeByShape for years behind the scenes too, something I didn’t know.<br><br>Rise online, on social media, smash it big time. But going to their current website doesn’t reflect that. It doesn’t show their amazing culture they’ve created, the visuals are below par (sorry), and they’ve neglected it. A website (and brand) should be your 24/7 sales tool that represents your business, period. No corners should be cut. Think of how many clients will have decided to go elsewhere with a bad first impression."
+      "html": "Not really, I’ve never changed - I give my honest opinion always - some people listen, some don’t. I met Carrie at a networking event and approached her, I said she deserves a better website. She trusted me, we got on from a personal level. It’s no deeper than that. If somebody trusts you, they will listen. It also was nice to hear that Carrie has been following MadeByShape for years behind the scenes too, something I didn't know.<br><br>Rise online, on social media, smash it big time. But going to their current website doesn’t reflect that. It doesn’t show their amazing culture they’ve created, the visuals are below par (sorry), and they’ve neglected it. A website (and brand) should be your 24/7 sales tool that represents your business, period. No corners should be cut. Think of how many clients will have decided to go elsewhere with a bad first impression."
     },
     {
       "tag": "img",
@@ -4716,7 +4716,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Soon, really soon. This is part one of the interview - there’s a part two coming out soon, along with lots of social content. Keep your eyes peeled across LinkedIn and Instagram across my channels (Andy Golpys) and Carrie Rose, as well as the business accounts MadeByShape, and Rise at Seven."
+      "html": "Soon, really soon. This is part one of the interview - there's a part two coming out soon, along with lots of social content. Keep your eyes peeled across LinkedIn and Instagram across my channels (Andy Golpys) and Carrie Rose, as well as the business accounts MadeByShape, and Rise at Seven."
     },
     {
       "tag": "p",
@@ -4752,7 +4752,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Another great benefit is that you can sell products online 24 hours a day, 7 days a week. It’s really convenient for the customer and it doesn’t matter which time zone you’re in. You also don’t have to worry about the scale of your shop, you can sell as little or as many items that suits you. The running cost of an eCommerce operation is far more scalable than operating a shop on a high street or in a retail park."
+      "html": "Another great benefit is that you can sell products online 24 hours a day, 7 days a week. It’s really convenient for the customer and it doesn’t matter which time zone you're in. You also don't have to worry about the scale of your shop, you can sell as little or as many items that suits you. The running cost of an eCommerce operation is far more scalable than operating a shop on a high street or in a retail park."
     },
     {
       "tag": "p",
@@ -4988,7 +4988,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We know that kind of rest is coming, so we want to finish the year strong. November and December were full-on but in a good way – we wrapped up some huge projects we’re super proud of, building all our websites in <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a> as usual."
+      "html": "We know that kind of rest is coming, so we want to finish the year strong. November and December were full-on but in a good way – we wrapped up some huge projects we're super proud of, building all our websites in <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a> as usual."
     },
     {
       "tag": "p",
@@ -5000,7 +5000,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"https://madebyshape.co.uk/about/andy-golpys/\">Andy</a> spent his Christmas break doing what matters most to him – quality time with his two girls, <a href=\"https://madebyshape.co.uk/about/ruby-jayne/\">Ruby</a> (11) and <a href=\"https://madebyshape.co.uk/about/roxie-rose/\">Roxie</a> (5). Family traditions were in full swing, including consuming lots of traditional Polish cabbage, a festive staple passed down from his grandparents on his dad’s side. It wouldn’t be Christmas without it."
+      "html": "<a href=\"https://madebyshape.co.uk/about/andy-golpys/\">Andy</a> spent his Christmas break doing what matters most to him – quality time with his two girls, <a href=\"https://madebyshape.co.uk/about/ruby-jayne/\">Ruby</a> (11) and <a href=\"https://madebyshape.co.uk/about/roxie-rose/\">Roxie</a> (5). Family traditions were in full swing, including consuming lots of traditional Polish cabbage, a festive staple passed down from his grandparents on his dad’s side. It wouldn't be Christmas without it."
     },
     {
       "tag": "p",
@@ -5042,7 +5042,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"https://madebyshape.co.uk/about/jason-mayo/\">Jason</a> had one goal this Christmas – to just <em>relax</em>. And that’s exactly what he did. No hosting duties for once, so he could simply turn up, eat, drink, and enjoy the vibes (3kg heavier and he’s not even mad about it 😂). He booked a few cottages near Clitheroe with the fam and was appointed Chief Film Picker – he got some good reviews for this role, apparently."
+      "html": "<a href=\"https://madebyshape.co.uk/about/jason-mayo/\">Jason</a> had one goal this Christmas – to just <em>relax</em>. And that's exactly what he did. No hosting duties for once, so he could simply turn up, eat, drink, and enjoy the vibes (3kg heavier and he’s not even mad about it 😂). He booked a few cottages near Clitheroe with the fam and was appointed Chief Film Picker – he got some good reviews for this role, apparently."
     },
     {
       "tag": "p",
@@ -5132,7 +5132,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"https://madebyshape.co.uk/about/ella-dawson/\">Ella</a> had a jam-packed break that included hosting a Traitors-themed dinner party – yes, she was Claudia, and yes, the costume included a wig, cloak and dramatic eyeliner. Safe to say we’re all a bit obsessed with <em>Traitors</em> at Shape, so an office-themed version might have to happen at some point… 👀"
+      "html": "<a href=\"https://madebyshape.co.uk/about/ella-dawson/\">Ella</a> had a jam-packed break that included hosting a Traitors-themed dinner party – yes, she was Claudia, and yes, the costume included a wig, cloak and dramatic eyeliner. Safe to say we're all a bit obsessed with <em>Traitors</em> at Shape, so an office-themed version might have to happen at some point… 👀"
     },
     {
       "tag": "p",
@@ -5300,7 +5300,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"https://madebyshape.co.uk/about/joe-buckley/\">Joe’s</a> Christmas also kicked off with a bit of drama – his car broke down en route to Wales while visiting his grandparents (awful timing). But every cloud has a silver lining… in this case, a <em>Jaguar F-Pace</em>. That was his rental car for the rest of the holidays, and according to Joe, it was absolute class. He’s not thrilled to be back in his usual wheels."
+      "html": "<a href=\"https://madebyshape.co.uk/about/joe-buckley/\">Joe's</a> Christmas also kicked off with a bit of drama – his car broke down en route to Wales while visiting his grandparents (awful timing). But every cloud has a silver lining… in this case, a <em>Jaguar F-Pace</em>. That was his rental car for the rest of the holidays, and according to Joe, it was absolute class. He’s not thrilled to be back in his usual wheels."
     },
     {
       "tag": "p",
@@ -5430,7 +5430,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We don’t take this break for granted at all and it’s one of the many reasons we love working here."
+      "html": "We don’t take this break for granted at all and it's one of the many reasons we love working here."
     },
     {
       "tag": "p",
@@ -5470,7 +5470,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Having more staff gives you the capabilities to take on more work, and produce more profit, but it’s not guaranteed. Many factors come in to play, for example; having more staff not only means more wages, it means expenses will go up. Having more staff doesn’t necessarily mean that work will be completed in a timely manner - client factors can still come in, and then do you need to hire extra project managers to manage your team and your increased number of clients?! I know first hand from other businessmen/businesswomen that bad experiences for them have resulted in more work but less profit, and if you’re not looking to sell the business - what is the benefit in this strategy?"
+      "html": "Having more staff gives you the capabilities to take on more work, and produce more profit, but it’s not guaranteed. Many factors come in to play, for example; having more staff not only means more wages, it means expenses will go up. Having more staff doesn’t necessarily mean that work will be completed in a timely manner - client factors can still come in, and then do you need to hire extra project managers to manage your team and your increased number of clients?! I know first hand from other businessmen/businesswomen that bad experiences for them have resulted in more work but less profit, and if you're not looking to sell the business - what is the benefit in this strategy?"
     },
     {
       "tag": "h3",
@@ -5518,7 +5518,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Most of the bad stories are surrounded by unrealistic expectations and expecting instant results. We are in an industry that takes time to build a good reputation, projects that take time, and naturally expanding that. We aren’t particularly an agency who will cold call brands, or tout for work - we like to show people what we can offer, and use <a href=\"https://madebyshape.co.uk/search-engine-optimisation/\">SEO</a> techniques to put ourselves in a position that clients WANT to work with us. An investor may have a different approach to this. So it’s important that if we did ever consider an Investor, they would have to be on board with this plan. We have also never borrowed any money or used credit cards - so our growth of the business is all natural, albeit slower than some other agencies."
+      "html": "Most of the bad stories are surrounded by unrealistic expectations and expecting instant results. We are in an industry that takes time to build a good reputation, projects that take time, and naturally expanding that. We aren’t particularly an agency who will cold call brands, or tout for work - we like to show people what we can offer, and use <a href=\"https://madebyshape.co.uk/search-engine-optimisation/\">SEO</a> techniques to put ourselves in a position that clients WANT to work with us. An investor may have a different approach to this. So it's important that if we did ever consider an Investor, they would have to be on board with this plan. We have also never borrowed any money or used credit cards - so our growth of the business is all natural, albeit slower than some other agencies."
     },
     {
       "tag": "h3",
@@ -5574,7 +5574,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "However, there’s a point in time where this needs to change. Whether that be 6 months or 6 years, your business gets to a point where you don’t have to say yes to every enquiry. Right now, we say no to enquiries for various reasons and it works. But working smarter, is not just about the amount of work you have on. It’s a combination of things in my opinion."
+      "html": "However, there's a point in time where this needs to change. Whether that be 6 months or 6 years, your business gets to a point where you don't have to say yes to every enquiry. Right now, we say no to enquiries for various reasons and it works. But working smarter, is not just about the amount of work you have on. It's a combination of things in my opinion."
     },
     {
       "tag": "p",
@@ -5586,7 +5586,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<strong>Split your day. </strong>Working on the same thing every day, every month will become boring and you will lose interest, so your output won’t be as good - or at least, it won’t be consistent. If you’re a developer, you might think - <em>but I build websites every day, how can I split my day?</em> My advice would be balance projects out with your project manager, if you know you’re working on a big, technical eCommerce site - balance that out with a small restaurant website that is more creative. It keeps you interested in both projects and keeps your brain ticking."
+      "html": "<strong>Split your day. </strong>Working on the same thing every day, every month will become boring and you will lose interest, so your output won’t be as good - or at least, it won’t be consistent. If you're a developer, you might think - <em>but I build websites every day, how can I split my day?</em> My advice would be balance projects out with your project manager, if you know you’re working on a big, technical eCommerce site - balance that out with a small restaurant website that is more creative. It keeps you interested in both projects and keeps your brain ticking."
     },
     {
       "tag": "p",
@@ -5594,11 +5594,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<strong>Book holidays.</strong> It sounds simple but I know a lot of people who don’t book holidays then just use them all up at once at the end of the year. If you plan holidays in the diary, you have something to look forward too and it eases your mind when being away from your desk and socially being with other people."
+      "html": "<strong>Book holidays.</strong> It sounds simple but I know a lot of people who don't book holidays then just use them all up at once at the end of the year. If you plan holidays in the diary, you have something to look forward too and it eases your mind when being away from your desk and socially being with other people."
     },
     {
       "tag": "p",
-      "html": "<em>Why is this all relevant to scaling up your business?</em> Because if I had 40+ staff, I would be more stressed, I would have more work to do - it would mean that my lifestyle/worklife balance wouldn’t be as I want it to be."
+      "html": "<em>Why is this all relevant to scaling up your business?</em> Because if I had 40+ staff, I would be more stressed, I would have more work to do - it would mean that my lifestyle/worklife balance wouldn't be as I want it to be."
     },
     {
       "tag": "h3",
@@ -5628,7 +5628,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "I’d also like to add that here at MadeByShape we currently work with big agencies as their digital arm, and I also used to work at big agencies in the UK. Some are very successful, the business model works for them - but it doesn’t work for me. In this article I’m not saying people shouldn’t scale up, I’m just explaining why we haven’t. Our workflow is very productive at the moment, our team is happy, we are a small family of experienced <a href=\"https://madebyshape.co.uk/branding/\">Brand Designers</a>, <a href=\"https://madebyshape.co.uk/web-design/\">Web Designers</a> and <a href=\"https://madebyshape.co.uk/craft-cms/\">Web Developers</a> who offer a great service to clients all over the world. Why change it if it works?"
+      "html": "I’d also like to add that here at MadeByShape we currently work with big agencies as their digital arm, and I also used to work at big agencies in the UK. Some are very successful, the business model works for them - but it doesn’t work for me. In this article I’m not saying people shouldn’t scale up, I’m just explaining why we haven't. Our workflow is very productive at the moment, our team is happy, we are a small family of experienced <a href=\"https://madebyshape.co.uk/branding/\">Brand Designers</a>, <a href=\"https://madebyshape.co.uk/web-design/\">Web Designers</a> and <a href=\"https://madebyshape.co.uk/craft-cms/\">Web Developers</a> who offer a great service to clients all over the world. Why change it if it works?"
     },
     {
       "tag": "img",
@@ -5638,11 +5638,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h3",
-      "html": "We’ve had offers"
+      "html": "We've had offers"
     },
     {
       "tag": "p",
-      "html": "People have wanted to purchase MadeByShape, but it’s not our business strategy to sell. This is what we enjoy doing, this is what we’re good at. I understand some people are in this industry for financial reasons, for business reasons, to upscale and sell - then do something new. But for us, this is a way of life and we love it. To be able to run a successful business in an industry you love, is very rewarding. And to make good money, whilst enjoying working is even better."
+      "html": "People have wanted to purchase MadeByShape, but it’s not our business strategy to sell. This is what we enjoy doing, this is what we're good at. I understand some people are in this industry for financial reasons, for business reasons, to upscale and sell - then do something new. But for us, this is a way of life and we love it. To be able to run a successful business in an industry you love, is very rewarding. And to make good money, whilst enjoying working is even better."
     }
   ],
   "why-i-asked-for-work-experience-after-5-years-in-the-industry": [
@@ -5658,7 +5658,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Before I started working at MadeByShape I was a web designer and developer for a small local IT company. I’ve always been ambitious and hard working, and I love what I do. After 5 years in the industry I didn’t feel like I was being used for my full potential and that I’d learnt all I could. I knew it was time to move onto a new and more challenging job."
+      "html": "Before I started working at MadeByShape I was a web designer and developer for a small local IT company. I’ve always been ambitious and hard working, and I love what I do. After 5 years in the industry I didn't feel like I was being used for my full potential and that I’d learnt all I could. I knew it was time to move onto a new and more challenging job."
     },
     {
       "tag": "p",
@@ -5714,7 +5714,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Here at Shape, there are 10 of us. Having a small team means a tighter-knit connection, we’re more like a family and we know how to push each other’s buttons and can steer clear of that (when necessary). We’re all extremely passionate about what we do, therefore, when we all work in one open space in the studio, we get to collaborate and bounce ideas off each other."
+      "html": "Here at Shape, there are 10 of us. Having a small team means a tighter-knit connection, we’re more like a family and we know how to push each other's buttons and can steer clear of that (when necessary). We're all extremely passionate about what we do, therefore, when we all work in one open space in the studio, we get to collaborate and bounce ideas off each other."
     },
     {
       "tag": "p",
@@ -5916,7 +5916,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The studio environment is pretty unique, the only way to describe it would to be perfect. It’s very laid-back, easy to work with and we often share a laugh and joke with each other between jobs. Dinner is spend playing card games with countless rambling about our personal lives.. time flies here and the days go so quick, we all have the same desire to create the best that we can and strive to make MadeByShape one of the best agencies in the North West... there’s a sort of family feel to the studio, it’s great."
+      "html": "The studio environment is pretty unique, the only way to describe it would to be perfect. It’s very laid-back, easy to work with and we often share a laugh and joke with each other between jobs. Dinner is spend playing card games with countless rambling about our personal lives.. time flies here and the days go so quick, we all have the same desire to create the best that we can and strive to make MadeByShape one of the best agencies in the North West... there's a sort of family feel to the studio, it’s great."
     },
     {
       "tag": "img",
@@ -5930,7 +5930,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The Location of a Web Design Agency is possibly one of the most under appreciated things in my opinion. I have quite a few friends who work for Agencies in town centres, Manchester, Leeds, Liverpool and there seems to be a common trend amongst them all, the hassle and time it takes to travel to and from work. Most of my friends have to get up at 6am just to get to work for 9, which adds to the stress and fatigue for the day. This sort of regimen is not good for anyone in the Design world, we are here to be creative, to come up with unique ways to sell or advertise brands or products... so to have this huge burden upon our shoulders even before we walk through the front door in the morning, for me is something I am so glad I don’t have. I live a short 20 minute drive or ride away and there is relatively no traffic."
+      "html": "The Location of a Web Design Agency is possibly one of the most under appreciated things in my opinion. I have quite a few friends who work for Agencies in town centres, Manchester, Leeds, Liverpool and there seems to be a common trend amongst them all, the hassle and time it takes to travel to and from work. Most of my friends have to get up at 6am just to get to work for 9, which adds to the stress and fatigue for the day. This sort of regimen is not good for anyone in the Design world, we are here to be creative, to come up with unique ways to sell or advertise brands or products... so to have this huge burden upon our shoulders even before we walk through the front door in the morning, for me is something I am so glad I don't have. I live a short 20 minute drive or ride away and there is relatively no traffic."
     },
     {
       "tag": "img",
@@ -5944,7 +5944,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "There is a somewhat individual, personal touch here at Shape, due to the size of the studio, we’re not only colleagues but good friends, we often spend time outside of work not only drinking but doing other activities. Tom, Jason and myself are very active cyclists and often spend countless miles chatting and generally enjoying each others company.<br>There is no real ‘boss’ here at Shape, yes.. Andy and Jason own the business but there’s no ‘I’m your boss, you do what I say’ type of feel.. it’s more like we’re a bunch of friends with the same goal, to create the best work we can for our clients."
+      "html": "There is a somewhat individual, personal touch here at Shape, due to the size of the studio, we're not only colleagues but good friends, we often spend time outside of work not only drinking but doing other activities. Tom, Jason and myself are very active cyclists and often spend countless miles chatting and generally enjoying each others company.<br>There is no real ‘boss’ here at Shape, yes.. Andy and Jason own the business but there’s no ‘I’m your boss, you do what I say’ type of feel.. it’s more like we’re a bunch of friends with the same goal, to create the best work we can for our clients."
     },
     {
       "tag": "img",
@@ -5978,7 +5978,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Let’s imagine the project has been explained. The requirements are understood. The budget has been set. What happens next?"
+      "html": "Let's imagine the project has been explained. The requirements are understood. The budget has been set. What happens next?"
     },
     {
       "tag": "p",
@@ -5990,7 +5990,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The biggest factor to understand is how the client digests current trends. Sometimes new features, approaches, creativity and change can be too much for some clients. Everybody is different and it’s important to understand that design is about opinion. A website should not only target the audience, it should reflect the brand ethos and personality. And the company director should be proud to show it to friends, family and clientele."
+      "html": "The biggest factor to understand is how the client digests current trends. Sometimes new features, approaches, creativity and change can be too much for some clients. Everybody is different and it's important to understand that design is about opinion. A website should not only target the audience, it should reflect the brand ethos and personality. And the company director should be proud to show it to friends, family and clientele."
     },
     {
       "tag": "p",
@@ -6015,7 +6015,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<u>Let’s design.</u>"
+      "html": "<u>Let's design.</u>"
     },
     {
       "tag": "p",
@@ -6053,7 +6053,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
   "why-our-studio-just-outside-of-manchester-works-for-us": [
     {
       "tag": "p",
-      "html": "Hi, I’m <a href=\"https://madebyshape.co.uk/about/andy-golpys/\">Andy Golpys</a>, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced work for individuals, small businesses, friends, family and for graphic / web design agencies. These were all located in the North West of England, but the majority of the agencies were in Manchester city centre."
+      "html": "Hi, I'm <a href=\"https://madebyshape.co.uk/about/andy-golpys/\">Andy Golpys</a>, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced work for individuals, small businesses, friends, family and for graphic / web design agencies. These were all located in the North West of England, but the majority of the agencies were in Manchester city centre."
     },
     {
       "tag": "p",
@@ -6084,7 +6084,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h2",
-      "html": "Let’s create a Web Design&nbsp;Agency"
+      "html": "Let's create a Web Design&nbsp;Agency"
     },
     {
       "tag": "p",
@@ -6105,7 +6105,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Some people could argue for the benefits, and I understand some of them. But for us as a company, and how we operate - it simply doesn’t work. For starters, the commute wastes at least 3 hours of my time each day (we are only 12 miles away). I was getting into work feeling stressed before I’d even opened my computer. So as we grew and hired staff, I didn’t want to be stressed, and I didn’t want my staff to be stressed. So now that we are in a convenient location - all my staff drive away from traffic and feel fresh on arrival at work."
+      "html": "Some people could argue for the benefits, and I understand some of them. But for us as a company, and how we operate - it simply doesn’t work. For starters, the commute wastes at least 3 hours of my time each day (we are only 12 miles away). I was getting into work feeling stressed before I’d even opened my computer. So as we grew and hired staff, I didn't want to be stressed, and I didn't want my staff to be stressed. So now that we are in a convenient location - all my staff drive away from traffic and feel fresh on arrival at work."
     },
     {
       "tag": "img",
@@ -6175,7 +6175,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "After 12 months we decided that it was enough and that we’d like to move back to our hometown. Atherton is just 15/20 minutes away from Manchester and it’s were myself and Jason’s parents lived. We found a space and over the years have gradually increased the size and spent money on <a href=\"https://madebyshape.co.uk/culture/\">interior design</a>. The space now looks fantastic but it has slowly improved as our businesses grew. We’re in a very convenient location, near 2 train stations, a motorway, and the east lancashire road."
+      "html": "After 12 months we decided that it was enough and that we’d like to move back to our hometown. Atherton is just 15/20 minutes away from Manchester and it's were myself and Jason’s parents lived. We found a space and over the years have gradually increased the size and spent money on <a href=\"https://madebyshape.co.uk/culture/\">interior design</a>. The space now looks fantastic but it has slowly improved as our businesses grew. We’re in a very convenient location, near 2 train stations, a motorway, and the east lancashire road."
     },
     {
       "tag": "img",
@@ -6237,7 +6237,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "So that’s our short story about why we aren’t in the city. Do you have a story of your own you can share?"
+      "html": "So that's our short story about why we aren’t in the city. Do you have a story of your own you can share?"
     }
   ],
   "why-we-design-desktop-first-and-why-your-mobile-website-wont-suffer-because-of-it": [
@@ -6251,7 +6251,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "All fair questions. And because we get asked this A LOT, we thought we’d explain a little more about<a href=\"https://madebyshape.co.uk/culture/\"> how we work</a> 😅."
+      "html": "All fair questions. And because we get asked this A LOT, we thought we'd explain a little more about<a href=\"https://madebyshape.co.uk/culture/\"> how we work</a> 😅."
     },
     {
       "tag": "p",
@@ -6285,7 +6285,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’d rather start by asking \"what’s the best website we can create?\" and then work out how that experience should adapt when there’s less space."
+      "html": "We'd rather start by asking \"what’s the best website we can create?\" and then work out how that experience should adapt when there’s less space."
     },
     {
       "tag": "p",
@@ -6319,7 +6319,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "And there’s a reason we don’t design every possible size. There are loads of different phones, tablets, laptops and monitors out there. One static mobile design could never represent how your website will look across all of them."
+      "html": "And there's a reason we don't design every possible size. There are loads of different phones, tablets, laptops and monitors out there. One static mobile design could never represent how your website will look across all of them."
     },
     {
       "tag": "p",
@@ -6353,7 +6353,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "And we’re not choosing between giving desktop <em>or</em> mobile users a good experience anyway. Starting with desktop is simply the first step in creating a website that ultimately works across both."
+      "html": "And we're not choosing between giving desktop <em>or</em> mobile users a good experience anyway. Starting with desktop is simply the first step in creating a website that ultimately works across both."
     },
     {
       "tag": "video",
@@ -6395,7 +6395,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We’re a<a href=\"https://madebyshape.co.uk/web-design/\"> web design</a> and<a href=\"https://madebyshape.co.uk/branding/\"> branding</a> agency creating bespoke websites where there’s a lot to think about – brand, content, messaging, functionality, movement and user journeys."
+      "html": "We're a<a href=\"https://madebyshape.co.uk/web-design/\"> web design</a> and<a href=\"https://madebyshape.co.uk/branding/\"> branding</a> agency creating bespoke websites where there's a lot to think about – brand, content, messaging, functionality, movement and user journeys."
     },
     {
       "tag": "p",
@@ -6407,7 +6407,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "So if you’re looking at the first designs we’ve sent over and wondering <strong>\"where’s mobile?\"</strong>, don’t panic. We haven’t forgotten it. We’re just establishing the big picture first, then our developers will make sure it works beautifully on the little one too."
+      "html": "So if you're looking at the first designs we've sent over and wondering <strong>\"where’s mobile?\"</strong>, don’t panic. We haven’t forgotten it. We’re just establishing the big picture first, then our developers will make sure it works beautifully on the little one too."
     },
     {
       "tag": "p",
@@ -6433,7 +6433,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Craft Commerce is super flexible, allowing you to run a basic click &amp; buy shop, right up to a full enterprise store with enhanced features. So we thought it would be good to break down the features we like and what we’ve added to Craft Commerce"
+      "html": "Craft Commerce is super flexible, allowing you to run a basic click &amp; buy shop, right up to a full enterprise store with enhanced features. So we thought it would be good to break down the features we like and what we've added to Craft Commerce"
     },
     {
       "tag": "h3",
@@ -6495,7 +6495,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Even though we feel Craft Commerce is solid enough to use straight out of the box, we’ve realised that some clients may want to extend this functionality, or even link up with a 3rd Party piece of software. Craft Commerce’s API allows us to do this no problem. So if you want to link up with a 3rd Party delivery service, this wouldn’t be a problem (In fact, we’re already working on this - Watch this space!)"
+      "html": "Even though we feel Craft Commerce is solid enough to use straight out of the box, we’ve realised that some clients may want to extend this functionality, or even link up with a 3rd Party piece of software. Craft Commerce’s API allows us to do this no problem. So if you want to link up with a 3rd Party delivery service, this wouldn't be a problem (In fact, we’re already working on this - Watch this space!)"
     },
     {
       "tag": "h3",
@@ -6525,7 +6525,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
   "why-we-love-dribbble": [
     {
       "tag": "p",
-      "html": "Created by Rich Thornett and Dan Cederholm, Dribbble was planned to be a side project, but since going from strength to strength, Dribbble seems to be the industry standard go-to resource for discovering and connecting with designers around the globe. In the words of It’s creators, Dribbble is a “Show and Tell for Designers”. And here at Shape we simply can’t get enough of it!"
+      "html": "Created by Rich Thornett and Dan Cederholm, Dribbble was planned to be a side project, but since going from strength to strength, Dribbble seems to be the industry standard go-to resource for discovering and connecting with designers around the globe. In the words of It’s creators, Dribbble is a “Show and Tell for Designers”. And here at Shape we simply can't get enough of it!"
     },
     {
       "tag": "p",
@@ -6657,7 +6657,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "But there’s more to Loom than streamlining workflows. The working world will never be the same after Covid-19, with many businesses, like ours, opting to give employees the choice of working in the office or <a href=\"https://madebyshape.co.uk/web-design-blog/one-year-working-from-home/\">working from home</a>. Loom is one of many apps contributing to furnishing our digital office space, helping to “foster more authentic communication between people at work, and convey complex scenarios and ideas with empathy” according to co-founder Shahed Khan."
+      "html": "But there's more to Loom than streamlining workflows. The working world will never be the same after Covid-19, with many businesses, like ours, opting to give employees the choice of working in the office or <a href=\"https://madebyshape.co.uk/web-design-blog/one-year-working-from-home/\">working from home</a>. Loom is one of many apps contributing to furnishing our digital office space, helping to “foster more authentic communication between people at work, and convey complex scenarios and ideas with empathy” according to co-founder Shahed Khan."
     },
     {
       "tag": "h2",
@@ -6676,7 +6676,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "items": [
         "<strong>Immediate Upload and Share:</strong> Loom’s integration with Slack allows for rapid video sharing, minimising downtime typically spent on uploads.",
         "<strong>Repeat Viewability: </strong>Videos can be rewatched again and again once shared meaning more complex explanations can be digested at the pace of each of your team members. This also means Loom is great for inducting new staff and providing training without putting other staff members out of action too much.",
-        "<strong>Autonomy and Non-disruption:</strong> Loom videos can be created and viewed at the user’s convenience, making it ideal for updates. Sometimes we don’t want to disrupt everyone’s schedule for a quick update or a briefing, so sending a Loom video round is a great way to provide the important information in a non-invasive way.",
+        "<strong>Autonomy and Non-disruption:</strong> Loom videos can be created and viewed at the user’s convenience, making it ideal for updates. Sometimes we don't want to disrupt everyone’s schedule for a quick update or a briefing, so sending a Loom video round is a great way to provide the important information in a non-invasive way.",
         "<strong>Intuitive Interface:</strong> Loom’s clean and user-friendly interface is particularly beneficial for visually oriented teams like ours.",
         "<strong>Multi-platform Use:</strong> Whether on desktop or mobile, Loom’s flexibility is a significant advantage for dynamic teams. And it’s integrated with Slack, our office messaging platform of choice. This is great for our team because it means we’ve got lots of flexibility for where and when we need to share and watch videos.",
         "<strong>Advanced Video Trimming:</strong> Enhanced trimming capabilities allow for multiple clip edits within the same session and editing via transcript for precise adjustments​.",
@@ -6769,7 +6769,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "The video playback speed is adjustable, meaning you can speed through a video you’ve already watched if you need to find a certain part, or if you’re following through an explainer video a second time and need to work more efficiently."
+      "html": "The video playback speed is adjustable, meaning you can speed through a video you’ve already watched if you need to find a certain part, or if you're following through an explainer video a second time and need to work more efficiently."
     },
     {
       "tag": "img",
@@ -6828,17 +6828,17 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
         "<strong>Explaining design concepts</strong>: being able to gesture, demonstrate, and visually walk through <a href=\"https://madebyshape.co.uk/branding/\">brand design</a> concepts helps our designers to convey their processes and outcomes.",
         "<strong>Clarifying problems and explaining resolutions</strong>: by filming videos we can efficiently demonstrate snags in our <a href=\"https://madebyshape.co.uk/web-development/\">website developing</a> processes and share instructions or explanations. This also helps us if we’re trying to identify and confirm an issue raised by one of our clients.",
         "<strong>Project briefing</strong>: when schedules don’t line up we can record a project briefing video for each team member to watch at a time that suits them. These videos can be saved and referred back to at any time helping all of us to digest the information we need to.",
-        "<strong>Project updates</strong>: if you’re familiar with writing up your notes into an email after each meeting, you’ll know how tedious this task can become. Using Loom to create a video makes this process faster, more efficient, and more engaging. Use Loom to record yourself, or use the recording canvas feature to select a template and write out your notes as you speak in real-time.",
+        "<strong>Project updates</strong>: if you're familiar with writing up your notes into an email after each meeting, you’ll know how tedious this task can become. Using Loom to create a video makes this process faster, more efficient, and more engaging. Use Loom to record yourself, or use the recording canvas feature to select a template and write out your notes as you speak in real-time.",
         "<strong>Sharing ideas and inspiration</strong>: for those websites where we love the way the menu has been animated, or those ideas that are just better sketched out while we think out loud, Loom gives us the platform we need to share them as a team."
       ]
     },
     {
       "tag": "p",
-      "html": "Here’s brand designer <a href=\"https://madebyshape.co.uk/about/ella-dawson/\">Ella</a> taking us through a concept design on our preferred website design tool <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-prefer-to-use-figma-instead-of-sketch/\">Figma</a>. When we present our design concepts, Loom gives us the chance to walk through our thought process and highlight key elements, as well as describe and show how elements might move or animate on the built website."
+      "html": "Here's brand designer <a href=\"https://madebyshape.co.uk/about/ella-dawson/\">Ella</a> taking us through a concept design on our preferred website design tool <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-prefer-to-use-figma-instead-of-sketch/\">Figma</a>. When we present our design concepts, Loom gives us the chance to walk through our thought process and highlight key elements, as well as describe and show how elements might move or animate on the built website."
     },
     {
       "tag": "p",
-      "html": "All of this can get overlooked if we simply hand over a design for our clients to digest on their own. There’s nothing like the first reveal of a new website concept design, and we want our give our clients the full experience."
+      "html": "All of this can get overlooked if we simply hand over a design for our clients to digest on their own. There's nothing like the first reveal of a new website concept design, and we want our give our clients the full experience."
     },
     {
       "tag": "iframe",
@@ -6846,11 +6846,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "At MadeByShape we’re always looking for innovative ways to integrate our communications and remove roadblocks on the way to <a href=\"https://madebyshape.co.uk/web-design/\">creating beautiful websites</a>. Loom suits us, and it’s slotted conveniently and unintrusively into our workflows."
+      "html": "At MadeByShape we’re always looking for innovative ways to integrate our communications and remove roadblocks on the way to <a href=\"https://madebyshape.co.uk/web-design/\">creating beautiful websites</a>. Loom suits us, and it's slotted conveniently and unintrusively into our workflows."
     },
     {
       "tag": "p",
-      "html": "Are you on the lookout for one such beautiful website? <a href=\"https://madebyshape.co.uk/contact/\">Let’s have a chat</a>."
+      "html": "Are you on the lookout for one such beautiful website? <a href=\"https://madebyshape.co.uk/contact/\">Let's have a chat</a>."
     }
   ],
   "why-we-prefer-to-use-figma-instead-of-sketch": [
@@ -6890,7 +6890,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "There’s a few differences in terminology used also. In Sketch, you work with Artboards, where as you’ll work with Frames in Figma. What’s known as Symbols in Sketch is called Components in Figma. However this is just a matter of working and if, like us, you are familiar with Sketch, you’ll be able to jump right in to Figma and will find your way around in no time."
+      "html": "There's a few differences in terminology used also. In Sketch, you work with Artboards, where as you’ll work with Frames in Figma. What’s known as Symbols in Sketch is called Components in Figma. However this is just a matter of working and if, like us, you are familiar with Sketch, you’ll be able to jump right in to Figma and will find your way around in no time."
     },
     {
       "tag": "h2",
@@ -6918,7 +6918,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Now let’s jump in to some of the specific functions and features. As mentioned above, one area where Figma excels is the collaboration between teams. If you’re a UI designer working in a large team with many pieces of the puzzle, you’ll soon see that Figma is a great tool. It saves the need to communicate edits back and forth as each user can view them directly within the app, as and when they happen.<br><br>Not only is this a game-changer for remote teams, it also helps studios like ourselves to streamline the whole design process. Another advantage to Figma is that it is browser based, so if a developer wants to view a particular project there is no need to download an app to do so, they can simple log in to their Figma account right in their browser. Every project has its own URL, so file-sharing is quick and simple.<br><br>In terms of design tools, Figma offers a few features which are considerably better than the ones within Sketch. The grids and constraints allow for complete flexibility when it comes to creating fully responsive layouts. Sketch do offer this feature via their group resign feature but you’re only limited to four options, so it’s very basic."
+      "html": "Now let’s jump in to some of the specific functions and features. As mentioned above, one area where Figma excels is the collaboration between teams. If you're a UI designer working in a large team with many pieces of the puzzle, you’ll soon see that Figma is a great tool. It saves the need to communicate edits back and forth as each user can view them directly within the app, as and when they happen.<br><br>Not only is this a game-changer for remote teams, it also helps studios like ourselves to streamline the whole design process. Another advantage to Figma is that it is browser based, so if a developer wants to view a particular project there is no need to download an app to do so, they can simple log in to their Figma account right in their browser. Every project has its own URL, so file-sharing is quick and simple.<br><br>In terms of design tools, Figma offers a few features which are considerably better than the ones within Sketch. The grids and constraints allow for complete flexibility when it comes to creating fully responsive layouts. Sketch do offer this feature via their group resign feature but you’re only limited to four options, so it's very basic."
     },
     {
       "tag": "h2",
@@ -6938,7 +6938,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Now let’s delve in to some of the features that Figma have that we can’t get enough of. Where do we start, there are so many."
+      "html": "Now let’s delve in to some of the features that Figma have that we can't get enough of. Where do we start, there are so many."
     },
     {
       "tag": "img",
@@ -7059,7 +7059,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "In short, we absolutely love Figma, it’s fast, reliable, and is jam packed full of useful features which make designing an absolute breeze. Don’t get me wrong, Sketch served a purpose and like I mentioned above, it was a significant upgrade from the programs we were using at the time. But it feels like it hasn’t been able to keep up with the latest offerings which are seen in Figma. Who knows, maybe one day Sketch will have a huge upgrade which surpasses any of the existing software we use, but until then I think we’re sticking with Figma."
+      "html": "In short, we absolutely love Figma, it’s fast, reliable, and is jam packed full of useful features which make designing an absolute breeze. Don't get me wrong, Sketch served a purpose and like I mentioned above, it was a significant upgrade from the programs we were using at the time. But it feels like it hasn’t been able to keep up with the latest offerings which are seen in Figma. Who knows, maybe one day Sketch will have a huge upgrade which surpasses any of the existing software we use, but until then I think we’re sticking with Figma."
     },
     {
       "tag": "p",
@@ -7069,11 +7069,11 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
   "why-we-use-shopify": [
     {
       "tag": "p",
-      "html": "At MadeByShape, no two projects are the same. We never know what to expect when a new enquiry drops into our inbox. We’ve worked with global brands but we’ve also worked with budding entrepreneurs just down the road to help them get their feet off the ground."
+      "html": "At MadeByShape, no two projects are the same. We never know what to expect when a new enquiry drops into our inbox. We've worked with global brands but we’ve also worked with budding entrepreneurs just down the road to help them get their feet off the ground."
     },
     {
       "tag": "p",
-      "html": "We don’t have a ‘type’ in the conventional sense, we don’t choose our projects based on sector or size. Our type is a business that shares the same values we do. So, we want to make sure we meet the needs of all our customers, and that means giving them the right eCommerce platform to grow their business on."
+      "html": "We don't have a ‘type’ in the conventional sense, we don't choose our projects based on sector or size. Our type is a business that shares the same values we do. So, we want to make sure we meet the needs of all our customers, and that means giving them the right eCommerce platform to grow their business on."
     },
     {
       "tag": "p",
@@ -7197,7 +7197,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Shopify’s selection of themes really helps to get the ball rolling if you’re not sure how you want your website to look. Here’s Mike’s rundown of some of the <a href=\"https://madebyshape.co.uk/web-design-blog/best-fashion-ecommerce-shopify-websites/\">best-looking fashion eCommerce Shopify websites</a> for inspiration."
+      "html": "Shopify’s selection of themes really helps to get the ball rolling if you're not sure how you want your website to look. Here’s Mike’s rundown of some of the <a href=\"https://madebyshape.co.uk/web-design-blog/best-fashion-ecommerce-shopify-websites/\">best-looking fashion eCommerce Shopify websites</a> for inspiration."
     },
     {
       "tag": "h2",
@@ -7241,7 +7241,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "We understand you take pride in your business, it’s logo and what it stands for — and you should. But there’s some science behind the sizing of brand identity during an online experience. It’s not just a case of, the bigger — the better."
+      "html": "We understand you take pride in your business, it’s logo and what it stands for — and you should. But there's some science behind the sizing of brand identity during an online experience. It’s not just a case of, the bigger — the better."
     },
     {
       "tag": "p",
@@ -7299,7 +7299,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h3",
-      "html": "Reason #2: You don’t trust your designer"
+      "html": "Reason #2: You don't trust your designer"
     },
     {
       "tag": "p",
@@ -7386,7 +7386,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Let’s not get balance and hierarchy mixed up, balance is about how your website elements look relative to each other, hierarchy is the order at which they get the users’ attention. This is especially important when it comes to your logo size, because you want to get this important information \"above the fold\" when the user lands on your website: high enough that the users see it without scrolling on initial load."
+      "html": "Let's not get balance and hierarchy mixed up, balance is about how your website elements look relative to each other, hierarchy is the order at which they get the users’ attention. This is especially important when it comes to your logo size, because you want to get this important information \"above the fold\" when the user lands on your website: high enough that the users see it without scrolling on initial load."
     },
     {
       "tag": "p",
@@ -7432,7 +7432,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Don’t get me wrong, your logo is an important aspect to your website, it helps them recognise who they’re dealing with. But with that in mind, is it really the most important thing on the site?"
+      "html": "Don't get me wrong, your logo is an important aspect to your website, it helps them recognise who they’re dealing with. But with that in mind, is it really the most important thing on the site?"
     },
     {
       "tag": "p",
@@ -7457,7 +7457,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "\"White space\" refers to the parts of your website which doesn’t have any elements, the gutters down the sides of the page, the space in between sections, these all help to provide the user with bite-sized chunks helping them to digest what you’re trying to portray. It can also help with the balance issues we discussed earlier"
+      "html": "\"White space\" refers to the parts of your website which doesn't have any elements, the gutters down the sides of the page, the space in between sections, these all help to provide the user with bite-sized chunks helping them to digest what you’re trying to portray. It can also help with the balance issues we discussed earlier"
     },
     {
       "tag": "img",
@@ -7470,7 +7470,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Some of the most successful companies even decide to minimise their navigation upon scroll... <a href=\"https://www.topshop.com/\">Topshop</a> even dith their logo!!... Again showing that brand recognition isn’t always about the logo. It’s about your company as a whole, the colours, the fonts, the look and feel, and the products/services you’re selling."
+      "html": "Some of the most successful companies even decide to minimise their navigation upon scroll... <a href=\"https://www.topshop.com/\">Topshop</a> even dith their logo!!... Again showing that brand recognition isn't always about the logo. It's about your company as a whole, the colours, the fonts, the look and feel, and the products/services you’re selling."
     },
     {
       "tag": "p",

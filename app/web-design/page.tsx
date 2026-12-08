@@ -12,7 +12,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What size companies do you produce web designs for?",
-    a: "We work with ambitious start up businesses through to large global organisations such as Blackberry, NHS and L’Occitane so we can tailor our services to suit your needs.",
+    a: "We work with ambitious start up businesses through to large global organisations such as Blackberry, NHS and L'Occitane so we can tailor our services to suit your needs.",
   },
   {
     q: "Do you redesign existing websites?",
@@ -32,7 +32,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much does a website cost?",
-    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. So, once we’ve received the brief - we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. So, once we've received the brief - we can give you an indication of the cost and timescale.",
   },
   {
     q: "We have a limited budget, will you still work with us?",
@@ -55,7 +55,7 @@ const VIDEO_TESTIMONIALS = ["Andy", "Sophie", "Sam", "Ellie"];
 
 const EXTRA_POSTS = [
   { slug: "shape-take-on-the-yorkshire-three-peaks-challenge-for-the-christie", title: "Shape take on the Yorkshire Three Peaks Challenge for The Christie", excerpt: "In the fast-paced world of deadlines and Zoom calls, it’s easy to forget the power of teamwork beyond the office walls. But what if I told you on ...", author: "Ella", image: "" },
-  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I’m Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", image: HOME_BLOG_POSTS[3].image },
+  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", image: HOME_BLOG_POSTS[3].image },
   { slug: "a-peek-into-madebyshapes-environment", title: "A Peek into MadeByShape’s Environment", excerpt: "A good workplace environment is crucial because it sets the stage for happy employees, teamwork, and getting stuff done. It’s scientifically prove...", author: "Andy", image: "" },
   { slug: "small-and-large-web-design-agencies-the-difference", title: "Small and Large Web Design Agencies: The Difference", excerpt: "Find out the differences between large and small web design and web development agencies here and how they impact your project.", author: "Natasia", image: "" },
 ];
@@ -107,7 +107,7 @@ export default function WebDesignPage() {
       <section className="logo-marquee" aria-hidden="true">
         <div className="logo-marquee-track">
           {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i} style={{ fontSize: 32, fontWeight: 700 }}>Let’s work together</span>
+            <span key={i} style={{ fontSize: 32, fontWeight: 700 }}>Let's work together</span>
           ))}
         </div>
       </section>
@@ -206,13 +206,13 @@ export default function WebDesignPage() {
       <section>
         <div className="container">
           <h2 className="section-title">
-            We handle every project in-house, we don’t outsource.
+            We handle every project in-house, we don't outsource.
           </h2>
           <p>
-            We’re a strong team of 16, we know how much work we can take
+            We're a strong team of 16, we know how much work we can take
             on, and we let clients know if there will be a delay. Every website
             project we take on is produced in-house, with no outsourcing
-            involved. If we feel we’re not the right fit for your project,
+            involved. If we feel we're not the right fit for your project,
             we will use our digital industry experience to recommend a suitable
             agency for you. Our team of brand designers, web designers, and
             content writers work together to give you the perfect solution.
@@ -223,7 +223,7 @@ export default function WebDesignPage() {
           <h3 style={{ marginTop: 48 }}>What we can help you with</h3>
           <p className="section-sub">
             A team of web design experts that can help you design and build a
-            website you’re proud of
+            website you're proud of
           </p>
           <div style={{ marginTop: 24 }}>
             <GooeyButton href="/contact/">Get in touch today</GooeyButton>
@@ -300,7 +300,7 @@ export default function WebDesignPage() {
           </span>
           <h2 className="section-title">Why our clients love Craft CMS</h2>
           <div style={{ marginBottom: 24 }}>
-            <GooeyButton href="/contact/">Let’s chat</GooeyButton>
+            <GooeyButton href="/contact/">Let's chat</GooeyButton>
           </div>
           <div className="faq-list">
             <div className="faq-item">
@@ -318,7 +318,7 @@ export default function WebDesignPage() {
             <div className="faq-item">
               <p>
                 Our website smashes our competitors websites out the park.
-                We’ve had lots of comments about how good it is, how easy
+                We've had lots of comments about how good it is, how easy
                 it is to navigate through and how beautiful it is. Benefits of
                 working with Shape are that they really engross themselves in
                 your brand &amp; put that across in your website.

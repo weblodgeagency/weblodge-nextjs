@@ -8,7 +8,7 @@ import VimeoModal from "./VimeoModal";
 const SERVICE_LINKS = [
   { href: "/web-design/", title: "Web Design", desc: "Deliver your business to a wider audience" },
   { href: "/craft-cms/", title: "Craft CMS", desc: "The most reliable way to build a website" },
-  { href: "/branding/", title: "Branding", desc: "Creating brands you’re proud of" },
+  { href: "/branding/", title: "Branding", desc: "Creating brands you're proud of" },
   { href: "/search-engine-optimisation-manchester/", title: "SEO", desc: "Get your brand seen online" },
   { href: "/shopify/", title: "Shopify", desc: "Custom Shopify store in 4 weeks" },
 ];
@@ -343,30 +343,43 @@ export default function SiteNav() {
           <a href="/contact/">Contact</a>
         </nav>
         <div className="nav-right">
-          <button
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            title={theme === "light" ? "Dark mode" : "Light mode"}
+          {/* Live dark-mode control (r15/home.html): an <a href="#"> LINK,
+              not a button, with sr-only text "Toggle dark mode" and the
+              live moon (light mode) / sun (dark mode) SVGs. The theme
+              state/storage stays the replica's own (data-theme +
+              weblodge-theme); only the control's element, text and icons
+              match live. */}
+          <a
+            href="#"
+            className="theme-toggle inline-flex w-10 h-12 items-center justify-center transition-none text-gray-600 | dark:text-white"
+            onClick={(e) => {
+              e.preventDefault();
+              toggleTheme();
+            }}
           >
+            <div className="sr-only">Toggle dark mode</div>
             {theme === "light" ? (
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />
+              <svg
+                className="w-4 h-4 fill-current"
+                width="12"
+                height="16"
+                viewBox="0 0 384 512"
+                fill="currentColor"
+                style={{ width: 16, height: 16 }}
+              >
+                <path d="M287.6 41.2c-82.8 21.2-144 96.5-144 186 0 106 85.8 192 191.5 192 16.8 0 33.1-2.2 48.6-6.2-40.6 41.4-97.2 67-159.8 67C100.3 480 0 379.7 0 256S100.3 32 224 32c22.1 0 43.5 3.2 63.6 9.2z" />
               </svg>
             ) : (
               <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
+                className="w-4 h-4 fill-current"
+                viewBox="0 0 512 512"
+                fill="currentColor"
+                style={{ width: 16, height: 16 }}
               >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                <path d="M280 24V0h-48v112h48V24zm157 84.9l17-17L420 58l-17 17-45.3 45.3-17 17 33.9 33.9 17-17 45.4-45.3zM108.9 75L92 58 58 92l17 17 45.3 45.3 17 17 33.9-33.9-17-17L108.9 75zM24 232H0v48h112v-48H24zm400 0h-24v48h112v-48h-88zM154.2 391.8l17-17-33.9-33.9-17 17L75 403.1 58 420l34 34 17-17 45.3-45.3zm237.6-33.9l-17-17-33.9 33.9 17 17 45.2 45.2 17 17 33.9-34-17-17-45.3-45.3zM280 424v-24h-48v112h48v-88zm-24-56a112 112 0 100-224 112 112 0 100 224z" />
               </svg>
             )}
-          </button>
+          </a>
           {/* Live header "Start a project" button: lime pill + arrow chip,
               but NO "↗" text character — the live button's arrow is an SVG
               icon, so its text reads just "Start a project" (round 13). */}

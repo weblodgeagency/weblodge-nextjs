@@ -36,7 +36,16 @@ export default function SiteFooter() {
               <span className="bounce">👆</span>
             </a>
             <CtaBand />
-            <div className="footer-wordmark">MadeByShape</div>
+            {/* Round 15: NO "MadeByShape" wordmark line here — the live
+                footer has none between the CTA band and the columns
+                (verified in ~/workspace/r15/home.html + about.html:
+                after "Start a project" the live footer goes straight
+                to the Learn / Explore / Get in touch columns). The
+                "MadeByShape" first line of the address block below
+                (<li>MadeByShape</li>) DOES exist on live — the live
+                address paragraph reads "MadeByShape<br>1 Gibfield
+                Park Avenue<br>Atherton Manchester<br>M46 0SU" — so
+                that line stays. */}
             <div className="footer-cols">
               <div>
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Learn</p>

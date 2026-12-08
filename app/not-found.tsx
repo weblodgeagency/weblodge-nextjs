@@ -17,6 +17,8 @@ const AI_LINKS = [
 
 // The 8 studio photos from the live 404 page, in live order, with the
 // live alt texts verbatim (including the live "witreframes" typo).
+// Only indices 2-6 are rendered (slice(2, 7) below): the 5 photos
+// nearest the fan apex — see the ArchedHero note above.
 const STUDIO_PHOTOS: { src: string; alt: string }[] = [
   {
     src: `${CDN}/images/India-2022/Chillout-Area/Shape-April-2022-HR-175.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011832&s=e19014f3eb901418311caf1ce06e12c5`,
@@ -60,16 +62,25 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      {/* Live 404 hero: centred H1 (text-3xl | sm:text-5xl | md:text-6xl |
-          xl:text-8xl | 4xl:text-9xl, leading-none) overlapping the top of
-          the arched photo fan below. The 8 studio photos fan out in an
-          arch around a huge circle (mobile 350vw, tablet/desktop 250vw)
-          — each photo rotated index*18/15/12-55deg about the circle's
-          centre, and the whole circle slowly rotates (live: GSAP 150s /
-          200s / 300s, -360deg, infinite). The "Hmm, it looks like you're
-          lost." text + dark button sit overlaid at the bottom of the
-          arch, like the live page (live overlay: -bottom-0 |
-          lg:bottom-20 | xl:-bottom-5 | 2xl:bottom-0). Shared ArchedHero
+      {/* Live 404 hero (round 15, static fan): centred H1 (text-3xl |
+          sm:text-5xl | md:text-6xl | xl:text-8xl | 4xl:text-9xl,
+          leading-none) overlapping the top of the arched photo fan
+          below. The live page fans 8 studio photos around a huge
+          circle and slowly rotates it, so at any instant only the 5
+          photos nearest the apex sit inside the window. The replica
+          renders that static fan: STUDIO_PHOTOS[2..6] (HR 169, HR 162,
+          HR 159, Shape 2018 LR 169, LR 100 — the 5 nearest the apex,
+          centre HR 159 highest) at -24/-12/0/+12/+24deg, all fully
+          visible, eager, no scrolling, no triplication. The "Hmm, it
+          looks like you're lost." text + dark button sit overlaid at
+          the bottom of the arch, centred, like the live page (live
+          overlay: -bottom-0 | lg:bottom-20 | xl:-bottom-5 |
+          2xl:bottom-0). H1 separator is a HYPHEN: the fresh live
+          404 HTML (~/workspace/r15/404.html, 2026-12-09) reads
+          "404 - Oh Sh*t..." (U+002D), not an en dash — do not change
+          it. Button href stays /meet-the-team/: live links
+          /meet-our-team/, but no such route exists in this replica
+          (the team page is /meet-the-team/). Shared ArchedHero
           component (also used by /about/) replicates all of this. */}
       <style
         dangerouslySetInnerHTML={{
@@ -86,10 +97,15 @@ export default function NotFound() {
           </h1>
         </div>
         <ArchedHero
-          photos={STUDIO_PHOTOS}
+          photos={STUDIO_PHOTOS.slice(2, 7)}
           overlay={
             <>
-              <p style={{ margin: "0 0 24px" }}>
+              {/* Round 15: margin "0 auto 24px" — the block must be
+                  centred, not just its text: .page-hero p caps the
+                  width at 720px, so margin-left: 0 left the whole
+                  block (and its centred text) sitting left-of-centre,
+                  half-hidden behind the fan's left photo. */}
+              <p style={{ margin: "0 auto 24px" }}>
                 Hmm, it looks like you&rsquo;re lost.
                 <br />
                 So here are some nice pictures of our studio.
@@ -106,7 +122,7 @@ export default function NotFound() {
 
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don’t believe the hype?</span>
+          <span className="ai-eyebrow">Don't believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

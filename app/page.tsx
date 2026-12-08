@@ -17,6 +17,25 @@ const SHOWREEL_MOBILE =
 
 const CLIENT_LOGOS = Array.from({ length: 15 }, (_, i) => `/logos/client-${i}.svg`);
 
+// Live "Like what you see?" tile (work grid, 3rd column, hidden below lg):
+// "Contact us" GooeyButton + Google reviews badge linking to the live
+// Google Maps place page. The badge is google-reviews-badge.png
+// (400x108) — NOT the white footer badge (GOOGLE_BADGE_WHITE in data).
+const GOOGLE_REVIEWS_BADGE =
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/google-reviews-badge.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1702301485&s=a559fc5608bf902cd329da89be5a9b01";
+const GOOGLE_MAPS_PLACE =
+  "https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1";
+
+// Live alt text for the five expertise service thumbnails (SERVICES in
+// data/site.ts carries no alt field and is not editable from this file).
+const SERVICE_ALTS: Record<string, string> = {
+  "Brand Identity": "Bag",
+  Websites: "1",
+  SEO: "5",
+  "Craft CMS": "Phone copy",
+  Shopify: "Artboard 1 copy 11 2 2x",
+};
+
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
@@ -185,14 +204,40 @@ export default function Home() {
             <div className="statement-label">
               <span className="dot" /> Who are we?
             </div>
+            {/* Live "Who are we?" heading (round 15): an h2 whose copy
+                carries inline links — "web design" (/web-design/) and
+                "branding agency" (/branding/), both target=_blank with
+                rel="noreferrer noopener" as live — followed by the
+                "About Shape" lime pill AND the "Meet the Team" text link
+                (live: /meet-the-team/, link style with arrow). */}
             <div>
-              <p className="statement-text">
-                An independent web design and branding agency in Manchester set
-                up in 2010 who care, build relationships, have industry
-                experience, and win awards.
-              </p>
+              <h2 className="statement-text">
+                An independent{" "}
+                <a
+                  href="https://madebyshape.co.uk/web-design/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  style={{ textDecoration: "underline" }}
+                >
+                  web design
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://madebyshape.co.uk/branding/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  style={{ textDecoration: "underline" }}
+                >
+                  branding agency
+                </a>{" "}
+                in Manchester set up in 2010 who care, build relationships,
+                have industry experience, and win awards.
+              </h2>
               <div className="statement-actions">
                 <GooeyButton href="/about/">About Shape</GooeyButton>
+                <a href="/meet-the-team/" className="text-link">
+                  Meet the Team <ArrowIcon style={{ verticalAlign: "-1px", marginLeft: 2 }} />
+                </a>
               </div>
             </div>
           </div>
@@ -228,16 +273,39 @@ export default function Home() {
             <div className="work-grid-item">
               <WorkCard project={sketch} />
             </div>
-            <div className="work-grid-item">
-              <a href="/contact/" className="work-card like-tile">
-                <div className="work-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 320, background: "var(--lime)", borderRadius: 24 }}>
-                  <h2 style={{ fontSize: 32, textAlign: "center", padding: 32 }}>
-                    Like what you see?
-                    <br />
-                    Contact us
-                  </h2>
-                </div>
-              </a>
+            {/* Live "Like what you see?" tile (round 15): a centred column
+                — heading, "Contact us" lime pill, Google reviews badge
+                linking to the live Google Maps place page. Hidden below lg
+                on live (the tile is desktop-only). NOT a lime box and NOT
+                a single link wrapping the whole tile. */}
+            <div className="work-grid-item hide-below-lg">
+              <div
+                className="work-card like-tile"
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "40px 0", width: "100%" }}
+              >
+                <h2
+                  style={{ fontSize: "clamp(24px, 2.5vw, 36px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                >
+                  Like what <br /> you see?
+                </h2>
+                <GooeyButton href="/contact/">Contact us</GooeyButton>
+                <a
+                  href={GOOGLE_MAPS_PLACE}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  style={{ display: "block", marginTop: 12 }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={GOOGLE_REVIEWS_BADGE}
+                    alt="Google reviews badge"
+                    width={400}
+                    height={108}
+                    loading="lazy"
+                    style={{ width: 240, height: "auto", display: "block" }}
+                  />
+                </a>
+              </div>
             </div>
             <div className="work-grid-item">
               <WorkCard project={nth} />
@@ -316,18 +384,46 @@ export default function Home() {
                   </button>
                 </div>
                 <div style={{ flex: "1 1 480px", minWidth: 0 }}>
-                  <div className="expertise-list">
-                    {SERVICES.map((s) => (
-                      <a key={s.title} href={s.href} className="expertise-card">
+                  {/* Live service rows (round 15): each service is a full-
+                      width image LINK — a hover-expanding thumbnail (80px
+                      on mobile, 144px at md, hidden until hover at lg)
+                      beside a huge title (8vw / 7vw lg / 6vw 4xl), rows
+                      separated by a bottom border, NO description text.
+                      The old text-headed card grid (.expertise-list) is
+                      gone. Thumbnail behaviour lives in the <style> below
+                      because globals.css is not editable from this file. */}
+                  <style>{`
+                    .svc-thumb { width: 80px; height: 64px; flex-shrink: 0; border-radius: 12px; overflow: hidden; position: relative; }
+                    .svc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+                    @media (min-width: 768px) { .svc-thumb { width: 144px; height: 112px; } }
+                    @media (min-width: 1024px) {
+                      .svc-thumb { width: 0; border-radius: 16px; transition: width 0.7s ease; }
+                      .svc-thumb img { opacity: 0; transition: opacity 0.3s ease; }
+                      .svc-row:hover .svc-thumb, .svc-row:focus-visible .svc-thumb { width: 144px; }
+                      .svc-row:hover .svc-thumb img, .svc-row:focus-visible .svc-thumb img { opacity: 1; }
+                    }
+                    @media (min-width: 1920px) { .svc-thumb { height: 160px; } }
+                    .svc-name { display: block; font-size: 8vw; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; color: #ffffff; transform: translateX(24px); transition: transform 0.2s ease; }
+                    @media (min-width: 1024px) {
+                      .svc-name { font-size: 7vw; transform: none; }
+                      .svc-row:hover .svc-name { transform: translateX(24px); }
+                    }
+                    @media (min-width: 1920px) { .svc-name { font-size: 6vw; } }
+                  `}</style>
+                  {SERVICES.map((s) => (
+                    <a
+                      key={s.title}
+                      href={s.href}
+                      className="expertise-row svc-row"
+                      style={{ display: "flex", alignItems: "center", gap: 24, textDecoration: "none" }}
+                    >
+                      <span className="svc-thumb">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={s.image} alt={s.title} loading="lazy" />
-                        <div className="expertise-card-body">
-                          <h3>{s.title}</h3>
-                          <p>{s.desc}</p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
+                        <img src={s.image} alt={SERVICE_ALTS[s.title] ?? s.title} loading="lazy" />
+                      </span>
+                      <span className="svc-name">{s.title}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -436,7 +532,7 @@ export default function Home() {
           <p>
             Our content management system of choice is{" "}
             <a href="/craft-cms/">Craft CMS</a> rather than WordPress, allowing
-            you to manage your website pages, content and SEO easily. We’re
+            you to manage your website pages, content and SEO easily. We're
             proud to be a verified Craft CMS and{" "}
             <a href="/craft-commerce/">Craft Commerce</a> professional partner.
             And we build <a href="/shopify/">Shopify</a> projects every week, a
@@ -523,7 +619,7 @@ export default function Home() {
       {/* ---------- AI SECTION ---------- */}
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don’t believe the hype?</span>
+          <span className="ai-eyebrow">Don't believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

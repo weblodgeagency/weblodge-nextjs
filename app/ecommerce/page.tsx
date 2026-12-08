@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: "How much does an eCommerce website cost?",
-    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we’ve received the brief, we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we've received the brief, we can give you an indication of the cost and timescale.",
   },
   {
     q: "We have a limited budget, will you still work with us?",

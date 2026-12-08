@@ -16,7 +16,7 @@ export default function ProjectPlannerPage() {
           </span>
           <h1>Start your project</h1>
           <p>
-            We’re a Creative &amp; Digital Agency who creates bespoke
+            We're a Creative &amp; Digital Agency who creates bespoke
             solutions for your brand. The more info you can provide, the more
             accurate the quotation will be.
           </p>

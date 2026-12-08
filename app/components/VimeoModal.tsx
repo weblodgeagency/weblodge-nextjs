@@ -1,17 +1,40 @@
 // Vimeo modal player, exactly as the live site's showreel/testimonial
-// modals: the Vimeo iframe (autoplay=0, mute=1, controls=0 — the same URL
-// params as live) plus the live site's own round Play/Pause and Mute
-// controls overlaid on the video, driven through the Vimeo postMessage API.
+// modals (verified from ~/workspace/r15/home.html, modal 423709, fresh
+// 2026-12-09): the modal is a PLAIN <div> — no role="dialog", no
+// aria-modal, no aria-hidden anywhere on the live page (both counts are
+// zero in home.html) — hidden with opacity-0 + pointer-events-none, with
+// a full-screen .modal-background layer that closes it on click and a
+// full-area close layer (data-icon="xmark") over the video. The close
+// control is an <a href="#"> link (top-4 right-4, 40px grey circle,
+// sr-only "Close modal", xmark SVG, xl:hidden), NOT a "Close ✕" button.
+// The Vimeo iframe (autoplay=0, mute=1, controls=0 — the same URL params
+// as live) plus the live site's own round Play/Pause and Mute <a> links
+// overlaid on the video, driven through the Vimeo postMessage API.
 // The video autoplays when the modal opens, as on the live site.
 //
-// Live pattern (verified from ~/workspace/r14/home.html, modal 423709):
-// - The controls are <a href=""> LINKS, not buttons:
-//   `absolute bottom-6 left-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70
-//   text-white rounded-full flex items-center justify-center`, with a
-//   sr-only "Play/Pause video" / "Mute/Unmute video" div plus the
-//   play/pause/volume SVGs, inside the wrapper
-//   `transition-opacity relative z-20 xl:opacity-0 xl:group-hover:opacity-100`
-//   (controls hidden at xl until the video is hovered).
+// Live pattern (modal 423709):
+// - Outer: `fixed top-0 left-0 w-screen h-screen flex justify-center
+//   items-center opacity-0 pointer-events-none` (opacity-100 /
+//   pointer-events-auto when visible).
+// - Background: `absolute top-0 left-0 w-full h-full z-10 …
+//   modal-background`, click closes.
+// - Inner container: `relative z-20 transition-opacity opacity-0 …
+//   max-w-6xl`, then `relative w-full` > `w-full flex justify-center` >
+//   `w-15/16 relative rounded-2xl overflow-hidden group | lg:rounded-3xl`
+//   (the video box) > `w-full aspect-ratio-16/9 … relative` (iframe).
+// - Close layer: `absolute top-0 left-0 w-full h-full z-20 …
+//   js-cursor-trigger-drag` data-icon="xmark", click closes.
+// - Close link: `absolute top-4 right-4 z-20 w-10 h-10 bg-gray-600
+//   bg-opacity-70 text-white rounded-full flex items-center
+//   justify-center || xl:hidden`, sr-only "Close modal".
+// - Controls: <a href=""> links, `absolute bottom-6 left-4 / right-4
+//   z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full
+//   flex items-center justify-center`, with a sr-only "Play/Pause video" /
+//   "Mute/Unmute video" div plus the play/pause/volume SVGs, inside the
+//   wrapper `transition-opacity relative z-20 xl:opacity-0
+//   xl:group-hover:opacity-100` (controls hidden at xl until hovered).
+// - Progress bar: `absolute bottom-0 left-0 z-20 h-1.5 w-full bg-white
+//   bg-opacity-20` with a `h-1.5 bg-primary-600` fill.
 // - The hidden modal is `opacity-0 pointer-events-none` (NOT display:none),
 //   so its control text stays in the browser's innerText dump when closed.
 // This project has no Tailwind, so the live class strings are carried
@@ -38,30 +61,42 @@ const CONTROL_LINK_STYLE: React.CSSProperties = {
   justifyContent: "center",
   cursor: "pointer",
   textDecoration: "none",
+  // Overridden per link with `visible ? "auto" : "none"`: live's links
+  // inherit pointer-events:none from the hidden modal, and a closed
+  // modal's link must not swallow clicks meant for the open modal
+  // (all modals share the same screen position).
   pointerEvents: "auto",
 };
 
 // Live SVG icons (from home.html modal 423709): play 12x16 viewBox
 // 0 0 384 512, pause 10x16 viewBox 0 0 320 512, volume on/off viewBox
-// 0 0 640 512.
+// 0 0 640 512 (live class w-3 h-3 = 12px), close xmark viewBox
+// 0 0 384 512 (live class w-3 h-3 = 12px). Live has no aria-hidden
+// anywhere, so neither do these.
 const PLAY_ICON = (
-  <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+  <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor">
     <path d="M384 256L0 32v448l384-224z" />
   </svg>
 );
 const PAUSE_ICON = (
-  <svg width="10" height="16" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+  <svg width="10" height="16" viewBox="0 0 320 512" fill="currentColor">
     <path d="M128 64H0v384h128V64zm192 0H192v384h128V64z" />
   </svg>
 );
 const VOLUME_ON_ICON = (
-  <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+  <svg width="12" height="12" viewBox="0 0 640 512" fill="currentColor">
     <path d="M592 256c0 78.5-37.7 148.2-96 192l28.8 38.4C594.7 433.9 640 350.3 640 256.1v-.2c0-94.2-45.3-177.8-115.2-230.3L496 64c58.3 43.8 96 113.5 96 192zM438.4 371.2l28.8 38.4c46.6-35 76.8-90.8 76.8-153.6s-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2s-22.6 88.9-57.6 115.2zM400 256c0 15.7-7.5 29.6-19.2 38.4l28.8 38.4c23.3-17.5 38.4-45.4 38.4-76.8s-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4zM0 160v192h128l144 128h48V32h-48L128 160H0z" />
   </svg>
 );
 const VOLUME_OFF_ICON = (
-  <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+  <svg width="12" height="12" viewBox="0 0 640 512" fill="currentColor">
     <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+  </svg>
+);
+// Live close (xmark) icon, modal 423709: w-3 h-3 (12px), viewBox 0 0 384 512.
+const CLOSE_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor">
+    <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
   </svg>
 );
 
@@ -171,13 +206,15 @@ export default function VimeoModal({
     setMuted(next);
   };
 
+  // Live modal 423709 structure (r15/home.html): a plain <div> — no
+  // role="dialog", no aria-modal, no aria-hidden — hidden with opacity-0
+  // + pointer-events-none; a .modal-background layer closes on click;
+  // the video box carries the full-area close layer, the <a> close link
+  // (xl:hidden), the Play/Pause + Mute links and the progress bar.
+  // The inner box needs z-20 so it sits above the z-10 background layer.
   return (
     <div
       className="showreel-modal"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
       style={{
         display: "flex",
         opacity: visible ? 1 : 0,
@@ -185,31 +222,64 @@ export default function VimeoModal({
         transition: "opacity 0.3s ease",
       }}
     >
-      <button
-        type="button"
-        className="showreel-modal-close"
-        style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
-        }}
-      >
-        Close ✕
-      </button>
+      <div
+        className="absolute top-0 left-0 w-full h-full z-10 duration-300 transition-all modal-background"
+        onClick={onClose}
+        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
+      />
       <div
         className="showreel-modal-inner group"
-        onClick={(e) => e.stopPropagation()}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        style={{ zIndex: 20 }}
       >
         <iframe
           ref={iframeRef}
           src={`https://player.vimeo.com/video/${videoId}?autoplay=0&loop=1&autopause=0&mute=1&controls=0`}
-          style={{ width: "100%", height: "100%", border: 0 }}
-          allow="autoplay; fullscreen"
+          className="w-full h-full absolute top-0 left-0"
+          style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
+          frameBorder="0"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           title={title}
         />
+        {/* Live full-area close layer: clicking the video area closes
+            the modal (live: absolute top-0 left-0 w-full h-full z-20,
+            data-icon="xmark"). */}
+        <div
+          className="absolute top-0 left-0 w-full h-full z-20 js-cursor-trigger-drag"
+          data-icon="xmark"
+          onClick={onClose}
+          style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20 }}
+        />
+        {/* Live close link: <a href="#">, absolute top-4 right-4, 40px
+            grey circle, sr-only "Close modal", xmark SVG, xl:hidden
+            (hidden at >=1280px, as on live). */}
+        <a
+          href="#"
+          className="absolute top-4 right-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center xl:hidden"
+          style={{
+            ...CONTROL_LINK_STYLE,
+            top: 16,
+            right: 16,
+            left: "auto",
+            bottom: "auto",
+            display: isXl ? "none" : "flex",
+            // Live's links inherit pointer-events:none from the hidden
+            // modal; the replica's links must too — otherwise the close
+            // link of a CLOSED modal (all four modals share the same
+            // screen position) sits on top of the OPEN modal's close
+            // link and swallows its clicks.
+            pointerEvents: visible ? "auto" : "none",
+          }}
+          onClick={(e) => {
+            e.preventDefault();
+            onClose();
+          }}
+        >
+          <div className="sr-only">Close modal</div>
+          {CLOSE_ICON}
+        </a>
         {/* Live controls wrapper: `transition-opacity relative z-20
             xl:opacity-0 xl:group-hover:opacity-100`. The wrapper is
             absolutely positioned over the video (inert Tailwind classes
@@ -229,7 +299,7 @@ export default function VimeoModal({
           <a
             href=""
             className="absolute bottom-6 left-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center"
-            style={{ ...CONTROL_LINK_STYLE, left: 16 }}
+            style={{ ...CONTROL_LINK_STYLE, left: 16, pointerEvents: visible ? "auto" : "none" }}
             onClick={(e) => {
               e.preventDefault();
               togglePlay();
@@ -241,7 +311,7 @@ export default function VimeoModal({
           <a
             href=""
             className="absolute bottom-6 right-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center"
-            style={{ ...CONTROL_LINK_STYLE, right: 16 }}
+            style={{ ...CONTROL_LINK_STYLE, right: 16, pointerEvents: visible ? "auto" : "none" }}
             onClick={(e) => {
               e.preventDefault();
               toggleMute();
@@ -253,7 +323,6 @@ export default function VimeoModal({
         </div>
         {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
         <div
-          aria-hidden="true"
           style={{
             position: "absolute",
             bottom: 0,

@@ -135,7 +135,7 @@ function CaseFooter() {
 
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don’t believe the hype?</span>
+          <span className="ai-eyebrow">Don't believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
@@ -279,7 +279,7 @@ export default async function CaseStudyPage({
 
         <section className="ai-section">
           <div className="container">
-            <span className="ai-eyebrow">Don’t believe the hype?</span>
+            <span className="ai-eyebrow">Don't believe the hype?</span>
             <h1>See what AI has to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (

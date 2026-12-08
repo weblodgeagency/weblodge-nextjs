@@ -12,11 +12,11 @@ const FAQS = [
   },
   {
     q: "How much does a website cost?",
-    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we’ve received the brief, we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we've received the brief, we can give you an indication of the cost and timescale.",
   },
   {
     q: "Is it easy to edit my website myself?",
-    a: "VERY EASY! Your site is built for you to add, edit and remove content and create unlimited pages — and we don’t charge per page.",
+    a: "VERY EASY! Your site is built for you to add, edit and remove content and create unlimited pages — and we don't charge per page.",
   },
   {
     q: "Can you build PPC landing pages?",

@@ -75,7 +75,7 @@ export default function CraftCmsPage() {
             project. After that, you can create unlimited pages.
           </p>
           <p className="sharing-text">
-            You’re not locked in, either. Craft CMS is very popular and
+            You're not locked in, either. Craft CMS is very popular and
             it has its own director of agencies — you could select another
             agency to take on your project in the future if you ever needed to.
           </p>
@@ -111,7 +111,7 @@ export default function CraftCmsPage() {
             ))}
           </div>
           <p style={{ marginTop: 32 }}>
-            Wondering why we don’t use WordPress?{" "}
+            Wondering why we don't use WordPress?{" "}
             <a href="/web-design-blog/">Read the article on our blog</a>.
           </p>
         </div>

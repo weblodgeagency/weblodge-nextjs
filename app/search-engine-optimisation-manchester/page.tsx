@@ -22,7 +22,7 @@ const SERVICES = [
 const FAQS = [
   { q: "What is SEO?", a: "Search Engine Optimisation is the process of improving your website so it ranks higher in Google for the searches your customers make — bringing more visitors, and more sales." },
   { q: "Why is SEO important?", a: "If your customers can’t find you on Google, they’ll find your competitors. SEO puts your business in front of people who are already looking for what you offer." },
-  { q: "How much does SEO cost?", a: "We don’t have set SEO prices — every campaign is different. Once we’ve reviewed your site and goals, we can give you an indication of the cost and timescale." },
+  { q: "How much does SEO cost?", a: "We don't have set SEO prices — every campaign is different. Once we’ve reviewed your site and goals, we can give you an indication of the cost and timescale." },
   { q: "Can you help me rank high in Google?", a: "Yes — with a bespoke strategy based on research, technical SEO improvements, content and link building, delivered by our in-house SEO, development and content teams working together." },
   { q: "How long does it take to see results from SEO?", a: "Immediate changes can be made to technical SEO, but we advise a consistent SEO strategy over a long period of time. The more money you spend, the better the results will be." },
   { q: "We have a limited budget, will you still work with us?", a: "Yes, if our visions align. Tell us what your budget is and we’ll advise you on the best way to spend it." },

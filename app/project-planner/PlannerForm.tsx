@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const STEPS = [
-  "Let’s start at the very beginning",
+  "Let's start at the very beginning",
   "Budget & timeline",
   "What do you need?",
   "Give us the deets!",
@@ -65,7 +65,7 @@ export default function PlannerForm() {
       >
         {step === 0 && (
           <>
-            <h3 style={{ marginBottom: 16 }}>Let’s start at the very beginning</h3>
+            <h3 style={{ marginBottom: 16 }}>Let's start at the very beginning</h3>
             <div className="form-field">
               <label htmlFor="pp-name">Name</label>
               <input id="pp-name" name="name" type="text" required placeholder="Jane Smith" />

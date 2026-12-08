@@ -27,9 +27,9 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     q: "How much does a website cost?",
     a: (
       <>
-        Unfortunately, we don’t have set project prices. Every brief we
+        Unfortunately, we don't have set project prices. Every brief we
         work on has different requirements which alters the spec of the job.
-        So, once we’ve received the brief, we can give you an indication
+        So, once we've received the brief, we can give you an indication
         of the cost and timescale. We wrote this article about the{" "}
         <a href="/web-design-blog/the-importance-of-a-website-budget/">
           importance of a website budget
@@ -126,7 +126,7 @@ export default function ContactPage() {
           <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
             <div style={{ flex: "1 1 420px" }}>
               <h2 className="contact-hero-h2">
-                It’s nice to <br /> meet ya{" "}
+                It's nice to <br /> meet ya{" "}
                 <a
                   href="#contact-form"
                   className="btn btn-primary contact-scroll-circle"

@@ -222,34 +222,54 @@ export default function VideoPlayer({
             </a>
           )}
         </>
-      ) : muted ? (
-        <a
-          href="#"
-          className="r8-video-play-overlay"
-          onClick={(e) => {
-            e.preventDefault();
-            toggleSound();
-          }}
-          style={{ alignItems: "flex-end", justifyContent: "flex-end", padding: 12 }}
-        >
-          <span className="sr-only">Toggle play/pause</span>
-          <span className="r8-video-play-circle" aria-hidden="true">
-            <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M384 256L0 32v448l384-224z" />
-            </svg>
-          </span>
-        </a>
       ) : (
-        <a
-          href="#"
-          className="r8-video-pause-overlay"
-          onClick={(e) => {
-            e.preventDefault();
-            toggleSound();
-          }}
-        >
-          <span className="sr-only">Toggle sound</span>
-        </a>
+        <>
+          {/* Live videoFile (contact 421146, contact.html): BOTH full-area
+              overlays are in the DOM at all times — the lime-play overlay
+              (sr-only "Toggle play/pause", play circle bottom-right) while
+              muted, and the bare overlay (sr-only "Toggle sound") once
+              unmuted — toggled by opacity + pointer-events, NEVER by a
+              conditional render, so "Toggle sound" is present in the built
+              HTML exactly as on live (live contact: 1x "Toggle sound",
+              2x "Toggle play/pause"). The old conditional render dropped
+              the "Toggle sound" link from the DOM entirely at rest. */}
+          <a
+            href="#"
+            className="r8-video-play-overlay"
+            onClick={(e) => {
+              e.preventDefault();
+              toggleSound();
+            }}
+            style={{
+              alignItems: "flex-end",
+              justifyContent: "flex-end",
+              padding: 12,
+              opacity: muted ? 1 : 0,
+              pointerEvents: muted ? "auto" : "none",
+            }}
+          >
+            <span className="sr-only">Toggle play/pause</span>
+            <span className="r8-video-play-circle" aria-hidden="true">
+              <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                <path d="M384 256L0 32v448l384-224z" />
+              </svg>
+            </span>
+          </a>
+          <a
+            href="#"
+            className="r8-video-pause-overlay"
+            onClick={(e) => {
+              e.preventDefault();
+              toggleSound();
+            }}
+            style={{
+              opacity: muted ? 0 : 1,
+              pointerEvents: muted ? "none" : "auto",
+            }}
+          >
+            <span className="sr-only">Toggle sound</span>
+          </a>
+        </>
       )}
       <div
         className="video-player-controls"

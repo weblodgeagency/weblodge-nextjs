@@ -89,11 +89,20 @@ export default function BlogIndex({
 
   return (
     <>
-      {/* Category words as large lowercase LINKS with counts, like the live
-          blog header (live: <a> elements to the blog index / category
-          URLs). Clicking still filters this page's posts client-side —
-          no category routes exist in this replica — so the click is
-          intercepted; the href stays a real link in the HTML. */}
+      {/* Live category counts (blogindex.html): the count is a separate
+          14px div — "text-sm ml-1 mb-0.5 | lg:mb-2" — inside the
+          "inline-flex items-end" category link, bottom-aligned with the
+          big lowercase word, NOT a superscript (the old
+          .blog-category-count vertical-align: super in globals.css made
+          it render as a small raised number). globals.css is out of
+          scope, so the live geometry is set here: inline-flex anchor,
+          baseline count with ml-1 (4px) and mb-0.5 (2px, 8px at lg). */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            ".blog-category-count{margin-bottom:2px}@media(min-width:1024px){.blog-category-count{margin-bottom:8px}}",
+        }}
+      />
       <div className="blog-categories" role="list">
         {BLOG_CATEGORIES.map((c) => (
           <a
@@ -104,6 +113,7 @@ export default function BlogIndex({
                 : `/web-design-blog/category/${CATEGORY_SLUG[c.label] ?? ""}/`
             }
             className={`blog-category${c.label === active ? " active" : ""}`}
+            style={{ display: "inline-flex", alignItems: "flex-end" }}
             onClick={(e) => {
               e.preventDefault();
               setActive(c.label);
@@ -111,7 +121,12 @@ export default function BlogIndex({
             aria-current={c.label === active ? "page" : undefined}
           >
             {c.label}
-            <span className="blog-category-count">{c.count}</span>
+            <span
+              className="blog-category-count"
+              style={{ verticalAlign: "baseline", marginLeft: 4 }}
+            >
+              {c.count}
+            </span>
           </a>
         ))}
       </div>

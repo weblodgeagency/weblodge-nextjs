@@ -40,7 +40,7 @@ export default function ServicesPage() {
           <span className="section-label">
             <span className="dot" /> Services
           </span>
-          <h1>We’re a digital marketing agency with expertise</h1>
+          <h1>We're a digital marketing agency with expertise</h1>
           <p>
             We bring our passion for good design to brave brands and deliver
             something you can shout about.
@@ -85,7 +85,7 @@ export default function ServicesPage() {
             </div>
             <div className="faq-item">
               <h3><a href="/branding/">Branding</a></h3>
-              <p>Creating brands you’re proud of.</p>
+              <p>Creating brands you're proud of.</p>
             </div>
             <div className="faq-item">
               <h3><a href="/search-engine-optimisation-manchester/">SEO</a></h3>

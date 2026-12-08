@@ -47,7 +47,7 @@ export default function CareersPage() {
           <span className="section-label">
             <span className="dot" /> Our Team
           </span>
-          <h2 className="section-title">Don’t take our word for it, hear it from them</h2>
+          <h2 className="section-title">Don't take our word for it, hear it from them</h2>
           <div className="team-grid">
             {TEAM.map((m) => (
               <div key={m.name} className="team-card">

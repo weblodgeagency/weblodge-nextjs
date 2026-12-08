@@ -75,7 +75,7 @@ export function StillHereTile() {
       }}
     >
       <h2 style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 700 }}>
-        You’re still here?!
+        You're still here?!
       </h2>
       <p style={{ marginTop: 12, color: "var(--muted)" }}>
         You must really like us...

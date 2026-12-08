@@ -74,7 +74,7 @@ export default function CulturePage() {
           <span className="section-label">
             <span className="dot" /> What’s important to us
           </span>
-          <h2 className="section-title">We’re proud of the culture we’ve created</h2>
+          <h2 className="section-title">We're proud of the culture we’ve created</h2>
           <div className="faq-list">
             <div className="faq-item">
               <h3>Our Studio</h3>

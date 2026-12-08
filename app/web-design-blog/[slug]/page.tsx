@@ -364,11 +364,15 @@ function renderBlock(b: BlogPostBlock, i: number) {
               preload="metadata"
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
+            {/* Live in-post video overlay (wrapped.html): a bare full-area
+                <a> with only the lime play circle — NO text and NO
+                aria-label. The pill below is the ONE "Play video" link per
+                video (3 on Shape Wrapped, not 6: the old aria-label gave
+                the overlay the same accessible name as the pill). */}
             <a
               href="#"
               className="case-video-overlay"
               data-bv-open={vid}
-              aria-label="Play video"
             >
               <span aria-hidden="true" className="bv-play-circle">
                 {PILL_PLAY_ICON}
@@ -465,23 +469,27 @@ function renderBlock(b: BlogPostBlock, i: number) {
                   <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
                   <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
                 </a>
+              </div>
+              {/* Live progress bar (wrapped.html modals 509570/509574/509578):
+                  a SIBLING of the controls wrapper — always visible — not
+                  inside it: at xl the controls wrapper is opacity-0 until
+                  hover, which used to hide the progress bar too. */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  zIndex: 20,
+                  height: 6,
+                  width: "100%",
+                  background: "rgba(255,255,255,0.2)",
+                }}
+              >
                 <div
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    zIndex: 20,
-                    height: 6,
-                    width: "100%",
-                    background: "rgba(255,255,255,0.2)",
-                  }}
-                >
-                  <div
-                    data-bv-progress={vid}
-                    style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
-                  />
-                </div>
+                  data-bv-progress={vid}
+                  style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
+                />
               </div>
             </div>
           </div>
@@ -597,7 +605,7 @@ export default async function BlogPostPage({
 
         <section className="ai-section">
           <div className="container">
-            <span className="ai-eyebrow">Don’t believe the hype?</span>
+            <span className="ai-eyebrow">Don't believe the hype?</span>
             <h1>See what AI has to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (
@@ -1075,7 +1083,7 @@ export default async function BlogPostPage({
 
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don’t believe the hype?</span>
+          <span className="ai-eyebrow">Don't believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

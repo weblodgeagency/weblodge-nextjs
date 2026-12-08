@@ -16,7 +16,7 @@ const TESTIMONIALS = [
   { quote: "It’s really easy to communicate with Andy and his team… I believe MadeByShape are the best web design agency in Manchester.", name: "Arnold Ziza", role: "Godmade Clo" },
   { quote: "We were looking to revamp our website and tidy up our overall branding, MadeByShape have delivered exactly what we wanted and more!", name: "Aaron Greaves", role: "Millennium Care" },
   { quote: "Our website smashes our competitors websites out the park… how good it is, how easy it is to navigate… and how beautiful it is.", name: "Suzie Steel", role: "Operations Manager, The Plough" },
-  { quote: "The quality of work has been brilliant and communication has always been smooth. I honestly can’t fault them!", name: "Fiona King", role: "Three Little Words" },
+  { quote: "The quality of work has been brilliant and communication has always been smooth. I honestly can't fault them!", name: "Fiona King", role: "Three Little Words" },
   { quote: "Attentive, professional and a pleasure to work with. I’d highly recommend MadeByShape.", name: "Elspeth Biltoft", role: "Rosebud Preserves" },
 ];
 
