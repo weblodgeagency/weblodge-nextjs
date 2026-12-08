@@ -15,9 +15,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "WebLodge — We build web apps & SaaS products that scale",
+  title: "WebLodge — We finish, fix & launch web apps & SaaS products that scale",
   description:
-    "Next.js and Node.js product development for funded startups and enterprises. Built for reliability, security, and scale.",
+    "Next.js and Node.js — we take your AI-generated web app or SaaS from broken to launched. Built for reliability, security, and scale.",
 };
 
 export default function RootLayout({
