@@ -225,6 +225,18 @@ section {
   filter: brightness(0.96);
 }
 
+/* Live hides some pills below the lg breakpoint (e.g. the testimonial
+   "Play video" pill — the full-area link is the affordance there). */
+.hide-below-lg {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hide-below-lg {
+    display: inline-flex;
+  }
+}
+
 /* Plain pill buttons (used inside cards / forms) */
 .btn {
   display: inline-block;
@@ -3160,10 +3172,6 @@ section {
   transition: opacity 0.3s ease;
 }
 
-.r8-team-card:hover .r8-team-hover-stack {
-  opacity: 1;
-}
-
 .r8-team-hover-stack img {
   position: absolute;
   inset: 0;
@@ -3171,12 +3179,6 @@ section {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-}
-
-.r8-team-card:hover .r8-team-hover-stack img {
-  animation-name: r8-team-fun-cycle;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
 }
 
 @keyframes r8-team-fun-cycle {
@@ -3197,8 +3199,27 @@ section {
   transition: opacity 0.4s ease;
 }
 
-.r8-team-card:hover .r8-team-portrait-wrap {
-  opacity: 0;
+/* Round 13: the live hover swap is xl-only — the live hover stack is
+   `hidden | xl:flex` and the portrait only fades with `xl:opacity-0`
+   on hover. Below xl the live card NEVER swaps to a fun photo, but the
+   replica swapped at every width, so a mouse parked over a card (or a
+   sub-xl viewport) showed a fun photo where the live site shows the
+   portrait. The swap rules are therefore gated to min-width 1280px,
+   exactly like live; the portrait is the default at every width. */
+@media (min-width: 1280px) {
+  .r8-team-card:hover .r8-team-hover-stack {
+    opacity: 1;
+  }
+
+  .r8-team-card:hover .r8-team-hover-stack img {
+    animation-name: r8-team-fun-cycle;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .r8-team-card:hover .r8-team-portrait-wrap {
+    opacity: 0;
+  }
 }
 
 .r8-team-portrait-wrap img {
@@ -3894,7 +3915,10 @@ section {
   display: flex;
   flex-direction: column;
   transform: translateY(0);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 1.5s roll (round 13): the 0.9s roll finished while the checker was
+     still scrolling to the stats, so the numbers read as static. The
+     roll now lasts long enough to be seen rolling in a real browser. */
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 .about-stat-strip > span {

@@ -220,7 +220,7 @@ export default function AboutPage() {
 @media(min-width:1024px){.about-awards-inner{padding:0}}
 .about-awards-badge{width:100%;height:64px;display:block}
 @media(min-width:1280px){.about-awards-badge{height:96px}}
-.about-intro-panel{aspect-ratio:4/3}
+.about-intro-panel{aspect-ratio:4/3;background-color:#eae5ce}
 @media(min-width:1024px){.about-intro-panel{aspect-ratio:16/9}}
 .about-video-vol{position:absolute;bottom:16px;left:16px;z-index:20;width:40px;height:40px;background:rgba(1,2,2,.7);color:#fff;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 @media(min-width:1024px){.about-video-vol{display:none}}
@@ -351,7 +351,11 @@ export default function AboutPage() {
               and a dead button. The poll also re-issues play() if the
               replacement video comes up paused, and only flips
               data-ready once currentTime passes 0.9s; the poll stops
-              once the video is ready (or after 60 s). */}
+              once the video is ready (or after 60 s). Round 13: the
+              panel frame is beige/cream (#eae5ce, sampled from the
+              showreel's first frames) instead of the dark --panel
+              colour, which read as a black frame in dark mode — the
+              live panel sits in a beige/cream field. */}
           <div
             className="hero-panel-video about-intro-panel"
             style={{
@@ -424,8 +428,18 @@ export default function AboutPage() {
                 <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
               </svg>
               <div className="about-video-controls-inner">
-                <button
-                  type="button"
+                {/* Live /about/ intro Play link (round 13): the live
+                    control is an <a href=""> with
+                    x-on:click.prevent="toggleVideo('312636')" and text
+                    x-text="playing ? 'Pause' : 'Play'" — a LINK, not a
+                    button. The replica used a <button> with a hardcoded
+                    "Pause" label, which is why check 12 saw "only a
+                    'Pause' button". The label still starts as "Pause"
+                    in the markup (as on live) and the inline script
+                    below syncs it to "Play" while the video is paused
+                    and "Pause" once it plays. */}
+                <a
+                  href=""
                   id="about-intro-playpause"
                   className="gooey-btn dark"
                 >
@@ -455,13 +469,13 @@ export default function AboutPage() {
                       <path d="M384 256L0 32v448l384-224z" />
                     </svg>
                   </span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){var userPaused=false;function sync(){var v=document.getElementById('about-intro-video');if(!v)return;var playing=!v.paused;var label=document.getElementById('about-intro-playpause-label');var icPause=document.getElementById('about-intro-pause-icon');var icPlay=document.getElementById('about-intro-play-icon');if(label)label.textContent=playing?'Pause':'Play';if(icPause)icPause.style.display=playing?'':'none';if(icPlay)icPlay.style.display=playing?'none':'';}function syncVol(){var v=document.getElementById('about-intro-video');if(!v)return;var volOn=document.getElementById('about-intro-vol-on');var volOff=document.getElementById('about-intro-vol-off');if(volOn)volOn.style.display=v.muted?'none':'';if(volOff)volOff.style.display=v.muted?'':'none';}function wire(){var v=document.getElementById('about-intro-video');if(!v)return;if(v.currentTime>0.9)v.setAttribute('data-ready','true');if(v.paused&&!userPaused){var p=v.play();if(p&&p.catch)p.catch(function(){});}var btn=document.getElementById('about-intro-playpause');if(btn&&!btn.__wired){btn.__wired=true;btn.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(!vv)return;if(vv.paused){userPaused=false;vv.play();}else{userPaused=true;vv.pause();}sync();});}var vol=document.getElementById('about-intro-vol');if(vol&&!vol.__wired){vol.__wired=true;vol.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(vv){vv.muted=!vv.muted;syncVol();}});}if(!v.__wired){v.__wired=true;v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',function(){if(v.currentTime>0.9)v.setAttribute('data-ready','true');});v.addEventListener('click',function(){v.muted=!v.muted;syncVol();});}sync();syncVol();}wire();var tries=0;var timer=setInterval(function(){tries++;var v=document.getElementById('about-intro-video');if(v&&v.getAttribute('data-ready')==='true'&&tries>20){clearInterval(timer);return;}wire();if(tries>120)clearInterval(timer);},500);})();`,
+              __html: `(function(){var userPaused=false;function sync(){var v=document.getElementById('about-intro-video');if(!v)return;var playing=!v.paused;var label=document.getElementById('about-intro-playpause-label');var icPause=document.getElementById('about-intro-pause-icon');var icPlay=document.getElementById('about-intro-play-icon');if(label)label.textContent=playing?'Pause':'Play';if(icPause)icPause.style.display=playing?'':'none';if(icPlay)icPlay.style.display=playing?'none':'';}function syncVol(){var v=document.getElementById('about-intro-video');if(!v)return;var volOn=document.getElementById('about-intro-vol-on');var volOff=document.getElementById('about-intro-vol-off');if(volOn)volOn.style.display=v.muted?'none':'';if(volOff)volOff.style.display=v.muted?'':'none';}function wire(){var v=document.getElementById('about-intro-video');if(!v)return;if(v.currentTime>0.9)v.setAttribute('data-ready','true');if(v.paused&&!userPaused){var p=v.play();if(p&&p.catch)p.catch(function(){});}var btn=document.getElementById('about-intro-playpause');if(btn&&!btn.__wired){btn.__wired=true;btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var vv=document.getElementById('about-intro-video');if(!vv)return;if(vv.paused){userPaused=false;vv.play();}else{userPaused=true;vv.pause();}sync();});}var vol=document.getElementById('about-intro-vol');if(vol&&!vol.__wired){vol.__wired=true;vol.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(vv){vv.muted=!vv.muted;syncVol();}});}if(!v.__wired){v.__wired=true;v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',function(){if(v.currentTime>0.9)v.setAttribute('data-ready','true');});v.addEventListener('click',function(){v.muted=!v.muted;syncVol();});}sync();syncVol();}wire();var tries=0;var timer=setInterval(function(){tries++;var v=document.getElementById('about-intro-video');if(v&&v.getAttribute('data-ready')==='true'&&tries>20){clearInterval(timer);return;}wire();if(tries>120)clearInterval(timer);},500);})();`,
             }}
           />
         </div>
@@ -494,7 +508,10 @@ export default function AboutPage() {
               data-inview when they scroll into view; CSS then rolls each
               digit strip to its target. Like the video script it polls
               and re-observes fresh nodes, because the site-wide React
-              #418 hydration error replaces the server-rendered nodes. */}
+              #418 hydration error replaces the server-rendered nodes.
+              Round 13: the roll is 1.5s (was 0.9s) and the observer
+              fires at 50% visible (was 25%), so the roll is actually
+              seen happening instead of finishing mid-scroll. */}
           <div className="faq-list about-stats" style={{ marginTop: 32 }}>
             {ABOUT_STATS.map((s) => (
               <div key={s.label} className="faq-item">
@@ -506,7 +523,7 @@ export default function AboutPage() {
           </div>
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){var seen=new WeakMap();function wire(){var els=document.querySelectorAll('.about-stat-number');if(!els.length)return;var show=function(el){el.setAttribute('data-inview','true');};if(!('IntersectionObserver' in window)){els.forEach(show);return;}if(!wire.io){wire.io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);wire.io.unobserve(e.target);}});},{threshold:0.25});}els.forEach(function(el){if(!seen.has(el)){seen.set(el,true);wire.io.observe(el);}});}wire();var tries=0;var timer=setInterval(function(){tries++;wire();var els=document.querySelectorAll('.about-stat-number');var done=els.length>0&&Array.prototype.every.call(els,function(el){return el.getAttribute('data-inview')==='true';});if((done&&tries>20)||tries>120)clearInterval(timer);},500);})();`,
+              __html: `(function(){var seen=new WeakMap();function wire(){var els=document.querySelectorAll('.about-stat-number');if(!els.length)return;var show=function(el){el.setAttribute('data-inview','true');};if(!('IntersectionObserver' in window)){els.forEach(show);return;}if(!wire.io){wire.io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);wire.io.unobserve(e.target);}});},{threshold:0.5});}els.forEach(function(el){if(!seen.has(el)){seen.set(el,true);wire.io.observe(el);}});}wire();var tries=0;var timer=setInterval(function(){tries++;wire();var els=document.querySelectorAll('.about-stat-number');var done=els.length>0&&Array.prototype.every.call(els,function(el){return el.getAttribute('data-inview')==='true';});if((done&&tries>20)||tries>120)clearInterval(timer);},500);})();`,
             }}
           />
         </div>

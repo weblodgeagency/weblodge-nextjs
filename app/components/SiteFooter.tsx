@@ -32,7 +32,7 @@ export default function SiteFooter() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
-              Sh*t I&apos;ve gone too far, send me back up{" "}
+              Sh*t I’ve gone too far, send me back up{" "}
               <span className="bounce">👆</span>
             </a>
             <CtaBand />
@@ -103,13 +103,21 @@ export default function SiteFooter() {
             </div>
             <div className="footer-bottom">
               <span>Crafting since 2010</span>
-              <span>© MadeByShape Ltd 2026 | Company Reg Number 10529058</span>
-              <span>
+              {/* Live footer bottom (round 13): two groups with standalone
+                  "|" separators, exactly as on live — "© MadeByShape Ltd
+                  2026 | Company Reg Number 10529058" and "Web Design
+                  Manchester | All Rights Reserved | Privacy Policy". */}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <span>© MadeByShape Ltd 2026</span>
+                <span>|</span>
+                <span>Company Reg Number 10529058</span>
+              </span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <a href="/">Web Design Manchester</a>
-                {" | "}
-                All Rights Reserved
-                {" | "}
-                <a href="/privacy-policy/">Privacy Policy (you really care?)</a>
+                <span>|</span>
+                <span>All Rights Reserved</span>
+                <span>|</span>
+                <a href="/privacy-policy/">Privacy Policy</a>
               </span>
             </div>
           </div>

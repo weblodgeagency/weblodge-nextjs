@@ -1,9 +1,15 @@
-// Native-video player with the live site's videoFile controls: a Play/Pause
-// button, the current time ("00:00"), and a sound toggle. Used for the
-// contact hero portrait video and the About "Shameful Plug" showreel, where
-// the live site has a real player (not a bare <video>). The homepage hero
-// and work-card videos are plain autoplay videos on the live site, so they
-// deliberately do NOT use this component.
+// Native-video player with the live site's videoFile controls, verified
+// 2026-12-09 from the fresh live /contact/ HTML (video 421146): the video
+// autoplays MUTED; while muted the only visible control is the big lime
+// play circle at the bottom-right (click toggles SOUND); the bottom bar
+// (round Play/Pause button + white "00:00" timer + lime progress bar) is
+// opacity-0 while muted and appears only once unmuted. At rest the player
+// therefore shows a GREEN PLAY OVERLAY, never "|| 00:00" controls
+// (check 12). Used for the contact hero portrait video and the About
+// "Shameful Plug" showreel, where the live site has a real player (not a
+// bare <video>). The homepage hero and work-card videos are plain
+// autoplay videos on the live site, so they deliberately do NOT use this
+// component.
 //
 // Live "Hear it from our team" players (videoFile, verified 2026-12-09
 // from the fresh live /about/ and /meet-the-team/ HTML): a real thumbnail
@@ -14,8 +20,9 @@
 // started), and the round bottom-bar button next to the timer; all three
 // toggles are <a href="#"> LINKS, as on the live site (round 11); NO sound
 // toggle; a lime progress bar along the very bottom. That variant is opt-in
-// via the qaPlayer prop, so the contact player keeps its verified
-// two-control layout (Play/Pause + "00:00" + sound toggle) untouched.
+// via the qaPlayer prop, so the contact player keeps its live videoFile
+// layout (green play overlay while muted, bottom bar only once unmuted)
+// untouched by the QA variant.
 //
 // Round 12 (2026-12-09, screenshot-verified in a local render with the
 // thumbnails intercepted): the live overlays hide with opacity-0 +
@@ -164,23 +171,66 @@ export default function VideoPlayer({
           />
         </div>
       )}
-      {(qaPlayer || !playing) && (
+      {/* Live videoFile player (contact hero portrait video, verified
+          2026-12-09 from the fresh live /contact/ HTML, video 421146):
+          the video autoplays MUTED; while muted the ONLY control visible
+          is a full-area overlay with the big LIME play circle at the
+          BOTTOM-RIGHT (p-3/lg:p-5, w-14 h-14 | md:w-16 md:h-16) — clicking
+          it toggles SOUND, not play. The bottom bar (round Play/Pause
+          button + white timer + lime progress bar) is opacity-0 while
+          muted and appears only once unmuted. So the default player must
+          NEVER show the "|| 00:00" bar at rest (check 12): at rest it
+          shows the green play overlay. QA mode keeps its own overlay
+          logic untouched. */}
+      {qaPlayer ? (
+        <>
+          {(qaPlayer || !playing) && (
+            <a
+              href="#"
+              className="r8-video-play-overlay"
+              onClick={(e) => {
+                e.preventDefault();
+                togglePlay();
+              }}
+              style={{
+                opacity: playOverlayVisible ? 1 : 0,
+                pointerEvents: playOverlayVisible ? "auto" : "none",
+              }}
+            >
+              <span className="sr-only">Toggle play/pause</span>
+              <span className="r8-video-play-circle" aria-hidden="true">
+                <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                  <path d="M384 256L0 32v448l384-224z" />
+                </svg>
+              </span>
+            </a>
+          )}
+          {(qaPlayer || playing) && (
+            <a
+              href="#"
+              className="r8-video-pause-overlay"
+              onClick={(e) => {
+                e.preventDefault();
+                togglePlay();
+              }}
+              style={{
+                opacity: pauseOverlayVisible ? 1 : 0,
+                pointerEvents: pauseOverlayVisible ? "auto" : "none",
+              }}
+            >
+              <span className="sr-only">Toggle play/pause</span>
+            </a>
+          )}
+        </>
+      ) : muted ? (
         <a
           href="#"
           className="r8-video-play-overlay"
           onClick={(e) => {
             e.preventDefault();
-            togglePlay();
+            toggleSound();
           }}
-          aria-label="Toggle play/pause"
-          style={
-            qaPlayer
-              ? {
-                  opacity: playOverlayVisible ? 1 : 0,
-                  pointerEvents: playOverlayVisible ? "auto" : "none",
-                }
-              : undefined
-          }
+          style={{ alignItems: "flex-end", justifyContent: "flex-end", padding: 12 }}
         >
           <span className="sr-only">Toggle play/pause</span>
           <span className="r8-video-play-circle" aria-hidden="true">
@@ -189,26 +239,16 @@ export default function VideoPlayer({
             </svg>
           </span>
         </a>
-      )}
-      {(qaPlayer || playing) && (
+      ) : (
         <a
           href="#"
           className="r8-video-pause-overlay"
           onClick={(e) => {
             e.preventDefault();
-            togglePlay();
+            toggleSound();
           }}
-          aria-label="Toggle play/pause"
-          style={
-            qaPlayer
-              ? {
-                  opacity: pauseOverlayVisible ? 1 : 0,
-                  pointerEvents: pauseOverlayVisible ? "auto" : "none",
-                }
-              : undefined
-          }
         >
-          <span className="sr-only">Toggle play/pause</span>
+          <span className="sr-only">Toggle sound</span>
         </a>
       )}
       <div
@@ -228,7 +268,21 @@ export default function VideoPlayer({
                 bottom: 24,
                 gap: 12,
               }
-            : undefined
+            : {
+                // Live videoFile bottom bar is opacity-0 while muted and
+                // appears only once the video is unmuted.
+                transition: "opacity 0.3s",
+                opacity: muted ? 0 : 1,
+                pointerEvents: muted ? "none" : "auto",
+                // Live: bare 40px grey round button + white timer,
+                // bottom-6 left-3, no dark pill.
+                background: "transparent",
+                padding: 0,
+                borderRadius: 0,
+                left: 12,
+                bottom: 24,
+                gap: 12,
+              }
         }
       >
         <a
@@ -238,11 +292,11 @@ export default function VideoPlayer({
             e.preventDefault();
             togglePlay();
           }}
-          aria-label="Toggle play/pause"
           style={
             qaPlayer
               ? { width: 40, height: 40, background: "rgba(75, 85, 99, 0.7)" }
-              : undefined
+              : // Live videoFile bottom bar: bare 40px grey round button
+                { width: 40, height: 40, background: "rgba(75, 85, 99, 0.7)" }
           }
         >
           <span className="sr-only">Toggle play/pause</span>
@@ -262,27 +316,10 @@ export default function VideoPlayer({
         >
           {time}
         </span>
-        {/* Live Q&A players have no sound toggle — only the default
-            (contact / showreel) players do. */}
-        {!qaPlayer && (
-          <button
-            type="button"
-            className="video-player-btn"
-            onClick={toggleSound}
-            aria-label="Toggle sound"
-          >
-            {muted ? (
-              <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
-                <path d="M336 0v192l160 160V32L336 0zM288 0L0 160v192l96 96V192l192-192H288zM480 192l96-96v320l-96-96V192zM384 288l96 96v-96l-96-96v96z" />
-              </svg>
-            ) : (
-              <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
-                <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
-              </svg>
-            )}
-            <span className="sr-only">Toggle sound</span>
-          </button>
-        )}
+        {/* Live videoFile bottom bar is only the round Play/Pause button
+            + the white timer — there is no separate sound toggle in it;
+            sound is toggled by the full-area overlay (above). The Q&A
+            players have no sound toggle either. */}
       </div>
       {/* Live Q&A progress bar: h-0.5 white/20 track, lime fill, in the
           live px-5 pb-4 wrapper (track sits 16px up, 20px in from the
@@ -299,6 +336,42 @@ export default function VideoPlayer({
             padding: "0 20px 16px",
             transition: "opacity 0.3s",
             opacity: started ? 1 : 0,
+          }}
+        >
+          <div
+            style={{
+              height: 2,
+              width: "100%",
+              background: "rgba(255,255,255,0.2)",
+            }}
+          >
+            <div
+              style={{
+                height: 2,
+                background: "var(--lime)",
+                width: `${Math.round(progress * 100)}%`,
+                transition: "width 0.3s linear",
+              }}
+            />
+          </div>
+        </div>
+      )}
+      {/* Live videoFile progress bar (contact hero video): the same h-0.5
+          white/20 track + lime fill in a px-5 pb-4 wrapper, opacity-0
+          while muted, opacity-100 once unmuted. */}
+      {!qaPlayer && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            zIndex: 20,
+            width: "100%",
+            padding: "0 20px 16px",
+            transition: "opacity 0.3s",
+            opacity: muted ? 0 : 1,
+            pointerEvents: "none",
           }}
         >
           <div

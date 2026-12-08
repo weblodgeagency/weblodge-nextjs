@@ -22,7 +22,10 @@ const ROUND_BTN: React.CSSProperties = {
   zIndex: 20,
   width: 40,
   height: 40,
-  background: "rgba(1,2,2,0.7)",
+  // Live modal controls are <a> links, w-10 h-10, bg-gray-600
+  // bg-opacity-70 — verified 2026-12-09 from the fresh live Shape
+  // Wrapped / Rise HTML (modals 509570/509574/509578, 497746).
+  background: "rgba(75, 85, 99, 0.7)",
   color: "#fff",
   border: 0,
   borderRadius: 999,
@@ -30,6 +33,7 @@ const ROUND_BTN: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   cursor: "pointer",
+  textDecoration: "none",
 };
 
 const PLAY_ICON = (
@@ -217,22 +221,28 @@ export default function CaseVideo({
               allow="autoplay; fullscreen"
               title={`${title} video`}
             />
-            <button
-              type="button"
+            <a
+              href="#"
               style={{ ...ROUND_BTN, left: 16 }}
-              onClick={togglePlay}
+              onClick={(e) => {
+                e.preventDefault();
+                togglePlay();
+              }}
             >
               <span className="sr-only">Play/Pause video</span>
               {playing ? PAUSE_ICON : PLAY_ICON}
-            </button>
-            <button
-              type="button"
+            </a>
+            <a
+              href="#"
               style={{ ...ROUND_BTN, right: 16 }}
-              onClick={toggleMute}
+              onClick={(e) => {
+                e.preventDefault();
+                toggleMute();
+              }}
             >
               <span className="sr-only">Mute/Unmute video</span>
               {muted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
-            </button>
+            </a>
             {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
             <div
               aria-hidden="true"

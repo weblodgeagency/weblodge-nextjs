@@ -356,7 +356,10 @@ export default function SiteNav() {
               </svg>
             )}
           </button>
-          <GooeyButton href="/project-planner/">Start a project</GooeyButton>
+          {/* Live header "Start a project" button: lime pill + arrow chip,
+              but NO "↗" text character — the live button's arrow is an SVG
+              icon, so its text reads just "Start a project" (round 13). */}
+          <GooeyButton href="/project-planner/" arrow="svg">Start a project</GooeyButton>
           <button
             className="mobile-menu-toggle"
             onClick={() => setMobileOpen(!mobileOpen)}

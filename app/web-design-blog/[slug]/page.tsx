@@ -132,15 +132,19 @@ const HAS_CONTENTS = new Set([
   "why-we-use-shopify",
 ]);
 
-// Round modal-player buttons (same 40px dark translucent circles as the
-// live modal player and CaseVideo) and icons for in-post video modals.
+// Round modal-player buttons (the live modal controls are <a href="">
+// LINKS — "Play/Pause video" bottom-6 left-4, "Mute/Unmute video"
+// bottom-6 right-4, w-10 h-10, bg-gray-600 bg-opacity-70 — with an
+// sr-only text label and play/pause/volume SVG icons, NOT <button>s;
+// verified 2026-12-09 from the fresh live Shape Wrapped HTML, modals
+// 509570/509574/509578) and icons for in-post video modals.
 const ROUND_BTN: React.CSSProperties = {
   position: "absolute",
   bottom: 24,
   zIndex: 20,
   width: 40,
   height: 40,
-  background: "rgba(1,2,2,0.7)",
+  background: "rgba(75, 85, 99, 0.7)",
   color: "#fff",
   border: 0,
   borderRadius: 999,
@@ -148,6 +152,7 @@ const ROUND_BTN: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   cursor: "pointer",
+  textDecoration: "none",
 };
 
 const PLAY_ICON = (
@@ -287,10 +292,11 @@ function renderBlock(b: BlogPostBlock, i: number) {
       // an inline autoplaying muted loop preview with NO native controls
       // and no Play/Pause/Mute links, a full-area overlay with the big
       // lime play button, ONE "Play video" pill button below, and a modal
-      // carrying the same video with round Play/Pause + Mute/Unmute
-      // buttons and a lime progress bar. The modal is wired by the single
-      // blog-video script at the end of the article (same pattern as the
-      // share-copy script already in this file).
+      // carrying the same video with round Play/Pause + Mute/Unmute LINKS
+      // (live modal controls are <a> links with sr-only text, not
+      // <button>s) and a lime progress bar. The modal is wired by the
+      // single blog-video script at the end of the article (same pattern
+      // as the share-copy script already in this file).
       const vid = `bv-${i}`;
       return (
         <div key={i} data-bv={vid} style={{ marginTop: 32 }}>
@@ -375,17 +381,17 @@ function renderBlock(b: BlogPostBlock, i: number) {
                 preload="metadata"
                 style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
               />
-              <button
-                type="button"
+              <a
+                href="#"
                 data-bv-play={vid}
                 style={{ ...ROUND_BTN, left: 16 }}
               >
                 <span className="sr-only">Play/Pause video</span>
                 <span data-bv-play-icon={vid}>{PLAY_ICON}</span>
                 <span data-bv-pause-icon={vid} style={{ display: "none" }}>{PAUSE_ICON}</span>
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
+                href="#"
                 data-bv-mute={vid}
                 style={{ ...ROUND_BTN, right: 16 }}
               >
@@ -400,7 +406,7 @@ function renderBlock(b: BlogPostBlock, i: number) {
                     <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
                   </svg>
                 </span>
-              </button>
+              </a>
               <div
                 aria-hidden="true"
                 style={{
@@ -896,7 +902,7 @@ export default async function BlogPostPage({
             closes. One script for all blocks on the page. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';player.muted=true;syncMute();player.play();syncPlay();}function close(){player.pause();syncPlay();modal.style.display='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});var c=q('[data-bv-close="'+id+'"]');if(c)c.addEventListener('click',close);modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(){if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(){player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});syncPlay();syncMute();});})();`,
+            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';player.muted=true;syncMute();player.play();syncPlay();}function close(){player.pause();syncPlay();modal.style.display='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});var c=q('[data-bv-close="'+id+'"]');if(c)c.addEventListener('click',close);modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});syncPlay();syncMute();});})();`,
           }}
         />
       </section>

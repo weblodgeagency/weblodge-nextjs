@@ -29,11 +29,9 @@ const AI_LINKS = [
 export default function Home() {
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [andyOpen, setAndyOpen] = useState(false);
+  const [expertiseAndyOpen, setExpertiseAndyOpen] = useState(false);
   const [testimonialOpen, setTestimonialOpen] = useState(false);
   const blogTrackRef = useRef<HTMLDivElement>(null);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const [heroPlaying, setHeroPlaying] = useState(true);
-  const [heroMuted, setHeroMuted] = useState(true);
   // First-frame gate (round 10): the showreel's own first ~1s of frames
   // are blank beige (verified: the desktop file's t=0 frame is a plain
   // beige field; the FORMA "BRINGING IDEAS TO LIFE" shot starts at ~0.9s),
@@ -46,29 +44,6 @@ export default function Home() {
   // intro, then fades in. Once set it never resets, so looping keeps the
   // video visible exactly as live (live shows the beige frames each loop).
   const [heroFrameReady, setHeroFrameReady] = useState(false);
-
-  // Live hero video controls: the live showreel modal's round Play/Pause
-  // and Mute/Unmute buttons (bottom-6, w-10 h-10, dark translucent circle,
-  // sr-only "Play/Pause video" / "Mute/Unmute video"), wired to the hero
-  // <video>. Both sit bottom-left so they never cover the "Hear from
-  // Andy" pill at bottom-right.
-  const toggleHeroPlay = () => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      void v.play();
-      setHeroPlaying(true);
-    } else {
-      v.pause();
-      setHeroPlaying(false);
-    }
-  };
-  const toggleHeroMute = () => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setHeroMuted(v.muted);
-  };
 
   // Open the showreel modal when arriving via the nav "Watch our Showreel" link.
   useEffect(() => {
@@ -116,7 +91,11 @@ export default function Home() {
             >
               {/* Live hero video markup: plain autoplay/muted/loop video
                   with two <source> children (portrait ≤1023px, desktop
-                  ≥1024px), no controls — exactly as live. preload="auto"
+                  ≥1024px), no controls — exactly as live. The live hero
+                  <video> has NO Play/Pause or Mute buttons (round 13:
+                  the replica's inline hero buttons were removed — the
+                  live homepage's 4 Play/Pause + 4 Mute sets all live
+                  inside its four Vimeo modals). preload="auto"
                   (the live loading="lazy" attribute is not emittable by
                   React; preload="none" stalls autoplay and leaves the hero
                   stuck on its first frame). The poster is frame ~1s of the
@@ -127,7 +106,6 @@ export default function Home() {
                   beige, so it stays hidden behind the container's poster
                   background until playback has passed the beige intro. */}
               <video
-                ref={heroVideoRef}
                 autoPlay
                 muted
                 loop
@@ -138,8 +116,6 @@ export default function Home() {
                   opacity: heroFrameReady ? 1 : 0,
                   transition: "opacity 0.4s ease",
                 }}
-                onPlay={() => setHeroPlaying(true)}
-                onPause={() => setHeroPlaying(false)}
                 onTimeUpdate={(e) => {
                   if (!heroFrameReady && e.currentTarget.currentTime > 0.9) {
                     setHeroFrameReady(true);
@@ -149,40 +125,15 @@ export default function Home() {
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
               </video>
-              <button
-                type="button"
-                className="hero-video-btn"
-                style={{ left: 16 }}
-                onClick={toggleHeroPlay}
-              >
-                <span className="sr-only">Play/Pause video</span>
-                {heroPlaying ? (
-                  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                    <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
-                  </svg>
-                ) : (
-                  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                    <path d="M384 256L0 32v448l384-224z" />
-                  </svg>
-                )}
-              </button>
-              <button
-                type="button"
-                className="hero-video-btn"
-                style={{ left: 68 }}
-                onClick={toggleHeroMute}
-              >
-                <span className="sr-only">Mute/Unmute video</span>
-                {heroMuted ? (
-                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
-                    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
-                  </svg>
-                ) : (
-                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
-                    <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
-                  </svg>
-                )}
-              </button>
+              {/* Live hero pill: "Hear from Andy / Co-Founder of Shape"
+                  (Andy photo in a circle). On live it dispatches modal
+                  430895, whose Vimeo iframe is 822986690 — Vimeo's own
+                  title for that video is "MadeByShape Airbnb Workation"
+                  (aerial shot of the Whalley Airbnb house). The
+                  Stoneletters testimonial video is 743096229 and opens
+                  from the testimonial feature block, NOT from this pill
+                  (round 13: verified against fresh live HTML + Vimeo
+                  oEmbed titles + both thumbnails). */}
               <button
                 type="button"
                 className="hero-showreel-btn"
@@ -315,80 +266,158 @@ export default function Home() {
                 <div className="expertise-label">
                   <span className="dot" /> Our Expertise
                 </div>
-                <div style={{ display: "flex", gap: 32, flexWrap: "wrap", alignItems: "flex-start" }}>
-                  <div style={{ flex: "1 1 320px", minWidth: 280 }}>
-                    <div className="hero-panel-video" style={{ aspectRatio: "16/9" }}>
-                      <iframe
-                        src="https://player.vimeo.com/video/743096229?autoplay=0&loop=1&autopause=0&mute=0&controls=1"
-                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-                        allow="autoplay; fullscreen"
-                        title="Hear from Andy, Co-Founder of Shape"
-                      />
-                    </div>
-                    <p style={{ marginTop: 12, fontSize: 15 }}>Hear from Andy — Co-Founder of Shape</p>
-                  </div>
-                  <div className="expertise-intro" style={{ flex: "1 1 320px", minWidth: 280 }}>
-                    <h2>How we take your business to the next level</h2>
-                    <div>
-                      <p>
-                        We are a digital marketing agency with expertise, and
-                        we&apos;re on a mission to help you take the next step in
-                        your business.
-                      </p>
-                      <GooeyButton href="/services/">See all services</GooeyButton>
-                    </div>
+                {/* Live expertise head: heading + intro + "See all services"
+                    only — no video. The replica's inline Vimeo iframe here
+                    (743096229, the Stoneletters testimonial, with native
+                    controls) is removed in round 13: on live that video
+                    opens from the testimonial feature block below (full-area
+                    link, modal 426302), and the expertise section's own
+                    video trigger is the sticky "Hear from Andy" pill beside
+                    the service list (modal 430950 → 822986690). */}
+                <div className="expertise-intro">
+                  <h2>How we take your business to the next level</h2>
+                  <div>
+                    <p>
+                      We are a digital marketing agency with expertise, and
+                      we&apos;re on a mission to help you take the next step in
+                      your business.
+                    </p>
+                    <GooeyButton href="/services/">See all services</GooeyButton>
                   </div>
                 </div>
               </div>
 
-              <div className="expertise-list">
-                {SERVICES.map((s) => (
-                  <a key={s.title} href={s.href} className="expertise-card">
+              <div style={{ display: "flex", gap: 32, flexWrap: "wrap", alignItems: "flex-start" }}>
+                {/* Live: sticky "Hear from Andy / Co-founder of Shape" pill
+                    in the left column beside the service list — a white pill
+                    with Andy's photo, opening modal 430950 (Vimeo
+                    822986690, the second instance of that video on the live
+                    homepage). Sticky to the viewport bottom while the list
+                    scrolls, exactly as live. */}
+                <div style={{ flex: "0 0 280px", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+                  <button
+                    type="button"
+                    onClick={() => setExpertiseAndyOpen(true)}
+                    style={{
+                      position: "sticky",
+                      bottom: 24,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 12,
+                      background: "#ffffff",
+                      color: "#010202",
+                      border: 0,
+                      borderRadius: 999,
+                      padding: "6px 32px 6px 6px",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
+                      alignSelf: "flex-start",
+                    }}
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.image} alt={s.title} loading="lazy" />
-                    <div className="expertise-card-body">
-                      <h3>{s.title}</h3>
-                      <p>{s.desc}</p>
-                    </div>
-                  </a>
-                ))}
+                    <img src={ANDY_PHOTO} alt="Andy" width={56} height={56} style={{ borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
+                    <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                      <span style={{ fontWeight: 600, fontSize: 15 }}>Hear from Andy</span>
+                      <span style={{ fontWeight: 300, fontSize: 14, color: "#666666" }}>Co-founder of Shape</span>
+                    </span>
+                  </button>
+                </div>
+                <div style={{ flex: "1 1 480px", minWidth: 0 }}>
+                  <div className="expertise-list">
+                    {SERVICES.map((s) => (
+                      <a key={s.title} href={s.href} className="expertise-card">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.image} alt={s.title} loading="lazy" />
+                        <div className="expertise-card-body">
+                          <h3>{s.title}</h3>
+                          <p>{s.desc}</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---------- TESTIMONIAL ---------- */}
+      {/* ---------- TESTIMONIAL FEATURE BLOCK ---------- */}
+      {/* Live homepage: the Stoneletters testimonial is a full-width
+          feature block, NOT a side-by-side card. A full-area link covers
+          the whole image and opens modal 426302 (Vimeo 743096229 — Vimeo
+          title "Stoneletters Testimonial.mp4", the dark-blue STONELETTERS
+          title card), with a lime play circle bottom-left, the quote
+          overlaid top-left on white, and Hannah's author chip bottom-right
+          on white. A lime "Play video" pill below the image opens the same
+          modal (hidden below lg on live, where the full-area link is the
+          affordance). Round 13 replaces the old side-by-side layout +
+          "▶ Play video" button, which wrongly opened 822986690 (the
+          workation video). */}
       <section className="testimonial">
         <div className="container">
-          <div className="testimonial-inner">
-            <div className="testimonial-media">
+          <div style={{ position: "relative" }}>
+            <div aria-hidden="true" style={{ position: "absolute", top: -48, left: 0, width: "100%", height: 320, background: "#010202", borderRadius: "24px 24px 0 0" }} />
+            <div style={{ position: "relative", borderRadius: 24, overflow: "hidden", aspectRatio: "16/9", background: "var(--panel)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={STONELETTERS_IMAGE} alt="Stoneletters" loading="lazy" />
-            </div>
-            <div>
-              <p className="testimonial-quote">
-                Shape created something better than I ever could have imagined
-              </p>
-              <div className="testimonial-author">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HANNAH_PHOTO} alt="Hannah Wessel" loading="lazy" />
-                <div>
-                  <strong>Hannah Wessel</strong>
-                  <span>Co-Founder, Stoneletters</span>
+              <img src={STONELETTERS_IMAGE} alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+              {/* Full-area link opening modal 426302 (Vimeo 743096229). */}
+              <a
+                href="#"
+                aria-label="Play video"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setTestimonialOpen(true);
+                }}
+                style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "flex-start", padding: 24 }}
+              >
+                <span className="sr-only">Play video</span>
+                <span style={{ flexShrink: 0, width: 56, height: 56, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width="14" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                    <path d="M384 256L0 32v448l384-224z" />
+                  </svg>
+                </span>
+              </a>
+              {/* Quote overlay, top-left on white (live gooey text). */}
+              <div style={{ position: "absolute", top: 0, left: 0, zIndex: 20, pointerEvents: "none", margin: 24, maxWidth: "min(640px, 88%)" }}>
+                <svg width="20" height="13" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ color: "#010202", background: "#ffffff", padding: "6px 8px 0", width: 34, height: 22, boxSizing: "content-box" }}>
+                  <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+                </svg>
+                <div style={{ background: "#ffffff", color: "#010202", display: "inline-block", padding: "8px 20px", fontSize: "clamp(20px, 2.6vw, 36px)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 700 }}>
+                  Shape created
+                  <br />
+                  something better than I ever
+                  <br />
+                  could have imagined
                 </div>
               </div>
-              <div style={{ marginTop: 28, display: "flex", gap: 16, flexWrap: "wrap" }}>
-                <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
-                <button
-                  type="button"
-                  className="hero-showreel-btn"
-                  style={{ position: "static" }}
-                  onClick={() => setTestimonialOpen(true)}
-                >
-                  ▶ Play video
-                </button>
+              {/* Author chip, bottom-right on white. */}
+              <div style={{ position: "absolute", bottom: 0, right: 0, zIndex: 30, display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "24px 0 0 0", padding: "16px 24px 16px 16px", pointerEvents: "none" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={HANNAH_PHOTO} alt="Hannah Wessel" loading="lazy" style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }} />
+                <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.3 }}>
+                  <span style={{ fontWeight: 600, fontSize: 15 }}>Hannah Wessel</span>
+                  <span style={{ fontWeight: 300, fontSize: 14, color: "#666666" }}>Co-Founder, Stoneletters</span>
+                </span>
               </div>
+            </div>
+            <div style={{ marginTop: 28, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
+              {/* Live "Play video" pill (GooeyButton style, lime pill + arrow
+                  chip) opening modal 426302 — hidden below lg on live. */}
+              <button
+                type="button"
+                className="gooey-btn hide-below-lg"
+                onClick={() => setTestimonialOpen(true)}
+              >
+                <span className="gooey-pill">Play video</span>
+                <span className="gooey-chip">
+                  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                    <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
+                  </svg>
+                </span>
+              </button>
+              <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
             </div>
           </div>
         </div>
@@ -523,19 +552,36 @@ export default function Home() {
         <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} />
       )}
 
-      {/* ---------- ANDY VIDEO MODAL ---------- */}
-      {/* Live homepage: the "Hear from Andy" video is Vimeo 743096229.
-          Always mounted (hidden until opened) so its iframe is in the
-          built HTML, as on the live homepage. */}
-      <VimeoModal videoId="743096229" title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)} visible={andyOpen} />
+      {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
+      {/* Live homepage modal 430895 (dispatched by the hero "Hear from
+          Andy" pill): Vimeo 822986690. Vimeo titles that video "MadeByShape
+          Airbnb Workation" — it opens on the aerial shot of the Whalley
+          Airbnb house, which is what the live pill opens (round 13:
+          verified against fresh live HTML + Vimeo oEmbed titles +
+          thumbnails). The Stoneletters testimonial video is 743096229 and
+          opens from the testimonial feature block below — NOT from this
+          pill. Always mounted (hidden until opened) so its iframe is in
+          the built HTML, as on the live homepage. */}
+      <VimeoModal videoId="822986690" title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)} visible={andyOpen} />
+
+      {/* ---------- EXPERTISE "HEAR FROM ANDY" MODAL ---------- */}
+      {/* Live homepage modal 430950 (dispatched by the sticky "Hear from
+          Andy" pill beside the expertise list): Vimeo 822986690, the
+          second instance of that video on the live homepage. Always
+          mounted, like the other modals — so the built homepage carries
+          four modal iframes (showreel, hero, expertise, testimonial) and
+          4× "Play/Pause video" + 4× "Mute/Unmute video", all inside
+          modals, exactly as on live. */}
+      <VimeoModal videoId="822986690" title="Hear from Andy, Co-founder of Shape" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
 
       {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
-      {/* Live homepage: the Stoneletters testimonial video is Vimeo
-          822986690 (live modal 430950, opened by the "Play video" pill
-          beside the testimonial). Always mounted. The YMU card has NO
-          pill and NO modal on live — it is a plain inline video (see
-          WorkCard). */}
-      <VimeoModal videoId="822986690" title="Testimonial video" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
+      {/* Live homepage modal 426302 (dispatched by the testimonial feature
+          block's full-area link and its "Play video" pill): Vimeo
+          743096229, the Stoneletters testimonial video (Vimeo title
+          "Stoneletters Testimonial.mp4", dark-blue STONELETTERS title
+          card). Always mounted. The YMU card has NO pill and NO modal on
+          live — it is a plain inline video (see WorkCard). */}
+      <VimeoModal videoId="743096229" title="Testimonial video" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
     </>
   );
 }
