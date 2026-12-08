@@ -26,6 +26,15 @@ const NEXT_ARROW =
 const REVIEW_NAV_CSS =
   ".r17-review-nav{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f3f4f6;color:#010202;text-decoration:none}@media(min-width:1280px){.r17-review-nav:hover{background:var(--lime)}}";
 
+// Round 18 (2026-12-09, fresh live /about/ HTML, reviews carousel
+// js-carousel-345540): a live review card ends in a lime rounded
+// square holding the reviewer's INITIAL LETTER (36px, rounded-md;
+// 48px, rounded-lg at lg) next to the name + company in plain divs —
+// the name is NOT a heading. The replica rendered the name as an <h3>
+// with no avatar; fixed here to the live structure.
+const REVIEW_AVATAR_CSS =
+  ".r18-review-avatar{width:36px;height:36px;border-radius:8px;overflow:hidden;position:relative;background:var(--lime);display:flex;align-items:center;justify-content:center;flex-shrink:0}.r18-review-avatar>span{font-size:20px;line-height:1;margin-top:1px}@media(min-width:1024px){.r18-review-avatar{width:48px;height:48px;border-radius:12px}}";
+
 export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -39,7 +48,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
 
   return (
     <div>
-      <style dangerouslySetInnerHTML={{ __html: REVIEW_NAV_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: REVIEW_NAV_CSS + REVIEW_AVATAR_CSS }} />
       <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
         <a
           href="#"
@@ -75,8 +84,21 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         {reviews.map((r, i) => (
           <div key={i} data-review-card className="faq-item" style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}>
             <p>&ldquo;{r.quote}&rdquo;</p>
-            {r.name && <h3 style={{ marginTop: 16 }}>{r.name}</h3>}
-            {r.company && <p>{r.company}</p>}
+            {/* Live: lime initial-letter avatar + name/company in plain
+                divs (no heading) — see the note above. */}
+            {r.name && (
+              <div style={{ display: "flex", alignItems: "flex-end", gap: 8, marginTop: 16 }}>
+                <div className="r18-review-avatar" aria-hidden="true">
+                  <span>{r.name.charAt(0)}</span>
+                </div>
+                <div style={{ lineHeight: 1.25, letterSpacing: "-0.025em" }}>
+                  <div>{r.name}</div>
+                  {r.company && (
+                    <div style={{ fontWeight: 300, fontSize: 12, color: "#9ca3af" }}>{r.company}</div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         ))}
       </div>

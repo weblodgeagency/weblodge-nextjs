@@ -25,6 +25,18 @@ import { TEAM_MEMBERS, TEAM_QA_VIDEOS, type TeamMember } from "../data/team";
 // photo per member is ever displayed, plus the portrait = 2 counted.
 // (mouseenter restarts the flick-through, mouseleave clears it.)
 // TeamCard below replicates that with React state (see its note).
+// Round 18 (2026-12-09, fresh live HTML ~/workspace/r18/): the round-17
+// "live Tom has ZERO hover images" claim was WRONG — Tom has 7 fun
+// photos on live, at /production/uploads/images/ root (no
+// hover-images/tom folder), now in team.ts in live DOM order. And the
+// live 200ms auto-cycle from load means the "fixed" fun photo a browser
+// sees is a snapshot of the cycle, not a per-member constant: every
+// recorded photo is pool index 2 (Tom: index 2 on /meet-the-team, index
+// 1 on /about — one tick earlier). So TeamCard now pins the visible fun
+// photo to that recorded index and does NOT auto-cycle on load (the
+// round-17 load-time interval made the visible photo depend on mount
+// timing, so it changed on every load); it cycles 200ms only while
+// hovered, as live does on mouseenter, and stops on mouseleave.
 // The globals hover rule animates the stack imgs' opacity on hover
 // (r8-team-fun-cycle); with display:none cycling that animation would
 // leave the currently shown photo invisible most of its cycle, so the
@@ -65,13 +77,18 @@ const TEAM_BLOG_SLUGS = [
 ];
 
 // Excerpts for the carousel cards (from the live blog index / post pages).
+// Round 18 (2026-12-09, fresh live /meet-the-team/ HTML): the Right
+// Aligned and workation excerpts are the live cards' rendered
+// (line-clamp-2) texts — the live HTML holds the fuller sentences, which
+// the live cards truncate at exactly these points ("...my career, m…"
+// and "...In this blo…").
 const TEAM_BLOG_EXCERPTS: Record<string, string> = {
   "our-culture-our-value-our-studio":
     "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape",
   "andy-golpys-right-aligned-events-video-conversation":
-    "Andy Golpys, Co-Founder of MadeByShape, in conversation with Right Aligned Events about video, events and the studio.",
+    "Back in April 2022 I had a chat with Chris Sanders from Right Aligned Events to discuss my career, m…",
   "our-workation-to-whalley-via-airbnb":
-    "The Shape team headed to Whalley for a workation — a week of working, walking and eating together, away from the studio.",
+    "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blo…",
   "why-i-chose-to-work-for-a-small-design-agency":
     "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...",
   "why-our-studio-just-outside-of-manchester-works-for-us":
@@ -133,27 +150,61 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // pool stays in the DOM and the fun photo still cycles on hover, as
 // before. The interval starts at index 0 in SSR too, so the server
 // HTML and the first client render agree (no hydration mismatch).
-// DATA (verified from the same fresh live HTML — the check-16 Tom/Chris
-// claims do NOT reproduce): live Tom has ZERO hover images on /about,
-// /meet-the-team AND his own profile page (hover-images/tom: 0), so
-// Tom's portrait-only entry in team.ts is CORRECT and no fun photo
-// exists to add; live Chris has the SAME 3 hover images as team.ts
-// (IMG_4901, -.jpeg, 5be8c4da...), so Chris's data is already correct
-// too. The count difference was purely the missing hidden-cycle — no
-// fun images were added or deleted.
-export function TeamCard({ member }: { member: TeamMember }) {
+// Round 18 (2026-12-09, fresh live HTML ~/workspace/r18/): the
+// round-17 load-time interval is GONE — it made the visible fun photo
+// depend on mount timing, so it changed on every load. Live's own
+// profileHover DOES auto-cycle from load (200ms, from index 0), so the
+// "fixed" photo a browser records is a snapshot of that cycle — and
+// every recorded snapshot is pool index 2 (Tom: index 2 on
+// /meet-the-team, index 1 on /about). TeamCard therefore pins the
+// visible fun photo to that recorded index (fixedFunIndex, default 2)
+// in the server HTML and on every load, and only cycles the pool while
+// hovered (mouseenter starts the 200ms interval from the current
+// index, mouseleave clears it — live's exact hover behaviour, which
+// does NOT reset the index on enter). One fun photo is displayed at a
+// time (all others display:none), so the browser still counts 1 fun
+// photo + the portrait = 2 per member, as on the real site. Mark and
+// the "You" card keep only a placeholder, as on live; Chris's 3-image
+// pool is unchanged (live has the same 3) and now always shows his
+// fixed fun photo + portrait.
+// DATA (verified from the same fresh live HTML): Tom HAS 7 hover
+// images on live (root /production/uploads/images/, no per-member
+// folder) — the check-16/round-17 "Tom has ZERO hover images" claim
+// does not reproduce; they are in team.ts now. Chris's 3 hover images
+// match team.ts already (IMG_4901, -.jpeg, 5be8c4da...).
+export function TeamCard({ member, fixedFunIndex }: { member: TeamMember; fixedFunIndex?: number }) {
   const fun = member.hoverImages ?? [];
-  const [funIndex, setFunIndex] = useState(0);
-  useEffect(() => {
+  // The recorded live fun photo: pool index 2 for every member (Tom on
+  // /about is index 1 — passed in by the About page). Pinned in SSR and
+  // on every load, so the same member shows the same fun photo always.
+  const fixedIndex =
+    fixedFunIndex !== undefined
+      ? Math.max(0, Math.min(fixedFunIndex, fun.length - 1))
+      : fun.length > 2
+        ? 2
+        : 0;
+  const [funIndex, setFunIndex] = useState(fixedIndex);
+  const cycleRef = useRef<number | null>(null);
+  const stopCycle = () => {
+    if (cycleRef.current !== null) {
+      window.clearInterval(cycleRef.current);
+      cycleRef.current = null;
+    }
+  };
+  // Hover-only flick-through (live profileHover on mouseenter): 200ms,
+  // advancing from the current index (live does NOT reset to 0 on
+  // enter); mouseleave clears it, leaving the last photo shown.
+  const startCycle = () => {
+    stopCycle();
     if (fun.length < 2) return;
-    const t = window.setInterval(() => {
+    cycleRef.current = window.setInterval(() => {
       setFunIndex((i) => (i + 1) % fun.length);
     }, 200);
-    return () => window.clearInterval(t);
-  }, [fun.length]);
+  };
+  useEffect(() => stopCycle, []);
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
   return (
-    <div className="r8-team-card">
+    <div className="r8-team-card" onMouseEnter={startCycle} onMouseLeave={stopCycle}>
       <a href={member.profile} className="r8-team-card-link" aria-label={`${member.short}’s profile`}>
         <span className="sr-only">{member.short}’s profile</span>
       </a>
@@ -276,28 +327,37 @@ function MeetYouCell() {
   );
 }
 
-// Real looping carousel: "Previous Slide" / "Next Slide" buttons step one
-// card at a time; the set is rendered twice so it cycles seamlessly.
-// youCardIndex places the "You" want-to-work card at that position in the
-// set instead of at the end: the live /about/ carousel's first visible set
-// is Nick / Roxie / Kerry / "You", so the About page passes the rotated
-// member order with youCardIndex 3 and initialIndex 0 — the SSR HTML then
-// starts on Nick with no hydration-dependent jump.
+// Looping carousel of the team cards; the set is rendered twice so it
+// cycles seamlessly. youCardIndex places the "You" want-to-work card at
+// that position in the set instead of at the end: the live /about/
+// carousel's first visible set is Nick / Roxie / Kerry / "You", so the
+// About page passes the rotated member order with youCardIndex 3 and
+// initialIndex 0 — the SSR HTML then starts on Nick with no
+// hydration-dependent jump.
+// Round 18 (2026-12-09, fresh live /about/ HTML ~/workspace/r18/):
+// the live team carousel (js-carousel-189) has NO Previous/Next Slide
+// links — the 4 prev/next pairs on live belong to other carousels
+// (stats 308025, reviews 345540, blog 420757, awards 195) — so the
+// controls are removed here (this carousel is only used by /about/).
+// fixedFunIndexBySlug overrides the pinned fun photo per member (the
+// About page passes Tom: 1 — live's recorded /about snapshot; the
+// default everywhere else is pool index 2).
 export function TeamCarousel({
   members,
   showYouCard = false,
   initialIndex = 0,
   youCardIndex,
+  fixedFunIndexBySlug,
 }: {
   members: TeamMember[];
   showYouCard?: boolean;
   initialIndex?: number;
   youCardIndex?: number;
+  fixedFunIndexBySlug?: Record<string, number>;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(initialIndex);
-  const [animate, setAnimate] = useState(true);
+  const [index] = useState(initialIndex);
   const [slideW, setSlideW] = useState(0);
   // Round 16: the loop's duplicate slide set is rendered ONLY after mount
   // (client-side), exactly as live does — Swiper loop mode clones slides
@@ -310,8 +370,6 @@ export function TeamCarousel({
     setMounted(true);
   }, []);
 
-  const total = members.length + (showYouCard ? 1 : 0);
-
   useEffect(() => {
     const measure = () => {
       if (slideRef.current) setSlideW(slideRef.current.offsetWidth);
@@ -320,40 +378,6 @@ export function TeamCarousel({
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
-
-  // Seamless wrap: once the duplicated set has scrolled past, jump back
-  // to the start without animation (same slide, so the jump is invisible).
-  useEffect(() => {
-    if (index >= total) {
-      const t = setTimeout(() => {
-        setAnimate(false);
-        setIndex(index - total);
-      }, 550);
-      return () => clearTimeout(t);
-    }
-  }, [index, total]);
-
-  const goNext = () => {
-    setAnimate(true);
-    setIndex((i) => i + 1);
-  };
-
-  const goPrev = () => {
-    if (index === 0) {
-      // Jump (no animation) to the duplicate set's start, then step back.
-      setAnimate(false);
-      setIndex(total);
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          setAnimate(true);
-          setIndex(total - 1);
-        })
-      );
-    } else {
-      setAnimate(true);
-      setIndex((i) => i - 1);
-    }
-  };
 
   const slides = (keyPrefix: string, duplicate = false) => {
     const items: ({ kind: "member"; member: TeamMember } | { kind: "you" })[] =
@@ -383,7 +407,7 @@ export function TeamCarousel({
               ref={keyPrefix === "a" && i === 0 ? slideRef : undefined}
               aria-hidden={duplicate || undefined}
             >
-              <TeamCard member={item.member} />
+              <TeamCard member={item.member} fixedFunIndex={fixedFunIndexBySlug?.[item.member.slug]} />
             </div>
           )
         )}
@@ -400,27 +424,15 @@ export function TeamCarousel({
           className="r8-carousel-track"
           style={{
             transform: `translateX(${-index * slideW}px)`,
-            transition: animate ? "transform 0.5s ease" : "none",
+            transition: "transform 0.5s ease",
           }}
         >
           {slides("a")}
           {mounted && slides("b", true)}
         </div>
       </div>
-      <div className="r8-carousel-controls">
-        <a href="#" className="r8-carousel-btn" onClick={(e) => { e.preventDefault(); goPrev(); }} aria-label="Previous Slide">
-          <span className="sr-only">Previous Slide</span>
-          <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
-          </svg>
-        </a>
-        <a href="#" className="r8-carousel-btn" onClick={(e) => { e.preventDefault(); goNext(); }} aria-label="Next Slide">
-          <span className="sr-only">Next Slide</span>
-          <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
-          </svg>
-        </a>
-      </div>
+      {/* Round 18: no Previous/Next Slide links — the live team
+          carousel (js-carousel-189) has none (see the note above). */}
     </div>
   );
 }
@@ -521,7 +533,7 @@ export default function TeamPage() {
           <h2 className="section-title">Articles from inside the studio</h2>
           <BlogCarousel posts={studioPosts} />
           <div style={{ marginTop: 40, paddingBottom: 96 }}>
-            <GooeyButton href="/web-design-blog/">View the Blog</GooeyButton>
+            <GooeyButton href="/web-design-blog/">View the blog</GooeyButton>
           </div>
         </div>
       </section>

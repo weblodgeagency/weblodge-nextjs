@@ -179,9 +179,10 @@ export default function ContactPage() {
 
       <section>
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Our Manchester Studio
-          </span>
+          {/* Live contact (r18/live-contact.html): "Our Manchester Studio"
+              appears exactly ONCE, as the h2 below — there is no eyebrow
+              label above it. The replica's duplicate section-label span
+              is removed in round 18. */}
           <h2 className="section-title">Our Manchester Studio</h2>
           {/* Live order (verified in the fresh live contact HTML
               2026-12-09, DOM offsets): intro paragraph (71087) → "Studio
@@ -226,7 +227,6 @@ export default function ContactPage() {
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="MadeByShape"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -277,9 +277,14 @@ export default function ContactPage() {
               used to sit here was removed (round 11). The FAQ block below
               stays: the live page has "Anything else?" / "The answers to
               your questions." here. */}
-          <span className="section-label" style={{ marginTop: 32 }}>
+          {/* Live contact (r18/live-contact.html): "Anything else?" is a
+              HEADING — <h2 class="inline-flex items-center space-x-2">
+              with the dot + text — followed by the "The answers to your
+              questions." h2. The replica's plain-text span is an h2 in
+              round 18 (same .section-label styling). */}
+          <h2 className="section-label" style={{ marginTop: 32 }}>
             <span className="dot" /> Anything else?
-          </span>
+          </h2>
           <h2 className="section-title">The answers to your questions.</h2>
           <div style={{ marginTop: 24, marginBottom: 32 }}>
             <a href="/frequently-asked-questions/" className="btn btn-primary">
@@ -287,43 +292,13 @@ export default function ContactPage() {
             </a>
           </div>
           <FaqAccordion faqs={FAQS} />
-          {/* Live contact page carries the five social links TWICE (10 in
-              total): once under "Follow us" in "Our Manchester Studio"
-              above, and once more further down the page (in the live HTML
-              the second set sits after the FAQ answers, at offset ~111648).
-              "Follow us" appears exactly ONCE on the live page, so the
-              second set has NO heading here — same five links, same
-              lime-circle style — bringing the contact page total to 10,
+          {/* Live contact (r18/live-contact.html) has NO second social set
+              after the FAQs: the five links after the FAQ answers in the
+              live HTML (offset ~111648) are the FOOTER panel's left-edge
+              column (inside <footer> at 105192–138271), not a post-FAQ
+              set — the replica's duplicate set here is removed in round
+              18, bringing the page total to 10 (5 "Follow us" + 5 footer),
               as live. */}
-          <div style={{ marginTop: 48 }}>
-            <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
-              {SOCIAL_LINKS.map((s) => (
-                <li key={s.href}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="MadeByShape"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "var(--lime)",
-                      color: "var(--text)",
-                      borderRadius: 999,
-                      width: 32,
-                      height: 32,
-                    }}
-                  >
-                    <span className="sr-only">MadeByShape</span>
-                    <svg width={14} height={14} viewBox={s.viewBox} fill="currentColor" aria-hidden="true">
-                      <path d={s.path} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 

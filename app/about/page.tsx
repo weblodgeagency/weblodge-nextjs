@@ -254,9 +254,11 @@ export default function AboutPage() {
       />
       <section className="page-hero about-hero">
         <div className="container" style={{ textAlign: "center" }}>
-          <span className="section-label" style={{ justifyContent: "center" }}>
-            <span className="dot" /> About Digital Agency Manchester
-          </span>
+          {/* Round 18 (2026-12-09, fresh live /about/ HTML): the live
+              hero has NO eyebrow above the H1 — the H1 is the first
+              element in the hero ("Good design makes life better.").
+              The "About Digital Agency Manchester" label above it was
+              an invention; removed. */}
           <h1 className="about-hero-heading" style={{ textAlign: "center" }}>Good design makes life better.</h1>
         </div>
         {/* Round 17: the fan is a DIRECT child of the section, NOT inside
@@ -537,19 +539,24 @@ export default function AboutPage() {
             <span className="dot" /> Our Team
           </span>
           <h2 className="section-title">Multiple personalities, No egos.</h2>
-          <div style={{ marginTop: 24 }}>
-            <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
-          </div>
           {/* Team-profiles carousel, live /about/ order: the live card
               (fun photos under the portrait, portrait fades on hover,
-              white chip with first name + role and LinkedIn control),
-              looping with Previous / Next Slide buttons. The member list
-              is rotated to start on Nick and the "You" card sits 4th, so
-              the first visible set is Nick / Roxie / Kerry / "You", as on
-              the live page — in the server HTML, not just after
-              hydration. */}
+              white chip with first name + role and LinkedIn control).
+              The member list is rotated to start on Nick and the "You"
+              card sits 4th, so the first visible set is Nick / Roxie /
+              Kerry / "You", as on the live page — in the server HTML,
+              not just after hydration. Round 18: the live team
+              carousel has NO Previous/Next Slide links (removed from
+              TeamCarousel), and the "Meet the whole Team" button sits
+              AFTER the carousel on live (centred, mt-10) — not before
+              it — so it moves below. Tom's pinned fun photo on /about
+              is pool index 1 (9EFE5673...), live's recorded /about
+              snapshot; everywhere else it is index 2. */}
           <div style={{ marginTop: 32 }}>
-            <TeamCarousel members={ABOUT_TEAM} showYouCard youCardIndex={3} />
+            <TeamCarousel members={ABOUT_TEAM} showYouCard youCardIndex={3} fixedFunIndexBySlug={{ "tom-pickering": 1 }} />
+          </div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 40 }}>
+            <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
           </div>
           {/* Live /about/ stats: a carousel of 4 slides, each an H3 label
               + a big animated digit-roller number + a description

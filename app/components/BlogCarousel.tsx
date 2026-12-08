@@ -65,14 +65,18 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
           >
             {post.image ? (
               <div className="blog-card-media">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
+                {/* Live DOM order: author avatar FIRST, then the article
+                    image (fresh r18 live /about + /meet-the-team HTML).
+                    The notch is absolutely positioned, so the visual
+                    layout is unchanged by the DOM swap. */}
                 {authorImg && (
                   <span className="blog-card-avatar-notch">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className="blog-card-avatar" src={authorImg} alt={blogAvatarAlt(author, authorImg)} loading="lazy" />
                   </span>
                 )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
               </div>
             ) : (
               <div className="blog-thumb" />

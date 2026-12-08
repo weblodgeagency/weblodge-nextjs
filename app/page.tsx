@@ -5,7 +5,6 @@ import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
 import VimeoModal from "./components/VimeoModal";
-import AiSocialLinks from "./components/AiSocialLinks";
 import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 import { blogImageAlt, blogAvatarAlt } from "./data/blog-post-meta";
@@ -280,15 +279,14 @@ export default function Home() {
       {/* ---------- WORK ---------- */}
       <section id="work">
         <div className="container">
-          <div className="work-head">
-            <span className="section-label">
-              <span className="dot" /> Our Work
-            </span>
-            <h2 className="work-title">Take a look at our projects</h2>
-          </div>
-
-          {/* Live homepage work order: Gary, Sketch, "Like what you see?"
-              tile 3rd, Nth Degree, YMU — flat grid in DOM order. */}
+          {/* Live homepage work order (r18/home.html): the "Our Work" /
+              "Take a look at our projects" heading sits MID-section —
+              after the first two cards and the "Like what you see?" tile
+              (live's carousel duplicates the heading: first at the top,
+              second mid-section at offset 227410, after Gary, Sketch and
+              the Like tile). The replica carries a single heading, so it
+              lives here, as a full-width grid item between the Like tile
+              and the Nth Degree card. */}
           <div className="work-grid">
             <div className="work-grid-item work-grid-first">
               <WorkCard project={gary} />
@@ -329,6 +327,12 @@ export default function Home() {
                   />
                 </a>
               </div>
+            </div>
+            <div className="work-head" style={{ width: "100%", padding: "0 12px" }}>
+              <span className="section-label">
+                <span className="dot" /> Our Work
+              </span>
+              <h2 className="work-title">Take a look at our projects</h2>
             </div>
             <div className="work-grid-item">
               <WorkCard project={nth} />
@@ -617,6 +621,13 @@ export default function Home() {
               The latest from our design studio
             </h2>
           </div>
+          {/* Live blog order (r18/home.html): heading → "View the blog"
+              → Previous/Next controls → cards. "View the blog" sits
+              BEFORE the controls on live (offset 290522, before Previous
+              292045 / Next 292670), not after the cards. */}
+          <div style={{ marginBottom: 24 }}>
+            <GooeyButton href="/web-design-blog/">View the blog</GooeyButton>
+          </div>
           <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
             <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-label="Previous Slide">
               <span className="sr-only">Previous Slide</span>
@@ -651,25 +662,34 @@ export default function Home() {
                   {post.authorImg && (
                     <span className="blog-card-avatar-notch">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="blog-card-avatar" src={post.authorImg} alt={blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
+                      {/* Live alt for the 6th card's author avatar
+                          (why-i-chose-to-work-for-a-small-design-agency,
+                          Ella-MadeByShape.jpg) is "Ellaprofikle" —
+                          verified in ~/workspace/r18/live-home.html.
+                          blogAvatarAlt() returns "Ella Made By Shape"
+                          for this card, which is the replica's old (wrong)
+                          value; the override swaps the two live alts into
+                          their correct places (see the article img below). */}
+                      <img className="blog-card-avatar" src={post.authorImg} alt={i === 5 ? "Ellaprofikle" : blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
                     </span>
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {/* Live alt for the 3rd card (why-havent-we-upscaled…,
-                      shape-office.jpg) is "The team go through some new
-                      website witreframes" — WITH live's "witreframes"
-                      typo, verified in ~/workspace/r16/home.html (check
-                      15: the replica's "Andy smiles during a team meeting
-                      at the MadeByShape studio" is wrong for this card).
-                      Live alt for the 4th card (why-our-studio-just-
-                      outside-of-manchester-works-for-us, Shape-2018-
-                      LR-15.jpg) is "3d printer S on a desk beside some
-                      plants", verified in ~/workspace/r17/home.html —
-                      the alt map's "MadeByShape letter S on a desk" is
-                      wrong for this card. The alt map in
+                  {/* Live alt for the 6th card's article image
+                      (why-i-chose-to-work-for-a-small-design-agency,
+                      Shape-Cards-011.jpg) is "Mike and Tom share a joke
+                      during a game of cards" — verified in
+                      ~/workspace/r18/live-home.html. The alt map returns
+                      "Ellaprofikle" for this slug, which is the AUTHOR
+                      avatar's live alt (see above) — the two live alts
+                      were swapped in the replica; the i === 5 overrides
+                      put each back where live has it. (i === 2: "The team
+                      go through some new website witreframes" — WITH
+                      live's "witreframes" typo; i === 3: "3d printer S on
+                      a desk beside some plants" — both verified against
+                      live HTML in rounds 15/17. The alt map in
                       data/blog-post-meta.ts is not edited here; the
-                      overrides live on the card itself. */}
-                  <img className="blog-card-photo" src={post.image} alt={i === 2 ? "The team go through some new website witreframes" : i === 3 ? "3d printer S on a desk beside some plants" : blogImageAlt(post.slug, post.image)} loading="eager" />
+                      overrides live on the card itself.) */}
+                  <img className="blog-card-photo" src={post.image} alt={i === 5 ? "Mike and Tom share a joke during a game of cards" : i === 2 ? "The team go through some new website witreframes" : i === 3 ? "3d printer S on a desk beside some plants" : blogImageAlt(post.slug, post.image)} loading="eager" />
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
@@ -680,9 +700,6 @@ export default function Home() {
                 </div>
               </a>
             ))}
-          </div>
-          <div style={{ marginTop: 40 }}>
-            <GooeyButton href="/web-design-blog/">View the blog</GooeyButton>
           </div>
         </div>
       </section>
@@ -705,9 +722,12 @@ export default function Home() {
               </a>
             ))}
           </div>
-          {/* Live: five "MadeByShape" social links follow the four AI
-              buttons (LinkedIn, X, GitHub, Instagram, Behance). */}
-          <AiSocialLinks />
+          {/* Live (r18/home.html): the AI section carries ONLY the four AI
+              pills (OpenAI, Claude, Google, Grok) — there is NO social
+              row here. The homepage's only five "MadeByShape" social
+              links are the footer panel's left-edge column (SiteFooter).
+              The <AiSocialLinks /> copy that used to render here doubled
+              the page total to 10; it is removed in round 18. */}
         </div>
       </section>
 

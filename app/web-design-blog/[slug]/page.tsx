@@ -136,11 +136,36 @@ const HAS_CONTENTS = new Set([
 // LINKS — "Play/Pause video" and "Mute/Unmute video", w-10 h-10,
 // bg-gray-600 bg-opacity-70 — with an sr-only text label and
 // play/pause/volume SVG icons, NOT <button>s; verified 2026-12-09 from
-// the fresh live Shape Wrapped HTML, modals 509570/509574/509578). Round
-// 17 rebuild (check 16: the live browser shows the controls in normal
-// flow BELOW the video panel, visible immediately, not overlaid inside
-// the panel's bottom corners): the buttons are static flex items in the
-// .bv-modal-controls row under the panel — no absolute positioning.
+// the fresh live Shape Wrapped HTML, modals 509570/509574/509578).
+// ROUND 18 — TENSION RESOLVED WITH LIVE-RENDER EVIDENCE: check 16's
+// browser observation ("panel at the TOP of the viewport, controls well
+// BELOW the panel in page flow") does NOT reproduce. A local headless
+// render of the FRESH live page (live HTML + live CSS + live JS, Alpine
+// 3.6.0 fully initialised, 1440x900) shows the modal OPEN as: wrapper
+// `fixed ... flex justify-center items-center`, panel container
+// x=144 y=146 1152x608 — VERTICALLY CENTRED ((900-608)/2 = 146) —
+// panel x=180 y=146 1080x608 (w-15/16 of the max-w-6xl container),
+// Play/Pause x=196 y=690 and Mute x=1204 y=690 — 40px circles INSIDE
+// the panel at bottom-6 (24px above the panel's bottom edge, 16px from
+// its sides), progress bar y=748 h=6 (absolute bottom-0), backdrop
+// rgba(245,245,245,0) + blur(10px) at >=1280px, close link
+// display:none (xl:hidden). The live inline JS (setupModal) only wires
+// controls and plays the video on open — it NEVER repositions the panel
+// or the controls — and the live CSS has no rule that could move them,
+// so the static HTML is what the live browser shows. Round 17's
+// top-panel / below-panel layout was built on the misobservation and is
+// reverted here: the panel is centred, the buttons are absolute inside
+// the panel's bottom corners (left:16px / right:16px, bottom:24px).
+// DELIBERATE DEVIATIONS KEPT: the controls stay VISIBLE immediately
+// (live hides them at xl until panel hover — `xl:opacity-0
+// xl:group-hover:opacity-100` — but in a real browser the mouse rests
+// over the panel after clicking the pill, so live shows them immediately
+// in practice, and "controls visible immediately" is a protected
+// verified behaviour) and the close stays a GREEN 40px circle, visible
+// at all widths (parent decision — live renders its green close via the
+// custom cursor's 96px lime circle; live HTML's own close link is the
+// grey 40px circle, xl:hidden). The green close moves back to live's
+// position: top-4 right-4 (top:16px; right:16px).
 const ROUND_BTN: React.CSSProperties = {
   position: "static",
   zIndex: 20,
@@ -329,19 +354,22 @@ function renderBlock(b: BlogPostBlock, i: number) {
       // muted loop preview with NO native controls, a full-area overlay
       // <a> with the big lime play circle bottom-left (w-14 h-14,
       // md:w-16 md:h-16, bg-primary-600), and a dark-grey "Play video"
-      // pill (bg-gray-600, text-white, play-triangle icon). Round 17
-      // rebuild of the modal (check 16 live-browser observation):
-      // the overlay is a BLURRED page background (live
-      // .modal-background is backdrop-filter: blur(10px) over a
-      // translucent light background — verified in the fresh live
-      // app CSS), the video panel sits at the TOP of the viewport
-      // (max-w-6xl, 1152px — not the old 960px centred box), the
-      // green 40px circular close sits at the panel's BOTTOM-right
-      // edge, and the round Play/Pause + Mute/Unmute <a> LINKS sit
-      // in normal flow WELL BELOW the panel, visible immediately on
-      // open (no opacity-0-until-hover). The modal is a plain fixed
-      // <div> (NOT a dialog — live modals 509570/509574/509578 carry
-      // no role/aria-label) and it comes FIRST in the data-bv block,
+      // pill (bg-gray-600, text-white, play-triangle icon). Round 18
+      // modal layout (live-render evidence, 2026-12-09, 1440x900 — see
+      // the ROUND_BTN comment above; check 16's top-panel claim does
+      // not reproduce): the overlay is the live .modal-background —
+      // transparent + backdrop-filter blur(10px) at >=1280px,
+      // rgba(245,245,245,0.9) with NO blur at 768–1279px, transparent +
+      // blur(10px) below 768px — the video panel is VERTICALLY CENTRED
+      // (flex items-center on the fixed h-screen wrapper), 1080x608 at
+      // desktop (w-15/16 of the max-w-6xl 1152px container), the green
+      // 40px circular close sits at the panel's TOP-right corner
+      // (top:16px; right:16px, live's position), and the round
+      // Play/Pause + Mute/Unmute <a> LINKS sit absolute INSIDE the
+      // panel's bottom corners (bottom:24px, left/right:16px), visible
+      // immediately on open (no opacity-0-until-hover). The modal is a
+      // plain fixed <div> (NOT a dialog — live modals 509570/509574/509578
+      // carry no role/aria-label) and it comes FIRST in the data-bv block,
       // before the preview and the "Play video" pill, exactly as
       // live: the Play/Pause + Mute links are plain sibling links
       // that precede the pill in DOM order. There is NO "Close modal"
@@ -422,36 +450,39 @@ function renderBlock(b: BlogPostBlock, i: number) {
                     />
                   </div>
                 </div>
-                {/* Green circular close at the panel's BOTTOM-right edge
-                    (straddling the edge, -20px). Named "Close", NOT
-                    "Close modal" — live reports no "Close modal" links
-                    at desktop (its three are inside xl:hidden links). */}
+                {/* Green circular close at the panel's TOP-right corner
+                    (top:16px; right:16px — live's position: the live
+                    close link is `absolute top-4 right-4`). Named
+                    "Close", NOT "Close modal" — live reports no
+                    "Close modal" links at desktop (its three are inside
+                    xl:hidden links). */}
                 <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close">
                   {CLOSE_X_ICON}
                 </a>
-              </div>
-              {/* Play/Pause + Mute/Unmute in normal flow BELOW the panel
-                  (flex row, play left / mute right), visible immediately
-                  on open — not overlaid inside the panel. */}
-              <div className="bv-modal-controls">
-                <a
-                  href="#"
-                  data-bv-play={vid}
-                  style={{ ...ROUND_BTN, pointerEvents: "none" }}
-                >
-                  <span className="sr-only">Play/Pause video</span>
-                  <span data-bv-play-icon={vid} style={{ display: "none" }}>{PLAY_ICON}</span>
-                  <span data-bv-pause-icon={vid}>{PAUSE_ICON}</span>
-                </a>
-                <a
-                  href="#"
-                  data-bv-mute={vid}
-                  style={{ ...ROUND_BTN, pointerEvents: "none" }}
-                >
-                  <span className="sr-only">Mute/Unmute video</span>
-                  <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
-                  <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
-                </a>
+                {/* Play/Pause + Mute/Unmute absolute INSIDE the panel's
+                    bottom corners (bottom:24px, left/right:16px — live's
+                    `absolute bottom-6 left-4` / `bottom-6 right-4`),
+                    visible immediately on open. */}
+                <div className="bv-modal-controls">
+                  <a
+                    href="#"
+                    data-bv-play={vid}
+                    style={{ ...ROUND_BTN, pointerEvents: "none" }}
+                  >
+                    <span className="sr-only">Play/Pause video</span>
+                    <span data-bv-play-icon={vid} style={{ display: "none" }}>{PLAY_ICON}</span>
+                    <span data-bv-pause-icon={vid}>{PAUSE_ICON}</span>
+                  </a>
+                  <a
+                    href="#"
+                    data-bv-mute={vid}
+                    style={{ ...ROUND_BTN, pointerEvents: "none" }}
+                  >
+                    <span className="sr-only">Mute/Unmute video</span>
+                    <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
+                    <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -864,7 +895,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:flex-start;padding:20px 24px 48px;background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[data-bv-modal] .showreel-modal-inner{max-width:1152px;border-radius:24px}.bv-modal-stack{position:relative;width:100%;max-width:1152px;display:flex;flex-direction:column}.bv-modal-panel-wrap{position:relative;width:100%}.bv-modal-close{position:absolute;bottom:-20px;right:16px;z-index:30;width:40px;height:40px;background:var(--lime);color:var(--text);border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding:0 4px;pointer-events:none;transition:opacity .3s ease;opacity:1}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-close{position:absolute;top:16px;right:16px;z-index:30;width:40px;height:40px;background:var(--lime);color:var(--text);border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}",
         }}
       />
       <section className="sharing">

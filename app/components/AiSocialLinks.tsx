@@ -56,7 +56,6 @@ export default function AiSocialLinks() {
           href={l.href}
           target="_blank"
           rel="noreferrer"
-          aria-label="MadeByShape"
           style={{
             display: "inline-flex",
             alignItems: "center",

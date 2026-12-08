@@ -24,10 +24,10 @@ function BlogCard({ post }: { post: BlogPost }) {
   return (
     <a className="blog-card r17-blog-card" href={post.href}>
       <div className="blog-card-media">
-        <img className="blog-card-photo" src={post.image} alt={post.imageAlt} loading="lazy" />
         <span className="blog-card-avatar-notch">
           <img className="blog-card-avatar" src={post.authorImg} alt={post.authorAlt} loading="lazy" />
         </span>
+        <img className="blog-card-photo" src={post.image} alt={post.imageAlt} loading="lazy" />
       </div>
       <div className="blog-card-body">
         <div className="blog-card-read">{post.read}</div>
@@ -43,9 +43,9 @@ function AiSection({ collage }: { collage: { src: string; alt: string }[] }) {
   return (
     <section className="ai-section r17-ai">
       <div className="container r17-ai-inner">
-        <div className="r17-ai-collage" aria-hidden="true">
+        <div className="r17-ai-collage">
           {collage.map((im, i) => (
-            <img key={im.alt} className={"r17-ai-img r17-ai-img-" + i} src={im.src} alt="" loading="lazy" />
+            <img key={im.alt} className={"r17-ai-img r17-ai-img-" + i} src={im.src} alt={im.alt} />
           ))}
         </div>
         <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
@@ -93,6 +93,10 @@ export default function ServicesPage() {
 .r17-car-btn:hover{background:var(--lime);color:#010202;border-color:var(--lime)}
 .r17-blog-title{display:block;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
 
+@media(min-width:1024px){.r18-svc-h1{font-size:5vw;text-indent:8rem}}
+.r18-svc-strap{display:flex;justify-content:flex-end;margin-top:32px}
+.r18-svc-strap h2{flex:0 1 672px;max-width:672px;margin:0;font-size:clamp(20px,2.4vw,32px);line-height:1.25;letter-spacing:-.02em;font-weight:400}
+@media(min-width:1024px){.r18-svc-strap h2{padding-left:40px}}
 .r17-pillar{border-top:1px solid var(--border);padding:56px 0 64px}
 .r17-pillar-title{font-size:clamp(72px,19vw,260px);line-height:.9;letter-spacing:-.03em;font-weight:700;margin:0 0 32px}
 .r17-pillar-desc{font-size:clamp(20px,2vw,30px);line-height:1.3;letter-spacing:-.02em;font-weight:700;margin:0 0 24px}
@@ -109,11 +113,13 @@ export default function ServicesPage() {
           <span className="section-label">
             <span className="dot" /> Services
           </span>
-          <h1>We&rsquo;re a digital marketing agency with expertise</h1>
-          <p>
-            We bring our passion for good design to brave brands and deliver
-            something you can shout about.
-          </p>
+          <h1 className="r18-svc-h1">We&rsquo;re a digital marketing agency with expertise</h1>
+          <div className="r18-svc-strap">
+            <h2>
+              We bring our passion for good design to brave brands and deliver
+              something you can shout about.
+            </h2>
+          </div>
         </div>
       </section>
 

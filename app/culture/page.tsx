@@ -14,8 +14,8 @@ const TEAM_QUOTES: { name: string; role: string; quote: string }[] = [{"name": "
 const TEAM_PROFILES: { src: string; alt: string }[] = [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886519&s=aca58984154096a6dd4288455f6d76da", "alt": "Tom"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b", "alt": "Ellaprofikle"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886359&s=3b2e4bc3e3313afd5562bfc3debab34e", "alt": "Jo edwards profile"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Nick-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886432&s=65a176aa518f10c278c6207644828b18", "alt": "Nick blog profile"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-449.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050205&s=4c3606a0408ccff369a2f620859c3610", "alt": "Kerry portrait madebyshape"}];
 const TEAM_VIDEOS: { src: string; thumb: string; thumbAlt: string }[] = [{"src": "https://servd-made-byshape.b-cdn.net/production/uploads/videos/tom-interview-v2.mp4#t=0.001", "thumb": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/tom-thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709131547&s=9e0c3e1a217d3b42a76f7f441d031fac", "thumbAlt": "Tom thumbnail"}, {"src": "https://servd-made-byshape.b-cdn.net/production/uploads/videos/ella-interview-v2.mp4#t=0.001", "thumb": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/ella-thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709133886&s=a0a9a5642acca66d227e9a4e3907ecc2", "thumbAlt": "Ella thumbnail"}];
 const TEAM_STILLS: { src: string; alt: string }[] = [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-205.jpg?w=400&h=711&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143481&s=7ab427778d4db17da3545c268b5f9657", "alt": "Shape April 2022 HR 205"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Alexandra/Nick-Kingan/4O2A8960.jpg?w=400&h=711&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1687411654&s=a533a8db2b8076ec31e98d7629aeed70", "alt": "4 O2 A8960"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Kerry-hero-header.jpg?w=400&h=711&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706171631&s=d6bdca89b8a9c2435c1c2e4b09d76b08", "alt": "Kerry hero header"}];
-const GALLERY: { src: string; alt: string; caption?: string }[][] = [[{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-97.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143363&s=9886c2ea64e1a5e420a8c26f02bbbd80", "alt": "Shape April 2022 HR 97", "caption": "Our office is nice"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-169.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142285&s=099f93828846ea032f314ff4f95324bc", "alt": "Shape April 2022 HR 169"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-193.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143469&s=387cd6fb972ce97ce6811d426c1bc18c", "alt": "Shape April 2022 HR 193"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-165.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142281&s=94c5370f0443c53aaf194ae9543dcae5", "alt": "Shape April 2022 HR 165", "caption": "Hi Mike 👋"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8545_2024-01-25-134751_bibz.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190471&s=1db42c2f253e1bd45dbd0fd7a1d1e4ec", "alt": "4 O2 A8545", "caption": "We rented a mansion to work from"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8449.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190441&s=71eeb898c72bb942d8d7d7c948870b71", "alt": "4 O2 A8449", "caption": "Ella doing kickups"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8466.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190452&s=ffb80db333142a17cddee75077171dd2", "alt": "4 O2 A8466"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-4.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623902&s=f7cafa80c3d57f554c0742bb42ffd4cc", "alt": "3peaks madebyshape 4", "caption": "Yorkshire 3 Peaks"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-3.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623900&s=e2f9142ba47c28dc870925d2d5a4992e", "alt": "3peaks madebyshape 3"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-2.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623899&s=68cb7455ec5a9202f427c352403ce8f6", "alt": "3peaks madebyshape 2", "caption": "What a pro"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-1.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623897&s=5fcb0009201c8b7a16316b67621a0975", "alt": "3peaks madebyshape 1"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/IMG_5330.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621626&s=b2b5afa57fd5b123d5300d5807ae284c", "alt": "IMG 5330", "caption": "Team trip to Dublin (it was a heavy one)"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/IMG_5894.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621637&s=bcf9f1cb468753e9218ef07741b01669", "alt": "IMG 5894"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/2016-dublin-1.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621616&s=818050282f55b21996dcb5c67140a3d1", "alt": "2016 dublin 1"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/IMG_5848.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621630&s=4ead4bc0dbebe972531458454bb18071", "alt": "IMG 5848", "caption": "Live music is class"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621769&s=aacacddcdc30a230b13caef3188eab6d", "alt": "Barcelona Made By Shape 2", "caption": "We love Paella"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-8.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621787&s=18786c8d0c9acefac50a8714b65a0c0d", "alt": "Barcelona Made By Shape 8", "caption": "We love Barcelona"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-9.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621790&s=c4e2969ee6e91cafa3adedaadff9e84c", "alt": "Barcelona Made By Shape 9"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-6.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621779&s=65791e14b4811cc6a31dfe1ab1da6751", "alt": "Barcelona Made By Shape 6"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/London/IMG_4752.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621680&s=420e5a619260d977d9c09a0feaef6329", "alt": "IMG 4752"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/London/EAD80468-DAE1-42E0-9648-02986E694282.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621676&s=1918f40e3d6a5f5d6c72892f6c04d191", "alt": "EAD80468 DAE1 42 E0 9648 02986 E694282"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/London/673D5BBB-F96C-4268-8F3F-885FF30D44B0.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621665&s=b09cffa4ac900f39baf8fd540e6ba81b", "alt": "673 D5 BBB F96 C 4268 8 F3 F 885 FF30 D44 B0", "caption": "Aaron in London"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-10.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622278&s=bc7717aff7b9097e6baadd7e5037d91f", "alt": "Ambleside Made By Shape 10", "caption": "Team Trip to Ambleside"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-6.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622272&s=929069eb163c6b321cbfd374aac1d754", "alt": "Ambleside Made By Shape 6"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-1.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622263&s=b4d772a8b083832725a93a76383ca3c9", "alt": "Ambleside Made By Shape 1"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-5.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622271&s=cf1a04ca6bf5d72b7eddc2cabc9d7d90", "alt": "Ambleside Made By Shape 5", "caption": "Soaking in the scenery"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-224.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143515&s=f0494604ed285329d0bfeea22444ed91", "alt": "Shape April 2022 HR 224", "caption": "We love to eat pizza"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/68890464_524569424977406_4963727643440136440_n.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622640&s=df34febe3d8d5587ddc673cf07d64788", "alt": "68890464 524569424977406 4963727643440136440 n", "caption": "Pebble"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/IMG_1301.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622646&s=078c36ae249f1f1db98b9ee9f85c7adc", "alt": "IMG 1301", "caption": "Tom in Manchester"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/kirsty-profile-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622649&s=7f3f90c4b3d8beeeb561e3ce767fadfb", "alt": "Kirsty profile header"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Paris/IMG_9792.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621706&s=9e5f74ae1a065935f6a6f81c4c0af0cc", "alt": "IMG 9792", "caption": "Johnny in Paris"}]];
-const IMPORTANT: { bold: string; rest: string; label: string; href: string }[] = [{"bold": "It’s scientifically proven that the interior design of an", "rest": "Environment promotes creative thinking, innovation and productivity.", "label": "Our Studio", "href": "/web-design-blog/a-peek-into-madebyshapes-environment/"}, {"bold": "We produce good work for good people, and that’s", "rest": "Our Ethos. With the idea that the client will be happy, and bring more work our way.", "label": "Our Ethos", "href": "/web-design-blog/the-ethos-behind-madebyshape-the-core-values-that-shape-us/"}, {"bold": "It’s important to reward team members. We organise", "rest": "Team Trips to let our hair down and enjoy time together socially.", "label": "Our Team Trips", "href": "/web-design-blog/shaping-bonds-inside-madebyshapes-memorable-team-getaways/"}, {"bold": "At MadeByShape, we do everything we can to make sure the", "rest": "Mental Health of our team is well looked after.", "label": "Mental Health at Shape", "href": "/web-design-blog/shapes-of-support-mental-health-in-our-workspace/"}, {"bold": "Every client is different, some want to be involved in", "rest": "Communication as much as possible, some stand back & let us take the lead.", "label": "How we work", "href": "/web-design-blog/client-communication-every-client-is-different/"}];
+const GALLERY: { src: string; alt: string; caption?: string; arrow?: string }[][] = [[{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-97.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143363&s=9886c2ea64e1a5e420a8c26f02bbbd80", "alt": "Shape April 2022 HR 97", "caption": "Our office is nice", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-169.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142285&s=099f93828846ea032f314ff4f95324bc", "alt": "Shape April 2022 HR 169"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-193.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143469&s=387cd6fb972ce97ce6811d426c1bc18c", "alt": "Shape April 2022 HR 193"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-165.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142281&s=94c5370f0443c53aaf194ae9543dcae5", "alt": "Shape April 2022 HR 165", "caption": "Hi Mike 👋", "arrow": "👇"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8545_2024-01-25-134751_bibz.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190471&s=1db42c2f253e1bd45dbd0fd7a1d1e4ec", "alt": "4 O2 A8545", "caption": "We rented a mansion to work from", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8449.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190441&s=71eeb898c72bb942d8d7d7c948870b71", "alt": "4 O2 A8449", "caption": "Ella doing kickups", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8466.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190452&s=ffb80db333142a17cddee75077171dd2", "alt": "4 O2 A8466"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-4.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623902&s=f7cafa80c3d57f554c0742bb42ffd4cc", "alt": "3peaks madebyshape 4", "caption": "Yorkshire 3 Peaks", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-3.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623900&s=e2f9142ba47c28dc870925d2d5a4992e", "alt": "3peaks madebyshape 3"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-2.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623899&s=68cb7455ec5a9202f427c352403ce8f6", "alt": "3peaks madebyshape 2", "caption": "What a pro", "arrow": "👇"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/3-Peaks-Challenge/3peaks-madebyshape-1.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706623897&s=5fcb0009201c8b7a16316b67621a0975", "alt": "3peaks madebyshape 1"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/IMG_5330.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621626&s=b2b5afa57fd5b123d5300d5807ae284c", "alt": "IMG 5330", "caption": "Team trip to Dublin (it was a heavy one)", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/IMG_5894.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621637&s=bcf9f1cb468753e9218ef07741b01669", "alt": "IMG 5894"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/2016-dublin-1.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621616&s=818050282f55b21996dcb5c67140a3d1", "alt": "2016 dublin 1"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Dublin/IMG_5848.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621630&s=4ead4bc0dbebe972531458454bb18071", "alt": "IMG 5848", "caption": "Live music is class", "arrow": "👇"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621769&s=aacacddcdc30a230b13caef3188eab6d", "alt": "Barcelona Made By Shape 2", "caption": "We love Paella", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-8.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621787&s=18786c8d0c9acefac50a8714b65a0c0d", "alt": "Barcelona Made By Shape 8", "caption": "We love Barcelona", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-9.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621790&s=c4e2969ee6e91cafa3adedaadff9e84c", "alt": "Barcelona Made By Shape 9"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Barcelona/Barcelona-MadeByShape-6.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621779&s=65791e14b4811cc6a31dfe1ab1da6751", "alt": "Barcelona Made By Shape 6"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/London/IMG_4752.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621680&s=420e5a619260d977d9c09a0feaef6329", "alt": "IMG 4752"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/London/EAD80468-DAE1-42E0-9648-02986E694282.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621676&s=1918f40e3d6a5f5d6c72892f6c04d191", "alt": "EAD80468 DAE1 42 E0 9648 02986 E694282"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/London/673D5BBB-F96C-4268-8F3F-885FF30D44B0.JPG?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621665&s=b09cffa4ac900f39baf8fd540e6ba81b", "alt": "673 D5 BBB F96 C 4268 8 F3 F 885 FF30 D44 B0", "caption": "Aaron in London", "arrow": "👇"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-10.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622278&s=bc7717aff7b9097e6baadd7e5037d91f", "alt": "Ambleside Made By Shape 10", "caption": "Team Trip to Ambleside", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-6.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622272&s=929069eb163c6b321cbfd374aac1d754", "alt": "Ambleside Made By Shape 6"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-1.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622263&s=b4d772a8b083832725a93a76383ca3c9", "alt": "Ambleside Made By Shape 1"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Ambleside/Ambleside-MadeByShape-5.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622271&s=cf1a04ca6bf5d72b7eddc2cabc9d7d90", "alt": "Ambleside Made By Shape 5", "caption": "Soaking in the scenery", "arrow": "👇"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-224.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143515&s=f0494604ed285329d0bfeea22444ed91", "alt": "Shape April 2022 HR 224", "caption": "We love to eat pizza", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/68890464_524569424977406_4963727643440136440_n.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622640&s=df34febe3d8d5587ddc673cf07d64788", "alt": "68890464 524569424977406 4963727643440136440 n", "caption": "Pebble", "arrow": "👇"}], [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/IMG_1301.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622646&s=078c36ae249f1f1db98b9ee9f85c7adc", "alt": "IMG 1301", "caption": "Tom in Manchester", "arrow": "☝️"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/kirsty-profile-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706622649&s=7f3f90c4b3d8beeeb561e3ce767fadfb", "alt": "Kirsty profile header"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Culture/Paris/IMG_9792.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706621706&s=9e5f74ae1a065935f6a6f81c4c0af0cc", "alt": "IMG 9792", "caption": "Johnny in Paris", "arrow": "👇"}]];
+const IMPORTANT: { bold: string; rest: string; label: string; href: string; img: { src: string; alt: string } }[] = [{"bold": "It’s scientifically proven that the interior design of an", "rest": "Environment promotes creative thinking, innovation and productivity.", "img": {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=b522e5aa7def9ed40e6b896d1ad3210d", "alt": "Shape April 2022 HR 18"}, "label": "Our Studio", "href": "/web-design-blog/a-peek-into-madebyshapes-environment/"}, {"bold": "We produce good work for good people, and that’s", "rest": "Our Ethos. With the idea that the client will be happy, and bring more work our way.", "img": {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-81.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143341&s=c0902d51781913c89cfa90368183b54e", "alt": "Shape April 2022 HR 81"}, "label": "Our Ethos", "href": "/web-design-blog/the-ethos-behind-madebyshape-the-core-values-that-shape-us/"}, {"bold": "It’s important to reward team members. We organise", "rest": "Team Trips to let our hair down and enjoy time together socially.", "img": {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8466.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190452&s=ffb80db333142a17cddee75077171dd2", "alt": "4 O2 A8466"}, "label": "Our Team Trips", "href": "/web-design-blog/shaping-bonds-inside-madebyshapes-memorable-team-getaways/"}, {"bold": "At MadeByShape, we do everything we can to make sure the", "rest": "Mental Health of our team is well looked after.", "img": {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-196.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142736&s=a3a8a346a41a94ea7a71ad8ae5186c76", "alt": "Shape April 2022 HR 196"}, "label": "Mental Health at Shape", "href": "/web-design-blog/shapes-of-support-mental-health-in-our-workspace/"}, {"bold": "Every client is different, some want to be involved in", "rest": "Communication as much as possible, some stand back & let us take the lead.", "img": {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-232.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143374&s=cb75a87b99fcf230d3febb69da66b9f4", "alt": "Shape April 2022 HR 232"}, "label": "How we work", "href": "/web-design-blog/client-communication-every-client-is-different/"}];
 const JOIN_STRIP: { src: string; alt: string }[] = [{"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=d54fdf11bdd202878467ef0658ca8bbd", "alt": "Shape April 2022 HR 219"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-216.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143500&s=c2ad95fef3f8b63482c9fc2e533839f8", "alt": "Shape April 2022 HR 216"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-208.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143487&s=19b949fe09dfe3e0161a0a345a83f057", "alt": "Shape April 2022 HR 208"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-204.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011711&s=65df1201d3ce02cd144324370898c0e5", "alt": "Shape April 2022 HR 204"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-194.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143471&s=0c1cdeabf0e2b18f44a8c9412fb9aed2", "alt": "Shape April 2022 HR 194"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-202.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143474&s=43b8c998b09a0bf3107434396d697245", "alt": "Shape April 2022 HR 202"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-225.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143517&s=30e5faa3c188e8f425300947c23a10c0", "alt": "Shape April 2022 HR 225"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-182.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143456&s=e070e1166ba1845ef70cd4636075610f", "alt": "Shape April 2022 HR 182"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-37.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706010514&s=b94073dd6914c5bdff5ac9fa09cc3dda", "alt": "Shape April 2022 HR 37"}, {"src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-32.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143423&s=9ffeb9f9b44ab8f66814d50ddfe71737", "alt": "Shape April 2022 HR 32"}];
 const BLOG: BlogPost[] = [{"href": "/web-design-blog/shape-take-on-the-yorkshire-three-peaks-challenge-for-the-christie/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b", "authorAlt": "Ellaprofikle", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/5B115743-76B6-46F4-BE99-420D8B01DE77.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706613261&s=dd3707443aa2521788d3220eea8acbae", "imageAlt": "5 B115743 76 B6 46 F4 BE99 420 D8 B01 DE77", "read": "5 min read", "title": "Shape take on the Yorkshire Three Peaks Challenge for The Christie", "excerpt": "In the fast-paced world of deadlines and Zoom calls, it's easy to forget the power of teamwork beyond the office walls. But what if I told you on ..."}, {"href": "/web-design-blog/our-workation-to-whalley-via-airbnb/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f", "authorAlt": "Andy Made By Shape", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=568a84b0df3ded05fac36e31d682c97d", "imageAlt": "4 O2 A8466", "read": "8 min read", "title": "Our workation to Whalley via Airbnb", "excerpt": "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I'll explain why we did it, how it..."}, {"href": "/web-design-blog/our-culture-our-value-our-studio/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788", "authorAlt": "Natasia Made By Shape", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-94.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604392524&s=606a767bd8af87c33b90c6ad1a8c3ecb", "imageAlt": "Close up of the MadeByShape team looking at wireframes", "read": "6 min read", "title": "Our Culture, Our Value & Our Studio", "excerpt": "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape"}, {"href": "/web-design-blog/what-can-we-wear-in-business-meetings/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f", "authorAlt": "Andy Made By Shape", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/Summer-Outfit/andy-made-by-shape-22-of-28-top.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597752061&s=57adde80a908b6b6dc63182e2d6fb112", "imageAlt": "Andy Made By Shape 22 Of 28 Top", "read": "7 min read", "title": "What can we wear in business meetings?", "excerpt": "I think culture, appearance, language, attitude, passion and first impressions are very important when meeting clients. But is there as fashion ch..."}, {"href": "/web-design-blog/why-havent-we-upscaled-our-web-design-business/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f", "authorAlt": "Andy Made By Shape", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=543d9374980ef2d48faa922f1094e279", "imageAlt": "Andy smiles during a team meeting at the MadeByShape studio", "read": "10 min read", "title": "Why haven’t we upscaled our web design business?", "excerpt": "Co-Founder of MadeByShape, Andy Golpys, explains why we haven't turned our digital agency of 10 staff into 30."}, {"href": "/web-design-blog/joe-buckley-why-i-chose-shape/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27", "authorAlt": "Joe Made By Shape", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=0cb77a7e7c00601e1edc07f3dfd0787c", "imageAlt": "Shape May 2022 HR 37", "read": "2 min read", "title": "Joe Buckley, why I chose Shape", "excerpt": "I’m the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ..."}, {"href": "/web-design-blog/why-i-chose-to-work-for-a-small-design-agency/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b", "authorAlt": "Ellaprofikle", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=c63e5ad175f8450c8ccbd4f8fe61e6b7", "imageAlt": "Ella Small Agency", "read": "3 min read", "title": "Why I chose to work for a small design agency", "excerpt": "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency..."}, {"href": "/web-design-blog/key-takeaways-from-dot-all-2023-in-barcelona/", "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e", "authorAlt": "Tom Made By Shape", "image": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/DOT-ALL-BARCELONA-2023-2_2024-01-18-105030_fdox.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705575030&s=61505d80ed8870b04a043bf9f7baf9b9", "imageAlt": "DOT ALL BARCELONA 2023 2", "read": "2 min read", "title": "Key takeaways from Dot All 2023 in Barcelona", "excerpt": "Myself, Andy and Jason recently visit the Dot All conference in Barcelona, and it was a bloody awesome trip. Paella, Sunshine, Alcohol and Craft C..."}];
 
@@ -34,10 +34,10 @@ function BlogCard({ post }: { post: BlogPost }) {
   return (
     <a className="blog-card r17-blog-card" href={post.href}>
       <div className="blog-card-media">
-        <img className="blog-card-photo" src={post.image} alt={post.imageAlt} loading="lazy" />
         <span className="blog-card-avatar-notch">
           <img className="blog-card-avatar" src={post.authorImg} alt={post.authorAlt} loading="lazy" />
         </span>
+        <img className="blog-card-photo" src={post.image} alt={post.imageAlt} loading="lazy" />
       </div>
       <div className="blog-card-body">
         <div className="blog-card-read">{post.read}</div>
@@ -53,9 +53,9 @@ function AiSection({ collage }: { collage: { src: string; alt: string }[] }) {
   return (
     <section className="ai-section r17-ai">
       <div className="container r17-ai-inner">
-        <div className="r17-ai-collage" aria-hidden="true">
+        <div className="r17-ai-collage">
           {collage.map((im, i) => (
-            <img key={im.alt} className={"r17-ai-img r17-ai-img-" + i} src={im.src} alt="" loading="lazy" />
+            <img key={im.alt} className={"r17-ai-img r17-ai-img-" + i} src={im.src} alt={im.alt} />
           ))}
         </div>
         <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
@@ -102,19 +102,33 @@ export default function CulturePage() {
 .r17-car-btn:hover{background:var(--lime);color:#010202;border-color:var(--lime)}
 .r17-blog-title{display:block;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
 
-.r17-culture-hero{position:relative;text-align:center;overflow:hidden;padding-top:16px}
-@media(min-width:1024px){.r17-culture-hero{padding-top:110px;padding-bottom:120px}}
+.r17-culture-hero{position:relative;text-align:center;overflow:hidden;padding:40px 0;display:flex;flex-direction:column;justify-content:center;min-height:560px}
+@media(min-width:1024px){.r17-culture-hero{min-height:max(640px,calc(100vh - 96px))}}
 .r17-culture-hero h1{position:relative;z-index:2;max-width:900px;margin:0 auto}
 .r17-hero-collage{position:absolute;inset:0;pointer-events:none}
-.r17-hero-collage img{position:absolute;border-radius:16px;object-fit:cover;aspect-ratio:4/3}
-.r17-hero-img-0{left:0;top:0;width:20%;transform:rotate(-4deg)}
-.r17-hero-img-1{left:4%;bottom:0;width:18%;transform:rotate(3deg)}
-.r17-hero-img-2{right:0;top:6%;width:20%;transform:rotate(4deg)}
-.r17-hero-img-3{right:5%;bottom:2%;width:17%;transform:rotate(-3deg)}
-.r17-hero-img-4{left:20%;top:0;width:12%;transform:rotate(2deg)}
-.r17-hero-img-5{right:20%;top:2%;width:12%;transform:rotate(-2deg)}
-.r17-hero-img-6{left:34%;bottom:0;width:13%;transform:rotate(5deg)}
-@media(max-width:900px){.r17-hero-img-4,.r17-hero-img-5,.r17-hero-img-6{display:none}.r17-hero-collage img{width:24%}}
+.r17-hero-collage img{position:absolute;border-radius:16px;object-fit:cover;aspect-ratio:3/2}
+.r17-hero-img-0{left:-40px;top:66.666%;width:96px}
+.r17-hero-img-1{left:16px;top:40px;width:80px}
+.r17-hero-img-2{display:none}
+.r17-hero-img-3{right:33.333%;bottom:40px;width:128px}
+.r17-hero-img-4{right:16px;bottom:0;width:80px}
+.r17-hero-img-5{right:16px;top:-32px;width:80px}
+.r17-hero-img-6{right:50%;top:-56px;width:80px}
+@media(min-width:1024px){
+.r17-hero-img-0{left:-40px;top:66.666%;width:160px}
+.r17-hero-img-1{left:80px;top:80px;width:224px}
+.r17-hero-img-2{display:block;left:33.333%;bottom:0;width:96px}
+.r17-hero-img-3{right:160px;top:0;width:160px}
+.r17-hero-img-4{right:40px;bottom:0;width:160px}
+.r17-hero-img-5{right:240px;bottom:80px;top:auto;width:112px}
+.r17-hero-img-6{right:50%;top:-56px;width:128px}
+}
+@media(min-width:1536px){
+.r17-hero-img-0{width:240px}
+.r17-hero-img-1{width:320px}
+.r17-hero-img-2{width:160px}
+.r17-hero-img-3{width:240px}
+}
 .r17-stat-wrap{position:relative;margin-bottom:96px}
 .r17-stat-photo{position:relative;border-radius:24px;overflow:hidden}
 .r17-stat-photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
@@ -142,11 +156,23 @@ export default function CulturePage() {
 @media(min-width:1024px){.r17-team-panel{padding:48px;border-radius:32px}}
 .r17-team-panel h2{color:#010202}
 .r17-thumbs{display:flex;gap:6px;margin-bottom:32px;flex-wrap:wrap}
-.r17-thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;padding:0;border:2px solid transparent;background:none;cursor:pointer;flex-shrink:0}
+.r17-thumb{display:inline-flex;width:44px;height:44px;border-radius:12px;overflow:hidden;padding:0;border:2px solid transparent;background:none;cursor:pointer;flex-shrink:0;text-decoration:none}
 @media(min-width:1024px){.r17-thumb{width:56px;height:56px}}
 .r17-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .r17-thumb-active{border-color:#010202}
 .r17-team-quote{font-size:clamp(22px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px}
+.r18-quotes{overflow:hidden}
+.r18-quotes-track{display:flex;transition:transform .5s ease}
+.r18-quote-slide{flex:0 0 100%;min-width:0}
+.r18-vid-thumb{position:absolute;inset:0;z-index:20;transition:opacity 1s}
+.r18-vid-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.r18-vid-play{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;transition:opacity .3s}
+.r18-vid-play-circle{width:56px;height:56px;border-radius:50%;background:var(--lime);color:#010202;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+@media(min-width:768px){.r18-vid-play-circle{width:64px;height:64px}}
+.r18-vid-pause{position:absolute;inset:0;z-index:30;opacity:0;pointer-events:none}
+.r18-vid-cell.r18-playing .r18-vid-thumb{opacity:0;pointer-events:none}
+.r18-vid-cell.r18-playing .r18-vid-play{opacity:0;pointer-events:none}
+.r18-vid-cell.r18-playing .r18-vid-pause{opacity:1;pointer-events:auto}
 .r17-team-who{font-weight:700}
 .r17-team-role{color:rgba(1,2,2,.6)}
 .r17-video-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:32px;padding-bottom:8px}
@@ -162,9 +188,16 @@ export default function CulturePage() {
 .r17-gal-slide{flex:0 0 100%;scroll-snap-align:start}
 .r17-gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .r17-gal-cell img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:16px}
-.r17-gal-cap{display:block;color:#fff;font-size:15px;margin:0 0 8px}
+.r17-gal-cap{display:block;color:#fff;font-size:15px;text-align:center}
+.r17-gal-cap-up{margin:0 0 8px}
+.r17-gal-cap-down{margin:8px 0 0}
+.r17-gal-arrow{display:block;font-size:36px;line-height:1.2}
+.r18-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .r17-imp-card{flex:0 0 min(480px,86%);scroll-snap-align:start;border:1px solid var(--border);border-radius:24px;padding:32px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .r17-imp-card p{font-size:clamp(20px,1.8vw,26px);line-height:1.35;letter-spacing:-.02em;margin:0}
+.r17-imp-media{position:relative}
+.r17-imp-media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px}
+.r17-imp-btn{position:absolute;left:0;bottom:24px;width:100%;display:flex;justify-content:center}
 .r17-join{background:#010202;color:#fff;border-radius:24px;padding:64px 0;text-align:center}
 @media(min-width:1024px){.r17-join{border-radius:32px}}
 .r17-join h2{color:#fff}
@@ -174,9 +207,9 @@ export default function CulturePage() {
 
 ` }} />
       <section className="page-hero r17-culture-hero">
-        <div className="r17-hero-collage" aria-hidden="true">
+        <div className="r17-hero-collage">
           {HERO.map((im, i) => (
-            <img key={im.alt} className={"r17-hero-img-" + i} src={im.src} alt="" loading="lazy" />
+            <img key={im.alt} className={"r17-hero-img-" + i} src={im.src} alt={im.alt} />
           ))}
         </div>
         <div className="container" style={{ position: "relative", zIndex: 2 }}>
@@ -276,27 +309,40 @@ export default function CulturePage() {
             <h2 className="section-title">Don&rsquo;t take our word for it, hear it from them</h2>
             <div className="r17-thumbs">
               {TEAM_PROFILES.map((p, i) => (
-                <button key={p.src} type="button" className={"r17-thumb" + (i === 0 ? " r17-thumb-active" : "")} data-quote-btn={String(i)} aria-label={TEAM_QUOTES[i].name}>
+                <a key={p.src} href="#" className={"r17-thumb" + (i === 0 ? " r17-thumb-active" : "")} data-quote-btn={String(i)}>
                   <img src={p.src} alt={p.alt} loading="lazy" />
-                </button>
+                </a>
               ))}
             </div>
-            {TEAM_QUOTES.map((q, i) => (
-              <div key={q.name} data-quote={String(i)} hidden={i !== 0}>
-                <p className="r17-team-quote">{q.quote}</p>
-                <div className="r17-team-who">{q.name}</div>
-                <div className="r17-team-role">{q.role}</div>
+            <div className="r18-quotes">
+              <div className="r18-quotes-track" id="cul-quotes-track">
+                {TEAM_QUOTES.map((q, i) => (
+                  <div key={q.name} className="r18-quote-slide" data-quote={String(i)}>
+                    <h2 className="r17-team-quote">{q.quote}</h2>
+                    <div className="r17-team-who">{q.name}</div>
+                    <div className="r17-team-role">{q.role}</div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
             <div className="r17-video-row">
               {TEAM_VIDEOS.map((v, i) => (
-                <div key={v.src} className="r17-video-cell">
-                  <video id={"r17-team-video-" + i} controls preload="metadata" poster={v.thumb} playsInline>
+                <div key={v.src} className="r17-video-cell r18-vid-cell" data-vid-cell={"r17-team-video-" + i}>
+                  <div className="r18-vid-thumb">
+                    <img src={v.thumb} alt={v.thumbAlt} loading="lazy" />
+                  </div>
+                  <video id={"r17-team-video-" + i} muted playsInline controlsList="nodownload nofullscreen noremoteplayback" preload="metadata">
                     <source src={v.src} type="video/mp4" />
                   </video>
-                  <button type="button" className="r17-vid-toggle" data-vid-toggle={"r17-team-video-" + i} aria-label="Toggle play/pause">
-                    <span className="r17-vid-glyph">&rtrif;</span>
-                  </button>
+                  <a href="#" className="r18-vid-play" data-vid-toggle={"r17-team-video-" + i}>
+                    <span className="r18-sr-only">Toggle play/pause</span>
+                    <span className="r18-vid-play-circle" aria-hidden="true">
+                      <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M384 256L0 32v448l384-224z" /></svg>
+                    </span>
+                  </a>
+                  <a href="#" className="r18-vid-pause" data-vid-toggle={"r17-team-video-" + i}>
+                    <span className="r18-sr-only">Toggle play/pause</span>
+                  </a>
                 </div>
               ))}
               {TEAM_STILLS.map((s) => (
@@ -317,21 +363,25 @@ export default function CulturePage() {
               <p className="section-sub" style={{ maxWidth: 720 }}>
                 We&rsquo;re not just the pixel pushers or tech wizards we look from the outside. We have talents, hobbies, aspirations, dreams - we&rsquo;re just a bunch of talented, creative people making great things together and having some fun along the way, and boy do we know how to have a laugh.
               </p>
-              <div className="r17-car-head">
-                <span />
-                <div className="r17-car-btns">
-                  <a href="#" className="r17-car-btn" id="cul-gal-prev" aria-label="Previous Slide">&larr;</a>
-                  <a href="#" className="r17-car-btn" id="cul-gal-next" aria-label="Next Slide">&rarr;</a>
-                </div>
-              </div>
               <div className="r17-track" id="cul-gal-track">
                 {GALLERY.map((slide, i) => (
                   <div key={i} className="r17-gal-slide">
                     <div className="r17-gal-grid">
                       {slide.map((im) => (
                         <figure key={im.src} className="r17-gal-cell" style={{ margin: 0 }}>
-                          {im.caption ? <figcaption className="r17-gal-cap">{im.caption}</figcaption> : null}
+                          {im.caption && im.arrow === "☝️" ? (
+                            <figcaption className="r17-gal-cap r17-gal-cap-up">
+                              <span>{im.caption}</span>
+                              <span className="r17-gal-arrow">☝️</span>
+                            </figcaption>
+                          ) : null}
                           <img src={im.src} alt={im.alt} loading="lazy" />
+                          {im.caption && im.arrow === "👇" ? (
+                            <figcaption className="r17-gal-cap r17-gal-cap-down">
+                              <span className="r17-gal-arrow">👇</span>
+                              <span>{im.caption}</span>
+                            </figcaption>
+                          ) : null}
                         </figure>
                       ))}
                     </div>
@@ -366,8 +416,11 @@ export default function CulturePage() {
                   <strong>{c.bold} </strong>
                   {c.rest}
                 </p>
-                <div>
-                  <a className="btn btn-primary" href={c.href}>{c.label}</a>
+                <div className="r17-imp-media">
+                  <img src={c.img.src} alt={c.img.alt} loading="lazy" />
+                  <div className="r17-imp-btn">
+                    <a className="btn btn-primary" href={c.href}>{c.label}</a>
+                  </div>
                 </div>
               </div>
             ))}
@@ -433,7 +486,6 @@ function r17WireCarousel(trackId, prevId, nextId) {
   if (n) n.addEventListener('click', function (e) { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); });
 }
 
-  r17WireCarousel('cul-gal-track', 'cul-gal-prev', 'cul-gal-next');
   r17WireCarousel('cul-imp-track', 'cul-imp-prev', 'cul-imp-next');
   r17WireCarousel('cul-blog-track', 'cul-blog-prev', 'cul-blog-next');
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -441,17 +493,25 @@ function r17WireCarousel(trackId, prevId, nextId) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       var i = btn.getAttribute('data-quote-btn');
-      all('[data-quote]').forEach(function (q) { q.hidden = q.getAttribute('data-quote') !== i; });
+      var track = document.getElementById('cul-quotes-track');
+      if (track) track.style.transform = 'translateX(-' + (parseInt(i, 10) * 100) + '%)';
       all('[data-quote-btn]').forEach(function (b) { b.classList.toggle('r17-thumb-active', b === btn); });
     });
   });
   all('[data-vid-toggle]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
       var v = document.getElementById(btn.getAttribute('data-vid-toggle'));
       if (!v) return;
-      var g = btn.querySelector('.r17-vid-glyph');
-      if (v.paused) { v.play(); if (g) g.textContent = '\u275A\u275A'; }
-      else { v.pause(); if (g) g.textContent = '\u25B6'; }
+      var cell = v.closest('[data-vid-cell]');
+      if (v.paused) { v.play(); if (cell) cell.classList.add('r18-playing'); }
+      else { v.pause(); if (cell) cell.classList.remove('r18-playing'); }
+    });
+  });
+  all('.r18-vid-cell video').forEach(function (v) {
+    v.addEventListener('ended', function () {
+      var cell = v.closest('[data-vid-cell]');
+      if (cell) cell.classList.remove('r18-playing');
     });
   });
 })();

@@ -863,7 +863,7 @@ export const BLOG_IMAGE_ALTS: Record<string, string> = {
   "why-havent-we-upscaled-our-web-design-business": "Andy smiles during a team meeting at the MadeByShape studio",
   "why-hire-a-branding-agency": "Why hire a branding agecny",
   "why-i-asked-for-work-experience-after-5-years-in-the-industry": "Joanne Edwards",
-  "why-i-chose-to-work-for-a-small-design-agency": "Ellaprofikle",
+  "why-i-chose-to-work-for-a-small-design-agency": "Ella Small Agency",
   "why-i-enjoy-working-at-madebyshape": "Mike smiles as Tom questions a wireframe",
   "why-i-joined-shape-jane-bartos": "4 O2 A1610 low res r",
   "why-is-our-concept-conversion-rate-so-high": "Mike goes through a project with Jason and the team",
@@ -907,8 +907,12 @@ export function blogImageAlt(slug: string, image: string): string {
 // Live alt text of an author avatar: "<FirstName> Made By Shape" — except
 // the placeholder portrait, whose live alt is "Profile placeholder"
 // (verified on live cards and post bylines, e.g. Steph Farrow's posts).
+// Ella Dawson is the one exception: live's alt for her avatar file
+// (Ella-MadeByShape.jpg) is "Ellaprofikle" on every live card (verified in
+// fresh r18 live /about + /meet-the-team HTML).
 export function blogAvatarAlt(author: string, authorImg: string): string {
   if (authorImg.includes("profile-placeholder")) return "Profile placeholder";
+  if (authorImg.includes("Ella-MadeByShape")) return "Ellaprofikle";
   if (!author) return "";
   return author.endsWith("Made By Shape")
     ? author

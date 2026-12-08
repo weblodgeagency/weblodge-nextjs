@@ -31,6 +31,18 @@ export default function WorkationVideo() {
   return (
     <div style={{ position: "relative", maxWidth: 900, marginTop: 24, borderRadius: 24, overflow: "hidden" }}>
       <style dangerouslySetInnerHTML={{ __html: PLAY_PILL_CORNER_CSS }} />
+      {/* Round 18 (2026-12-09, fresh live /about/ HTML): the live
+          "Behind the scenes" modal div (id 428063, Vimeo iframe) sits
+          BEFORE both "Play video" links in the DOM (live: modal ~620987,
+          full-area Play link ~624978, pill Play link ~632436). The
+          replica had the modal after the links; moved to first child
+          here, before the image and the links. */}
+      <VimeoModal
+        videoId="822986690"
+        title="Our team workation"
+        onClose={() => setOpen(false)}
+        visible={open}
+      />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={IMG}
@@ -71,12 +83,6 @@ export default function WorkationVideo() {
           workation" H2 (see app/about/page.tsx), not a button on the
           still. The centred "Watch now" button used to sit here next
           to the "Play video" link; check 15 flagged it as extra. */}
-      <VimeoModal
-        videoId="822986690"
-        title="Our team workation"
-        onClose={() => setOpen(false)}
-        visible={open}
-      />
     </div>
   );
 }
