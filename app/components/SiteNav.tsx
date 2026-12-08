@@ -374,6 +374,92 @@ export default function SiteNav() {
           <a href="/web-design-blog/">Blog</a>
           <a href="/contact/">Contact</a>
           <a href="/project-planner/">Start a project</a>
+          {/* Live mobile menu: a "Watch our Showreel" card beside the
+              About links (same title, description and sketch image as the
+              desktop About-dropdown card) opening the showreel modal
+              (Vimeo 922839949). The replica's mobile menu lacked it. */}
+          <a
+            href="/#showreel"
+            className="nav-drop-link"
+            style={{
+              border: 0,
+              borderRadius: 16,
+              padding: 20,
+              background: "var(--panel)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 20,
+              marginTop: 12,
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              setShowreelOpen(true);
+            }}
+            onMouseEnter={() => setHoveredLink("mobile-showreel")}
+            onMouseLeave={() => setHoveredLink(null)}
+          >
+            <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <span
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 12,
+                }}
+              >
+                <span className="nav-drop-title">Watch our Showreel</span>
+                <DropArrow visible={hoveredLink === "mobile-showreel"} />
+              </span>
+              <span className="nav-drop-desc">
+                Want a snippet of our work in under a minute? We&apos;ve got just the thing for ya...
+              </span>
+            </span>
+            <span
+              style={{
+                position: "relative",
+                display: "block",
+                width: "100%",
+                paddingTop: "75%",
+                overflow: "hidden",
+                borderRadius: 16,
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SKETCH}
+                alt="Sketch website"
+                loading="lazy"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+              />
+              <span
+                style={{
+                  position: "absolute",
+                  left: 12,
+                  bottom: 12,
+                  width: 40,
+                  height: 40,
+                  borderRadius: 999,
+                  background: "var(--lime)",
+                  color: "#010202",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <svg width={12} height={14} viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                  <path d="M384 256L0 32v448l384-224z" />
+                </svg>
+              </span>
+            </span>
+          </a>
         </nav>
       )}
 

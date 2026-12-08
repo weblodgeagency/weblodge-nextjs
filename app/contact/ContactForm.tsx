@@ -2,10 +2,17 @@
 
 import { useState } from "react";
 
-// Form fields exactly as the live contact page: Name, Email Address,
-// Phone (Optional), "How did you hear about Shape?" (Google, Friend or
-// family, Instagram, Linkedin, Word of mouth, Newsletter), Message,
-// newsletter checkbox, and a privacy STATEMENT (not a checkbox).
+// Form fields exactly as the live contact page (verified from the fresh
+// live /contact/ HTML 2026-12-09, form id form-421077): visible floating
+// labels — "Name", "Email Address", "Phone (Optional)", "How did you hear
+// about Shape?", "Tell us about your project" — with blank placeholders
+// (placeholder=" "), a newsletter checkbox, and a privacy STATEMENT (not
+// a checkbox). There is NO "First name"/"Last name"/"Website" field on
+// the live page: the live fields are name, emailAddress, telephone,
+// howDidYouHearAboutUs (Google, Friend or family, Instagram, Linkedin,
+// Word of mouth, Newsletter) and message. The replica keeps its field
+// names/ids and adds the live labels above each field (the existing
+// .form-field label styles render them visibly).
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
 
@@ -31,16 +38,22 @@ export default function ContactForm() {
     >
       <div className="form-row">
         <div className="form-field">
-          <input id="name" name="name" type="text" required placeholder="Name" aria-label="Name" />
+          <label htmlFor="name">Name</label>
+          <input id="name" name="name" type="text" required placeholder=" " aria-label="Name" />
         </div>
         <div className="form-field">
-          <input id="email" name="email" type="email" required placeholder="Email Address" aria-label="Email Address" />
+          <label htmlFor="email">Email Address</label>
+          <input id="email" name="email" type="email" required placeholder=" " aria-label="Email Address" />
         </div>
       </div>
       <div className="form-field">
-        <input id="phone" name="phone" type="tel" placeholder="Phone (Optional)" aria-label="Phone (Optional)" />
+        <label htmlFor="phone">
+          Phone <span style={{ fontWeight: 400, color: "var(--muted)" }}>(Optional)</span>
+        </label>
+        <input id="phone" name="phone" type="tel" placeholder=" " aria-label="Phone (Optional)" />
       </div>
       <div className="form-field">
+        <label htmlFor="how">How did you hear about Shape?</label>
         <select id="how" name="how" required defaultValue="" aria-label="How did you hear about Shape?">
           <option value="" disabled>
             How did you hear about Shape?
@@ -54,11 +67,12 @@ export default function ContactForm() {
         </select>
       </div>
       <div className="form-field">
+        <label htmlFor="message">Tell us about your project</label>
         <textarea
           id="message"
           name="message"
           required
-          placeholder="Tell us about your project"
+          placeholder=" "
           aria-label="Tell us about your project"
         />
       </div>

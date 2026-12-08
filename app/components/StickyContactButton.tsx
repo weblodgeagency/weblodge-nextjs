@@ -9,6 +9,17 @@ import { useEffect, useState } from "react";
 
 export default function StickyContactButton() {
   const [visible, setVisible] = useState(false);
+  // Live: the button wrapper is `hidden | md:block` — it never shows
+  // below the md breakpoint.
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -24,15 +35,17 @@ export default function StickyContactButton() {
   }, []);
 
   // Always rendered in the DOM (like the live button), shown only after
-  // scrolling past a third of the viewport and hidden near the footer.
+  // scrolling past a third of the viewport and hidden near the footer —
+  // and never below the md breakpoint, as on live.
+  const shown = visible && isDesktop;
   return (
     <a
       href="/contact/"
       className="sticky-contact-btn"
       aria-label="Contact MadeByShape"
       style={{
-        opacity: visible ? 1 : 0,
-        pointerEvents: visible ? "auto" : "none",
+        opacity: shown ? 1 : 0,
+        pointerEvents: shown ? "auto" : "none",
         transition: "opacity 0.3s ease",
       }}
     >

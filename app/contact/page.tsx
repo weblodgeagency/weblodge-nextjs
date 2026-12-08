@@ -283,6 +283,44 @@ export default function ContactPage() {
             </a>
           </div>
           <FaqAccordion faqs={FAQS} />
+          {/* Live contact page carries the five social links TWICE (10 in
+              total): once under "Follow us" in "Our Manchester Studio"
+              above, and once more further down the page (in the live HTML
+              the second set sits in the footer at offset ~111630, after
+              the FAQ answers). The site footer is not this file's scope,
+              so the duplicate set lives here at the end of the FAQ area
+              — same five links, same lime-circle style — bringing the
+              contact page total to 10, as live. */}
+          <div style={{ marginTop: 48 }}>
+            <h3 style={{ marginTop: 0 }}>Follow us</h3>
+            <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
+              {SOCIAL_LINKS.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="MadeByShape"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      background: "var(--lime)",
+                      color: "var(--text)",
+                      borderRadius: 999,
+                      width: 32,
+                      height: 32,
+                    }}
+                  >
+                    <span className="sr-only">MadeByShape</span>
+                    <svg width={14} height={14} viewBox={s.viewBox} fill="currentColor" aria-hidden="true">
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

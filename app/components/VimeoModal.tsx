@@ -146,7 +146,6 @@ export default function VimeoModal({
           type="button"
           style={{ ...ROUND_BTN, left: 16 }}
           onClick={togglePlay}
-          aria-label="Play/Pause video"
         >
           {playing ? (
             <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -163,7 +162,6 @@ export default function VimeoModal({
           type="button"
           style={{ ...ROUND_BTN, right: 16 }}
           onClick={toggleMute}
-          aria-label="Mute/Unmute video"
         >
           {muted ? (
             <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">

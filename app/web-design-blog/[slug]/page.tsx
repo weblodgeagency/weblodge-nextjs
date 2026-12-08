@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import AiSocialLinks from "../../components/AiSocialLinks";
 import PhotoStrip from "../../components/PhotoStrip";
 import BlogIndex from "../BlogIndex";
+import CaseVideo from "../../work/CaseVideo";
 import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
@@ -74,6 +75,112 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 }
 
+// Anchor id for a heading, from its plain text (live TOC links jump to
+// the post's headings the same way).
+function headingId(html: string): string {
+  return stripTags(html)
+    .toLowerCase()
+    .replace(/&[a-z]+;/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Posts whose live pages carry a "Contents" sidebar (verified 2026-12-09
+// by fetching all 37 live post pages and checking for the live TOC
+// builder, x-init="buildToc(...)"): 22 have it, 15 do not. The live TOC
+// items are built by JS from the post's own h2 headings — the four items
+// quoted in earlier checks ("Let's start at the beginning" etc.) appear
+// in NO live post HTML; Shape Wrapped's real h2s are e.g. "Why Spotify
+// Wrapped Is a Masterclass in Branding and Audience Engagement". So the
+// replica Contents list is built from each post's real h2s, only for the
+// posts below. The 15 without: how-to-choose-a-web-design-and-ux-agency-
+// in-london, php2shell-critical-php-vulnerabilities-and-why-your-site-is-
+// safe, proven-strategies-to-stay-on-top-of-google-search-rankings,
+// the-most-important-steps-in-a-successful-ai-transformation,
+// why-arent-there-more-female-web-developers,
+// why-did-rise-at-seven-choose-madebyshape,
+// why-havent-we-upscaled-our-web-design-business,
+// why-i-asked-for-work-experience-after-5-years-in-the-industry,
+// why-i-chose-to-work-for-a-small-design-agency,
+// why-i-enjoy-working-at-madebyshape,
+// why-is-our-concept-conversion-rate-so-high,
+// why-our-studio-just-outside-of-manchester-works-for-us,
+// why-we-love-craft-commerce, why-we-love-dribbble,
+// why-your-websites-logo-doesnt-need-to-be-bigger.
+const HAS_CONTENTS = new Set([
+  "7-pre-launch-checks-for-websites-serving-customers-in-multiple-countries",
+  "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+  "designing-an-itinerary-page-for-a-rhine-river-trip",
+  "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+  "how-small-businesses-can-align-seo-and-content-marketing-to-build-brand-visibility",
+  "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+  "our-culture-our-value-our-studio",
+  "practical-ways-to-run-a-remote-first-creative-studio",
+  "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+  "shape-wrapped-2026-a-year-at-madebyshape",
+  "testing-shopify-currency-switching-from-toronto-and-sydney",
+  "the-best-ai-tools-for-launching-a-new-business",
+  "the-day-we-nearly-let-a-coding-agent-push-to-live",
+  "types-of-clients-we-want-to-work-with",
+  "what-makes-a-good-website-12-things-we-look-for-as-web-designers",
+  "why-charity-donate-pages-shouldnt-leave-your-website",
+  "why-ecommerce-is-the-future-of-retail",
+  "why-every-agency-should-give-their-team-two-weeks-off-at-christmas",
+  "why-we-design-desktop-first-and-why-your-mobile-website-wont-suffer-because-of-it",
+  "why-we-love-loom-video-recorder",
+  "why-we-prefer-to-use-figma-instead-of-sketch",
+  "why-we-use-shopify",
+]);
+
+// Round modal-player buttons (same 40px dark translucent circles as the
+// live modal player and CaseVideo) and icons for in-post video modals.
+const ROUND_BTN: React.CSSProperties = {
+  position: "absolute",
+  bottom: 24,
+  zIndex: 20,
+  width: 40,
+  height: 40,
+  background: "rgba(1,2,2,0.7)",
+  color: "#fff",
+  border: 0,
+  borderRadius: 999,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  cursor: "pointer",
+};
+
+const PLAY_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M384 256L0 32v448l384-224z" />
+  </svg>
+);
+const PAUSE_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
+  </svg>
+);
+
+// Lime 32px share circle, as on the live post pages (w-8 h-8, lime
+// background, icon-only with an sr-only label).
+const SHARE_CIRCLE: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  background: "var(--lime)",
+  color: "var(--text)",
+  border: 0,
+  borderRadius: 999,
+  width: 32,
+  height: 32,
+  padding: 0,
+  cursor: "pointer",
+};
+
+// Copy-link (chain) icon, as on the live share rail ("Share on Email").
+const LINK_ICON_PATH =
+  "M580.2 267.3c56.2-56.2 56.2-147.4 0-203.6s-147.4-56.3-203.6 0L365.3 75l45.3 45.3 11.3-11.3c31.2-31.2 81.9-31.2 113.1 0s31.2 81.9 0 113.1L421.8 335.2c-31.2 31.2-81.9 31.2-113.1 0-25.6-25.6-30.3-64.3-13.8-94.6 1.8-3.4 3.9-6.7 6.3-9.8L250 192.4c-4.3 5.7-8.1 11.6-11.4 17.8-29.5 54.6-21.3 124.2 24.9 170.3 56.2 56.2 147.4 56.2 203.6 0l113.1-113.2zM59.8 244.7c-56.2 56.2-56.2 147.4 0 203.6s147.4 56.2 203.6 0l11.3-11.3-45.3-45.3-11.3 11.3c-31.2-31.2-81.9-31.2-113.1 0s-31.2-81.9 0-113.1l113.2-113.1c31.2-31.2-81.9-31.2 113.1 0 25.6 25.6 30.3 64.3 13.8 94.6-1.8 3.4-3.9 6.7-6.3 9.8l51.2 38.4c4.3-5.7 8.1-11.6 11.4-17.8 29.5-54.6-21.3-124.2-24.9-170.3-56.2-56.2-147.4-56.2-203.6 0L59.8 244.7z";
+
 // Excerpt for a related card: the live excerpt override where we have one,
 // then the live homepage excerpt, otherwise the post's own first paragraph,
 // trimmed.
@@ -93,6 +200,7 @@ function renderBlock(b: BlogPostBlock, i: number) {
       return (
         <h2
           key={i}
+          id={headingId(b.html)}
           style={{ fontSize: 32, marginTop: 48 }}
           dangerouslySetInnerHTML={{ __html: b.html }}
         />
@@ -173,22 +281,161 @@ function renderBlock(b: BlogPostBlock, i: number) {
           )}
         </figure>
       );
-    case "video":
+    case "video": {
+      // Live in-post videos (verified on Shape Wrapped 2026: 3 videos,
+      // "Play video" x3, "Play/Pause video" x4 = 3 modals + showreel):
+      // an inline autoplaying muted loop preview with NO native controls
+      // and no Play/Pause/Mute links, a full-area overlay with the big
+      // lime play button, ONE "Play video" pill button below, and a modal
+      // carrying the same video with round Play/Pause + Mute/Unmute
+      // buttons and a lime progress bar. The modal is wired by the single
+      // blog-video script at the end of the article (same pattern as the
+      // share-copy script already in this file).
+      const vid = `bv-${i}`;
       return (
-        // eslint-disable-next-line jsx-a11y/media-has-caption
-        <video
-          key={i}
-          src={b.src}
-          poster={b.poster}
-          controls
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          style={{ width: "100%", borderRadius: 16, marginTop: 32, display: "block" }}
-        />
+        <div key={i} data-bv={vid} style={{ marginTop: 32 }}>
+          <div
+            style={{
+              position: "relative",
+              borderRadius: 16,
+              overflow: "hidden",
+              aspectRatio: "16 / 9",
+              background: "var(--panel)",
+            }}
+          >
+            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+            <video
+              data-bv-preview={vid}
+              src={b.src}
+              poster={b.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
+            <button
+              type="button"
+              className="case-video-overlay"
+              data-bv-open={vid}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: 24,
+                  bottom: 24,
+                  width: 56,
+                  height: 56,
+                  borderRadius: 999,
+                  background: "var(--lime)",
+                  color: "var(--text)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                  <path d="M384 256L0 32v448l384-224z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+          <div style={{ marginTop: 16, display: "flex", justifyContent: "flex-end" }}>
+            <button type="button" className="btn btn-secondary" data-bv-open={vid}>
+              Play video
+            </button>
+          </div>
+          <div
+            className="showreel-modal"
+            data-bv-modal={vid}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Video"
+            style={{ display: "none" }}
+          >
+            <button
+              type="button"
+              className="showreel-modal-close"
+              data-bv-close={vid}
+              style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
+            >
+              Close ✕
+            </button>
+            <div className="showreel-modal-inner">
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+              <video
+                data-bv-player={vid}
+                src={b.src}
+                poster={b.poster}
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
+              />
+              <button
+                type="button"
+                data-bv-play={vid}
+                style={{ ...ROUND_BTN, left: 16 }}
+              >
+                <span className="sr-only">Play/Pause video</span>
+                <span data-bv-play-icon={vid}>{PLAY_ICON}</span>
+                <span data-bv-pause-icon={vid} style={{ display: "none" }}>{PAUSE_ICON}</span>
+              </button>
+              <button
+                type="button"
+                data-bv-mute={vid}
+                style={{ ...ROUND_BTN, right: 16 }}
+              >
+                <span className="sr-only">Mute/Unmute video</span>
+                <span data-bv-vol-on={vid} style={{ display: "none" }}>
+                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+                    <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
+                  </svg>
+                </span>
+                <span data-bv-vol-off={vid}>
+                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+                    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+                  </svg>
+                </span>
+              </button>
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  zIndex: 20,
+                  height: 6,
+                  width: "100%",
+                  background: "rgba(255,255,255,0.2)",
+                }}
+              >
+                <div
+                  data-bv-progress={vid}
+                  style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       );
-    case "iframe":
+    }
+    case "iframe": {
+      // Live blog Vimeo embeds (verified on why-we-love-craft-commerce,
+      // Vimeo 560517989, and why-did-rise-at-seven-choose-madebyshape,
+      // 1099881540) use the same pattern as case pages: inline background
+      // iframe + overlay + "Play video" pill + modal with Play/Pause +
+      // Mute — so they render through CaseVideo, with no sr-only overlay
+      // text (the live blog overlay carries none, only the pill says it).
+      const m = /video\/(\d+)/.exec(b.src ?? "");
+      if (m) {
+        return (
+          <CaseVideo key={i} vimeo={m[1]} title={b.title ?? "Video"} overlaySrOnly={false} />
+        );
+      }
       return (
         <div
           key={i}
@@ -210,6 +457,7 @@ function renderBlock(b: BlogPostBlock, i: number) {
           />
         </div>
       );
+    }
     case "table":
       return (
         <div key={i} className="post-table" style={{ overflowX: "auto", marginTop: 32 }}>
@@ -386,20 +634,41 @@ export default async function BlogPostPage({
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const postUrl = `https://madebyshape.co.uk/web-design-blog/${slug}/`;
+  // Live share rail (verified on Shape Wrapped 2026): sticky side rail,
+  // "Share" label + four lime 32px icon circles — LinkedIn, Twitter,
+  // Facebook (icon-only, sr-only names) and a "Share on Email" copy-link
+  // button. Same share URLs the replica already used.
   const shareLinks = [
     {
       name: "Share on LinkedIn",
       href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(post.title)}`,
+      viewBox: "0 0 448 512",
+      path: "M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z",
     },
     {
       name: "Share on Twitter",
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${post.title} - ${postUrl}`)}`,
+      viewBox: "0 0 512 512",
+      path: "M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z",
     },
     {
       name: "Share on Facebook",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
+      viewBox: "0 0 512 512",
+      path: "M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z",
     },
   ];
+
+  // Contents items: the post's own h2 headings (the live TOC is built
+  // from them). Shown only for posts whose live pages carry the Contents
+  // sidebar (see HAS_CONTENTS).
+  const tocItems = bodyBlocks
+    .filter((b) => b.tag === "h2")
+    .map((b) => ({
+      id: headingId((b as { html: string }).html),
+      text: stripTags((b as { html: string }).html),
+    }));
+  const hasContents = HAS_CONTENTS.has(slug) && tocItems.length > 0;
 
   return (
     <>
@@ -483,58 +752,100 @@ export default async function BlogPostPage({
         </div>
       </section>
 
+      {/* Live post layout: sticky "Contents" sidebar on the left (only on
+          posts whose live pages have one), article in the middle, sticky
+          "Share" rail on the right (desktop only). */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}",
+        }}
+      />
       <section className="sharing">
-        <div className="container">
-          {meta?.bannerYears != null && (
-            <div
-              style={{
-                display: "inline-flex",
-                borderRadius: 999,
-                background: "var(--panel)",
-                padding: "6px 16px",
-                marginBottom: 32,
-                fontSize: 14,
-              }}
-            >
-              {`Caution! This article is ${meta.bannerYears} years old, and our opinions may have changed.`}
-            </div>
-          )}
-          {/* Live: the byline sits in the hero, then a second byline row
-              with the author's bio paragraph appears above the article
-              body (verified on live post pages for every author). The
-              bio is the author's own text, copied verbatim. */}
-          {meta?.author && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start", marginBottom: 32 }}>
-              <a
-                href={authorHref(meta.author)}
-                className="testimonial-author"
-                style={{ textDecoration: "none", color: "inherit", flex: "0 0 auto" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={meta.authorImg}
-                  alt={blogAvatarAlt(meta.author, meta.authorImg)}
-                  loading="lazy"
-                  style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
-                />
-                <div>
-                  <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
-                  <strong style={{ display: "block" }}>{meta.author}</strong>
-                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
+        <div className="container post-layout">
+          {hasContents && (
+            <aside className="post-toc">
+              <div style={{ position: "sticky", top: 112 }}>
+                <div style={{ background: "var(--panel)", borderRadius: 16, padding: 20 }}>
+                  <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 12 }}>Contents</div>
+                  <nav>
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+                      {tocItems.map((t) => (
+                        <li key={t.id}>
+                          <a href={`#${t.id}`} style={{ fontSize: 15, lineHeight: 1.4, color: "var(--text)", textDecoration: "none" }}>
+                            {t.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
                 </div>
-              </a>
-              {AUTHOR_BIOS[meta.author] && (
-                <p style={{ flex: "1 1 280px", margin: 0, fontSize: 16, lineHeight: 1.75, fontWeight: 300 }}>{AUTHOR_BIOS[meta.author]}</p>
-              )}
-            </div>
+                {readTime && (
+                  <p style={{ marginTop: 16, fontSize: 14, color: "var(--muted)" }}>{readTime}</p>
+                )}
+              </div>
+            </aside>
           )}
-          {bodyBlocks.map((b, i) => renderBlock(b, i))}
-          <div style={{ marginTop: 32 }}>
-            <span style={{ fontSize: 14, color: "var(--muted)" }}>Share</span>
-            <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
+          <div className="post-article">
+            {meta?.bannerYears != null && (
+              <div
+                style={{
+                  display: "inline-flex",
+                  borderRadius: 999,
+                  background: "var(--panel)",
+                  padding: "6px 16px",
+                  marginBottom: 32,
+                  fontSize: 14,
+                }}
+              >
+                {`Caution! This article is ${meta.bannerYears} years old, and our opinions may have changed.`}
+              </div>
+            )}
+            {/* Live: the body starts with text. The byline lives in the
+                hero above; the author card is NOT repeated here — it sits
+                at the END of the article (below). */}
+            {bodyBlocks.map((b, i) => renderBlock(b, i))}
+            {/* Live: the author card sits at the END of the article (byline
+                + bio, copied verbatim), just before the Share rail — the
+                body itself starts with text. */}
+            {meta?.author && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start", marginTop: 48 }}>
+                <a
+                  href={authorHref(meta.author)}
+                  className="testimonial-author"
+                  style={{ textDecoration: "none", color: "inherit", flex: "0 0 auto" }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={meta.authorImg}
+                    alt={blogAvatarAlt(meta.author, meta.authorImg)}
+                    loading="lazy"
+                    style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
+                  />
+                  <div>
+                    <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
+                    <strong style={{ display: "block" }}>{meta.author}</strong>
+                    <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
+                  </div>
+                </a>
+                {AUTHOR_BIOS[meta.author] && (
+                  <p style={{ flex: "1 1 280px", margin: 0, fontSize: 16, lineHeight: 1.75, fontWeight: 300 }}>{AUTHOR_BIOS[meta.author]}</p>
+                )}
+              </div>
+            )}
+          </div>
+          {/* Live Share rail: sticky side rail (desktop only), "Share"
+              label + four lime 32px icon circles — LinkedIn, Twitter,
+              Facebook and the "Share on Email" copy-link button. */}
+          <aside className="post-share-rail">
+            <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 8 }}>Share</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-start" }}>
               {shareLinks.map((l) => (
-                <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                  {l.name}
+                <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={SHARE_CIRCLE}>
+                  <span className="sr-only">{l.name}</span>
+                  <svg width={14} height={14} viewBox={l.viewBox} fill="currentColor" aria-hidden="true">
+                    <path d={l.path} />
+                  </svg>
                 </a>
               ))}
               {/* The live site's "Share on Email" button copies the post URL
@@ -543,10 +854,13 @@ export default async function BlogPostPage({
                 <button
                   type="button"
                   id="share-copy-btn"
-                  className="btn btn-secondary"
                   data-share-url={postUrl}
+                  style={SHARE_CIRCLE}
                 >
-                  Share on Email
+                  <span className="sr-only">Share on Email</span>
+                  <svg width={14} height={14} viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+                    <path d={LINK_ICON_PATH} />
+                  </svg>
                 </button>
                 <span
                   id="share-copied-tip"
@@ -574,8 +888,17 @@ export default async function BlogPostPage({
                 __html: `(function(){var b=document.getElementById('share-copy-btn');var t=document.getElementById('share-copied-tip');if(!b||!t)return;b.addEventListener('click',function(){var u=b.getAttribute('data-share-url')||window.location.href;function done(){t.style.opacity='1';t.style.transform='translate(-50%, 24px)';setTimeout(function(){t.style.opacity='0';t.style.transform='translate(-50%, 40px)';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){done();});}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});})();`,
               }}
             />
-          </div>
+          </aside>
         </div>
+        {/* Wires every in-post video block (data-bv): overlay + "Play video"
+            pill open the modal, modal Play/Pause + Mute/Unmute drive the
+            modal video, the lime bar tracks progress, Escape/backdrop
+            closes. One script for all blocks on the page. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';player.muted=true;syncMute();player.play();syncPlay();}function close(){player.pause();syncPlay();modal.style.display='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});var c=q('[data-bv-close="'+id+'"]');if(c)c.addEventListener('click',close);modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(){if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(){player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});syncPlay();syncMute();});})();`,
+          }}
+        />
       </section>
 
       {relatedPosts.length > 0 && (

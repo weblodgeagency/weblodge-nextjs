@@ -154,7 +154,6 @@ export default function Home() {
                 className="hero-video-btn"
                 style={{ left: 16 }}
                 onClick={toggleHeroPlay}
-                aria-label="Play/Pause video"
               >
                 <span className="sr-only">Play/Pause video</span>
                 {heroPlaying ? (
@@ -172,7 +171,6 @@ export default function Home() {
                 className="hero-video-btn"
                 style={{ left: 68 }}
                 onClick={toggleHeroMute}
-                aria-label="Mute/Unmute video"
               >
                 <span className="sr-only">Mute/Unmute video</span>
                 {heroMuted ? (
@@ -302,7 +300,7 @@ export default function Home() {
               <WorkCard project={nth} />
             </div>
             <div className="work-grid-item">
-              <WorkCard project={ymu} videoModalId="822986690" />
+              <WorkCard project={ymu} />
             </div>
           </div>
         </div>
@@ -533,8 +531,10 @@ export default function Home() {
 
       {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
       {/* Live homepage: the Stoneletters testimonial video is Vimeo
-          822986690 — the second of the two 822986690 "Play video" pills
-          on the page (the other is the YMU card). Always mounted. */}
+          822986690 (live modal 430950, opened by the "Play video" pill
+          beside the testimonial). Always mounted. The YMU card has NO
+          pill and NO modal on live — it is a plain inline video (see
+          WorkCard). */}
       <VimeoModal videoId="822986690" title="Testimonial video" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
     </>
   );

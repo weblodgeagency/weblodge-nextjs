@@ -94,6 +94,12 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // rotate-90 on hover, linking to the member's profile; verified 16× in the
 // live /meet-the-team HTML. Check 9's "real site does not show it" was
 // wrong — it is small and sits in the card's top-right corner.)
+// Round 12 (2026-12-09, verified against the FRESH live /meet-the-team/
+// HTML): the name is in an OVERLAPPING chip — the live chip wrapper is
+// "w-full absolute bottom-0 left-0 pr-14 z-20" inside the relative media
+// wrapper, i.e. it overlaps the portrait's bottom-left corner; it is NOT
+// below the card (check 11's "names BELOW the card" is wrong). The live
+// hover stack has no aria-hidden, so neither does the replica's.
 export function TeamCard({ member }: { member: TeamMember }) {
   const fun = member.hoverImages ?? [];
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
@@ -126,7 +132,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
       </div>
       <div className="r8-team-media">
         {fun.length > 0 && (
-          <div className="r8-team-hover-stack" aria-hidden="true">
+          <div className="r8-team-hover-stack">
             {fun.map((f, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img

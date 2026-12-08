@@ -18,7 +18,12 @@ export default function SiteFooter() {
             {/* Live footer: the back-to-top is a LINK at the TOP of the
                 footer panel ("Sh*t I've gone too far, send me back up" +
                 bouncing 👆), directly above the "Do you like what you see?"
-                heading — not a button at the bottom. */}
+                heading — not a button at the bottom. Live markup is the
+                text plus a separate bouncing 👆 element with NO
+                aria-hidden — the emoji is part of the link's text, so the
+                link reads "Sh*t I've gone too far, send me back up 👆".
+                (Round 11 hid it behind aria-hidden="true", which dropped
+                it from the accessible text.) */}
             <a
               href="#"
               className="footer-backtotop"
@@ -27,10 +32,8 @@ export default function SiteFooter() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             >
-              Sh*t I&apos;ve gone too far, send me back up
-              <span className="bounce" aria-hidden="true">
-                👆
-              </span>
+              Sh*t I&apos;ve gone too far, send me back up{" "}
+              <span className="bounce">👆</span>
             </a>
             <CtaBand />
             <div className="footer-wordmark">MadeByShape</div>

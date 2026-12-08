@@ -6,49 +6,36 @@
 //  - meta row: year • client
 //  - tagline heading (H2, as on the live site)
 //  - video cards are a plain autoplay/muted/loop <video> with a <source>
-//    child — no iframe, no controls, and NO per-card Play/Pause or
-//    Mute/Unmute buttons: the live site has none. The only Play/Pause and
-//    Mute/Unmute buttons anywhere are the two global hero controls in
-//    app/page.tsx.
-//
-// Round 11 (item 3): the live HOMEPAGE YMU card is the exception to the
-// plain-card rule — it carries a "Play video" trigger (a full-area link
-// over the media plus a "▶ Play video" pill) that opens a modal with
-// Vimeo 822986690, whose Play/Pause + Mute controls live INSIDE the modal.
-// That trigger is opt-in via the videoModalId prop and is only enabled
-// for the YMU card on the homepage: every other usage of WorkCard (the
-// /work index, case-page "more work" rows, sector pages) stays the plain
-// link card, exactly as the live /work page renders it (live /work has
-// exactly 1× "Play/Pause video" in its HTML — the site-wide showreel
-// modal only). The modal stays mounted but hidden when closed (its iframe
-// is always in the DOM, as on the live homepage, which carries four
-// Vimeo modals in its HTML).
+//    child — no iframe, no controls, NO poster, and NO per-card Play/Pause
+//    or Mute/Unmute buttons: the live site has none anywhere on a work
+//    card. Verified against fresh live HTML 2026-12-09: the homepage YMU
+//    card is `<video class="w-full h-full object-cover absolute top-0
+//    left-0" autoplay loop muted playsinline loading="lazy"><source
+//    src=".../ymu-thumbnail.mp4" type="video/mp4"></video>` inside the
+//    plain link to the case page — no poster attribute, no "Play video"
+//    pill, no modal trigger, and no Play/Pause or Mute/Unmute links after
+//    the card (the h2 is followed directly by the next grid item). The
+//    homepage's four "Play/Pause video" / "Mute/Unmute video" sets all
+//    live INSIDE the four Vimeo modals (showreel 423709, hero pill
+//    430895, Stoneletters 430950, Andy 426302) — none belongs to the YMU
+//    card. Round 11's opt-in videoModalId pill/modal on the YMU card was
+//    therefore wrong and is removed: every WorkCard is the plain link
+//    card again, exactly as the live /work page renders it (live /work
+//    has exactly 1× "Play/Pause video" in its HTML — the site-wide
+//    showreel modal only).
 "use client";
 
-import { useState } from "react";
 import type { WorkProject } from "../data/site";
-import VimeoModal from "./VimeoModal";
 
-export default function WorkCard({
-  project,
-  videoModalId,
-}: {
-  project: WorkProject;
-  // When set, the card media gets a "Play video" trigger opening a modal
-  // with this Vimeo ID (homepage YMU card only — see header comment).
-  videoModalId?: string;
-}) {
+export default function WorkCard({ project }: { project: WorkProject }) {
   const tags = project.services;
-  const [videoOpen, setVideoOpen] = useState(false);
 
   const media = (
     <div className="work-media">
       {project.media?.type === "video" ? (
         // Live card video markup: plain autoplay/muted/loop video with a
-        // <source> child — no iframe, no controls. The poster is a frame
-        // extracted from the video itself so the card shows content
-        // immediately while the video buffers (the live video is the
-        // same file; the live site shows its first frame the same way).
+        // <source> child — no iframe, no controls, no poster. The live
+        // video shows its first frame the same way without one.
         <video
           className="work-video"
           autoPlay
@@ -56,7 +43,6 @@ export default function WorkCard({
           loop
           playsInline
           preload="auto"
-          poster={project.media.poster}
         >
           <source src={project.media.src} type="video/mp4" />
         </video>
@@ -78,38 +64,6 @@ export default function WorkCard({
             <div className="mock-line accent" />
           </div>
         </div>
-      )}
-      {/* Live homepage YMU card: a full-area "Play video" link over the
-          media plus a "▶ Play video" pill — both open the modal. No
-          Play/Pause or Mute buttons on the card itself; those live
-          inside the modal, as on the live site. */}
-      {videoModalId && (
-        <>
-          <a
-            href="#"
-            className="work-card-play-link"
-            onClick={(e) => {
-              e.preventDefault();
-              setVideoOpen(true);
-            }}
-            aria-label="Play video"
-            style={{
-              position: "absolute",
-              inset: 0,
-              zIndex: 10,
-              display: "block",
-            }}
-          >
-            <span className="sr-only">Play video</span>
-          </a>
-          <button
-            type="button"
-            className="hero-showreel-btn"
-            onClick={() => setVideoOpen(true)}
-          >
-            ▶ Play video
-          </button>
-        </>
       )}
       {(tags.length > 0 || project.overflow || project.badge) && (
         <div className="work-tags">
@@ -144,29 +98,6 @@ export default function WorkCard({
       <h2>{project.tagline}</h2>
     </>
   );
-
-  // With a video modal the card is no longer a single link (a link cannot
-  // contain the Play-video trigger): the media carries the trigger and
-  // the meta/tagline below stays the link to the case page.
-  if (videoModalId) {
-    return (
-      <div className="work-card">
-        {media}
-        <a
-          href={`/work/${project.slug}/`}
-          style={{ display: "block", color: "inherit", textDecoration: "none" }}
-        >
-          {meta}
-        </a>
-        <VimeoModal
-          videoId={videoModalId}
-          title="Play video"
-          onClose={() => setVideoOpen(false)}
-          visible={videoOpen}
-        />
-      </div>
-    );
-  }
 
   return (
     <a href={`/work/${project.slug}/`} className="work-card">

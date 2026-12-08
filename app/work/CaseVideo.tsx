@@ -1,14 +1,17 @@
-// Case-study video block, exactly as on the live case pages: an inline
-// background Vimeo iframe (autoplay=1&background=1) with a "Play video"
-// overlay covering it (big lime play button bottom-left, as live), plus a
-// "Play video" button below that opens a modal with the same video
-// (autoplay=0) and the live modal's round Play/Pause + Mute/Unmute buttons
-// (bottom-6 left-4 / right-4, w-10 h-10, dark translucent circle, sr-only
-// "Play/Pause video" / "Mute/Unmute video") and a lime progress bar at the
-// very bottom, like the live modal player. Both players are driven through
-// the Vimeo postMessage API (no extra library), and the modal starts the
-// video when it opens, as on the live site. The inline background video
-// carries the same two round buttons, wired to its own iframe.
+// Case-study video block, exactly as on the live case pages (verified from
+// the fresh live HTML of /work/rise-at-seven/ and /work/gary-neville/
+// 2026-12-09): ONE video, rendered as an inline background Vimeo iframe
+// (autoplay=1&background=1) with a "Play video" overlay covering it (big
+// lime play button bottom-left) plus a "Play video" pill button below —
+// both open the SAME video in a modal (autoplay=0) whose player carries
+// the round Play/Pause + Mute/Unmute buttons and a lime progress bar.
+// The inline video has NO Play/Pause or Mute controls on the live site:
+// the live Rise page carries "Play/Pause video" x2 and "Mute/Unmute video"
+// x2 in total — one set in the case modal, one in the site-wide showreel
+// modal (Vimeo 922839949) — and "Play video" x2 (overlay + pill).
+// The only other Vimeo ID on the live Rise page is the showreel's
+// 922839949, which is the site-wide showreel modal, NOT a second Rise
+// video: there is no distinct second case video to add.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -53,28 +56,23 @@ const VOLUME_OFF_ICON = (
 export default function CaseVideo({
   vimeo,
   title,
+  // Live blog-post Vimeo blocks carry no sr-only "Play video" text in
+  // their overlay (only the pill button below says it), while live case
+  // pages do — so blog embeds pass false.
+  overlaySrOnly = true,
 }: {
   vimeo: string;
   title: string;
+  overlaySrOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
-  const [inlinePlaying, setInlinePlaying] = useState(true);
-  const [inlineMuted, setInlineMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const inlineRef = useRef<HTMLIFrameElement>(null);
 
   const post = (method: string, value?: unknown) => {
     iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ method, value }),
-      "https://player.vimeo.com"
-    );
-  };
-
-  const postInline = (method: string, value?: unknown) => {
-    inlineRef.current?.contentWindow?.postMessage(
       JSON.stringify({ method, value }),
       "https://player.vimeo.com"
     );
@@ -116,28 +114,6 @@ export default function CaseVideo({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open ]);
 
-  // Keep the inline player's Play/Pause state in sync too.
-  useEffect(() => {
-    const onMsg = (e: MessageEvent) => {
-      if (e.origin !== "https://player.vimeo.com") return;
-      let data: { event?: string };
-      try {
-        data = JSON.parse(e.data);
-      } catch {
-        return;
-      }
-      if (data.event === "ready") {
-        postInline("addEventListener", "play");
-        postInline("addEventListener", "pause");
-      }
-      if (data.event === "play") setInlinePlaying(true);
-      if (data.event === "pause") setInlinePlaying(false);
-    };
-    window.addEventListener("message", onMsg);
-    return () => window.removeEventListener("message", onMsg);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const close = () => {
     post("pause");
     setPlaying(false);
@@ -154,18 +130,6 @@ export default function CaseVideo({
     setMuted(!muted);
   };
 
-  const toggleInlinePlay = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    postInline(inlinePlaying ? "pause" : "play");
-    setInlinePlaying(!inlinePlaying);
-  };
-
-  const toggleInlineMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    postInline("setVolume", inlineMuted ? 1 : 0);
-    setInlineMuted(!inlineMuted);
-  };
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -179,21 +143,20 @@ export default function CaseVideo({
     <>
       <div className="hero-panel-video" style={{ marginTop: 32 }}>
         <iframe
-          ref={inlineRef}
           src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
           allow="autoplay; fullscreen"
           title={`${title} video`}
         />
         {/* Live: the whole video is a "Play video" overlay that opens the
-            modal, with the big lime play button bottom-left. */}
+            modal, with the big lime play button bottom-left. No Play/Pause
+            or Mute buttons on the inline video itself (live has none). */}
         <button
           type="button"
           className="case-video-overlay"
           onClick={() => setOpen(true)}
-          aria-label="Play video"
         >
-          <span className="case-video-sr-only">Play video</span>
+          {overlaySrOnly && <span className="case-video-sr-only">Play video</span>}
           <span
             aria-hidden="true"
             style={{
@@ -214,24 +177,6 @@ export default function CaseVideo({
               <path d="M384 256L0 32v448l384-224z" />
             </svg>
           </span>
-        </button>
-        <button
-          type="button"
-          style={{ ...ROUND_BTN, left: 16, bottom: 96 }}
-          onClick={toggleInlinePlay}
-          aria-label="Play/Pause video"
-        >
-          <span className="sr-only">Play/Pause video</span>
-          {inlinePlaying ? PAUSE_ICON : PLAY_ICON}
-        </button>
-        <button
-          type="button"
-          style={{ ...ROUND_BTN, right: 16, bottom: 96 }}
-          onClick={toggleInlineMute}
-          aria-label="Mute/Unmute video"
-        >
-          <span className="sr-only">Mute/Unmute video</span>
-          {inlineMuted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
         </button>
       </div>
       <div style={{ marginTop: 16 }}>
@@ -276,7 +221,6 @@ export default function CaseVideo({
               type="button"
               style={{ ...ROUND_BTN, left: 16 }}
               onClick={togglePlay}
-              aria-label="Play/Pause video"
             >
               <span className="sr-only">Play/Pause video</span>
               {playing ? PAUSE_ICON : PLAY_ICON}
@@ -285,7 +229,6 @@ export default function CaseVideo({
               type="button"
               style={{ ...ROUND_BTN, right: 16 }}
               onClick={toggleMute}
-              aria-label="Mute/Unmute video"
             >
               <span className="sr-only">Mute/Unmute video</span>
               {muted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}

@@ -372,6 +372,14 @@ export default async function CaseStudyPage({
               <div className="case-stat"><span className="stat-label">Industry</span><span className="stat-value">{detail.industry}</span></div>
               <div className="case-stat"><span className="stat-label">Duration</span><span className="stat-value">{detail.duration}</span></div>
             </div>
+            {/* Live order (verified on /work/rise-at-seven/ and
+                /work/gary-neville/): intro text + stats, then the case
+                video, THEN the first image strip (Rise: Stage, Beanie,
+                Coffee — live offsets: inline video 114430, Stage 118329,
+                Beanie 123001, Coffee 125362, "Brand Identity" 127971),
+                then the labelled sections. The strip used to render
+                before the video. */}
+            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
             {detail.sections[0]?.images && (
               <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 32 }}>
                 {detail.sections[0].images.map((src) => (
@@ -380,7 +388,6 @@ export default async function CaseStudyPage({
                 ))}
               </div>
             )}
-            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
             {detail.sections.slice(1).map((s, i) => (
               <div key={i}>
                 {s.label && (

@@ -6,16 +6,28 @@
 // deliberately do NOT use this component.
 //
 // Live "Hear it from our team" players (videoFile, verified 2026-12-09
-// from the live /about/ and /meet-the-team/ HTML): a real thumbnail <img>
-// (ella-/tom-/kerry-/mike-thumbnail.jpg) layered OVER the video that fades
-// out once the video has started; THREE "Toggle play/pause" toggles in the
-// DOM at all times — a full-area overlay with the big lime play button (at
-// rest), a full-area pause overlay (once started), and the round bottom-bar
-// button next to the timer; all three toggles are <a href="#"> LINKS, as on
-// the live site (round 11); NO sound toggle; a lime progress bar along the
-// very bottom. That variant is opt-in via the qaPlayer prop, so the
-// contact player keeps its verified two-control layout (Play/Pause +
-// "00:00" + sound toggle) untouched.
+// from the fresh live /about/ and /meet-the-team/ HTML): a real thumbnail
+// <img> (ella-/tom-/kerry-/mike-thumbnail.jpg, alt "Ella thumbnail" etc.)
+// layered OVER the video that fades out once the video has started; THREE
+// "Toggle play/pause" toggles in the DOM at all times — a full-area overlay
+// with the big lime play button (at rest), a full-area pause overlay (once
+// started), and the round bottom-bar button next to the timer; all three
+// toggles are <a href="#"> LINKS, as on the live site (round 11); NO sound
+// toggle; a lime progress bar along the very bottom. That variant is opt-in
+// via the qaPlayer prop, so the contact player keeps its verified
+// two-control layout (Play/Pause + "00:00" + sound toggle) untouched.
+//
+// Round 12 (2026-12-09, screenshot-verified in a local render with the
+// thumbnails intercepted): the live overlays hide with opacity-0 +
+// pointer-events-none — NEVER visibility:hidden, which drops the toggle
+// from innerText/the accessibility tree (that was the check-11 "only 2
+// toggles per player / 8 total" finding: the DOM had 12, but the pause
+// overlay was visibility:hidden at rest). The thumbnail alt is the live
+// "<Name> thumbnail" (derived from the poster URL, override via
+// posterAlt); the QA container is the live 9/16 aspect (not the shared
+// 9/14 portrait class); the QA bottom bar is the live bare 40px grey
+// round button + white timer (no dark pill) at bottom-6 left-3, and the
+// progress track sits in the live px-5 pb-4 wrapper.
 "use client";
 
 import { useRef, useState } from "react";
@@ -23,6 +35,7 @@ import { useRef, useState } from "react";
 export default function VideoPlayer({
   src,
   poster,
+  posterAlt,
   loop = false,
   autoPlay = true,
   className = "",
@@ -31,6 +44,7 @@ export default function VideoPlayer({
 }: {
   src: string;
   poster?: string;
+  posterAlt?: string;
   loop?: boolean;
   autoPlay?: boolean;
   className?: string;
@@ -78,15 +92,34 @@ export default function VideoPlayer({
     }
   };
 
-  // In QA mode both overlays stay in the DOM (visibility toggled like the
-  // live x-bind opacity classes), so all three "Toggle play/pause" toggles
-  // are always present; in default mode only the one matching the current
-  // state renders, exactly as before.
+  // In QA mode both overlays stay in the DOM (opacity toggled exactly
+  // like the live x-bind opacity classes — never visibility:hidden, which
+  // would drop the toggle from innerText/the accessibility tree), so all
+  // three "Toggle play/pause" toggles are always present and visible to
+  // a text/accessibility count; in default mode only the one matching the
+  // current state renders, exactly as before.
   const playOverlayVisible = qaPlayer ? !started : !playing;
   const pauseOverlayVisible = qaPlayer ? started : playing;
 
+  // Live thumbnail alt ("Ella thumbnail", "Tom thumbnail", ...): derived
+  // from the poster filename when no explicit posterAlt is passed, so the
+  // About page (which passes only poster) matches the live site too.
+  const derivedPosterAlt = (() => {
+    if (!poster) return "";
+    const m = poster.match(/\/([A-Za-z]+)-thumbnail\.[a-z]+/i);
+    if (!m) return "";
+    return `${m[1].charAt(0).toUpperCase()}${m[1].slice(1).toLowerCase()} thumbnail`;
+  })();
+  const thumbAlt = posterAlt ?? derivedPosterAlt;
+
   return (
-    <div className={`video-player${portrait ? " video-player-portrait" : ""} ${className}`}>
+    <div
+      className={`video-player${portrait ? " video-player-portrait" : ""} ${className}`}
+      // Live QA players are 9/16 (aspect-ratio-9/16); the shared portrait
+      // class is 9/14, so the QA ratio is set inline and only in qaPlayer
+      // mode — the contact/showreel players keep their verified ratio.
+      style={qaPlayer ? { aspectRatio: "9 / 16" } : undefined}
+    >
       <video
         ref={videoRef}
         src={src}
@@ -109,10 +142,10 @@ export default function VideoPlayer({
         onPause={() => setPlaying(false)}
       />
       {/* Live thumbnail overlay: the per-question portrait photo over the
-          video, fading out once the video has started. */}
+          video, fading out once the video has started. No aria-hidden —
+          the live thumbnail is a real image with alt "<Name> thumbnail". */}
       {qaPlayer && poster && (
         <div
-          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
@@ -125,7 +158,8 @@ export default function VideoPlayer({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={poster}
-            alt=""
+            alt={thumbAlt}
+            loading="lazy"
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
         </div>
@@ -142,7 +176,6 @@ export default function VideoPlayer({
           style={
             qaPlayer
               ? {
-                  visibility: playOverlayVisible ? "visible" : "hidden",
                   opacity: playOverlayVisible ? 1 : 0,
                   pointerEvents: playOverlayVisible ? "auto" : "none",
                 }
@@ -169,7 +202,6 @@ export default function VideoPlayer({
           style={
             qaPlayer
               ? {
-                  visibility: pauseOverlayVisible ? "visible" : "hidden",
                   opacity: pauseOverlayVisible ? 1 : 0,
                   pointerEvents: pauseOverlayVisible ? "auto" : "none",
                 }
@@ -187,6 +219,14 @@ export default function VideoPlayer({
                 transition: "opacity 0.3s",
                 opacity: started ? 1 : 0,
                 pointerEvents: started ? "auto" : "none",
+                // Live bottom bar: no dark pill — the bare 40px grey round
+                // button + white timer, bottom-6 left-3.
+                background: "transparent",
+                padding: 0,
+                borderRadius: 0,
+                left: 12,
+                bottom: 24,
+                gap: 12,
               }
             : undefined
         }
@@ -199,6 +239,11 @@ export default function VideoPlayer({
             togglePlay();
           }}
           aria-label="Toggle play/pause"
+          style={
+            qaPlayer
+              ? { width: 40, height: 40, background: "rgba(75, 85, 99, 0.7)" }
+              : undefined
+          }
         >
           <span className="sr-only">Toggle play/pause</span>
           {playing ? (
@@ -211,7 +256,12 @@ export default function VideoPlayer({
             </svg>
           )}
         </a>
-        <span className="video-player-time">{time}</span>
+        <span
+          className="video-player-time"
+          style={qaPlayer ? { fontSize: 14, fontWeight: 400 } : undefined}
+        >
+          {time}
+        </span>
         {/* Live Q&A players have no sound toggle — only the default
             (contact / showreel) players do. */}
         {!qaPlayer && (
@@ -234,7 +284,9 @@ export default function VideoPlayer({
           </button>
         )}
       </div>
-      {/* Live Q&A progress bar: h-0.5 white/20 track, lime fill. */}
+      {/* Live Q&A progress bar: h-0.5 white/20 track, lime fill, in the
+          live px-5 pb-4 wrapper (track sits 16px up, 20px in from the
+          sides — not flush to the bottom edge). */}
       {qaPlayer && (
         <div
           aria-hidden="true"
@@ -243,9 +295,8 @@ export default function VideoPlayer({
             bottom: 0,
             left: 0,
             zIndex: 20,
-            height: 2,
             width: "100%",
-            background: "rgba(255,255,255,0.2)",
+            padding: "0 20px 16px",
             transition: "opacity 0.3s",
             opacity: started ? 1 : 0,
           }}
@@ -253,11 +304,19 @@ export default function VideoPlayer({
           <div
             style={{
               height: 2,
-              background: "var(--lime)",
-              width: `${Math.round(progress * 100)}%`,
-              transition: "width 0.3s linear",
+              width: "100%",
+              background: "rgba(255,255,255,0.2)",
             }}
-          />
+          >
+            <div
+              style={{
+                height: 2,
+                background: "var(--lime)",
+                width: `${Math.round(progress * 100)}%`,
+                transition: "width 0.3s linear",
+              }}
+            />
+          </div>
         </div>
       )}
     </div>
