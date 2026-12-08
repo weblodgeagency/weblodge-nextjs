@@ -266,4 +266,13 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "h2", text: "Building the Right Communication Stack" },
     { tag: "p", text: "Communication is where most remote studios fall apart." },
   ] },
+  "shape-wrapped-2026-a-year-at-madebyshape": { title: "Shape Wrapped 2026: A Year at MadeByShape", updated: "", author: "Kerry", blocks: [
+    { tag: "h1", text: "Shape Wrapped 2026: A Year at MadeByShape" },
+    { tag: "p", text: "We've worked on over 40 projects with clients all over the world this year, across branding, web design, development, content and SEO. We've welcomed some lovely new clients, continued working with familiar faces and produced some work we're super proud of." },
+    { tag: "p", text: "But there's a lot more that goes into a year at Shape than the work you see in our portfolio and we thought it'd be quite funny to give you an insight into that side of things too." },
+    { tag: "p", text: "Between us, we've sent 122,525 Slack messages this year (how many of those were actually work-related is another question), consumed a ridiculous amount of coffee and spent far too much time discussing what we're having for lunch. So, naturally, we decided these were all things you definitely needed to know about us." },
+    { tag: "p", text: "We've even put together our very own Shape Spotify playlist of our most-loved tracks in the studio, which is probably a fairly accurate representation of how different we all are as people." },
+    { tag: "p", text: "Trust us, even we were surprised by some of the stats! When you're in the Shape studio or WFH, you don't really think about all the little things that make up your year but seeing it all together made us notice just how much we've packed into the last 12 months, both professionally and socially." },
+    { tag: "p", text: "There are some useful facts, some completely useless facts and some that literally no one asked for. But look, we've gone to the effort of finding them out, so the very least you can do is just take a look and have a nosey." },
+  ] },
 };

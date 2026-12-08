@@ -1,7 +1,7 @@
 import CtaBand from "../components/CtaBand";
 
 export const metadata = {
-  title: "Frequently Asked Branding Questions",
+  title: "Frequently Asked Branding Questions | MadeByShape",
   description:
     "A specialised Branding Agency in Manchester creating bespoke brands for clients all over the world. Let's answer your branding questions.",
 };

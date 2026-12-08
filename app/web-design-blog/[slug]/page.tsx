@@ -21,6 +21,14 @@ export function generateStaticParams() {
   return Object.keys(ALL_POSTS).map((slug) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = ALL_POSTS[slug];
+  return {
+    title: post ? `${post.title} | MadeByShape` : "Web Design Blog | MadeByShape",
+  };
+}
+
 export default async function BlogPostPage({
   params,
 }: {

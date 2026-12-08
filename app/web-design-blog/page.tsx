@@ -1,8 +1,8 @@
 import CtaBand from "../components/CtaBand";
-import { BLOG_INDEX_TITLES, slugifyTitleFull } from "../data/site";
+import BlogIndex from "./BlogIndex";
 
 export const metadata = {
-  title: "Web Design Blog",
+  title: "Web Design Blog | MadeByShape",
   description:
     "News, views and digital insights around the topics of Branding, Web Design and Digital Agency from MadeByShape, a Brand and Web Agency in Manchester, UK.",
 };
@@ -26,21 +26,7 @@ export default function BlogIndexPage() {
 
       <section>
         <div className="container" style={{ paddingBottom: 96 }}>
-          <div className="blog-grid">
-            {BLOG_INDEX_TITLES.map((title) => (
-              <article key={title} className="blog-card">
-                <div className="blog-thumb" />
-                <div className="blog-body">
-                  <h3>
-                    <a href={`/web-design-blog/${slugifyTitleFull(title)}/`}>
-                      {title}
-                    </a>
-                  </h3>
-                  <span className="blog-meta">Web Design Blog</span>
-                </div>
-              </article>
-            ))}
-          </div>
+          <BlogIndex />
           <p style={{ marginTop: 32 }}>
             Looking for older posts?{" "}
             <a href="/web-design-blog/why-did-rise-at-seven-choose-madebyshape/">

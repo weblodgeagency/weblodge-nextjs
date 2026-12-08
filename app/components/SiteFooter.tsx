@@ -1,31 +1,36 @@
+"use client";
+
 export default function SiteFooter() {
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-panel">
           <div className="container">
-            <div className="footer-wordmark">MadeByShape.</div>
+            <div className="footer-wordmark">MadeByShape</div>
             <div className="footer-cols">
               <div>
                 <h4>Learn</h4>
                 <ul>
+                  <li><a href="/about/">About</a></li>
+                  <li><a href="/culture/">Culture</a></li>
+                  <li><a href="/testimonials/">Testimonials</a></li>
                   <li><a href="/processes/">Processes</a></li>
                   <li><a href="/frequently-asked-questions/">FAQs</a></li>
                   <li><a href="/branding-faqs/">Branding FAQs</a></li>
+                  <li><a href="/web-design-blog/">Blog</a></li>
                 </ul>
               </div>
               <div>
                 <h4>Explore</h4>
                 <ul>
                   <li><a href="/">Home</a></li>
-                  <li><a href="/work/">Work</a></li>
+                  <li><a href="/work/">Work <span className="nav-count">NEW</span></a></li>
                   <li><a href="/services/">Services</a></li>
-                  <li><a href="/about/">About</a></li>
-                  <li><a href="/web-design-blog/">Blog</a></li>
-                  <li><a href="/contact/">Contact</a></li>
                   <li><a href="/careers/">Careers</a></li>
                   <li><a href="/sectors/">Sectors</a></li>
-                  <li><a href="/project-planner/">Start a project</a></li>
+                  <li><a href="/hex/">Hex</a></li>
+                  <li><a href="/test/">Test</a></li>
+                  <li><a href="/contact/">Contact</a></li>
                 </ul>
               </div>
               <div>
@@ -42,17 +47,10 @@ export default function SiteFooter() {
                     </a>
                   </li>
                 </ul>
-                <div className="footer-socials">
-                  <a href="https://www.linkedin.com/company/madebyshape/mycompany/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-                  <a href="https://twitter.com/madebyshape" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
-                  <a href="https://github.com/madebyshape/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
-                  <a href="https://instagram.com/madebyshape" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-                  <a href="https://www.behance.net/madebyshape" target="_blank" rel="noopener noreferrer" aria-label="Behance">Be</a>
-                </div>
               </div>
             </div>
             <div className="footer-bottom">
-              <span>Crafting since 2010</span>
+              <span>© 2010 — 2026</span>
               <span>© MadeByShape Ltd 2026 | Company Reg Number 10529058</span>
               <span>
                 <a href="/">Web Design Manchester</a>
@@ -61,6 +59,22 @@ export default function SiteFooter() {
               </span>
               <span>All Rights Reserved</span>
             </div>
+            <button
+              type="button"
+              className="back-to-top"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
+              Sh*t I&apos;ve gone too far, send me back up 👆
+            </button>
+          </div>
+        </div>
+        <div className="logo-marquee" aria-hidden="true">
+          <div className="logo-marquee-track">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} className="footer-wordmark" style={{ marginBottom: 0 }}>
+                MadeByShape
+              </span>
+            ))}
           </div>
         </div>
       </div>

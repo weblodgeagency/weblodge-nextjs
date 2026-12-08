@@ -1,45 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GooeyButton from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import CtaBand from "./components/CtaBand";
-import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS } from "./data/site";
+import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 
 const SHOWREEL_DESKTOP =
   "https://servd-made-byshape.b-cdn.net/production/uploads/videos/shape-showreel-2024_looping-v3.mp4";
 const SHOWREEL_MOBILE =
   "https://servd-made-byshape.b-cdn.net/production/uploads/videos/showreel-2024-portrait_cropped.mp4";
 
-const LOGO_NAMES = [
-  "Gary Neville",
-  "Rise at Seven",
-  "YMU",
-  "Nth Degree",
-  "Sketch Studios",
-  "Stoneletters",
-  "NHS",
-  "Blackberry",
-  "Sacha Lord",
-  "Found",
-  "Enabl",
-  "Forma",
-  "Mysa",
-  "Area",
-  "Go2",
-  "Kent",
-  "Time",
-  "Loop Interiors",
-];
-
-const BLOG_IMAGES = [
-  "/images/blog-1.jpg",
-  "/images/blog-5.jpg",
-  "/images/bag.jpg",
-  "/images/phone.jpg",
-  "/images/artboard.jpg",
-  "/images/shape-cards.jpg",
-];
+const CLIENT_LOGOS = Array.from({ length: 15 }, (_, i) => `/logos/client-${i}.svg`);
 
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
@@ -50,19 +22,65 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
+function VideoModal({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div className="showreel-modal" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
+      <button
+        type="button"
+        className="showreel-modal-close"
+        style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+      >
+        Close ✕
+      </button>
+      <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const [openService, setOpenService] = useState<string | null>(null);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [andyOpen, setAndyOpen] = useState(false);
+  const [testimonialOpen, setTestimonialOpen] = useState(false);
+  const blogTrackRef = useRef<HTMLDivElement>(null);
+
+  // Open the showreel modal when arriving via the nav "Watch our Showreel" link.
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#showreel") setShowreelOpen(true);
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
 
   const featured = HOME_WORK_SLUGS.map(
     (slug) => WORK_PROJECTS.find((p) => p.slug === slug)!
   );
+  const [gary, sketch, nth, ymu] = featured;
+
+  const scrollBlog = (dir: number) => {
+    const el = blogTrackRef.current;
+    if (el) el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
+  };
 
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="hero">
+      <section className="hero" id="showreel">
         <div className="container">
           <div className="hero-panel-wrap">
             <div className="hero-panel-video">
@@ -73,9 +91,11 @@ export default function Home() {
               <button
                 type="button"
                 className="hero-showreel-btn"
-                onClick={() => setShowreelOpen(true)}
+                onClick={() => setAndyOpen(true)}
               >
-                ▶ Watch our Showreel
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ANDY_PHOTO} alt="Andy" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover", verticalAlign: "middle", marginRight: 8 }} />
+                Hear from Andy — Co-Founder of Shape
               </button>
             </div>
 
@@ -93,7 +113,9 @@ export default function Home() {
                 <GooeyButton href="/work/" dark>
                   View our work
                 </GooeyButton>
-                <GooeyButton href="/meet-the-team/">Meet the team</GooeyButton>
+                <a href="/meet-the-team/" className="text-link">
+                  Meet the team →
+                </a>
               </div>
               <svg className="notch notch-br" viewBox="0 0 40 40" aria-hidden="true">
                 <path d="M40 0H0V40C22 40 40 22 40 0Z" />
@@ -127,8 +149,9 @@ export default function Home() {
       {/* ---------- CLIENT LOGO MARQUEE ---------- */}
       <section className="logo-marquee" aria-label="Our clients">
         <div className="logo-marquee-track">
-          {[...LOGO_NAMES, ...LOGO_NAMES].map((name, i) => (
-            <span key={i}>{name}</span>
+          {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={src} alt="" loading="lazy" style={{ height: 56, width: "auto" }} />
           ))}
         </div>
       </section>
@@ -136,6 +159,15 @@ export default function Home() {
       {/* ---------- WORK ---------- */}
       <section id="work">
         <div className="container">
+          <div className="work-grid">
+            <div className="work-col-left">
+              <WorkCard project={gary} />
+            </div>
+            <div className="work-col-right">
+              <WorkCard project={sketch} />
+            </div>
+          </div>
+
           <div className="work-head">
             <span className="section-label">
               <span className="dot" /> Our Work
@@ -145,12 +177,19 @@ export default function Home() {
 
           <div className="work-grid">
             <div className="work-col-left">
-              <WorkCard project={featured[0]} />
-              <WorkCard project={featured[1]} />
+              <a href="/contact/" className="work-card like-tile">
+                <div className="work-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 320, background: "var(--lime)", borderRadius: 24 }}>
+                  <h3 style={{ fontSize: 32, textAlign: "center", padding: 32 }}>
+                    Like what you see?
+                    <br />
+                    Contact us
+                  </h3>
+                </div>
+              </a>
+              <WorkCard project={ymu} />
             </div>
             <div className="work-col-right">
-              <WorkCard project={featured[2]} />
-              <WorkCard project={featured[3]} />
+              <WorkCard project={nth} />
             </div>
           </div>
         </div>
@@ -173,15 +212,28 @@ export default function Home() {
                 <div className="expertise-label">
                   <span className="dot" /> Our Expertise
                 </div>
-                <div className="expertise-intro">
-                  <h2>How we take your business to the next level</h2>
-                  <div>
-                    <p>
-                      We are a digital marketing agency with expertise, and
-                      we&apos;re on a mission to help you take the next step in
-                      your business.
-                    </p>
-                    <GooeyButton href="/services/">See all services</GooeyButton>
+                <div style={{ display: "flex", gap: 32, flexWrap: "wrap", alignItems: "flex-start" }}>
+                  <div style={{ flex: "1 1 320px", minWidth: 280 }}>
+                    <div className="hero-panel-video" style={{ aspectRatio: "16/9" }}>
+                      <iframe
+                        src="https://player.vimeo.com/video/822986690?autoplay=0&loop=1&autopause=0&mute=0&controls=1"
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+                        allow="autoplay; fullscreen"
+                        title="Hear from Andy, Co-Founder of Shape"
+                      />
+                    </div>
+                    <p style={{ marginTop: 12, fontSize: 15 }}>Hear from Andy — Co-Founder of Shape</p>
+                  </div>
+                  <div className="expertise-intro" style={{ flex: "1 1 320px", minWidth: 280 }}>
+                    <h2>How we take your business to the next level</h2>
+                    <div>
+                      <p>
+                        We are a digital marketing agency with expertise, and
+                        we&apos;re on a mission to help you take the next step in
+                        your business.
+                      </p>
+                      <GooeyButton href="/services/">See all services</GooeyButton>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -201,6 +253,8 @@ export default function Home() {
                     </button>
                     {openService === s.title && (
                       <div className="expertise-detail">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.image} alt={s.title} loading="lazy" style={{ width: "100%", maxWidth: 400, borderRadius: 12, marginBottom: 16 }} />
                         <p>{s.desc}</p>
                         <div className="tags">
                           {s.tags.map((t) => (
@@ -225,7 +279,7 @@ export default function Home() {
           <div className="testimonial-inner">
             <div className="testimonial-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/stoneletters.jpg" alt="Stoneletters" loading="lazy" />
+              <img src={STONELETTERS_IMAGE} alt="Stoneletters" loading="lazy" />
             </div>
             <div>
               <p className="testimonial-quote">
@@ -233,7 +287,7 @@ export default function Home() {
               </p>
               <div className="testimonial-author">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/hannah-wessel.jpg" alt="Hannah Wessel" loading="lazy" />
+                <img src={HANNAH_PHOTO} alt="Hannah Wessel" loading="lazy" />
                 <div>
                   <strong>Hannah Wessel</strong>
                   <span>Co-Founder, Stoneletters</span>
@@ -245,9 +299,9 @@ export default function Home() {
                   type="button"
                   className="hero-showreel-btn"
                   style={{ position: "static" }}
-                  onClick={() => setAndyOpen(true)}
+                  onClick={() => setTestimonialOpen(true)}
                 >
-                  ▶ Hear from Andy, Co-Founder of Shape
+                  ▶ Play video
                 </button>
               </div>
             </div>
@@ -258,6 +312,9 @@ export default function Home() {
       {/* ---------- SHARING THE LOVE ---------- */}
       <section className="sharing">
         <div className="container">
+          <span className="section-label">
+            <span className="dot" /> Sharing the love
+          </span>
           <h2>
             A web design agency in Manchester that cares about you and your
             brand, no matter the size or what industry your business is in.
@@ -300,21 +357,37 @@ export default function Home() {
               The latest from our design studio
             </h2>
           </div>
-          <div className="blog-grid">
-            {HOME_BLOG_POSTS.map((post, i) => (
+          <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+            <button type="button" className="btn btn-dark" onClick={() => scrollBlog(-1)} aria-label="Previous posts">← Prev</button>
+            <button type="button" className="btn btn-dark" onClick={() => scrollBlog(1)} aria-label="Next posts">Next →</button>
+          </div>
+          <div
+            ref={blogTrackRef}
+            className="blog-grid"
+            style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
+          >
+            {HOME_BLOG_POSTS.map((post) => (
               <a
                 key={post.slug}
                 href={`/web-design-blog/${post.slug}/`}
                 className="blog-card"
+                style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}
               >
                 <div className="blog-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={BLOG_IMAGES[i % BLOG_IMAGES.length]} alt="" loading="lazy" />
+                  <img src={post.image} alt="" loading="lazy" />
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>
+                  <div className="testimonial-author" style={{ marginTop: 16 }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={post.authorImg} alt={post.author} loading="lazy" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
+                    <div>
+                      <strong>{post.author}</strong>
+                    </div>
+                  </div>
                 </div>
               </a>
             ))}
@@ -340,6 +413,11 @@ export default function Home() {
               </a>
             ))}
           </div>
+          <div style={{ marginTop: 32 }}>
+            <GooeyButton href="/project-planner/">
+              Do you like what you&apos;ve seen so far? Start a project
+            </GooeyButton>
+          </div>
         </div>
       </section>
 
@@ -347,39 +425,33 @@ export default function Home() {
 
       {/* ---------- SHOWREEL MODAL ---------- */}
       {showreelOpen && (
-        <div className="showreel-modal" onClick={() => setShowreelOpen(false)}>
-          <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="showreel-modal-close"
-              onClick={() => setShowreelOpen(false)}
-            >
-              Close ✕
-            </button>
-            <video src={SHOWREEL_DESKTOP} controls autoPlay playsInline />
-          </div>
-        </div>
+        <VideoModal title="Watch our Showreel" onClose={() => setShowreelOpen(false)}>
+          <video src={SHOWREEL_DESKTOP} controls autoPlay playsInline />
+        </VideoModal>
       )}
 
       {/* ---------- ANDY VIDEO MODAL ---------- */}
       {andyOpen && (
-        <div className="showreel-modal" onClick={() => setAndyOpen(false)}>
-          <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="showreel-modal-close"
-              onClick={() => setAndyOpen(false)}
-            >
-              Close ✕
-            </button>
-            <iframe
-              src="https://player.vimeo.com/video/822986690?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
-              style={{ width: "100%", height: "100%", border: 0 }}
-              allow="autoplay; fullscreen"
-              title="Hear from Andy, Co-Founder of Shape"
-            />
-          </div>
-        </div>
+        <VideoModal title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)}>
+          <iframe
+            src="https://player.vimeo.com/video/822986690?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
+            style={{ width: "100%", height: "100%", border: 0 }}
+            allow="autoplay; fullscreen"
+            title="Hear from Andy, Co-Founder of Shape"
+          />
+        </VideoModal>
+      )}
+
+      {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
+      {testimonialOpen && (
+        <VideoModal title="Testimonial video" onClose={() => setTestimonialOpen(false)}>
+          <iframe
+            src="https://player.vimeo.com/video/743096229?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
+            style={{ width: "100%", height: "100%", border: 0 }}
+            allow="autoplay; fullscreen"
+            title="Testimonial video"
+          />
+        </VideoModal>
       )}
     </>
   );

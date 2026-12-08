@@ -1,7 +1,7 @@
 import CtaBand from "../components/CtaBand";
 
 export const metadata = {
-  title: "MadeByShape Reviews - Client Testimonials",
+  title: "MadeByShape Reviews - Client Testimonials | MadeByShape",
   description:
     "What our clients say about MadeByShape — reviews from Gary Neville, Stoneletters, Inside Out Contracts and more.",
 };

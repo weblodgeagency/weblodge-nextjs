@@ -1,7 +1,7 @@
 import CtaBand from "../components/CtaBand";
 
 export const metadata = {
-  title: "Web Design, SEO & Digital Marketing Services Manchester",
+  title: "Web Design, SEO & Digital Marketing Services Manchester | MadeByShape",
   description:
     "We bring our passion for good design to brave brands and deliver something you can shout about.",
 };

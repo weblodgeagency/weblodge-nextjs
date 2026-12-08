@@ -1,4 +1,16 @@
 import CtaBand from "../components/CtaBand";
+import GooeyButton from "../components/GooeyButton";
+import { SERVICES } from "../data/site";
+
+const AI_QUESTION =
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+
+const AI_LINKS = [
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+];
 
 export const metadata = {
   title: "Industry Sectors We Work In | MadeByShape",
@@ -6,19 +18,10 @@ export const metadata = {
     "MadeByShape work across a range of sectors within Branding and Web Design, for all different size of businesses.",
 };
 
-const SECTORS = [
-  { name: "Fashion", text: "Ecommerce and brand work for fashion labels and retailers." },
-  { name: "Fitness & Sports", text: "Websites and branding for fitness brands, gyms and sports businesses." },
-  { name: "Health & Beauty", text: "Digital experiences for health, beauty and wellbeing brands." },
-  { name: "Food & Drink", text: "Websites for restaurants, food guides, drinks brands and producers." },
-  { name: "Luxury", text: "High-end websites for luxury brands and products." },
-  { name: "Real Estate and Property", text: "Property websites that sell the lifestyle, not just the listing." },
-  { name: "B2B Corporate", text: "Websites and branding for B2B and corporate clients." },
-  { name: "Education", text: "Websites for schools, academies and education providers." },
-  { name: "Talent Agency", text: "Websites for talent, modelling and creative agencies." },
-];
-
 export default function SectorsPage() {
+  const branding = SERVICES[0];
+  const websites = SERVICES[1];
+
   return (
     <>
       <section className="page-hero">
@@ -28,24 +31,64 @@ export default function SectorsPage() {
           </span>
           <h1>Industry Sectors We Work In</h1>
           <p>
-            Working with small business and startup brands in various
-            industry sectors through to large global organisations, we can
-            help create a new brand identity to wow your audience.
+            Working with small business and startup brands in various industry
+            sectors through to large global organisations, we can help create
+            a new brand identity to wow your audience.
           </p>
         </div>
       </section>
 
       <section>
-        <div className="container" style={{ paddingBottom: 96 }}>
-          <div className="faq-list">
-            {SECTORS.map((s) => (
-              <div key={s.name} className="faq-item">
-                <h3>
-                  <a href="/work/">{s.name}</a>
-                </h3>
-                <p>{s.text}</p>
+        <div className="container">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 24,
+            }}
+          >
+            <a href="/branding/" className="blog-card">
+              <div className="blog-card-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={branding.image} alt="Branding" loading="lazy" />
               </div>
+              <div className="blog-card-body">
+                <h3>Branding</h3>
+                <p>{branding.desc}</p>
+              </div>
+            </a>
+            <a href="/web-design/" className="blog-card">
+              <div className="blog-card-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={websites.image} alt="Web Design" loading="lazy" />
+              </div>
+              <div className="blog-card-body">
+                <h3>Web Design</h3>
+                <p>{websites.desc}</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="ai-section">
+        <div className="container" style={{ paddingBottom: 96 }}>
+          <h2>
+            Don&apos;t believe the hype?
+            <br />
+            See what AI has to say about us
+          </h2>
+          <div className="ai-buttons">
+            {AI_LINKS.map((l) => (
+              <a key={l.name} className="btn btn-dark" href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
             ))}
+          </div>
+          <div style={{ marginTop: 24 }}>
+            <GooeyButton href="/project-planner/">
+              Do you like what you&apos;ve seen so far? Start a project
+            </GooeyButton>
           </div>
         </div>
       </section>

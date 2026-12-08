@@ -16,6 +16,7 @@ const ABOUT_LINKS = [
   { href: "/meet-the-team/", title: "Meet the Team", desc: "Putting faces to names" },
   { href: "/culture/", title: "Culture", desc: "How we do things around here" },
   { href: "/testimonials/", title: "Testimonials", desc: "What our clients say about us" },
+  { href: "/#showreel", title: "Watch our Showreel", desc: "Want a snippet of our work in under a minute? We've got just the thing for ya..." },
 ];
 
 export default function SiteNav() {
@@ -50,7 +51,7 @@ export default function SiteNav() {
     <header className="nav">
       <div className="container nav-inner">
         <a href="/" className="wordmark">
-          MadeByShape.
+          Shape.
         </a>
         <nav className="nav-links" aria-label="Main">
           <div
