@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import SiteNav from "./components/SiteNav";
+import SiteFooter from "./components/SiteFooter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,9 +17,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "WebLodge — We finish, fix & launch web apps & SaaS products that scale",
+  title: "Web Design Manchester | Web Design Agency | MadeByShape",
   description:
-    "Next.js and Node.js — we take your AI-generated web app or SaaS from broken to launched. Built for reliability, security, and scale.",
+    "An award-winning web design agency in Manchester. MadeByShape create bespoke websites, branding, eCommerce and SEO for brands of all sizes.",
 };
 
 export default function RootLayout({
@@ -38,7 +40,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteNav />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
