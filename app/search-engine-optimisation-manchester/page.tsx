@@ -3,7 +3,7 @@ import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 export const metadata = {
   title: "SEO Agency Manchester | Digital Marketing Agency | MadeByShape",
   description:
-    "A team of SEO experts and over 15 years experience in search engine optimisation, MadeByShape is Manchester's trusted SEO agency.",
+    "A team of SEO experts and over 15 years experience in search engine optimisation, MadeByShape is Manchester’s trusted SEO agency.",
 };
 
 const TAGS = ["Link Building", "Digital PR", "On-Site Content", "Blogging", "Page Performance", "+ More"];
@@ -21,11 +21,11 @@ const SERVICES = [
 
 const FAQS = [
   { q: "What is SEO?", a: "Search Engine Optimisation is the process of improving your website so it ranks higher in Google for the searches your customers make — bringing more visitors, and more sales." },
-  { q: "Why is SEO important?", a: "If your customers can't find you on Google, they'll find your competitors. SEO puts your business in front of people who are already looking for what you offer." },
-  { q: "How much does SEO cost?", a: "We don't have set SEO prices — every campaign is different. Once we've reviewed your site and goals, we can give you an indication of the cost and timescale." },
+  { q: "Why is SEO important?", a: "If your customers can’t find you on Google, they’ll find your competitors. SEO puts your business in front of people who are already looking for what you offer." },
+  { q: "How much does SEO cost?", a: "We don’t have set SEO prices — every campaign is different. Once we’ve reviewed your site and goals, we can give you an indication of the cost and timescale." },
   { q: "Can you help me rank high in Google?", a: "Yes — with a bespoke strategy based on research, technical SEO improvements, content and link building, delivered by our in-house SEO, development and content teams working together." },
   { q: "How long does it take to see results from SEO?", a: "Immediate changes can be made to technical SEO, but we advise a consistent SEO strategy over a long period of time. The more money you spend, the better the results will be." },
-  { q: "We have a limited budget, will you still work with us?", a: "Yes, if our visions align. Tell us what your budget is and we'll advise you on the best way to spend it." },
+  { q: "We have a limited budget, will you still work with us?", a: "Yes, if our visions align. Tell us what your budget is and we’ll advise you on the best way to spend it." },
 ];
 
 export default function SeoPage() {
@@ -51,14 +51,14 @@ export default function SeoPage() {
 
       <section className="sharing">
         <div className="container">
-          <h2 className="section-title">We&apos;re the real sh*t</h2>
+          <h2 className="section-title">We’re the real sh*t</h2>
           <p className="sharing-text">
             A SEO agency who understand SEO from all angles. Our team of SEO
             experts cover technical SEO, link building, content creation and
             digital PR. Your SEO campaign will have a bespoke strategy based
             on research, and we can make technical SEO improvements in
             conjunction with our SEO team — a collaboration between the
-            Development team, SEO, Content and the client&apos;s goals.
+            Development team, SEO, Content and the client’s goals.
           </p>
           <p className="sharing-text">
             An SEO agency you can trust. An SEO agency with results.
@@ -107,7 +107,7 @@ export default function SeoPage() {
 
       <section>
         <div className="container">
-          <h2 className="section-title">Got a new website that doesn&apos;t rank?</h2>
+          <h2 className="section-title">Got a new website that doesn’t rank?</h2>
           <p className="section-sub">
             There are various packages we can offer to new businesses. It all
             depends on how important you think rankings are.

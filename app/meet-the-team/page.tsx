@@ -9,7 +9,7 @@ import { BLOG_PAGE_POSTS } from "../data/blog-pages";
 import { TEAM_MEMBERS, TEAM_QA_VIDEOS, type TeamMember } from "../data/team";
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
   { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
   { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
@@ -48,11 +48,11 @@ const TEAM_BLOG_EXCERPTS: Record<string, string> = {
   "our-workation-to-whalley-via-airbnb":
     "The Shape team headed to Whalley for a workation — a week of working, walking and eating together, away from the studio.",
   "why-i-chose-to-work-for-a-small-design-agency":
-    "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...",
+    "The size of the business you work for should be well-considered when looking for a job in design. Here’s why I chose to work for a small design agency...",
   "why-our-studio-just-outside-of-manchester-works-for-us":
-    "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I pr...",
+    "Hi, I’m Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I pr...",
   "joe-buckley-why-i-chose-shape":
-    "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...",
+    "I’m the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...",
 };
 
 function findBlogPost(slug: string) {
@@ -105,8 +105,8 @@ export function TeamCard({ member }: { member: TeamMember }) {
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
   return (
     <div className="r8-team-card">
-      <a href={member.profile} className="r8-team-card-link" aria-label={`${member.short}'s profile`}>
-        <span className="sr-only">{member.short}&apos;s profile</span>
+      <a href={member.profile} className="r8-team-card-link" aria-label={`${member.short}’s profile`}>
+        <span className="sr-only">{member.short}’s profile</span>
       </a>
       <div className="r8-team-card-controls">
         {member.linkedin && (
@@ -123,8 +123,8 @@ export function TeamCard({ member }: { member: TeamMember }) {
             </svg>
           </a>
         )}
-        <a href={member.profile} className="r8-team-plus" aria-label={`${member.short}'s profile`}>
-          <span className="sr-only">{member.short}&apos;s profile</span>
+        <a href={member.profile} className="r8-team-plus" aria-label={`${member.short}’s profile`}>
+          <span className="sr-only">{member.short}’s profile</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
             <path d="M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z" />
           </svg>
@@ -167,11 +167,11 @@ function YouCard() {
   return (
     <div className="r8-team-card">
       <a href="/about/want-to-work-at-madebyshape/" className="r8-team-card-link" aria-label="Want to work at Shape?">
-        <span className="sr-only">You&apos;s profile</span>
+        <span className="sr-only">You’s profile</span>
       </a>
       <div className="r8-team-card-controls">
-        <a href="/about/want-to-work-at-madebyshape/" className="r8-team-plus" aria-label="You's profile">
-          <span className="sr-only">You&apos;s profile</span>
+        <a href="/about/want-to-work-at-madebyshape/" className="r8-team-plus" aria-label="You’s profile">
+          <span className="sr-only">You’s profile</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
             <path d="M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z" />
           </svg>
@@ -465,7 +465,7 @@ export default function TeamPage() {
       {/* AI section */}
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <span className="ai-eyebrow">Don’t believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

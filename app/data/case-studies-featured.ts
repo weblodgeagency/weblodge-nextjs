@@ -52,7 +52,7 @@ export const MORE_GOOD_STUFF: Record<string, string[]> = {
 
 export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   "gary-neville": {
-    title: "Refreshing Gary Neville's digital presence",
+    title: "Refreshing Gary Neville’s digital presence",
     intro: "A new personal brand identity, bespoke site and build",
     visitLabel: "Visit Website",
     visitUrl: "https://garyneville.com",
@@ -82,7 +82,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/Projects/Gary-Neville/gary-neville-logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673881740&s=ff62b3fca17a484c0b23d612145df680`,
         `${CDN}/images/Projects/Gary-Neville/Gary-Neville-socials.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673883297&s=e25febbe4c2203da8d8f8eed553a3299`,
       ] },
-      { label: "Process", heading: "Carefully Curated Media", text: "With media being of utmost importance, we paired these snippets of Gary's life with a classic yet contemporary typeface that aims to add a level of sophistication to the brand.", images: [
+      { label: "Process", heading: "Carefully Curated Media", text: "With media being of utmost importance, we paired these snippets of Gary’s life with a classic yet contemporary typeface that aims to add a level of sophistication to the brand.", images: [
         `${CDN}/images/Projects/Gary-Neville/gary-Neville-hoodie.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673880633&s=d91cf2715f4c20310f5572337bd483b0`,
         `${CDN}/images/Projects/Gary-Neville/gary-neville-relentless.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673883331&s=f5dd0b3dd111a625df1da685415dbfda`,
         `${CDN}/images/Projects/Gary-Neville/gary_neville_016-1.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673883481&s=aad96a80d4008e92c2b76b91cb3eba89`,
@@ -106,18 +106,18 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     caseTags: ["Branding", "Website", "SEO", "Repositioning"],
     heroImage: `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/category-leaders-rise-madebyshape.jpg?w=1200&h=675&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754573324&s=47b4d7b1f9ec6e27f585f6e455c2c79b`,
     sections: [
-      { label: "", heading: "", text: "Rise at Seven have never been shy. They've built their reputation on being bold, noisy, and unapologetically different in the SEO world. But as the agency grew, its old branding and website started to feel stuck in the past. The challenge was to take that raw energy and shape it into something more mature. They wanted to mature, but still keep the spark, bite, and personality that makes Rise at Seven who they are.", images: [
+      { label: "", heading: "", text: "Rise at Seven have never been shy. They’ve built their reputation on being bold, noisy, and unapologetically different in the SEO world. But as the agency grew, its old branding and website started to feel stuck in the past. The challenge was to take that raw energy and shape it into something more mature. They wanted to mature, but still keep the spark, bite, and personality that makes Rise at Seven who they are.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/stage-v3.2-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686849&s=d402adb40f20fc17ec3c04d15e97a0b1`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Beanie-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686808&s=3390462bcc37ca71c751eea77d4968bb`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Coffee-Sup-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686827&s=59628f6e19623b647a263f1f82dc1711`,
       ] },
-      { label: "Brand Identity", heading: "Playful in the right places, serious when it needs to be", text: "We reimagined the brand identity to feel more refined, but never boring. Clean, confident typography and a tighter colour palette bring clarity and polish, while playful graphic devices and bold layouts make sure the personality doesn't get lost. The result is an identity that looks sharper and more considered, but still has that rebellious streak. It's mature, but Rise at Seven didn't tone it down - they just levelled it up, big time.", images: [
+      { label: "Brand Identity", heading: "Playful in the right places, serious when it needs to be", text: "We reimagined the brand identity to feel more refined, but never boring. Clean, confident typography and a tighter colour palette bring clarity and polish, while playful graphic devices and bold layouts make sure the personality doesn’t get lost. The result is an identity that looks sharper and more considered, but still has that rebellious streak. It’s mature, but Rise at Seven didn’t tone it down - they just levelled it up, big time.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Box-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686820&s=4624857119d8182cf653e6238e14dbd9`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Socks-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686841&s=aea2f28485e917c1e33063f85beec2e7`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/linkedin-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686834&s=49a390d52b58a8bc2f4e36d197e5a37b`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/billboard-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686813&s=67eba3424fa9ce4f830413c327c5482f`,
       ] },
-      { label: "Website", heading: "Not just a portfolio, but a statement", text: "Rise at Seven's old site was rigid, dated, and didn't give the team any room to show off their personality or the scale of their work. We designed and built the new site to be flexible, dynamic, and responsive, with layouts and micro-interactions that let the content breathe, acting as a hub for anyone interacting with the brand. We wanted the site to feel alive, but not overwhelming. It's fast, responsive, and built around storytelling, turning the Rise at Seven brand into an experience that works just as well for a new client as it does for a potential hire.", images: [
+      { label: "Website", heading: "Not just a portfolio, but a statement", text: "Rise at Seven’s old site was rigid, dated, and didn’t give the team any room to show off their personality or the scale of their work. We designed and built the new site to be flexible, dynamic, and responsive, with layouts and micro-interactions that let the content breathe, acting as a hub for anyone interacting with the brand. We wanted the site to feel alive, but not overwhelming. It’s fast, responsive, and built around storytelling, turning the Rise at Seven brand into an experience that works just as well for a new client as it does for a potential hire.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755685783&s=70cdf8c22e7b4c67ad3d0e759c603fc5`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape_desktop.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755688805&s=fc057083b11b5887e388652a14111e96`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/687f4b20c7b74740770044.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754572312&s=6528babf062e262548d5b9375fdc7ece`,
@@ -158,7 +158,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/workImages/Enabl/Rectangle-12.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707134059&s=16bdb8bc760014b3acaa6afed3cbf835`,
         `${CDN}/images/workImages/Enabl/Rectangle-13.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707134063&s=3c7112143d7277e881ffeaef2cc5224e`,
       ] },
-      { label: "Extending the brand", heading: "Creating a cohesive visual narrative", text: "By redefining Enabl's identity, and creating a cohesive visual narrative, we were able to successfully position them as a leader in the boutique property consultancy space. To expand on this, we aided Enabl with creating marketing materials that married the written content we created, aligning the visual identity and tone of voice with Enabl's core values to attract like-minded clients and make a positive impact in the property industry.", images: [
+      { label: "Extending the brand", heading: "Creating a cohesive visual narrative", text: "By redefining Enabl’s identity, and creating a cohesive visual narrative, we were able to successfully position them as a leader in the boutique property consultancy space. To expand on this, we aided Enabl with creating marketing materials that married the written content we created, aligning the visual identity and tone of voice with Enabl’s core values to attract like-minded clients and make a positive impact in the property industry.", images: [
         `${CDN}/images/workImages/Enabl/Billboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707131049&s=1579cf8847378e252b02444a11244dfe`,
         `${CDN}/images/workImages/Enabl/392-CAM-10-e.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707135955&s=37859e62571fd5ae28315e36638bb42c`,
       ] },
@@ -198,7 +198,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/workImages/Found/Shoppiong-bag-Final-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730906201&s=c939c5864ab271e1c2c1d298a1b20dfe`,
         `${CDN}/images/workImages/Found/Business-card-Final-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730906157&s=b011a6893140609afaf277e6f74ccf25`,
       ] },
-      { label: "Cohesive approach", heading: "Establishing an identity", text: "The cohesive approach helped position Found as a key player in Manchester's property and lifestyle market from its inception, developing a contemporary brand and crafting a brand story and messaging framework to articulate its vision as a lifestyle operator redefining urban living in Manchester.", images: [
+      { label: "Cohesive approach", heading: "Establishing an identity", text: "The cohesive approach helped position Found as a key player in Manchester’s property and lifestyle market from its inception, developing a contemporary brand and crafting a brand story and messaging framework to articulate its vision as a lifestyle operator redefining urban living in Manchester.", images: [
         `${CDN}/images/workImages/Found/Coaster-2b-min.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730906166&s=8052fa86972912888c03ed2cdfd51817`,
         `${CDN}/images/workImages/Found/bag-2c-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730906134&s=a2d45999cb005453e48bd9218e88f071`,
       ] },
@@ -219,11 +219,11 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     vimeo: "1111630892",
     heroImage: `${CDN}/images/workImages/A-Game/520836122_17913931782176367_7256826433665235821_n.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755694759&s=e5bfc38d4991e7560cd306db8720a570`,
     sections: [
-      { label: "", heading: "", text: "A-Game came to us wanting more than your average Shopify store. They needed a site that didn't just sell products, but told their story and showed the personality behind the brand. Templates weren't going to cut it, this was about a proper custom build, designed from the ground up with brand storytelling at its heart.", images: [
+      { label: "", heading: "", text: "A-Game came to us wanting more than your average Shopify store. They needed a site that didn’t just sell products, but told their story and showed the personality behind the brand. Templates weren’t going to cut it, this was about a proper custom build, designed from the ground up with brand storytelling at its heart.", images: [
         `${CDN}/images/workImages/A-Game/a-game_mobile_madebyshape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755696006&s=d29e3fe66d02ff2d75cdb838a8c6e9dd`,
         `${CDN}/images/workImages/A-Game/Travel.jpeg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693222&s=effd49632469a32b3cd17142d08ef97d`,
       ] },
-      { label: "Flexibility", heading: "Custom Metafields & Metaobjects", text: "To give the client full flexibility over product content, we built custom metafields and metaobjects within Shopify. This allowed us to structure and display additional product data in a way that went beyond Shopify's standard options. The result was a richer product experience for customers.", images: [
+      { label: "Flexibility", heading: "Custom Metafields & Metaobjects", text: "To give the client full flexibility over product content, we built custom metafields and metaobjects within Shopify. This allowed us to structure and display additional product data in a way that went beyond Shopify’s standard options. The result was a richer product experience for customers.", images: [
         `${CDN}/images/workImages/A-Game/a-game_madebyshape.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755695748&s=04e2da98ca481f8f83a28ea5c4e5e75d`,
       ] },
       { label: "Global", heading: "Multi-Region Setup with Shopify Markets", text: "We configured Shopify Markets to handle geolocation and provide localised store experiences for the UK and US. This setup ensured that customers were automatically shown the correct regional store, complete with tailored content, pricing, and currency settings. By doing so, we delivered a seamless shopping experience no matter where the customer was browsing from.", images: [
@@ -260,7 +260,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/workImages/Forma/Forma-logo.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706703096&s=b552403fab7a0bd96fbf5b5a2c330a4f`,
       ] },
       { label: "What we did", heading: "Bridging the gap between imagination and reality", text: "The challenge was to establish Forma as a brand that not only delivered high-quality visuals but also conveyed the story behind each architectural creation. In an already saturated industry, we wanted to create an engaging brand that not only focused on technical accuracy but also emotional engagement." },
-      { label: "Branding", heading: "A distinctive identity built to last", text: "Forma underwent a complete visual overhaul, adopting a modern and dynamic logo that represented both innovation and creativity. The colour palette was carefully chosen to stand out within a sea of competitors, with a subtle nod to the studio's Italian roots.", images: [
+      { label: "Branding", heading: "A distinctive identity built to last", text: "Forma underwent a complete visual overhaul, adopting a modern and dynamic logo that represented both innovation and creativity. The colour palette was carefully chosen to stand out within a sea of competitors, with a subtle nod to the studio’s Italian roots.", images: [
         `${CDN}/images/workImages/Forma/BrandGuidelines-in-figma.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706695538&s=03dc9af281fb1c4727c06a4153afd8d4`,
         `${CDN}/images/workImages/Forma/Rectangle-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1712244519&s=90de84e41c05727b2082e7b854d2a4fd`,
       ] },
@@ -273,7 +273,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "releve-clothing": {
     title: "A new vision for a fashion store in Toronto.",
-    intro: "A sophisticated brand identity for a luxury women's activewear store",
+    intro: "A sophisticated brand identity for a luxury women’s activewear store",
     client: "Relevé Clothing",
     industry: "Fashion",
     duration: "6 Weeks",
@@ -285,7 +285,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     vimeo: "937720189",
     heroImage: `${CDN}/images/Projects/Releve/releve-yoga2.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605696258&s=5ddb1446d37cefc5537cff0b460212fd`,
     sections: [
-      { label: "", heading: "", text: "To create an engaging brand identity for a luxury women's active and loungewear store in the heart of Toronto. With a blend of minimalism and luxe, Relevé is a physical store carrying high-end athletic and loungewear labels, based on the premise of placing women at the centre stage. We were approached to create a new vision and brand identity which would stand for elegance and sophistication.", images: [
+      { label: "", heading: "", text: "To create an engaging brand identity for a luxury women’s active and loungewear store in the heart of Toronto. With a blend of minimalism and luxe, Relevé is a physical store carrying high-end athletic and loungewear labels, based on the premise of placing women at the centre stage. We were approached to create a new vision and brand identity which would stand for elegance and sophistication.", images: [
         `${CDN}/images/Projects/Releve/Shop-Facade.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605697704&s=083e4c49ded7391348a0b2bbe39f5db1`,
         `${CDN}/images/Projects/Releve/releve-bag.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605697899&s=4ff5e39b84a1029d39ab21dcc8b1cc8d`,
         `${CDN}/images/Projects/Releve/releve-yoga.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605696069&s=f22819b94908a972f62adc80fc3f206b`,
@@ -319,7 +319,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     ],
     heroImage: `${CDN}/images/workImages/Flashmasters/flashmasters-header.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1731341858&s=de85de9c5c5da5d8181da86bea39c241`,
     sections: [
-      { label: "", heading: "", text: "Flash Masters is a welcoming, supportive, and inclusive community, working together to educate, inspire, and celebrate the best flash photography in the world through tutorials, classes, live streams, awards, and community events. Flashmasters approached us after a recent website transition which didn't perform well or confidently position them as the leaders in the flash photography community.", images: [
+      { label: "", heading: "", text: "Flash Masters is a welcoming, supportive, and inclusive community, working together to educate, inspire, and celebrate the best flash photography in the world through tutorials, classes, live streams, awards, and community events. Flashmasters approached us after a recent website transition which didn’t perform well or confidently position them as the leaders in the flash photography community.", images: [
         `${CDN}/images/workImages/Flashmasters/iPhone-portrait.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1731334741&s=523cc1c9bbb96b0fa77d341f023af982`,
         `${CDN}/images/workImages/Flashmasters/portrait.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1731336109&s=c6b2ef9b1ed061ff469aab55635a50a6`,
       ] },
@@ -349,7 +349,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     vimeo: "1062369080",
     heroImage: `${CDN}/images/workImages/YMU/AlexAdlerPhotography-40.webp?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1733922216&s=529c70ee152a66aeee48b75d9bf27733`,
     sections: [
-      { label: "", heading: "", text: "YMU came to us to transform their underperforming site. The existing website did not capture the essence of YMU's innovative and future-facing approach to global talent. Elevating the tone, look and feel, and content of the site, we crafted a brand new and bespoke Craft CMS site that prioritised user experience, with intuitive navigation and a new site structure, allowing YMU to showcase their impressive global roster of talent to its full potential.", images: [
+      { label: "", heading: "", text: "YMU came to us to transform their underperforming site. The existing website did not capture the essence of YMU’s innovative and future-facing approach to global talent. Elevating the tone, look and feel, and content of the site, we crafted a brand new and bespoke Craft CMS site that prioritised user experience, with intuitive navigation and a new site structure, allowing YMU to showcase their impressive global roster of talent to its full potential.", images: [
         `${CDN}/images/workImages/YMU/ymu-phone.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730989240&s=ed060afa666585219aa31ba2765872b1`,
         `${CDN}/images/workImages/YMU/ANT-DECD_NEW.webp?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730981814&s=9c8a6d54424aba5d41f1ef70a82d8164`,
       ] },
@@ -361,14 +361,14 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/workImages/YMU/5.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730986490&s=fc64631168c1db7659008b720324e3cc`,
         `${CDN}/images/workImages/YMU/6.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730986495&s=d62d9d3cb10a9684765f7176c726817b`,
       ] },
-      { label: "Diverse Talent", heading: "Showcasing YMU's offerings", text: "YMU operates across multiple industries with diverse talent needs so the website needed to clearly articulate the variety of their services without overwhelming users. We utilised structured sections and clear, segmented pages to guide users intuitively through YMU's offerings and talent showcases, which includes a filter and search functionality by industry, expertise, or region to improve discoverability.", images: [
+      { label: "Diverse Talent", heading: "Showcasing YMU’s offerings", text: "YMU operates across multiple industries with diverse talent needs so the website needed to clearly articulate the variety of their services without overwhelming users. We utilised structured sections and clear, segmented pages to guide users intuitively through YMU’s offerings and talent showcases, which includes a filter and search functionality by industry, expertise, or region to improve discoverability.", images: [
         `${CDN}/images/workImages/YMU/5a.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730986927&s=fd3c1f0836c999441f8463572fd602cf`,
         `${CDN}/images/workImages/YMU/4a.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730986921&s=eeb10a1ba35c357c3e463ea9c613ac43`,
         `${CDN}/images/workImages/YMU/3a.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730986918&s=de83bccfdfc36f21192040d56419c3e4`,
         `${CDN}/images/workImages/YMU/2a.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730986914&s=a4ddbead8cf27776ed91d3d770d80dd4`,
         `${CDN}/images/workImages/YMU/Paris-Hilton.webp?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730981873&s=c918eb904dd2c329b5bcbc6532f18b48`,
       ] },
-      { label: "Robust", heading: "Future Proof", text: "Fully optimised for desktop, tablet, and mobile to ensure accessibility across devices, built using Craft, the robust CMS structure now allows YMU teams to easily update content and talent profiles. The website now serves as a central hub for YMU's diverse audiences, with the flexibility to evolve alongside an ever growing global presence.", images: [
+      { label: "Robust", heading: "Future Proof", text: "Fully optimised for desktop, tablet, and mobile to ensure accessibility across devices, built using Craft, the robust CMS structure now allows YMU teams to easily update content and talent profiles. The website now serves as a central hub for YMU’s diverse audiences, with the flexibility to evolve alongside an ever growing global presence.", images: [
         `${CDN}/images/workImages/YMU/Untitled-1.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730981918&s=4fb3957d14f53a53abcb76562c6d8f40`,
         `${CDN}/images/workImages/YMU/THP_FLIGHT_STUDIO_27.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730981911&s=72fb1e40fb1fa24294a36d8106385ee1`,
         `${CDN}/images/workImages/YMU/REP-STACEY.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730981902&s=7d230a83b0506b08654844b3dc6e0f84`,
@@ -392,7 +392,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     vimeo: "1060115892",
     heroImage: `${CDN}/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=75f7763febdc0f2696bf6c6e505a3992`,
     sections: [
-      { label: "", heading: "", text: "Nth Degree needed a digital storefront that reflected the brand's exclusivity and premium quality, differentiating them from mainstream competitors which confidently highlighted the craftsmanship, design philosophy, and sustainability practices behind the products.", images: [
+      { label: "", heading: "", text: "Nth Degree needed a digital storefront that reflected the brand’s exclusivity and premium quality, differentiating them from mainstream competitors which confidently highlighted the craftsmanship, design philosophy, and sustainability practices behind the products.", images: [
         `${CDN}/images/workImages/Nth-Degree/nth-phone.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730995553&s=c39c0faf54dd0cda6ee0e3fea967779c`,
         `${CDN}/images/workImages/Nth-Degree/2_Photoshop.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730992689&s=9029e219336552ee0e3168cd61a0cf89`,
       ] },
@@ -409,7 +409,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "sketch-studios": {
     title: "A workplace consultancy creating inspiring environments",
-    intro: "Creating workplaces that embody their client's values and aspirations through sustainable, transformative change",
+    intro: "Creating workplaces that embody their client’s values and aspirations through sustainable, transformative change",
     visitLabel: "View Live Site",
     visitUrl: "https://www.sketchstudios.co.uk",
     client: "Sketch Studios",
@@ -425,16 +425,16 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     caseTags: ["Website", "SEO", "Brand Repositioning", "Content Writing"],
     heroImage: `${CDN}/images/workImages/Sketch/Sketch-Madebyshape.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707127178&s=dada1d9f065e9fe47bac75b93389c1f6`,
     sections: [
-      { label: "", heading: "", text: "Partnering with us on Brand Strategy, Content Writing, Web Design, and Development, the transformation aimed to reflect Sketch Studios' innovative approach, enhance brand visibility, and create an interactive digital platform that showcases their expertise in crafting modern workspaces.", images: [
+      { label: "", heading: "", text: "Partnering with us on Brand Strategy, Content Writing, Web Design, and Development, the transformation aimed to reflect Sketch Studios’ innovative approach, enhance brand visibility, and create an interactive digital platform that showcases their expertise in crafting modern workspaces.", images: [
         `${CDN}/images/workImages/Sketch/sketch-bag.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129267&s=6e878dfc64c88bb5b964cc4dc20ee9e9`,
         `${CDN}/images/workImages/Sketch/TJX-Sketch-Studios-Marek-Sikora-Photography-SMALL-4.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129467&s=1cde61e6e8a5d0f12f08965bd5ebb614`,
       ] },
-      { label: "Brand Repositioning", heading: "A visionary brand refresh", text: "Sketch underwent a visionary repositioning process. New and updated visual elements, including typography and colour palette, embraced a clean and contemporary aesthetic, symbolising innovation, flexibility, and the evolving nature of modern workspaces. The brand messaging strategy focused on communicating Sketch's forward-thinking approach. Clear and concise language emphasised the consultancy's commitment to designing workplaces that foster collaboration, adaptability, and employee well-being.", images: [
+      { label: "Brand Repositioning", heading: "A visionary brand refresh", text: "Sketch underwent a visionary repositioning process. New and updated visual elements, including typography and colour palette, embraced a clean and contemporary aesthetic, symbolising innovation, flexibility, and the evolving nature of modern workspaces. The brand messaging strategy focused on communicating Sketch’s forward-thinking approach. Clear and concise language emphasised the consultancy’s commitment to designing workplaces that foster collaboration, adaptability, and employee well-being.", images: [
         `${CDN}/images/workImages/Sketch/Rectangle-11.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129242&s=051d72dc3894e31cd8a50484ee753b74`,
         `${CDN}/images/workImages/Sketch/Rectangle-12.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129248&s=d56f37d61aecef6365a0c3b4b64bd246`,
         `${CDN}/images/workImages/Sketch/sketch-billboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129271&s=b64e3904fd63af047958b32962c721eb`,
       ] },
-      { label: "Design", heading: "The extraordinary in your workplace", text: "The existing brand and website did not capture the essence of Sketch's innovative solutions in workplace design and consultancy. We crafted a bespoke Craft CMS site that prioritised user experience, with intuitive navigation and a clean yet engaging layout. Visitors could explore case studies, comprehensive services, and understand the transformative impact of the consultancy's designs on various workplaces.", images: [
+      { label: "Design", heading: "The extraordinary in your workplace", text: "The existing brand and website did not capture the essence of Sketch’s innovative solutions in workplace design and consultancy. We crafted a bespoke Craft CMS site that prioritised user experience, with intuitive navigation and a clean yet engaging layout. Visitors could explore case studies, comprehensive services, and understand the transformative impact of the consultancy’s designs on various workplaces.", images: [
         `${CDN}/images/workImages/Sketch/Sketch-new.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129974&s=3a94896e7e4951598cf497ddbcb21a6b`,
         `${CDN}/images/workImages/Sketch/Sketch-old.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129977&s=7f9658abd83593d2e061caf43d0924aa`,
         `${CDN}/images/workImages/Sketch/sketch-flyer.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129275&s=e2a34e65ba48e57a8412485176e6a03b`,

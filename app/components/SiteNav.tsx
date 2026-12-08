@@ -8,7 +8,7 @@ import VimeoModal from "./VimeoModal";
 const SERVICE_LINKS = [
   { href: "/web-design/", title: "Web Design", desc: "Deliver your business to a wider audience" },
   { href: "/craft-cms/", title: "Craft CMS", desc: "The most reliable way to build a website" },
-  { href: "/branding/", title: "Branding", desc: "Creating brands you're proud of" },
+  { href: "/branding/", title: "Branding", desc: "Creating brands you’re proud of" },
   { href: "/search-engine-optimisation-manchester/", title: "SEO", desc: "Get your brand seen online" },
   { href: "/shopify/", title: "Shopify", desc: "Custom Shopify store in 4 weeks" },
 ];
@@ -141,7 +141,18 @@ export default function SiteNav() {
 
   return (
     <>
-    <header className="nav">
+      {/* Live DOM order (verified from ~/workspace/r14/home.html): the
+          sticky 👀 contact button first (~2% of the document), then the
+          showreel modal (~12%), then the <header> (~13%) — so the modal's
+          "Play/Pause video" / "Mute/Unmute video" text sits at the top of
+          the page before the header in the browser's text dump, as on live.
+          Both are position:fixed, so the order is invisible visually. */}
+      <StickyContactButton />
+      {/* Showreel modal — the iframe is always in the DOM (as on the live
+          site) and only made visible when opened; the modal carries the
+          live site's own Play/Pause + Mute links. */}
+      <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
+      <header className="nav">
       <div className="container nav-inner">
         <a href="/" className="wordmark">
           Shape.
@@ -195,7 +206,7 @@ export default function SiteNav() {
                         <DropArrow visible={hoveredLink === "services-card"} />
                       </span>
                       <span className="nav-drop-desc">
-                        We don&apos;t stop there, check out all the services we offer here at Shape
+                        We don’t stop there, check out all the services we offer here at Shape
                       </span>
                     </span>
                     <span
@@ -277,7 +288,7 @@ export default function SiteNav() {
                         <DropArrow visible={hoveredLink === "about-card"} />
                       </span>
                       <span className="nav-drop-desc">
-                        Want a snippet of our work in under a minute? We&apos;ve got just the thing for ya...
+                        Want a snippet of our work in under a minute? We’ve got just the thing for ya...
                       </span>
                     </span>
                     <span
@@ -359,7 +370,7 @@ export default function SiteNav() {
           {/* Live header "Start a project" button: lime pill + arrow chip,
               but NO "↗" text character — the live button's arrow is an SVG
               icon, so its text reads just "Start a project" (round 13). */}
-          <GooeyButton href="/project-planner/" arrow="svg">Start a project</GooeyButton>
+          <GooeyButton href="/project-planner/">Start a project</GooeyButton>
           <button
             className="mobile-menu-toggle"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -416,7 +427,7 @@ export default function SiteNav() {
                 <DropArrow visible={hoveredLink === "mobile-showreel"} />
               </span>
               <span className="nav-drop-desc">
-                Want a snippet of our work in under a minute? We&apos;ve got just the thing for ya...
+                Want a snippet of our work in under a minute? We’ve got just the thing for ya...
               </span>
             </span>
             <span
@@ -466,12 +477,7 @@ export default function SiteNav() {
         </nav>
       )}
 
-      {/* Showreel modal — the iframe is always in the DOM (as on the live
-          site) and only made visible when opened; the modal carries the
-          live site's own Play/Pause + Mute buttons. */}
-      <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
     </header>
-    <StickyContactButton />
     </>
   );
 }

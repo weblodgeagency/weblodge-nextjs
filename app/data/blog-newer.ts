@@ -11,7 +11,7 @@ export const BLOG_NEWER: Record<
         "How to Build a Career in the Creative Industry: From Design to Digital Marketing",
       updated: "20 Nov 2026",
       author:
-        "I'm Tom, a Web Developer at Shape - when I'm not making slick Craft CMS or Shopify websites, I'm usually feeding my sourdough starter or baking a loaf.",
+        "I’m Tom, a Web Developer at Shape - when I’m not making slick Craft CMS or Shopify websites, I’m usually feeding my sourdough starter or baking a loaf.",
       blocks: [
         {
           tag: "p",
@@ -23,7 +23,7 @@ export const BLOG_NEWER: Record<
         },
         {
           tag: "p",
-          text: "The UK creative sector has long ceased to be a niche for the chosen few, with DCMS data showing 2.46 million jobs in it in 2025, which is 17.3 per cent more than in 2019. Along with the market, the bar has also risen, because a pretty portfolio is no longer enough for employers, and a neatly prepared experience letter from a previous employer often removes questions about the position, responsibilities, and the candidate's real contribution even before the first interview.",
+          text: "The UK creative sector has long ceased to be a niche for the chosen few, with DCMS data showing 2.46 million jobs in it in 2025, which is 17.3 per cent more than in 2019. Along with the market, the bar has also risen, because a pretty portfolio is no longer enough for employers, and a neatly prepared experience letter from a previous employer often removes questions about the position, responsibilities, and the candidate’s real contribution even before the first interview.",
         },
         {
           tag: "p",
@@ -52,11 +52,11 @@ export const BLOG_NEWER: Record<
         { tag: "h2", text: "Where Creative Vacancies Actually Live" },
         {
           tag: "p",
-          text: "Creative job openings can be found anywhere from studios' websites to industry portals and headhunting firms, but a good choice would be to use an aggregator like Jooble that will list openings from many sources in one place. The service has been working in 66 countries for more than 15 years, offering around 9 million vacancies per day with another 300,000 added every day.",
+          text: "Creative job openings can be found anywhere from studios’ websites to industry portals and headhunting firms, but a good choice would be to use an aggregator like Jooble that will list openings from many sources in one place. The service has been working in 66 countries for more than 15 years, offering around 9 million vacancies per day with another 300,000 added every day.",
         },
         {
           tag: "p",
-          text: "The platform's audience is appropriate, with up to a million people searching for jobs through Jooble every day and 90 million candidates visiting the site monthly. The service is free for job seekers, while listings undergo checks, and spam, phishing, and inappropriate publications are blocked. For freelancers and juniors, the latter point is especially important.",
+          text: "The platform’s audience is appropriate, with up to a million people searching for jobs through Jooble every day and 90 million candidates visiting the site monthly. The service is free for job seekers, while listings undergo checks, and spam, phishing, and inappropriate publications are blocked. For freelancers and juniors, the latter point is especially important.",
         },
         {
           tag: "p",

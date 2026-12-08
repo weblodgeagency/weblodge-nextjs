@@ -35,7 +35,7 @@ export default function ContactForm() {
       <div className="form-success">
         <h3>Thanks — message received.</h3>
         <p>
-          We&apos;ll reply within one business day. If it&apos;s urgent, call
+          We’ll reply within one business day. If it’s urgent, call
           us on <a href="tel:01942894596">01942 894 596</a>.
         </p>
       </div>

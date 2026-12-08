@@ -35,13 +35,13 @@ export default function WorkPage() {
       <section>
         <div className="container center" style={{ paddingBottom: 96 }}>
           <span className="section-label">
-            <span className="dot" /> Sexy stuff we&apos;re working on right now
+            <span className="dot" /> Sexy stuff we’re working on right now
           </span>
           <h1 className="section-title">
-            Sexy stuff we&apos;re working on right now
+            Sexy stuff we’re working on right now
           </h1>
           <p className="section-sub">
-            Shhhh... sneak previews, don&apos;t tell anyone
+            Shhhh... sneak previews, don’t tell anyone
           </p>
           <div style={{ marginTop: 40 }}>
             <a className="btn btn-primary" href="/project-planner/">

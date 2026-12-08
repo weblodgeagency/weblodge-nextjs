@@ -12,11 +12,11 @@ const FAQS = [
   },
   {
     q: "How much does a website cost?",
-    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we've received the brief, we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we’ve received the brief, we can give you an indication of the cost and timescale.",
   },
   {
     q: "Is it easy to edit my website myself?",
-    a: "VERY EASY! Your site is built for you to add, edit and remove content and create unlimited pages — and we don't charge per page.",
+    a: "VERY EASY! Your site is built for you to add, edit and remove content and create unlimited pages — and we don’t charge per page.",
   },
   {
     q: "Can you build PPC landing pages?",
@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Who do you work with?",
-    a: "We work with a range of clients, from start-up brands to large global organisations such as the NHS and Blackberry. We want clients of the same vision — share your budget and we'll advise you on the best way to spend it.",
+    a: "We work with a range of clients, from start-up brands to large global organisations such as the NHS and Blackberry. We want clients of the same vision — share your budget and we’ll advise you on the best way to spend it.",
   },
   {
     q: "Do you outsource anything?",
@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Where are you based? Does location matter?",
-    a: "We're based in Manchester, but we work with clients all over the UK — all over the world in fact. So location does not matter. We communicate clearly at certain stages via email and sometimes Zoom.",
+    a: "We’re based in Manchester, but we work with clients all over the UK — all over the world in fact. So location does not matter. We communicate clearly at certain stages via email and sometimes Zoom.",
   },
 ];
 

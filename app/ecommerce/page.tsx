@@ -13,15 +13,15 @@ const FAQS = [
   },
   {
     q: "How much does an eCommerce website cost?",
-    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we've received the brief, we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we’ve received the brief, we can give you an indication of the cost and timescale.",
   },
   {
     q: "We have a limited budget, will you still work with us?",
-    a: "We work with a range of clients — from start up brands through to large global organisations such as the NHS and Blackberry. Let us know what your budget is and we'll advise you on the best way to spend it.",
+    a: "We work with a range of clients — from start up brands through to large global organisations such as the NHS and Blackberry. Let us know what your budget is and we’ll advise you on the best way to spend it.",
   },
   {
     q: "How many products do I need to create an online store?",
-    a: "There isn't a set number of products you need. So long as you have a product to sell, we can do the rest.",
+    a: "There isn’t a set number of products you need. So long as you have a product to sell, we can do the rest.",
   },
   {
     q: "My shop is only small, are you still able to work with me?",

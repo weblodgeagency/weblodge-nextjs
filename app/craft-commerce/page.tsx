@@ -10,7 +10,7 @@ const USPS = [
   "User-friendly interface.",
   "Completely customisable backend.",
   "Uses Twig for easy template creation and clean code.",
-  "Build what you need instead of reworking something you don't.",
+  "Build what you need instead of reworking something you don’t.",
   "User-friendly dashboard and order management.",
   "Live preview your product listings before you publish.",
   "Faster site load speeds due to lightweight code.",
@@ -24,19 +24,19 @@ const FAQS = [
   },
   {
     q: "How much does Craft Commerce cost?",
-    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we've received the brief, we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we’ve received the brief, we can give you an indication of the cost and timescale.",
   },
   {
     q: "Why use Craft Commerce over Shopify?",
-    a: "Craft Commerce doesn't use templates so this enables us to create fully bespoke eCommerce experiences, and everything you interact with on Craft Commerce is designed to just make sense. Bottom line: If you want an eCommerce store that can scale and be cost-effective in the long run Craft Commerce is your solution.",
+    a: "Craft Commerce doesn’t use templates so this enables us to create fully bespoke eCommerce experiences, and everything you interact with on Craft Commerce is designed to just make sense. Bottom line: If you want an eCommerce store that can scale and be cost-effective in the long run Craft Commerce is your solution.",
   },
   {
     q: "What are the USPs of Craft Commerce?",
-    a: "User-friendly interface, completely customisable backend, Twig for easy template creation and clean code, build what you need instead of reworking something you don't, user-friendly dashboard and order management, live preview your product listings before you publish, faster site load speeds due to lightweight code, and increased security.",
+    a: "User-friendly interface, completely customisable backend, Twig for easy template creation and clean code, build what you need instead of reworking something you don’t, user-friendly dashboard and order management, live preview your product listings before you publish, faster site load speeds due to lightweight code, and increased security.",
   },
   {
     q: "Can I still use plugins with Craft Commerce?",
-    a: "Yes. Craft Commerce comes with hundreds of plugins to extend Craft's functionality. You can extend Craft's functionality with off-the-shelf plugins or take advantage of our framework and APIs to create your own.",
+    a: "Yes. Craft Commerce comes with hundreds of plugins to extend Craft’s functionality. You can extend Craft’s functionality with off-the-shelf plugins or take advantage of our framework and APIs to create your own.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function CraftCommercePage() {
         <div className="container">
           <p className="sharing-text">
             Here at Shape, we use both Shopify and Craft Commerce. Craft
-            Commerce doesn&apos;t use templates so this enables us to create
+            Commerce doesn’t use templates so this enables us to create
             fully bespoke eCommerce experiences, and everything you interact
             with on Craft Commerce is designed to just make sense. Bottom
             line: If you want an eCommerce store that can scale and be
@@ -78,7 +78,7 @@ export default function CraftCommercePage() {
           </div>
           <p style={{ marginTop: 24 }}>
             Craft Commerce comes with hundreds of plugins to extend
-            Craft&apos;s functionality — or take advantage of our framework
+            Craft’s functionality — or take advantage of our framework
             and APIs to create your own.
           </p>
           <a className="btn btn-primary" href="/project-planner/">

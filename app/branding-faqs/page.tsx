@@ -2,13 +2,13 @@
 export const metadata = {
   title: "Frequently Asked Branding Questions | MadeByShape",
   description:
-    "A specialised Branding Agency in Manchester creating bespoke brands for clients all over the world. Let's answer your branding questions.",
+    "A specialised Branding Agency in Manchester creating bespoke brands for clients all over the world. Let’s answer your branding questions.",
 };
 
 const GENERAL = [
   {
     q: "Why use Shape for my Branding project?",
-    a: "We create a brand that you're proud of and want to shout about. Branding isn't just about a logo, it's about creating a story with the correct visual impact, speaking with one voice that is consistent and coherent across all platforms, and designing for all applications.",
+    a: "We create a brand that you’re proud of and want to shout about. Branding isn’t just about a logo, it’s about creating a story with the correct visual impact, speaking with one voice that is consistent and coherent across all platforms, and designing for all applications.",
   },
   {
     q: "What separates Shape from other design agencies?",
@@ -16,7 +16,7 @@ const GENERAL = [
   },
   {
     q: "How much does Branding cost?",
-    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we've received the brief, we can give you an indication of the cost and timescale.",
+    a: "Unfortunately, we don’t have set project prices. Every brief we work on has different requirements which alters the spec of the job. Once we’ve received the brief, we can give you an indication of the cost and timescale.",
   },
 ];
 
@@ -27,7 +27,7 @@ const BRANDING_QUESTIONS = [
   },
   {
     q: "We have a limited budget, will you still work with us?",
-    a: "Yes, if our visions align. Tell us what your budget is and we'll advise you on the best way to spend it.",
+    a: "Yes, if our visions align. Tell us what your budget is and we’ll advise you on the best way to spend it.",
   },
   {
     q: "Do you work with start-ups as well as global brands?",
@@ -46,7 +46,7 @@ export default function BrandingFaqPage() {
           <h1>Frequently Asked Branding Questions</h1>
           <p>
             A specialised Branding Agency in Manchester creating bespoke
-            brands for clients all over the world. Let&apos;s answer your
+            brands for clients all over the world. Let’s answer your
             branding questions.
           </p>
         </div>

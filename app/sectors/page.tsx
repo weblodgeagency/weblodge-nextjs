@@ -4,7 +4,7 @@ import PhotoStrip from "../components/PhotoStrip";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 
 const AI_LINKS = [
   { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
@@ -119,7 +119,7 @@ export default function SectorsPage() {
                 </span>
                 <div className="sector-card-live-bottom">
                   <p>
-                    Whether it&apos;s bespoke website solutions built in Craft
+                    Whether it’s bespoke website solutions built in Craft
                     CMS, or customised Shopify projects we have experience in a
                     range of industry sectors.
                   </p>
@@ -140,7 +140,7 @@ export default function SectorsPage() {
 
       <section className="ai-section">
         <div className="container" style={{ paddingBottom: 96 }}>
-          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <span className="ai-eyebrow">Don’t believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

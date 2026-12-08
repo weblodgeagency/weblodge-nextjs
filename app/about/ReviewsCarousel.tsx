@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { LongArrowIcon } from "../components/GooeyButton";
 
 type Review = { quote: string; name?: string; company?: string };
 
@@ -19,10 +20,10 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
     <div>
       <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
         <button type="button" className="btn btn-secondary" onClick={() => scrollBy(-1)} aria-label="Previous review">
-          ← Previous
+          <LongArrowIcon flip style={{ verticalAlign: "-2px", marginRight: 6 }} /> Previous
         </button>
         <button type="button" className="btn btn-secondary" onClick={() => scrollBy(1)} aria-label="Next review">
-          Next →
+          Next <LongArrowIcon style={{ verticalAlign: "-2px", marginLeft: 6 }} />
         </button>
       </div>
       <div

@@ -30,7 +30,7 @@ for (const p of HOME_BLOG_POSTS) {
 }
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
   { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
   { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
@@ -156,13 +156,45 @@ const ROUND_BTN: React.CSSProperties = {
 };
 
 const PLAY_ICON = (
-  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+  <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
     <path d="M384 256L0 32v448l384-224z" />
   </svg>
 );
+// Live modal pause icon (wrapped.html modals 509570/509574/509578): two
+// sharp bars, viewBox 0 0 320 512, 10x16.
 const PAUSE_ICON = (
+  <svg width="10" height="16" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+    <path d="M128 64H0v384h128V64zm192 0H192v384h128V64z" />
+  </svg>
+);
+// Live modal volume icons (same modals): speaker-with-waves (sound on)
+// and speaker-with-X (muted), both viewBox 0 0 640 512, 12x12.
+const VOLUME_ON_ICON = (
+  <svg width="12" height="12" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M592 256c0 78.5-37.7 148.2-96 192l28.8 38.4C594.7 433.9 640 350.3 640 256.1v-.2c0-94.2-45.3-177.8-115.2-230.3L496 64c58.3 43.8 96 113.5 96 192zM438.4 371.2l28.8 38.4c46.6-35 76.8-90.8 76.8-153.6s-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2s-22.6 88.9-57.6 115.2zM400 256c0 15.7-7.5 29.6-19.2 38.4l28.8 38.4c23.3-17.5 38.4-45.4 38.4-76.8s-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4zM0 160v192h128l144 128h48V32h-48L128 160H0z" />
+  </svg>
+);
+const VOLUME_OFF_ICON = (
+  <svg width="12" height="12" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+  </svg>
+);
+// Live modal close icon (same modals): X, viewBox 0 0 384 512, 12x12.
+const CLOSE_X_ICON = (
   <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-    <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
+    <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
+  </svg>
+);
+// Live "Play video" pill icon (wrapped.html): the play triangle, 12x16.
+const PILL_PLAY_ICON = (
+  <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M384 256L0 32v448l384-224z" />
+  </svg>
+);
+// Live sidebar read-time clock icon (wrapped.html): 16x16, 0 0 512 512.
+const CLOCK_ICON = (
+  <svg width="16" height="16" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style={{ marginRight: 8, flex: "0 0 auto" }}>
+    <path d="M256 0a256 256 0 110 512 256 256 0 110-512zm-24 120v148.8l10.7 7.1 96 64 20 13.3 26.6-39.9-20-13.3-85.3-56.8V96h-48v24z" />
   </svg>
 );
 
@@ -287,19 +319,30 @@ function renderBlock(b: BlogPostBlock, i: number) {
         </figure>
       );
     case "video": {
-      // Live in-post videos (verified on Shape Wrapped 2026: 3 videos,
-      // "Play video" x3, "Play/Pause video" x4 = 3 modals + showreel):
-      // an inline autoplaying muted loop preview with NO native controls
-      // and no Play/Pause/Mute links, a full-area overlay with the big
-      // lime play button, ONE "Play video" pill button below, and a modal
-      // carrying the same video with round Play/Pause + Mute/Unmute LINKS
-      // (live modal controls are <a> links with sr-only text, not
-      // <button>s) and a lime progress bar. The modal is wired by the
-      // single blog-video script at the end of the article (same pattern
-      // as the share-copy script already in this file).
+      // Live in-post videos (verified on Shape Wrapped 2026, wrapped.html
+      // modals 509570/509574/509578 — "Play/Pause video" and "Mute/Unmute
+      // video" occur ONLY inside those modals, as sr-only text in <a>
+      // links; there are NO visible in-page Play/Pause or Mute/Unmute
+      // text links on live). The in-page block is: an inline autoplaying
+      // muted loop preview with NO native controls, a full-area overlay
+      // <a> with the big lime play circle bottom-left (w-14 h-14,
+      // md:w-16 md:h-16, bg-primary-600), and a dark-grey "Play video"
+      // pill (bg-gray-600, text-white, play-triangle icon). The modal is
+      // a native <video> (NOT a Vimeo iframe) in ONE centred box on a
+      // dark backdrop, with round Play/Pause + Mute/Unmute <a> LINKS
+      // (w-10 h-10, bg-gray-600 bg-opacity-70, sr-only labels, bottom-6
+      // left-4 / right-4), a live-style close <a> (top-4 right-4, same
+      // grey circle, hidden on xl), a full-area close layer, and a lime
+      // progress bar. On open live rewinds to 0 and plays WITH SOUND
+      // (video.currentTime = 0; video.play()); on close it pauses and
+      // resets the progress bar to 0%. Exactly ONE modal per video is
+      // mounted (verified in the round-13 built HTML: one
+      // data-bv-modal per data-bv block, no duplicate mount). The modal
+      // is wired by the single blog-video script at the end of the
+      // article (same pattern as the share-copy script in this file).
       const vid = `bv-${i}`;
       return (
-        <div key={i} data-bv={vid} style={{ marginTop: 32 }}>
+        <div key={i} data-bv={vid} style={{ position: "relative", marginTop: 32, cursor: "pointer" }}>
           <div
             style={{
               position: "relative",
@@ -321,54 +364,67 @@ function renderBlock(b: BlogPostBlock, i: number) {
               preload="metadata"
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
-            <button
-              type="button"
+            <a
+              href="#"
               className="case-video-overlay"
               data-bv-open={vid}
+              aria-label="Play video"
             >
+              <span aria-hidden="true" className="bv-play-circle">
+                {PILL_PLAY_ICON}
+              </span>
+            </a>
+          </div>
+          <div style={{ marginTop: 16, display: "flex", justifyContent: "flex-end" }}>
+            <a
+              href="#"
+              data-bv-open={vid}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 12,
+                background: "#4b5563",
+                color: "#fff",
+                borderRadius: 999,
+                padding: "8px 8px 8px 20px",
+                fontSize: 15,
+                fontWeight: 600,
+                lineHeight: 1.2,
+                textDecoration: "none",
+                cursor: "pointer",
+              }}
+            >
+              Play video
               <span
                 aria-hidden="true"
                 style={{
-                  position: "absolute",
-                  left: 24,
-                  bottom: 24,
-                  width: 56,
-                  height: 56,
+                  width: 36,
+                  height: 36,
                   borderRadius: 999,
-                  background: "var(--lime)",
-                  color: "var(--text)",
-                  display: "flex",
+                  background: "rgba(255,255,255,0.16)",
+                  display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  flex: "0 0 auto",
                 }}
               >
-                <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                  <path d="M384 256L0 32v448l384-224z" />
-                </svg>
+                {PILL_PLAY_ICON}
               </span>
-            </button>
+            </a>
           </div>
-          <div style={{ marginTop: 16, display: "flex", justifyContent: "flex-end" }}>
-            <button type="button" className="btn btn-secondary" data-bv-open={vid}>
-              Play video
-            </button>
-          </div>
+          {/* Hidden with opacity-0 + pointer-events-none — exactly as live
+              — NOT display:none, so the "Play/Pause video" / "Mute/Unmute
+              video" text stays in the browser's innerText dump when the
+              modal is closed. Toggled by the blog-video script at the end
+              of the article. */}
           <div
             className="showreel-modal"
             data-bv-modal={vid}
             role="dialog"
             aria-modal="true"
             aria-label="Video"
-            style={{ display: "none" }}
+            style={{ display: "flex", opacity: 0, pointerEvents: "none", transition: "opacity 0.3s ease" }}
           >
-            <button
-              type="button"
-              className="showreel-modal-close"
-              data-bv-close={vid}
-              style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
-            >
-              Close ✕
-            </button>
             <div className="showreel-modal-inner">
               {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <video
@@ -376,53 +432,56 @@ function renderBlock(b: BlogPostBlock, i: number) {
                 src={b.src}
                 poster={b.poster}
                 loop
-                muted
                 playsInline
-                preload="metadata"
+                preload="auto"
                 style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
               />
-              <a
-                href="#"
-                data-bv-play={vid}
-                style={{ ...ROUND_BTN, left: 16 }}
-              >
-                <span className="sr-only">Play/Pause video</span>
-                <span data-bv-play-icon={vid}>{PLAY_ICON}</span>
-                <span data-bv-pause-icon={vid} style={{ display: "none" }}>{PAUSE_ICON}</span>
-              </a>
-              <a
-                href="#"
-                data-bv-mute={vid}
-                style={{ ...ROUND_BTN, right: 16 }}
-              >
-                <span className="sr-only">Mute/Unmute video</span>
-                <span data-bv-vol-on={vid} style={{ display: "none" }}>
-                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
-                    <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
-                  </svg>
-                </span>
-                <span data-bv-vol-off={vid}>
-                  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
-                    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
-                  </svg>
-                </span>
-              </a>
+              {/* Live: clicking anywhere on the video closes the modal. */}
               <div
                 aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  zIndex: 20,
-                  height: 6,
-                  width: "100%",
-                  background: "rgba(255,255,255,0.2)",
-                }}
-              >
+                data-bv-close={vid}
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20, cursor: "pointer" }}
+              />
+              <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close modal">
+                <span className="sr-only">Close modal</span>
+                {CLOSE_X_ICON}
+              </a>
+              <div className="bv-modal-controls">
+                <a
+                  href="#"
+                  data-bv-play={vid}
+                  style={{ ...ROUND_BTN, left: 16, pointerEvents: "auto" }}
+                >
+                  <span className="sr-only">Play/Pause video</span>
+                  <span data-bv-play-icon={vid} style={{ display: "none" }}>{PLAY_ICON}</span>
+                  <span data-bv-pause-icon={vid}>{PAUSE_ICON}</span>
+                </a>
+                <a
+                  href="#"
+                  data-bv-mute={vid}
+                  style={{ ...ROUND_BTN, right: 16, pointerEvents: "auto" }}
+                >
+                  <span className="sr-only">Mute/Unmute video</span>
+                  <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
+                  <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
+                </a>
                 <div
-                  data-bv-progress={vid}
-                  style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
-                />
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: 0,
+                    zIndex: 20,
+                    height: 6,
+                    width: "100%",
+                    background: "rgba(255,255,255,0.2)",
+                  }}
+                >
+                  <div
+                    data-bv-progress={vid}
+                    style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -538,7 +597,7 @@ export default async function BlogPostPage({
 
         <section className="ai-section">
           <div className="container">
-            <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+            <span className="ai-eyebrow">Don’t believe the hype?</span>
             <h1>See what AI has to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (
@@ -721,9 +780,6 @@ export default async function BlogPostPage({
                 >
                   {post.title}
                 </h1>
-                {post.updated && (
-                  <p style={{ color: "#5a5a5a", marginTop: 16 }}>Updated on {post.updated}</p>
-                )}
               </div>
               {meta?.author && (
                 <a
@@ -750,7 +806,7 @@ export default async function BlogPostPage({
               <div className="post-hero-photo">
                 <div className="post-hero-photo-inner">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={heroImage} alt={post.title} loading="eager" />
+                  <img src={heroImage} alt={blogImageAlt(slug, heroImage)} loading="eager" />
                 </div>
               </div>
             )}
@@ -764,7 +820,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}.bv-modal-close{position:absolute;top:16px;right:16px;z-index:20;width:40px;height:40px;background:rgba(75,85,99,0.7);color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:absolute;inset:0;z-index:20;pointer-events:none;transition:opacity .3s ease}@media(min-width:1280px){.bv-modal-close{display:none}.bv-modal-controls{opacity:0}.showreel-modal-inner:hover .bv-modal-controls{opacity:1}}",
         }}
       />
       <section className="sharing">
@@ -787,12 +843,36 @@ export default async function BlogPostPage({
                   </nav>
                 </div>
                 {readTime && (
-                  <p style={{ marginTop: 16, fontSize: 14, color: "var(--muted)" }}>{readTime}</p>
+                  <div style={{ marginTop: 12, display: "flex", justifyContent: "center", alignItems: "center", fontSize: 14, color: "var(--muted)" }}>
+                    {CLOCK_ICON}
+                    {readTime}
+                  </div>
                 )}
               </div>
             </aside>
           )}
           <div className="post-article">
+            {/* Live (wrapped.html): "Updated on 08 Dec 2026" is a grey pill
+                at the TOP of the article column, below the hero image and
+                level with the Contents sidebar — NOT under the title. One
+                string, so React emits no <!-- --> separator and the space
+                after "on" is always present. */}
+            {post.updated && (
+              <div style={{ width: "100%", marginBottom: 12 }}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    fontWeight: 300,
+                    background: "var(--panel)",
+                    borderRadius: 999,
+                    padding: "4px 16px",
+                    fontSize: 14,
+                  }}
+                >
+                  {`Updated on ${post.updated}`}
+                </div>
+              </div>
+            )}
             {meta?.bannerYears != null && (
               <div
                 style={{
@@ -854,11 +934,16 @@ export default async function BlogPostPage({
                   </svg>
                 </a>
               ))}
-              {/* The live site's "Share on Email" button copies the post URL
-                  and shows a "Copied!" tooltip below the button. */}
+              {/* The live site's "Share on Email" is an <a href=""> LINK
+                  (wrapped.html: href="" target="_blank" with
+                  x-on:click.prevent="copyUrlToClipboard()"), not a
+                  <button> — it copies the post URL and shows a "Copied!"
+                  tooltip below. */}
               <span style={{ position: "relative", display: "inline-flex" }}>
-                <button
-                  type="button"
+                <a
+                  href=""
+                  target="_blank"
+                  rel="noopener noreferrer"
                   id="share-copy-btn"
                   data-share-url={postUrl}
                   style={SHARE_CIRCLE}
@@ -867,7 +952,7 @@ export default async function BlogPostPage({
                   <svg width={14} height={14} viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
                     <path d={LINK_ICON_PATH} />
                   </svg>
-                </button>
+                </a>
                 <span
                   id="share-copied-tip"
                   style={{
@@ -891,18 +976,24 @@ export default async function BlogPostPage({
             </div>
             <script
               dangerouslySetInnerHTML={{
-                __html: `(function(){var b=document.getElementById('share-copy-btn');var t=document.getElementById('share-copied-tip');if(!b||!t)return;b.addEventListener('click',function(){var u=b.getAttribute('data-share-url')||window.location.href;function done(){t.style.opacity='1';t.style.transform='translate(-50%, 24px)';setTimeout(function(){t.style.opacity='0';t.style.transform='translate(-50%, 40px)';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){done();});}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});})();`,
+                __html: `(function(){var b=document.getElementById('share-copy-btn');var t=document.getElementById('share-copied-tip');if(!b||!t)return;b.addEventListener('click',function(e){if(e)e.preventDefault();var u=b.getAttribute('data-share-url')||window.location.href;function done(){t.style.opacity='1';t.style.transform='translate(-50%, 24px)';setTimeout(function(){t.style.opacity='0';t.style.transform='translate(-50%, 40px)';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){done();});}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});})();`,
               }}
             />
           </aside>
         </div>
         {/* Wires every in-post video block (data-bv): overlay + "Play video"
             pill open the modal, modal Play/Pause + Mute/Unmute drive the
-            modal video, the lime bar tracks progress, Escape/backdrop
-            closes. One script for all blocks on the page. */}
+            modal video, the lime bar tracks progress, Escape/backdrop/
+            close-link/video-click closes. One script for all blocks on
+            the page. Open/close behaviour is live's (wrapped.html
+            setupModal): on open the video rewinds to 0 and plays WITH
+            SOUND (muted retry if the browser blocks sound) and the page
+            scroll locks; on close it pauses and the progress bar resets
+            to 0%. The modal stays mounted with opacity-0 (see the video
+            case) so its sr-only control labels stay in innerText. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';player.muted=true;syncMute();player.play();syncPlay();}function close(){player.pause();syncPlay();modal.style.display='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});var c=q('[data-bv-close="'+id+'"]');if(c)c.addEventListener('click',close);modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});syncPlay();syncMute();});})();`,
+            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();}function close(){player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
           }}
         />
       </section>
@@ -984,7 +1075,7 @@ export default async function BlogPostPage({
 
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <span className="ai-eyebrow">Don’t believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

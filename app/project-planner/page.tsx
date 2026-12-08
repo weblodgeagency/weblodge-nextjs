@@ -3,7 +3,7 @@ import PlannerForm from "./PlannerForm";
 export const metadata = {
   title: "Project Planner | MadeByShape",
   description:
-    "Tell us about your project — MadeByShape's project planner. The more info you can provide, the more accurate the quotation will be.",
+    "Tell us about your project — MadeByShape’s project planner. The more info you can provide, the more accurate the quotation will be.",
 };
 
 export default function ProjectPlannerPage() {
@@ -16,7 +16,7 @@ export default function ProjectPlannerPage() {
           </span>
           <h1>Start your project</h1>
           <p>
-            We&apos;re a Creative &amp; Digital Agency who creates bespoke
+            We’re a Creative &amp; Digital Agency who creates bespoke
             solutions for your brand. The more info you can provide, the more
             accurate the quotation will be.
           </p>

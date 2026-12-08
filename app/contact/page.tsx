@@ -27,14 +27,14 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     q: "How much does a website cost?",
     a: (
       <>
-        Unfortunately, we don&apos;t have set project prices. Every brief we
+        Unfortunately, we don’t have set project prices. Every brief we
         work on has different requirements which alters the spec of the job.
-        So, once we&apos;ve received the brief, we can give you an indication
+        So, once we’ve received the brief, we can give you an indication
         of the cost and timescale. We wrote this article about the{" "}
         <a href="/web-design-blog/the-importance-of-a-website-budget/">
           importance of a website budget
         </a>{" "}
-        a while back and it&apos;s still relevant.
+        a while back and it’s still relevant.
       </>
     ),
   },
@@ -53,7 +53,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
         <a href="/web-design-blog/the-importance-of-a-website-budget/">
           importance of a website budget
         </a>{" "}
-        a while back and it&apos;s still relevant.
+        a while back and it’s still relevant.
       </>
     ),
   },
@@ -76,7 +76,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     a: "We offer a full branding service in-house here at Shape. We win awards for our websites, and in particular specialise in building websites in Craft CMS and Shopify. We also offer SEO, hosting, and Shape Support to look after your site once live. We also have content writers who understand tone of voice, messaging, and SEO.",
   },
   {
-    q: "We're not based in Manchester, does that matter?",
+    q: "We’re not based in Manchester, does that matter?",
     a: "We work with clients all over the UK... all over the world in fact. So location does not matter. We will guide you through the process and communicate clearly at certain stages via email and sometimes Zoom. If available, we are happy to have face-to-face meetings.",
   },
   {
@@ -85,11 +85,11 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "How many meetings can we have?",
-    a: "As many as you want. But we guide you through this process and ask for your feedback at certain stages. We have vast experience in delivering brand + website projects. We will go through multiple stages in a hierarchy so that you never get to a stage where you don't feel comfortable with the progress.",
+    a: "As many as you want. But we guide you through this process and ask for your feedback at certain stages. We have vast experience in delivering brand + website projects. We will go through multiple stages in a hierarchy so that you never get to a stage where you don’t feel comfortable with the progress.",
   },
   {
     q: "Can we arrange a phone call to discuss?",
-    a: "Yes of course, we can schedule a traditional phone call or zoom meeting into the diary that convenient for both parties. All of our staff work from home at the moment, and occasionally go into the studio. So it's quicker to email us and organise a time for a discussion, rather than just ringing the studio number.",
+    a: "Yes of course, we can schedule a traditional phone call or zoom meeting into the diary that convenient for both parties. All of our staff work from home at the moment, and occasionally go into the studio. So it’s quicker to email us and organise a time for a discussion, rather than just ringing the studio number.",
   },
 ];
 
@@ -126,7 +126,7 @@ export default function ContactPage() {
           <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
             <div style={{ flex: "1 1 420px" }}>
               <h2 className="contact-hero-h2">
-                It&apos;s nice to <br /> meet ya{" "}
+                It’s nice to <br /> meet ya{" "}
                 <a
                   href="#contact-form"
                   className="btn btn-primary contact-scroll-circle"
@@ -169,12 +169,6 @@ export default function ContactPage() {
                 <a href="mailto:hello@madebyshape.co.uk">
                   hello@madebyshape.co.uk
                 </a>
-              </p>
-              <p>
-                All of our staff work from home at the moment, and
-                occasionally go into the studio. So it&apos;s quicker to email
-                us and organise a time for a discussion, rather than just
-                ringing the studio number.
               </p>
             </div>
 

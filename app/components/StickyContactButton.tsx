@@ -62,7 +62,7 @@ export default function StickyContactButton() {
         </defs>
         <text>
           <textPath href="#sticky-contact-circle">
-            LET&apos;S TALK • GET IN TOUCH •
+            LET’S TALK • GET IN TOUCH •
           </textPath>
         </text>
       </svg>

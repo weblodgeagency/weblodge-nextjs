@@ -1,27 +1,69 @@
 // Vimeo modal player, exactly as the live site's showreel/testimonial
 // modals: the Vimeo iframe (autoplay=0, mute=1, controls=0 — the same URL
 // params as live) plus the live site's own round Play/Pause and Mute
-// buttons overlaid on the video, driven through the Vimeo postMessage API.
+// controls overlaid on the video, driven through the Vimeo postMessage API.
 // The video autoplays when the modal opens, as on the live site.
+//
+// Live pattern (verified from ~/workspace/r14/home.html, modal 423709):
+// - The controls are <a href=""> LINKS, not buttons:
+//   `absolute bottom-6 left-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70
+//   text-white rounded-full flex items-center justify-center`, with a
+//   sr-only "Play/Pause video" / "Mute/Unmute video" div plus the
+//   play/pause/volume SVGs, inside the wrapper
+//   `transition-opacity relative z-20 xl:opacity-0 xl:group-hover:opacity-100`
+//   (controls hidden at xl until the video is hovered).
+// - The hidden modal is `opacity-0 pointer-events-none` (NOT display:none),
+//   so its control text stays in the browser's innerText dump when closed.
+// This project has no Tailwind, so the live class strings are carried
+// verbatim for markup fidelity and the geometry is set with inline styles
+// (the established pattern in this file — CaseVideo does the same with
+// rgba(75, 85, 99, 0.7), i.e. Tailwind gray-600 at 70% opacity).
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 
-const ROUND_BTN: React.CSSProperties = {
+// Live modal control link: 40px round circle, Tailwind gray-600 (#4b5563)
+// at 70% opacity, bottom-6 (24px) from the video's bottom edge.
+const CONTROL_LINK_STYLE: React.CSSProperties = {
   position: "absolute",
   bottom: 24,
   zIndex: 20,
   width: 40,
   height: 40,
-  background: "rgba(1,2,2,0.7)",
+  background: "rgba(75, 85, 99, 0.7)",
   color: "#fff",
-  border: 0,
   borderRadius: 999,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   cursor: "pointer",
+  textDecoration: "none",
+  pointerEvents: "auto",
 };
+
+// Live SVG icons (from home.html modal 423709): play 12x16 viewBox
+// 0 0 384 512, pause 10x16 viewBox 0 0 320 512, volume on/off viewBox
+// 0 0 640 512.
+const PLAY_ICON = (
+  <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M384 256L0 32v448l384-224z" />
+  </svg>
+);
+const PAUSE_ICON = (
+  <svg width="10" height="16" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+    <path d="M128 64H0v384h128V64zm192 0H192v384h128V64z" />
+  </svg>
+);
+const VOLUME_ON_ICON = (
+  <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M592 256c0 78.5-37.7 148.2-96 192l28.8 38.4C594.7 433.9 640 350.3 640 256.1v-.2c0-94.2-45.3-177.8-115.2-230.3L496 64c58.3 43.8 96 113.5 96 192zM438.4 371.2l28.8 38.4c46.6-35 76.8-90.8 76.8-153.6s-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2s-22.6 88.9-57.6 115.2zM400 256c0 15.7-7.5 29.6-19.2 38.4l28.8 38.4c23.3-17.5 38.4-45.4 38.4-76.8s-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4zM0 160v192h128l144 128h48V32h-48L128 160H0z" />
+  </svg>
+);
+const VOLUME_OFF_ICON = (
+  <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+  </svg>
+);
 
 export default function VimeoModal({
   videoId,
@@ -33,13 +75,29 @@ export default function VimeoModal({
   title: string;
   onClose: () => void;
   // When false the modal stays mounted but hidden (its iframe is always in
-  // the DOM, as on the live site) and the video is paused.
+  // the DOM, as on the live site) and the video is paused. Hidden with
+  // opacity-0 + pointer-events-none — exactly as live — NOT display:none,
+  // so the "Play/Pause video" / "Mute/Unmute video" text stays in the
+  // browser's innerText dump when the modal is closed.
   visible?: boolean;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+  // Live xl behaviour: the controls wrapper is opacity-0 until the video
+  // is hovered (xl:opacity-0 xl:group-hover:opacity-100). Below xl the
+  // controls are always visible.
+  const [isXl, setIsXl] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => setIsXl(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const post = (method: string, value?: unknown) => {
     const w = iframeRef.current?.contentWindow;
@@ -120,7 +178,12 @@ export default function VimeoModal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      style={{ display: visible ? "flex" : "none" }}
+      style={{
+        display: "flex",
+        opacity: visible ? 1 : 0,
+        pointerEvents: visible ? "auto" : "none",
+        transition: "opacity 0.3s ease",
+      }}
     >
       <button
         type="button"
@@ -133,7 +196,12 @@ export default function VimeoModal({
       >
         Close ✕
       </button>
-      <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="showreel-modal-inner group"
+        onClick={(e) => e.stopPropagation()}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         <iframe
           ref={iframeRef}
           src={`https://player.vimeo.com/video/${videoId}?autoplay=0&loop=1&autopause=0&mute=1&controls=0`}
@@ -142,38 +210,47 @@ export default function VimeoModal({
           allowFullScreen
           title={title}
         />
-        <button
-          type="button"
-          style={{ ...ROUND_BTN, left: 16 }}
-          onClick={togglePlay}
+        {/* Live controls wrapper: `transition-opacity relative z-20
+            xl:opacity-0 xl:group-hover:opacity-100`. The wrapper is
+            absolutely positioned over the video (inert Tailwind classes
+            aside, the geometry comes from the inline style) so the two
+            links sit bottom-6 left-4 / right-4 of the video. */}
+        <div
+          className="transition-opacity relative z-20 xl:opacity-0 xl:group-hover:opacity-100"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 20,
+            pointerEvents: "none",
+            transition: "opacity 0.3s ease",
+            opacity: isXl && !hovered ? 0 : 1,
+          }}
         >
-          {playing ? (
-            <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
-            </svg>
-          ) : (
-            <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M384 256L0 32v448l384-224z" />
-            </svg>
-          )}
-          <span className="sr-only">Play/Pause video</span>
-        </button>
-        <button
-          type="button"
-          style={{ ...ROUND_BTN, right: 16 }}
-          onClick={toggleMute}
-        >
-          {muted ? (
-            <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
-              <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
-            </svg>
-          ) : (
-            <svg width="18" height="18" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
-              <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
-            </svg>
-          )}
-          <span className="sr-only">Mute/Unmute video</span>
-        </button>
+          <a
+            href=""
+            className="absolute bottom-6 left-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center"
+            style={{ ...CONTROL_LINK_STYLE, left: 16 }}
+            onClick={(e) => {
+              e.preventDefault();
+              togglePlay();
+            }}
+          >
+            <div className="sr-only">Play/Pause video</div>
+            {playing ? PAUSE_ICON : PLAY_ICON}
+          </a>
+          <a
+            href=""
+            className="absolute bottom-6 right-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center"
+            style={{ ...CONTROL_LINK_STYLE, right: 16 }}
+            onClick={(e) => {
+              e.preventDefault();
+              toggleMute();
+            }}
+          >
+            <div className="sr-only">Mute/Unmute video</div>
+            {muted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
+          </a>
+        </div>
         {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
         <div
           aria-hidden="true"

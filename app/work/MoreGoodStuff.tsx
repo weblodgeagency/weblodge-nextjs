@@ -5,6 +5,7 @@
 
 import { useRef } from "react";
 import WorkCard from "../components/WorkCard";
+import GooeyButton, { LongArrowIcon } from "../components/GooeyButton";
 import type { WorkProject } from "../data/site";
 
 export default function MoreGoodStuff({ projects }: { projects: WorkProject[] }) {
@@ -23,12 +24,16 @@ export default function MoreGoodStuff({ projects }: { projects: WorkProject[] })
         </span>
         <h2 className="section-title">What next?</h2>
         <div style={{ display: "flex", gap: 12, marginTop: 16, alignItems: "center", flexWrap: "wrap" }}>
-          <a href="/work/" className="text-link" style={{ fontSize: 18, fontWeight: 700 }}>
-            Browse more Work →
-          </a>
+          {/* Live case pages: "Browse more Work" is a lime gooey pill with
+              the SVG arrow chip — no arrow character in the link text. */}
+          <GooeyButton href="/work/">Browse more Work</GooeyButton>
           <span style={{ display: "flex", gap: 12, marginLeft: "auto" }}>
-            <button type="button" className="btn btn-dark" onClick={() => scroll(-1)} aria-label="Previous projects">← Prev</button>
-            <button type="button" className="btn btn-dark" onClick={() => scroll(1)} aria-label="Next projects">Next →</button>
+            <button type="button" className="btn btn-dark" onClick={() => scroll(-1)} aria-label="Previous projects">
+              <LongArrowIcon flip style={{ verticalAlign: "-2px", marginRight: 6 }} /> Prev
+            </button>
+            <button type="button" className="btn btn-dark" onClick={() => scroll(1)} aria-label="Next projects">
+              Next <LongArrowIcon style={{ verticalAlign: "-2px", marginLeft: 6 }} />
+            </button>
           </span>
         </div>
         <div ref={trackRef} className="scroller" style={{ marginTop: 24 }}>

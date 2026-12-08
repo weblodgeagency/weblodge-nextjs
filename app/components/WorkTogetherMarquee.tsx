@@ -9,11 +9,11 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
   // count on the homepage is 6).
   const items = [0, 1, 2];
   return (
-    <section className="work-together" aria-label="Let's work together">
+    <section className="work-together" aria-label="Let’s work together">
       <div className="work-together-track">
         {[...items, ...items].map((n, i) => (
           <a key={i} href={href} className="work-together-item">
-            <span className="work-together-text">Let&apos;s work together.</span>
+            <span className="work-together-text">Let’s work together.</span>
             <span className="work-together-arrow" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                 <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />

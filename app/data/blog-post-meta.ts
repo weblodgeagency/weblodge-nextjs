@@ -392,16 +392,16 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
 // Keyed by author name; every author in BLOG_POST_META is covered.
 export const AUTHOR_BIOS: Record<string, string> = {
   "Andy Golpys": "Co-Founder of MadeByShape. Most of my blogs are about business related aspects, not just web design.",
-  "Ella Dawson": "Hiya, I'm Ella. Brand designer and serial burrito consumer at MadeByShape. My blogs are mainly about design-related things.",
+  "Ella Dawson": "Hiya, I’m Ella. Brand designer and serial burrito consumer at MadeByShape. My blogs are mainly about design-related things.",
   "Jason Mayo": "I’m Jason, Co-Founder, Lead Developer, and full-time human to Sully (My pooch) When he’s not walking me, I’m off cycling or trying not to break something during DIY.",
-  "Jo Edwards": "I'm Jo, a Web Developer at Shape - I love baking, gardening and I am obsessed with Bull Terriers.",
+  "Jo Edwards": "I’m Jo, a Web Developer at Shape - I love baking, gardening and I am obsessed with Bull Terriers.",
   "Joe Buckley": "Web Developer at Shape – if I’m not watching football with a pint in hand, I’m building Craft CMS websites with my dog Dave (who mostly ‘helps’ by stealing my seat).",
-  "Kerry Hounslea": "I'm Kerry. Content Writer at Shape – if you don't find me at my desk, I'm probably on holiday again 🌎✈️",
-  "Mike Ashurst": "Hiya, I'm Mike - Web designer at Shape. My articles usually consist of design related stuff.",
-  "Natasia Rubin": "Hello, I'm Natasia, and I'm a content writer for Shape.",
+  "Kerry Hounslea": "I’m Kerry. Content Writer at Shape – if you don’t find me at my desk, I’m probably on holiday again 🌎✈️",
+  "Mike Ashurst": "Hiya, I’m Mike - Web designer at Shape. My articles usually consist of design related stuff.",
+  "Natasia Rubin": "Hello, I’m Natasia, and I’m a content writer for Shape.",
   "Nick Kingan": "Hi, I’m Nick. Developer at MadeByShape. When I’m not building bad ass websites you’ll usually find me wrestling with my daughter, fixing my house up or clangin’ n bangin’ at the gym!",
   "Steph Farrow": "Helloooooo. I am the content writer and strategist for Shape. Oh, and I also love dogs.",
-  "Tom Pickering": "I'm Tom, a Web Developer at Shape - when I'm not making slick Craft CMS or Shopify websites, I'm usually feeding my sourdough starter or baking a loaf.",
+  "Tom Pickering": "I’m Tom, a Web Developer at Shape - when I’m not making slick Craft CMS or Shopify websites, I’m usually feeding my sourdough starter or baking a loaf.",
 };
 
 // Live alt text of each blog card's post photo, extracted from the live

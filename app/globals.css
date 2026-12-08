@@ -2107,37 +2107,73 @@ section {
   display: block;
 }
 
-/* ---------- About hero arc ---------- */
-.about-hero-arc {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: -8px;
-  /* Single row like the live rotating arc (overflow crops the edges). */
+/* ---------- About hero arched photo fan (live /about/ + 404) ----------
+   Replicates the live arched-image carousel: a huge circle inside an
+   overflow-hidden window; photos fan around the circle's centre. The
+   circle slowly rotates (arch-spin, duration set inline per breakpoint:
+   150s mobile / 200s tablet / 300s desktop). The heading overlaps the
+   top of the arch (-40px, -56px at lg), like the live -mb-10/-mb-14. */
+.about-hero-heading { position: relative; z-index: 30; margin-bottom: -40px; }
+@media (min-width: 1024px) { .about-hero-heading { margin-bottom: -56px; } }
+.arch-hero-wrap { position: relative; }
+/* With an overlay (404): live wrapper padding/margin below the arch
+   window (pb-10 | lg:pb-16, mb-10 | lg:mb-20) that the overlay sits in. */
+.arch-hero-wrap-overlay { padding-bottom: 40px; margin-bottom: 40px; }
+@media (min-width: 1024px) { .arch-hero-wrap-overlay { padding-bottom: 64px; margin-bottom: 80px; } }
+.arch-window {
+  position: relative;
   overflow: hidden;
-  flex-wrap: nowrap;
+  height: 70vw;
+  padding-top: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
 }
-
-.about-hero-photo {
-  /* Live hero photos are large and tilted, overlapping the H1 (up to ~320px
-     wide on very large screens). */
-  width: clamp(150px, 17vw, 280px);
-  height: clamp(150px, 17vw, 280px);
+.arch-window.arch-active { opacity: 1; }
+.arch-circle {
+  position: relative;
+  width: 350vw;
+  height: 350vw;
+  margin-left: -125vw;
+  animation: arch-spin 150s linear infinite;
+}
+.arch-inner { width: 100%; height: 100%; position: relative; }
+.arch-photo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 50%;
+  width: 40vw;
+  transform-origin: bottom left;
+}
+.arch-photo-square { position: relative; overflow: hidden; width: 100%; padding-top: 100%; }
+.arch-photo-square img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 16px;
-  flex: 0 0 auto;
+  display: block;
 }
-
-.about-hero-photo-0 { transform: rotate(-8deg) translateY(28px); }
-.about-hero-photo-1 { transform: rotate(-6deg) translateY(12px); }
-.about-hero-photo-2 { transform: rotate(-3deg) translateY(2px); }
-.about-hero-photo-3 { transform: rotate(-1deg) translateY(-4px); }
-.about-hero-photo-4 { transform: rotate(0deg) translateY(-8px); }
-.about-hero-photo-5 { transform: rotate(1deg) translateY(-4px); }
-.about-hero-photo-6 { transform: rotate(3deg) translateY(2px); }
-.about-hero-photo-7 { transform: rotate(6deg) translateY(12px); }
-.about-hero-photo-8 { transform: rotate(8deg) translateY(28px); }
+/* Overlay at the bottom of the arch (live 404: -bottom-0 |
+   lg:bottom-20 | xl:-bottom-5 | 2xl:bottom-0). */
+.arch-overlay { position: absolute; left: 0; bottom: 0; width: 100%; text-align: center; padding: 0 16px 32px; z-index: 30; }
+@media (min-width: 1024px) { .arch-overlay { bottom: 80px; } }
+@media (min-width: 1280px) { .arch-overlay { bottom: -20px; } }
+@media (min-width: 1536px) { .arch-overlay { bottom: 0; } }
+@media (min-width: 768px) {
+  .arch-window { height: 65vw; }
+  .arch-circle { width: 250vw; height: 250vw; margin-left: -75vw; }
+  .arch-photo { width: 25vw; }
+}
+@media (min-width: 1280px) {
+  .arch-window { height: 35vw; }
+  .arch-photo { width: 20vw; }
+  .arch-photo-square img { border-radius: 24px; }
+}
+@keyframes arch-spin { to { transform: rotate(-360deg); } }
 
 /* ---------- Work card tag pills (live site: white notch, top-right) ---------- */
 .work-tags {

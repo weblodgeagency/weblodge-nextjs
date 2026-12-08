@@ -15,6 +15,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowIcon } from "../components/GooeyButton";
 
 const ROUND_BTN: React.CSSProperties = {
   position: "absolute",
@@ -194,13 +195,18 @@ export default function CaseVideo({
           modal iframe: the modal stays mounted but hidden when closed (its
           iframe is always in the DOM, as on the live site), so the built
           HTML contains the case Vimeo ID in two iframe tags. */}
+      {/* The modal stays mounted but hidden when closed (its iframe is
+          always in the DOM, as on the live site). Hidden with opacity-0 +
+          pointer-events-none — exactly as live — NOT display:none, so the
+          "Play/Pause video" / "Mute/Unmute video" text stays in the
+          browser's innerText dump when the modal is closed. */}
       <div
         className="showreel-modal"
         onClick={close}
         role="dialog"
         aria-modal="true"
         aria-label={`${title} video`}
-        style={{ display: open ? "flex" : "none" }}
+        style={{ display: "flex", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity 0.3s ease" }}
       >
           <button
             type="button"
@@ -291,7 +297,7 @@ export function CaseVisitButton({ href, label }: { href: string; label: string }
   return (
     <div className={`case-visit-sticky${visible ? "" : " case-visit-sticky-hidden"}`}>
       <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-        {label} ↗
+        {label} <ArrowIcon style={{ verticalAlign: "-1px", marginLeft: 4 }} />
       </a>
     </div>
   );

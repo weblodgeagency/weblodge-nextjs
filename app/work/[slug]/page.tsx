@@ -15,7 +15,7 @@ import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
   { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
   { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
@@ -135,7 +135,7 @@ function CaseFooter() {
 
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <span className="ai-eyebrow">Don’t believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
@@ -259,13 +259,13 @@ export default async function CaseStudyPage({
         <section>
           <div className="container center" style={{ paddingBottom: 96 }}>
             <span className="section-label">
-              <span className="dot" /> Sexy stuff we&apos;re working on right now
+              <span className="dot" /> Sexy stuff we’re working on right now
             </span>
             <h1 className="section-title">
-              Sexy stuff we&apos;re working on right now
+              Sexy stuff we’re working on right now
             </h1>
             <p className="section-sub">
-              Shhhh... sneak previews, don&apos;t tell anyone
+              Shhhh... sneak previews, don’t tell anyone
             </p>
             <div style={{ marginTop: 40 }}>
               <a className="btn btn-primary" href="/project-planner/">
@@ -279,7 +279,7 @@ export default async function CaseStudyPage({
 
         <section className="ai-section">
           <div className="container">
-            <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+            <span className="ai-eyebrow">Don’t believe the hype?</span>
             <h1>See what AI has to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (

@@ -106,7 +106,9 @@ export default function SiteFooter() {
               {/* Live footer bottom (round 13): two groups with standalone
                   "|" separators, exactly as on live — "© MadeByShape Ltd
                   2026 | Company Reg Number 10529058" and "Web Design
-                  Manchester | All Rights Reserved | Privacy Policy". */}
+                  Manchester | All Rights Reserved | Privacy Policy
+                  (you really care?)" (the parenthetical is lg-and-up only,
+                  as on live). */}
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <span>© MadeByShape Ltd 2026</span>
                 <span>|</span>
@@ -117,7 +119,9 @@ export default function SiteFooter() {
                 <span>|</span>
                 <span>All Rights Reserved</span>
                 <span>|</span>
-                <a href="/privacy-policy/">Privacy Policy</a>
+                <a href="/privacy-policy/">
+                  Privacy Policy <span className="hidden lg:inline">(you really care?)</span>
+                </a>
               </span>
             </div>
           </div>

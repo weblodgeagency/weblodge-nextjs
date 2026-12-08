@@ -51,7 +51,7 @@ export default function CulturePage() {
             <span className="dot" /> Our Culture
           </span>
           <h2 className="section-title">
-            We&apos;ve created an environment where everyone feels comfortable
+            We’ve created an environment where everyone feels comfortable
             and open, but we can have a laugh along the way.
           </h2>
           <p className="section-sub">
@@ -60,7 +60,7 @@ export default function CulturePage() {
           </p>
           <h2 className="section-title">Feel the atmosphere</h2>
           <p className="section-sub">
-            We&apos;re not just the pixel pushers or tech wizards — a bunch
+            We’re not just the pixel pushers or tech wizards — a bunch
             of talented, creative people making great things together and
             having some fun. Office days, a mansion workation, the Yorkshire
             3 Peaks, team trips to Dublin, Barcelona and Ambleside — and
@@ -72,9 +72,9 @@ export default function CulturePage() {
       <section className="sharing">
         <div className="container">
           <span className="section-label">
-            <span className="dot" /> What&apos;s important to us
+            <span className="dot" /> What’s important to us
           </span>
-          <h2 className="section-title">We&apos;re proud of the culture we&apos;ve created</h2>
+          <h2 className="section-title">We’re proud of the culture we’ve created</h2>
           <div className="faq-list">
             <div className="faq-item">
               <h3>Our Studio</h3>

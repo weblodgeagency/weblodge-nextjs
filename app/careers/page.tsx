@@ -47,7 +47,7 @@ export default function CareersPage() {
           <span className="section-label">
             <span className="dot" /> Our Team
           </span>
-          <h2 className="section-title">Don&apos;t take our word for it, hear it from them</h2>
+          <h2 className="section-title">Don’t take our word for it, hear it from them</h2>
           <div className="team-grid">
             {TEAM.map((m) => (
               <div key={m.name} className="team-card">
@@ -67,8 +67,8 @@ export default function CareersPage() {
           </span>
           <h2 className="section-title">Find your next job</h2>
           <p className="section-sub">
-            Nothing open for you right now? Stay on the Boss&apos; radar —
-            send us your CV and a note about what you do best, and we&apos;ll
+            Nothing open for you right now? Stay on the Boss’ radar —
+            send us your CV and a note about what you do best, and we’ll
             keep you in mind.{" "}
             <a href="mailto:hello@madebyshape.co.uk">
               hello@madebyshape.co.uk

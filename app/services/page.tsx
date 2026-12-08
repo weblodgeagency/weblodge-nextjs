@@ -28,7 +28,7 @@ const LATEST = [
   "Our Culture, Our Value & Our Studio",
   "Why our studio just outside of Manchester works for us",
   "Shape take on the Yorkshire Three Peaks Challenge for The Christie",
-  "A Peek into MadeByShape's Environment",
+  "A Peek into MadeByShape’s Environment",
   "Brand brief: how to write one and get great results every time (free template included)",
 ];
 
@@ -40,7 +40,7 @@ export default function ServicesPage() {
           <span className="section-label">
             <span className="dot" /> Services
           </span>
-          <h1>We&apos;re a digital marketing agency with expertise</h1>
+          <h1>We’re a digital marketing agency with expertise</h1>
           <p>
             We bring our passion for good design to brave brands and deliver
             something you can shout about.
@@ -85,7 +85,7 @@ export default function ServicesPage() {
             </div>
             <div className="faq-item">
               <h3><a href="/branding/">Branding</a></h3>
-              <p>Creating brands you&apos;re proud of.</p>
+              <p>Creating brands you’re proud of.</p>
             </div>
             <div className="faq-item">
               <h3><a href="/search-engine-optimisation-manchester/">SEO</a></h3>

@@ -2,7 +2,7 @@
 export const metadata = {
   title: "Our Processes | MadeByShape",
   description:
-    "How we work as an agency — a process that shouldn't be stressful and complicated.",
+    "How we work as an agency — a process that shouldn’t be stressful and complicated.",
 };
 
 export default function ProcessesPage() {
@@ -24,7 +24,7 @@ export default function ProcessesPage() {
       <section className="sharing">
         <div className="container">
           <p className="sharing-text">
-            Our process shouldn&apos;t be stressful and complicated. We guide
+            Our process shouldn’t be stressful and complicated. We guide
             you from Zoom calls to emails, using project management tools like
             monday.com — so you always know where your project stands.
           </p>

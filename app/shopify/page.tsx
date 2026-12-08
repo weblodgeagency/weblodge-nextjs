@@ -3,7 +3,7 @@ import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 export const metadata = {
   title: "Shopify Agency Manchester | Shopify Developer | MadeByShape",
   description:
-    "Are you looking for a Shopify Agency or Shopify Developer in Manchester? MadeByShape's shopify experts can build your Shopify eCommerce website in 4 weeks.",
+    "Are you looking for a Shopify Agency or Shopify Developer in Manchester? MadeByShape’s shopify experts can build your Shopify eCommerce website in 4 weeks.",
 };
 
 const BENEFITS = [

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import GooeyButton from "../components/GooeyButton";
+import ArchedHero from "../components/ArchedHero";
 import BlogCarousel from "../components/BlogCarousel";
 import PhotoStrip from "../components/PhotoStrip";
 import VideoPlayer from "../components/VideoPlayer";
@@ -13,7 +14,7 @@ const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
   { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
   { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
@@ -51,12 +52,12 @@ const ABOUT_STATS = [
   {
     label: "Male:Female ratio",
     value: "56:44",
-    desc: "In a male-dominated industry, we are proud to say we're striving for equal gender roles at Shape.",
+    desc: "In a male-dominated industry, we are proud to say we’re striving for equal gender roles at Shape.",
   },
   {
     label: "Burritos consumed",
     value: "189",
-    desc: "We're not lying. We love a burrito and know a good one when we try it. Our favourite spot is Panchos (not an ad, we wish)",
+    desc: "We’re not lying. We love a burrito and know a good one when we try it. Our favourite spot is Panchos (not an ad, we wish)",
   },
 ];
 
@@ -160,6 +161,20 @@ const HERO_PHOTOS = [
   `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-215.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143498&s=2b69f2b4d69766ef9557bfde462cb117`,
 ];
 
+// Alt texts exactly as on the live /about/ hero (~/workspace/r14/about.html,
+// desktop arched images, in the same order as HERO_PHOTOS).
+const HERO_PHOTO_ALTS = [
+  "Shape April 2022 HR 201",
+  "Shape April 2022 HR 200",
+  "Shape April 2022 HR 163",
+  "Shape April 2022 HR 198",
+  "Shape April 2022 HR 208",
+  "Tom on the laptop in the Shape studio",
+  "Shape April 2022 HR 101",
+  "Shape April 2022 HR 175",
+  "Shape April 2022 HR 215",
+];
+
 // Team carousel order: the live /about/ carousel's first visible set is
 // Nick / Roxie / Kerry / "You" (ABOUT_CAROUSEL_ORDER, rotated from the
 // live DOM order so the server HTML starts on Nick too).
@@ -168,15 +183,15 @@ const ABOUT_TEAM = ABOUT_CAROUSEL_ORDER.map(
 );
 
 const REVIEWS: { quote: string; name?: string; company?: string }[] = [
-  { quote: "I've been working with Andy and the MadeByShape team for around 12 months now. They've been nothing shy of perfect. The team completely designed and rebuilt my website using CraftCMS which has been such a positive change against my old website in WordPress. Can't recommend Shape enough", name: "Daniel Poll", company: "Noramble" },
-  { quote: "MadeByShape was amazing to work with. They did the branding for my new athleisure shop in Toronto, Canada. They were extremely responsive and a pleasure to work with. I didn't have to give them too much direction and they completely nailed it.", name: "Gillian Medina", company: "Relevé Clothing" },
-  { quote: "For anyone needing a team that can capture a brand's essence and translate it into an effective digital presence, Andy and the Shape team are a great choice. Their work speaks for itself – clear, effective, and true to Skew's brand.", name: "Oliver Dyer", company: "Skew Studios" },
-  { quote: "MadeByShape have just completed a website design and build for me and it's been an absolute pleasure. The quality of work has been brilliant and communication has always been smooth. I honestly can't fault them! Our new website looks slick and works perfectly. I highly recommend Andy and his team.", name: "Fiona King", company: "Three Little Words" },
+  { quote: "I’ve been working with Andy and the MadeByShape team for around 12 months now. They’ve been nothing shy of perfect. The team completely designed and rebuilt my website using CraftCMS which has been such a positive change against my old website in WordPress. Can’t recommend Shape enough", name: "Daniel Poll", company: "Noramble" },
+  { quote: "MadeByShape was amazing to work with. They did the branding for my new athleisure shop in Toronto, Canada. They were extremely responsive and a pleasure to work with. I didn’t have to give them too much direction and they completely nailed it.", name: "Gillian Medina", company: "Relevé Clothing" },
+  { quote: "For anyone needing a team that can capture a brand’s essence and translate it into an effective digital presence, Andy and the Shape team are a great choice. Their work speaks for itself – clear, effective, and true to Skew’s brand.", name: "Oliver Dyer", company: "Skew Studios" },
+  { quote: "MadeByShape have just completed a website design and build for me and it’s been an absolute pleasure. The quality of work has been brilliant and communication has always been smooth. I honestly can’t fault them! Our new website looks slick and works perfectly. I highly recommend Andy and his team.", name: "Fiona King", company: "Three Little Words" },
   { quote: "The whole process from development to launch to ongoing support is seamless. The team at Shape are super helpful and using Craft CMS is a joy after switching from WordPress. I highly recommend MadeByShape.", name: "John McChrystal", company: "Crystal Health" },
-  { quote: "MadeByShape is the most professional, responsive, and knowledgeable web design agency I have ever worked with. Andy has a great vision in understanding first his customers' needs then directing them to the right answer. I would easily recommend MadeByShape. It is always a pleasure to work and collaborate with them.", name: "Papis Camara", company: "Papis4Business" },
+  { quote: "MadeByShape is the most professional, responsive, and knowledgeable web design agency I have ever worked with. Andy has a great vision in understanding first his customers’ needs then directing them to the right answer. I would easily recommend MadeByShape. It is always a pleasure to work and collaborate with them.", name: "Papis Camara", company: "Papis4Business" },
   { quote: "Andy and the team have done a fantastic job of taking my initial brief and creating our brand design into reality which we are all super proud of! Very professional and theta definitely know what they are doing!", name: "Adam Sage", company: "MiChild Nurseries" },
   { quote: "Andy and the team are fantastic to work with. They are creative and responsive and are not afraid to question and challenge. We are still mid project but are extremely happy with their work so far. They are patient, give great advice and have a nice way of telling you when you need to rethink! Would hugely recommend them.", name: "Hayley Sampson", company: "Hayley Sampson" },
-  { quote: "Having just launched our brand new website with MadeByShape, we've already received comments from inbound leads who have said how much they like our website. You can't get much better feedback then that! They're a great team to work with, and communication throughout was spot on.", name: "Jack Shepherd", company: "The Social Shepherd" },
+  { quote: "Having just launched our brand new website with MadeByShape, we’ve already received comments from inbound leads who have said how much they like our website. You can’t get much better feedback then that! They’re a great team to work with, and communication throughout was spot on.", name: "Jack Shepherd", company: "The Social Shepherd" },
   { quote: "A brilliant design studio that built my website from scratch. They are friendly and approachable, with lots of great ideas that help with the planning and improvement of any project. Highly recommend!", name: "Joe Wood", company: "Wiseup Networks" },
 ];
 
@@ -184,11 +199,11 @@ const TEAM_VIDEOS = TEAM_QA_VIDEOS;
 
 const ABOUT_BLOG = [
   { slug: "our-culture-our-value-our-studio", title: "Our Culture, Our Value & Our Studio", excerpt: "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape", author: "Natasia", authorImg: NATASIA_SQUARE, readTime: "6 min read", image: HOME_BLOG_POSTS[1].image },
-  { slug: "why-havent-we-upscaled-our-web-design-business", title: "Why haven’t we upscaled our web design business?", excerpt: "Co-Founder of MadeByShape, Andy Golpys, explains why we haven't turned our digital agency of 10 staff into 30.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "10 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=aebfb985f5cdf11a3507bf900a56376d" },
-  { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, readTime: "3 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=9156e9d6dfa47dfa7725b32e830e6017" },
-  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-21.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416875&s=f0ddced4223436b85bc6fad2056f7dd3" },
-  { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a" },
-  { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I'll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=7c5082a4258c86a5b06d2e46bd739387" },
+  { slug: "why-havent-we-upscaled-our-web-design-business", title: "Why haven’t we upscaled our web design business?", excerpt: "Co-Founder of MadeByShape, Andy Golpys, explains why we haven’t turned our digital agency of 10 staff into 30.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "10 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=aebfb985f5cdf11a3507bf900a56376d" },
+  { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here’s why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, readTime: "3 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=9156e9d6dfa47dfa7725b32e830e6017" },
+  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I’m Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-21.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416875&s=f0ddced4223436b85bc6fad2056f7dd3" },
+  { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I’m the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a" },
+  { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I’ll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=7c5082a4258c86a5b06d2e46bd739387" },
   { slug: "celebrating-13-years-the-agency", title: "Celebrating 13 years: The Agency", excerpt: "We started MadeByShape in 2010. In this article we look back at how the Agency was created.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Celebrating-10-years-poem/celebrating-13-years-the-agency-thumb.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1684484293&s=16b00c41f1cfd01a217b5639e92f6b11" },
 ];
 
@@ -242,13 +257,18 @@ export default function AboutPage() {
           <span className="section-label" style={{ justifyContent: "center" }}>
             <span className="dot" /> About Digital Agency Manchester
           </span>
-          <h1 style={{ textAlign: "center" }}>Good design makes life better.</h1>
-          <div className="about-hero-arc">
-            {HERO_PHOTOS.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" loading="lazy" className={`about-hero-photo about-hero-photo-${i}`} />
-            ))}
-          </div>
+          <h1 className="about-hero-heading" style={{ textAlign: "center" }}>Good design makes life better.</h1>
+          {/* Live /about/ hero: the 9 studio photos fan out in an arch
+              around a huge circle below the heading (ArchedHero replicates
+              the live arched-image carousel: rotations index*18/15/12-55deg,
+              circle 350vw/250vw, slow infinite rotation + re-index cycle),
+              with the heading overlapping the top of the arch. */}
+          <ArchedHero
+            photos={HERO_PHOTOS.map((src, i) => ({
+              src,
+              alt: HERO_PHOTO_ALTS[i] ?? "",
+            }))}
+          />
           {/* Live /about/: lime gooey "Learn about us" button below the
               hero photo strip, linking to the #178 anchor at the start of
               the intro section (live: <a href="#178"
@@ -289,7 +309,7 @@ export default function AboutPage() {
           </p>
           <p>
             We work with ambitious start-up businesses through to large global
-            organisations such as Blackberry, NHS and L&apos;Occitane so we can
+            organisations such as Blackberry, NHS and L’Occitane so we can
             tailor our services to suit your needs. Our preferred content
             management system of choice is{" "}
             <a href="/craft-cms/">Craft CMS</a>.
@@ -562,9 +582,9 @@ export default function AboutPage() {
             People love us, and we love them
           </h2>
           <div style={{ marginBottom: 24 }}>
-            <a className="text-link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
-              Read more Reviews →
-            </a>
+            {/* Live: "Read more Reviews" is a lime gooey pill with the SVG
+                arrow chip — no arrow character in the link text. */}
+            <GooeyButton href="https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1">Read more Reviews</GooeyButton>
           </div>
           <ReviewsCarousel reviews={REVIEWS} />
         </div>
@@ -643,13 +663,13 @@ export default function AboutPage() {
             <span className="dot" /> Our Culture
           </span>
           <h2 className="section-title">
-            We&apos;ve created an environment where everyone feels comfortable
+            We’ve created an environment where everyone feels comfortable
             and open, but we can have a laugh along the way
           </h2>
           <p>
             We produce good work for good people, and with the idea that staff
             and the client will be happy throughout the full process. This in
-            return will bring more work our way, whether that&apos;s via
+            return will bring more work our way, whether that’s via
             recommendation or further work from that client.
           </p>
           <blockquote style={{ fontSize: 20, marginTop: 24 }}>
@@ -680,7 +700,7 @@ export default function AboutPage() {
       <section>
         <div className="container">
           <span className="section-label">
-            <span className="dot" /> We don&apos;t pay for awards
+            <span className="dot" /> We don’t pay for awards
           </span>
           <h2 className="section-title">
             We win awards and get recognised for our work
@@ -717,7 +737,7 @@ export default function AboutPage() {
 
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <span className="ai-eyebrow">Don’t believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (

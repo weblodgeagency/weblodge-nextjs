@@ -24,11 +24,11 @@ const FAQS = [
   },
   {
     q: "How easy is it for me to change content myself?",
-    a: "VERY EASY! You can add new content, edit content, and remove content very easily and quickly, and create new pages yourself. We don't charge per page — we charge for the spec of the project. After that, you can create unlimited pages. We provide training on managing your content, and if you've used WordPress previously, we are confident you'll love Craft CMS.",
+    a: "VERY EASY! You can add new content, edit content, and remove content very easily and quickly, and create new pages yourself. We don’t charge per page — we charge for the spec of the project. After that, you can create unlimited pages. We provide training on managing your content, and if you’ve used WordPress previously, we are confident you’ll love Craft CMS.",
   },
   {
-    q: "What's so special about Craft CMS?",
-    a: "It uses Twig for easy template creation and clean code, runs GraphQL natively and can run as a headless CMS. It's commercially developed by Pixel & Tonic and open source, so the community can improve it — which means faster fixes and patches.",
+    q: "What’s so special about Craft CMS?",
+    a: "It uses Twig for easy template creation and clean code, runs GraphQL natively and can run as a headless CMS. It’s commercially developed by Pixel & Tonic and open source, so the community can improve it — which means faster fixes and patches.",
   },
   {
     q: "Who uses Craft CMS?",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Is Craft CMS an Open Source CMS?",
-    a: "Yes. It's commercially developed by Pixel & Tonic and open source, so the community can improve it.",
+    a: "Yes. It’s commercially developed by Pixel & Tonic and open source, so the community can improve it.",
   },
   {
     q: "Do you work with clients in London?",
@@ -71,11 +71,11 @@ export default function CraftCmsPage() {
           <p className="sharing-text">
             Content editing is VERY EASY. Add new content, edit content, and
             remove content very easily and quickly — create new pages yourself.
-            We don&apos;t charge per page. We charge for the spec of the
+            We don’t charge per page. We charge for the spec of the
             project. After that, you can create unlimited pages.
           </p>
           <p className="sharing-text">
-            You&apos;re not locked in, either. Craft CMS is very popular and
+            You’re not locked in, either. Craft CMS is very popular and
             it has its own director of agencies — you could select another
             agency to take on your project in the future if you ever needed to.
           </p>
@@ -111,7 +111,7 @@ export default function CraftCmsPage() {
             ))}
           </div>
           <p style={{ marginTop: 32 }}>
-            Wondering why we don&apos;t use WordPress?{" "}
+            Wondering why we don’t use WordPress?{" "}
             <a href="/web-design-blog/">Read the article on our blog</a>.
           </p>
         </div>

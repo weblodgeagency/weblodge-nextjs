@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import GooeyButton from "./components/GooeyButton";
+import { useRef, useState } from "react";
+import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
 import VimeoModal from "./components/VimeoModal";
@@ -18,7 +18,7 @@ const SHOWREEL_MOBILE =
 const CLIENT_LOGOS = Array.from({ length: 15 }, (_, i) => `/logos/client-${i}.svg`);
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
   { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
   { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
@@ -27,7 +27,6 @@ const AI_LINKS = [
 ];
 
 export default function Home() {
-  const [showreelOpen, setShowreelOpen] = useState(false);
   const [andyOpen, setAndyOpen] = useState(false);
   const [expertiseAndyOpen, setExpertiseAndyOpen] = useState(false);
   const [testimonialOpen, setTestimonialOpen] = useState(false);
@@ -45,15 +44,8 @@ export default function Home() {
   // video visible exactly as live (live shows the beige frames each loop).
   const [heroFrameReady, setHeroFrameReady] = useState(false);
 
-  // Open the showreel modal when arriving via the nav "Watch our Showreel" link.
-  useEffect(() => {
-    const checkHash = () => {
-      if (window.location.hash === "#showreel") setShowreelOpen(true);
-    };
-    checkHash();
-    window.addEventListener("hashchange", checkHash);
-    return () => window.removeEventListener("hashchange", checkHash);
-  }, []);
+  // (The #showreel hash + "Watch our Showreel" open behaviour lives in
+  // SiteNav, which owns the single always-mounted showreel modal.)
 
   const featured = HOME_WORK_SLUGS.map(
     (slug) => WORK_PROJECTS.find((p) => p.slug === slug)!
@@ -148,7 +140,7 @@ export default function Home() {
             <div className="hero-copy">
               <div className="hero-eyebrow">
                 <span className="dot" />
-                Hiya, we&apos;re Shape <span className="wave">👋</span>
+                Hiya, we’re Shape <span className="wave">👋</span>
               </div>
               {/* h1 size (round 10): the live h1 scale is 40/36/48/60/72/96px
                   (text-2-5xl/sm:text-4xl/md:text-5xl/xl:text-6xl/
@@ -175,7 +167,7 @@ export default function Home() {
                   View our work
                 </GooeyButton>
                 <a href="/meet-the-team/" className="text-link">
-                  Meet the team →
+                  Meet the team <ArrowIcon style={{ verticalAlign: "-1px", marginLeft: 2 }} />
                 </a>
               </div>
               <svg className="notch notch-br" viewBox="0 0 40 40" aria-hidden="true">
@@ -279,7 +271,7 @@ export default function Home() {
                   <div>
                     <p>
                       We are a digital marketing agency with expertise, and
-                      we&apos;re on a mission to help you take the next step in
+                      we’re on a mission to help you take the next step in
                       your business.
                     </p>
                     <GooeyButton href="/services/">See all services</GooeyButton>
@@ -444,7 +436,7 @@ export default function Home() {
           <p>
             Our content management system of choice is{" "}
             <a href="/craft-cms/">Craft CMS</a> rather than WordPress, allowing
-            you to manage your website pages, content and SEO easily. We&apos;re
+            you to manage your website pages, content and SEO easily. We’re
             proud to be a verified Craft CMS and{" "}
             <a href="/craft-commerce/">Craft Commerce</a> professional partner.
             And we build <a href="/shopify/">Shopify</a> projects every week, a
@@ -531,7 +523,7 @@ export default function Home() {
       {/* ---------- AI SECTION ---------- */}
       <section className="ai-section">
         <div className="container">
-          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <span className="ai-eyebrow">Don’t believe the hype?</span>
           <h1>See what AI has to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
@@ -546,11 +538,6 @@ export default function Home() {
         </div>
       </section>
 
-
-      {/* ---------- SHOWREEL MODAL ---------- */}
-      {showreelOpen && (
-        <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} />
-      )}
 
       {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
       {/* Live homepage modal 430895 (dispatched by the hero "Hear from

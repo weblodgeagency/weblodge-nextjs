@@ -13,6 +13,7 @@ import {
   MAILING_LIST_IMAGE,
 } from "../data/site";
 import { blogImageAlt, blogAvatarAlt, BLOG_POST_META } from "../data/blog-post-meta";
+import { LongArrowIcon } from "../components/GooeyButton";
 import type { BlogIndexPost } from "../data/site";
 
 // Live category slugs for the filter links.
@@ -152,7 +153,8 @@ export default function BlogIndex({
       <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
         {page > 1 && (
           <a className="work-filter" href={pageHref(page - 1)} aria-label="Previous page">
-            <span aria-hidden="true">←</span>
+            {/* Live pagination "Previous page" link: an SVG long arrow (flipped), not a "←" character. */}
+            <LongArrowIcon flip />
           </a>
         )}
         {(() => {
@@ -187,7 +189,8 @@ export default function BlogIndex({
         })()}
         {page < TOTAL_PAGES && (
           <a className="work-filter" href={pageHref(page + 1)} aria-label="Next page">
-            <span aria-hidden="true">→</span>
+            {/* Live pagination "Next page" link: an SVG long arrow, not a "→" character. */}
+            <LongArrowIcon />
           </a>
         )}
       </nav>
