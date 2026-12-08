@@ -258,19 +258,21 @@ export default function AboutPage() {
             <span className="dot" /> About Digital Agency Manchester
           </span>
           <h1 className="about-hero-heading" style={{ textAlign: "center" }}>Good design makes life better.</h1>
-          {/* Live /about/ hero (round 15, static fan): the live page
-              fans 9 studio photos around a huge circle and slowly
-              rotates it, so at any instant only the 5 photos nearest
-              the apex sit inside the window. The replica renders that
-              static fan: HERO_PHOTOS[2..6] (HR 163, HR 198, HR 208,
-              Tom on laptop, HR 101 — the 5 nearest the apex, centre
-              HR 208 highest) at -24/-12/0/+12/+24deg, all fully
-              visible, eager, no scrolling, no triplication. The
-              heading overlaps the top of the arch, as on live. */}
+          {/* Live /about/ hero (round 16, live fan): the live page fans
+              ALL 9 studio photos around a huge circle (250vw desktop,
+              20vw photos, 12deg step, offset 55deg) and slowly spins
+              the circle -360deg over 300s while re-indexing the first
+              photo to the end every 10s, so the fan pans through the
+              whole set and only the ~5-6 photos nearest the apex sit
+              inside the 35vw window, with white gaps between them and
+              the outer ones clipped at the viewport edges. ArchedHero
+              replicates that mechanism (see its note); the pages pass
+              the full live set, in live order. The heading overlaps
+              the top of the arch, as on live. */}
           <ArchedHero
-            photos={HERO_PHOTOS.slice(2, 7).map((src, i) => ({
+            photos={HERO_PHOTOS.map((src, i) => ({
               src,
-              alt: HERO_PHOTO_ALTS[i + 2] ?? "",
+              alt: HERO_PHOTO_ALTS[i] ?? "",
             }))}
           />
           {/* Live /about/: lime gooey "Learn about us" button below the
@@ -452,23 +454,36 @@ export default function AboutPage() {
                 <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
               </svg>
               <div className="about-video-controls-inner">
-                {/* Live /about/ intro Play link (round 13): the live
+                {/* Live /about/ intro Play link (round 16): the live
                     control is an <a href=""> with
                     x-on:click.prevent="toggleVideo('312636')" and text
                     x-text="playing ? 'Pause' : 'Play'" — a LINK, not a
-                    button. The replica used a <button> with a hardcoded
-                    "Pause" label, which is why check 12 saw "only a
-                    'Pause' button". The label still starts as "Pause"
-                    in the markup (as on live) and the inline script
-                    below syncs it to "Play" while the video is paused
-                    and "Pause" once it plays. */}
+                    button. Live's Alpine videoFile state starts
+                    playing: true but its 100ms interval sets playing
+                    from the video's REAL state (playing = !paused),
+                    so on load — while the 24MB showreel is still
+                    buffering and genuinely paused — the control reads
+                    "Play", and only flips to "Pause" once the video
+                    actually plays (verified: ~/workspace/r16/about.
+                    html, videoFile data + initVideoFile). The replica
+                    used to read "Pause" from the first paint: its SSR
+                    label was "Pause" and the inline script called
+                    v.play() at parse time, which flips video.paused
+                    to false synchronously even with no data loaded
+                    (readyState 0, currentTime 0) — proven in a local
+                    headless probe of the round-15 build. So the SSR
+                    label is now "Play" (play icon showing) and sync()
+                    below only reports "Pause" when the video is
+                    genuinely playing (!paused AND readyState >= 2),
+                    matching live's on-load "Play" and its steady
+                    "Pause" once playing. */}
                 <a
                   href=""
                   id="about-intro-playpause"
                   className="gooey-btn dark"
                 >
                   <span className="gooey-pill">
-                    <span id="about-intro-playpause-label">Pause</span>
+                    <span id="about-intro-playpause-label">Play</span>
                   </span>
                   <span className="gooey-chip">
                     <svg
@@ -478,6 +493,7 @@ export default function AboutPage() {
                       viewBox="0 0 320 512"
                       fill="currentColor"
                       aria-hidden="true"
+                      style={{ display: "none" }}
                     >
                       <path d="M128 64H0v384h128V64zm192 0H192v384h128V64z" />
                     </svg>
@@ -488,7 +504,6 @@ export default function AboutPage() {
                       viewBox="0 0 384 512"
                       fill="currentColor"
                       aria-hidden="true"
-                      style={{ display: "none" }}
                     >
                       <path d="M384 256L0 32v448l384-224z" />
                     </svg>
@@ -499,7 +514,7 @@ export default function AboutPage() {
           </div>
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){var userPaused=false;function sync(){var v=document.getElementById('about-intro-video');if(!v)return;var playing=!v.paused;var label=document.getElementById('about-intro-playpause-label');var icPause=document.getElementById('about-intro-pause-icon');var icPlay=document.getElementById('about-intro-play-icon');if(label)label.textContent=playing?'Pause':'Play';if(icPause)icPause.style.display=playing?'':'none';if(icPlay)icPlay.style.display=playing?'none':'';}function syncVol(){var v=document.getElementById('about-intro-video');if(!v)return;var volOn=document.getElementById('about-intro-vol-on');var volOff=document.getElementById('about-intro-vol-off');if(volOn)volOn.style.display=v.muted?'none':'';if(volOff)volOff.style.display=v.muted?'':'none';}function wire(){var v=document.getElementById('about-intro-video');if(!v)return;if(v.currentTime>0.9)v.setAttribute('data-ready','true');if(v.paused&&!userPaused){var p=v.play();if(p&&p.catch)p.catch(function(){});}var btn=document.getElementById('about-intro-playpause');if(btn&&!btn.__wired){btn.__wired=true;btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var vv=document.getElementById('about-intro-video');if(!vv)return;if(vv.paused){userPaused=false;vv.play();}else{userPaused=true;vv.pause();}sync();});}var vol=document.getElementById('about-intro-vol');if(vol&&!vol.__wired){vol.__wired=true;vol.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(vv){vv.muted=!vv.muted;syncVol();}});}if(!v.__wired){v.__wired=true;v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',function(){if(v.currentTime>0.9)v.setAttribute('data-ready','true');});v.addEventListener('click',function(){v.muted=!v.muted;syncVol();});}sync();syncVol();}wire();var tries=0;var timer=setInterval(function(){tries++;var v=document.getElementById('about-intro-video');if(v&&v.getAttribute('data-ready')==='true'&&tries>20){clearInterval(timer);return;}wire();if(tries>120)clearInterval(timer);},500);})();`,
+              __html: `(function(){var userPaused=false;function sync(){var v=document.getElementById('about-intro-video');if(!v)return;var playing=!v.paused&&v.readyState>=2;var label=document.getElementById('about-intro-playpause-label');var icPause=document.getElementById('about-intro-pause-icon');var icPlay=document.getElementById('about-intro-play-icon');if(label)label.textContent=playing?'Pause':'Play';if(icPause)icPause.style.display=playing?'':'none';if(icPlay)icPlay.style.display=playing?'none':'';}function syncVol(){var v=document.getElementById('about-intro-video');if(!v)return;var volOn=document.getElementById('about-intro-vol-on');var volOff=document.getElementById('about-intro-vol-off');if(volOn)volOn.style.display=v.muted?'none':'';if(volOff)volOff.style.display=v.muted?'':'none';}function wire(){var v=document.getElementById('about-intro-video');if(!v)return;if(v.currentTime>0.9)v.setAttribute('data-ready','true');if(v.paused&&!userPaused){var p=v.play();if(p&&p.catch)p.catch(function(){});}var btn=document.getElementById('about-intro-playpause');if(btn&&!btn.__wired){btn.__wired=true;btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var vv=document.getElementById('about-intro-video');if(!vv)return;if(vv.paused){userPaused=false;vv.play();}else{userPaused=true;vv.pause();}sync();});}var vol=document.getElementById('about-intro-vol');if(vol&&!vol.__wired){vol.__wired=true;vol.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(vv){vv.muted=!vv.muted;syncVol();}});}if(!v.__wired){v.__wired=true;v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',function(){if(v.currentTime>0.9)v.setAttribute('data-ready','true');});v.addEventListener('click',function(){v.muted=!v.muted;syncVol();});}sync();syncVol();}wire();var tries=0;var timer=setInterval(function(){tries++;var v=document.getElementById('about-intro-video');if(v&&v.getAttribute('data-ready')==='true'&&tries>20){clearInterval(timer);return;}wire();if(tries>120)clearInterval(timer);},500);})();`,
             }}
           />
         </div>
@@ -600,7 +615,20 @@ export default function AboutPage() {
           <span className="section-label">
             <span className="dot" /> Behind the scenes
           </span>
-          <h2 className="section-title">Our team workation</h2>
+          {/* Live /about: the workation H2 carries a second, grey "Watch
+              now" line ("Our team workation<br>Watch now", the "Watch
+              now" in text-gray-300 inside the H2 — it is heading
+              text, NOT a button). The replica used to render "Watch
+              now" as a centred button on the video still, next to the
+              "Play video" link; the live video area has only the
+              "Play video" link, so the button is removed (see
+              WorkationVideo.tsx) and "Watch now" lives in the H2
+              here, exactly as on live (one "Watch now" on the page).
+              Verified from ~/workspace/r16/about.html, 2026-12-09. */}
+          <h2 className="section-title">
+            Our team workation
+            <span style={{ display: "block", color: "#d1d5db" }}>Watch now</span>
+          </h2>
           {/* Live /about: the workation video is a still image
               (4O2A8545.jpg) with a "Watch now" button that opens a Vimeo
               modal (822986690) — no inline iframe (verified from the live

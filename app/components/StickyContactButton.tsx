@@ -42,7 +42,12 @@ export default function StickyContactButton() {
     <a
       href="/contact/"
       className="sticky-contact-btn"
-      aria-label="Contact MadeByShape"
+      // Live (r16/home.html): the badge link carries NO aria-label — its
+      // accessible name is its "👀" text, so the link reads "👀" (check 15:
+      // the replica's aria-label="Contact MadeByShape" made it an extra
+      // "Contact MadeByShape" link at the top of the page). The 👀 span
+      // below is NOT aria-hidden, for the same reason; the spinning ring
+      // SVG stays aria-hidden (its lettering is decorative paths/text).
       style={{
         opacity: shown ? 1 : 0,
         pointerEvents: shown ? "auto" : "none",
@@ -62,13 +67,11 @@ export default function StickyContactButton() {
         </defs>
         <text>
           <textPath href="#sticky-contact-circle">
-            LET’S TALK • GET IN TOUCH •
+            LET'S TALK • GET IN TOUCH •
           </textPath>
         </text>
       </svg>
-      <span className="sticky-contact-eyes" aria-hidden="true">
-        👀
-      </span>
+      <span className="sticky-contact-eyes">👀</span>
     </a>
   );
 }

@@ -8,6 +8,17 @@ import VideoPlayer from "../components/VideoPlayer";
 import { BLOG_PAGE_POSTS } from "../data/blog-pages";
 import { TEAM_MEMBERS, TEAM_QA_VIDEOS, type TeamMember } from "../data/team";
 
+// Round 16 (2026-12-09, verified against the FRESH live /meet-the-team/
+// and /about/ HTML): the live fun-photo hover stack is
+// `hidden | ... | xl:flex` — display:none below the 1280px xl breakpoint,
+// so below xl the browser counts only the portrait per member (live:
+// 1–2 visible/accessible images per member). The replica's stack was
+// always rendered, so the browser counted all 5–8 fun photos per member.
+// globals.css is owned by another worker this round, so the rule lives
+// here (same <style> pattern as the contact page's .contact-hero-h2).
+const TEAM_HOVER_STACK_CSS =
+  ".r8-team-hover-stack{display:none}@media(min-width:1280px){.r8-team-hover-stack{display:flex}}";
+
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
 const AI_LINKS = [
@@ -250,6 +261,16 @@ export function TeamCarousel({
   const [index, setIndex] = useState(initialIndex);
   const [animate, setAnimate] = useState(true);
   const [slideW, setSlideW] = useState(0);
+  // Round 16: the loop's duplicate slide set is rendered ONLY after mount
+  // (client-side), exactly as live does — Swiper loop mode clones slides
+  // client-side, so the live initial HTML holds ONE set (82 hover imgs on
+  // /about; the replica's SSR HTML had the set twice: 164). The duplicate
+  // slides are aria-hidden, as Swiper marks its clones, so the browser's
+  // visible/accessible count per member stays at the live single-set count.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const total = members.length + (showYouCard ? 1 : 0);
 
@@ -296,7 +317,7 @@ export function TeamCarousel({
     }
   };
 
-  const slides = (keyPrefix: string) => {
+  const slides = (keyPrefix: string, duplicate = false) => {
     const items: ({ kind: "member"; member: TeamMember } | { kind: "you" })[] =
       members.map((m) => ({ kind: "member" as const, member: m }));
     if (showYouCard) {
@@ -310,7 +331,11 @@ export function TeamCarousel({
       <>
         {items.map((item, i) =>
           item.kind === "you" ? (
-            <div key={`${keyPrefix}-you`} className="r8-carousel-slide">
+            <div
+              key={`${keyPrefix}-you`}
+              className="r8-carousel-slide"
+              aria-hidden={duplicate || undefined}
+            >
               <YouCard />
             </div>
           ) : (
@@ -318,6 +343,7 @@ export function TeamCarousel({
               key={`${keyPrefix}-${item.member.slug}`}
               className="r8-carousel-slide"
               ref={keyPrefix === "a" && i === 0 ? slideRef : undefined}
+              aria-hidden={duplicate || undefined}
             >
               <TeamCard member={item.member} />
             </div>
@@ -329,6 +355,7 @@ export function TeamCarousel({
 
   return (
     <div>
+      <style dangerouslySetInnerHTML={{ __html: TEAM_HOVER_STACK_CSS }} />
       <div className="r8-carousel">
         <div
           ref={trackRef}
@@ -339,7 +366,7 @@ export function TeamCarousel({
           }}
         >
           {slides("a")}
-          {slides("b")}
+          {mounted && slides("b", true)}
         </div>
       </div>
       <div className="r8-carousel-controls">
@@ -376,6 +403,7 @@ export default function TeamPage() {
 
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: TEAM_HOVER_STACK_CSS }} />
       <section className="page-hero">
         <div className="container" style={{ textAlign: "center" }}>
           {/* Live /meet-the-team/ hero: the H1 is the small "• Meet the

@@ -17,8 +17,9 @@ const AI_LINKS = [
 
 // The 8 studio photos from the live 404 page, in live order, with the
 // live alt texts verbatim (including the live "witreframes" typo).
-// Only indices 2-6 are rendered (slice(2, 7) below): the 5 photos
-// nearest the fan apex — see the ArchedHero note above.
+// All 8 are rendered — ArchedHero fans the full set around the live
+// 250vw circle and slowly spins it, so only the ~5-6 nearest the apex
+// sit inside the window (see the ArchedHero note above).
 const STUDIO_PHOTOS: { src: string; alt: string }[] = [
   {
     src: `${CDN}/images/India-2022/Chillout-Area/Shape-April-2022-HR-175.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011832&s=e19014f3eb901418311caf1ce06e12c5`,
@@ -62,30 +63,37 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      {/* Live 404 hero (round 15, static fan): centred H1 (text-3xl |
+      {/* Live 404 hero (round 16, live fan): centred H1 (text-3xl |
           sm:text-5xl | md:text-6xl | xl:text-8xl | 4xl:text-9xl,
           leading-none) overlapping the top of the arched photo fan
-          below. The live page fans 8 studio photos around a huge
-          circle and slowly rotates it, so at any instant only the 5
-          photos nearest the apex sit inside the window. The replica
-          renders that static fan: STUDIO_PHOTOS[2..6] (HR 169, HR 162,
-          HR 159, Shape 2018 LR 169, LR 100 — the 5 nearest the apex,
-          centre HR 159 highest) at -24/-12/0/+12/+24deg, all fully
-          visible, eager, no scrolling, no triplication. The "Hmm, it
-          looks like you're lost." text + dark button sit overlaid at
-          the bottom of the arch, centred, like the live page (live
-          overlay: -bottom-0 | lg:bottom-20 | xl:-bottom-5 |
-          2xl:bottom-0). H1 separator is a HYPHEN: the fresh live
-          404 HTML (~/workspace/r15/404.html, 2026-12-09) reads
-          "404 - Oh Sh*t..." (U+002D), not an en dash — do not change
-          it. Button href stays /meet-the-team/: live links
+          below. The live page fans all 8 studio photos around a huge
+          circle (250vw desktop, 20vw photos, 12deg step, offset
+          55deg) and slowly spins it -360deg over 300s, re-indexing
+          every 10s — ArchedHero replicates that mechanism, so only
+          the ~5-6 photos nearest the apex sit inside the 35vw window
+          with white gaps between them. The "Hmm, it looks like
+          you're lost." text + dark button sit overlaid at the bottom
+          of the arch, centred, like the live page (live overlay:
+          -bottom-0 | lg:bottom-20 | xl:-bottom-5 | 2xl:bottom-0) —
+          with NO extra padding/margin below the window, so the button
+          is visible immediately without scrolling at 1440px (round
+          15's 64px padding + 80px margin pushed it to the very
+          bottom edge of a 900px viewport). The H1 rules below use
+          the .page-hero h1.notfound-h1 selector on purpose: the
+          plain .notfound-h1 selector loses to .page-hero h1 on
+          font-size and margin, which left the H1 at 86px with a
+          24px gap instead of the live 96px overlapping the fan by
+          56px. H1 separator is a HYPHEN: the fresh live 404 HTML
+          (~/workspace/r16/404.html, 2026-12-09) reads "404 - Oh
+          Sh*t..." (U+002D), not an en dash — do not change it.
+          Button href stays /meet-the-team/: live links
           /meet-our-team/, but no such route exists in this replica
           (the team page is /meet-the-team/). Shared ArchedHero
           component (also used by /about/) replicates all of this. */}
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".notfound-h1{position:relative;z-index:30;text-align:center;line-height:1;margin-bottom:-40px;font-size:30px}@media(min-width:640px){.notfound-h1{font-size:48px}}@media(min-width:768px){.notfound-h1{font-size:60px}}@media(min-width:1024px){.notfound-h1{margin-bottom:-56px}}@media(min-width:1280px){.notfound-h1{font-size:96px}}@media(min-width:2560px){.notfound-h1{font-size:128px}}",
+            ".page-hero h1.notfound-h1{position:relative;z-index:30;text-align:center;line-height:1;margin-bottom:-40px;font-size:30px}@media(min-width:640px){.page-hero h1.notfound-h1{font-size:48px}}@media(min-width:768px){.page-hero h1.notfound-h1{font-size:60px}}@media(min-width:1024px){.page-hero h1.notfound-h1{margin-bottom:-56px}}@media(min-width:1280px){.page-hero h1.notfound-h1{font-size:96px}}@media(min-width:2560px){.page-hero h1.notfound-h1{font-size:128px}}",
         }}
       />
       <section className="page-hero" style={{ paddingBottom: 0 }}>
@@ -97,7 +105,7 @@ export default function NotFound() {
           </h1>
         </div>
         <ArchedHero
-          photos={STUDIO_PHOTOS.slice(2, 7)}
+          photos={STUDIO_PHOTOS}
           overlay={
             <>
               {/* Round 15: margin "0 auto 24px" — the block must be

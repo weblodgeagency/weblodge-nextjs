@@ -331,19 +331,112 @@ function renderBlock(b: BlogPostBlock, i: number) {
       // a native <video> (NOT a Vimeo iframe) in ONE centred box on a
       // dark backdrop, with round Play/Pause + Mute/Unmute <a> LINKS
       // (w-10 h-10, bg-gray-600 bg-opacity-70, sr-only labels, bottom-6
-      // left-4 / right-4), a live-style close <a> (top-4 right-4, same
-      // grey circle, hidden on xl), a full-area close layer, and a lime
-      // progress bar. On open live rewinds to 0 and plays WITH SOUND
-      // (video.currentTime = 0; video.play()); on close it pauses and
-      // resets the progress bar to 0%. Exactly ONE modal per video is
-      // mounted (verified in the round-13 built HTML: one
-      // data-bv-modal per data-bv block, no duplicate mount). The modal
-      // is wired by the single blog-video script at the end of the
-      // article (same pattern as the share-copy script in this file).
+      // left-4 / right-4), a full-area close layer, and a lime
+      // progress bar. The modal is a plain fixed <div> (NOT a dialog —
+      // live modals 509570/509574/509578 carry no role/aria-label) and
+      // it comes FIRST in the data-bv block, before the preview and the
+      // "Play video" pill, exactly as live: the Play/Pause + Mute links
+      // are plain sibling links that precede the pill in DOM order. The
+      // close is a VISIBLE lime-green 40px circle (top-4 right-4) at
+      // every width, and the controls are visible immediately on open
+      // (no opacity-0-until-hover at xl). While a modal is open the
+      // in-page preview is paused + hidden, so the modal opens as a
+      // single centred video panel with no duplicate panel ghosting
+      // around it through the backdrop. On open live rewinds to 0 and
+      // plays WITH SOUND (video.currentTime = 0; video.play()); on
+      // close it pauses and resets the progress bar to 0%. Exactly ONE
+      // modal per video is mounted (verified in the round-13 built
+      // HTML: one data-bv-modal per data-bv block, no duplicate
+      // mount). The modal is wired by the single blog-video script at
+      // the end of the article (same pattern as the share-copy script
+      // in this file).
       const vid = `bv-${i}`;
       return (
         <div key={i} data-bv={vid} style={{ position: "relative", marginTop: 32, cursor: "pointer" }}>
+          {/* Modal FIRST in the block (before the preview + pill), as
+              on live — the Play/Pause + Mute links are plain sibling
+              links preceding the "Play video" pill, NOT wrapped in a
+              "Video" dialog. Hidden with opacity-0 + pointer-events-none
+              — NOT display:none, so the "Play/Pause video" /
+              "Mute/Unmute video" text stays in the browser's innerText
+              dump when the modal is closed. The Play/Pause + Mute links
+              start pointer-events:none and are only made clickable by
+              the script while their own modal is open: every modal on
+              the page is a fixed full-screen layer at the same z-index,
+              so a closed modal's links would otherwise sit on top of
+              the open modal's links (same viewport coordinates) and
+              swallow the click. Toggled by the blog-video script at
+              the end of the article. */}
           <div
+            className="showreel-modal"
+            data-bv-modal={vid}
+            style={{ display: "flex", opacity: 0, pointerEvents: "none", transition: "opacity 0.3s ease" }}
+          >
+            <div className="showreel-modal-inner">
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+              <video
+                data-bv-player={vid}
+                src={b.src}
+                poster={b.poster}
+                loop
+                playsInline
+                preload="auto"
+                style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
+              />
+              {/* Live: clicking anywhere on the video closes the modal. */}
+              <div
+                aria-hidden="true"
+                data-bv-close={vid}
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20, cursor: "pointer" }}
+              />
+              <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close modal">
+                <span className="sr-only">Close modal</span>
+                {CLOSE_X_ICON}
+              </a>
+              <div className="bv-modal-controls">
+                <a
+                  href="#"
+                  data-bv-play={vid}
+                  style={{ ...ROUND_BTN, left: 16, pointerEvents: "none" }}
+                >
+                  <span className="sr-only">Play/Pause video</span>
+                  <span data-bv-play-icon={vid} style={{ display: "none" }}>{PLAY_ICON}</span>
+                  <span data-bv-pause-icon={vid}>{PAUSE_ICON}</span>
+                </a>
+                <a
+                  href="#"
+                  data-bv-mute={vid}
+                  style={{ ...ROUND_BTN, right: 16, pointerEvents: "none" }}
+                >
+                  <span className="sr-only">Mute/Unmute video</span>
+                  <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
+                  <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
+                </a>
+              </div>
+              {/* Live progress bar (wrapped.html modals 509570/509574/509578):
+                  a SIBLING of the controls wrapper — always visible — not
+                  inside it, so it never inherits the controls' visibility. */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  zIndex: 20,
+                  height: 6,
+                  width: "100%",
+                  background: "rgba(255,255,255,0.2)",
+                }}
+              >
+                <div
+                  data-bv-progress={vid}
+                  style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            data-bv-preview-wrap={vid}
             style={{
               position: "relative",
               borderRadius: 16,
@@ -415,83 +508,6 @@ function renderBlock(b: BlogPostBlock, i: number) {
                 {PILL_PLAY_ICON}
               </span>
             </a>
-          </div>
-          {/* Hidden with opacity-0 + pointer-events-none — exactly as live
-              — NOT display:none, so the "Play/Pause video" / "Mute/Unmute
-              video" text stays in the browser's innerText dump when the
-              modal is closed. Toggled by the blog-video script at the end
-              of the article. */}
-          <div
-            className="showreel-modal"
-            data-bv-modal={vid}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Video"
-            style={{ display: "flex", opacity: 0, pointerEvents: "none", transition: "opacity 0.3s ease" }}
-          >
-            <div className="showreel-modal-inner">
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video
-                data-bv-player={vid}
-                src={b.src}
-                poster={b.poster}
-                loop
-                playsInline
-                preload="auto"
-                style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
-              />
-              {/* Live: clicking anywhere on the video closes the modal. */}
-              <div
-                aria-hidden="true"
-                data-bv-close={vid}
-                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20, cursor: "pointer" }}
-              />
-              <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close modal">
-                <span className="sr-only">Close modal</span>
-                {CLOSE_X_ICON}
-              </a>
-              <div className="bv-modal-controls">
-                <a
-                  href="#"
-                  data-bv-play={vid}
-                  style={{ ...ROUND_BTN, left: 16, pointerEvents: "auto" }}
-                >
-                  <span className="sr-only">Play/Pause video</span>
-                  <span data-bv-play-icon={vid} style={{ display: "none" }}>{PLAY_ICON}</span>
-                  <span data-bv-pause-icon={vid}>{PAUSE_ICON}</span>
-                </a>
-                <a
-                  href="#"
-                  data-bv-mute={vid}
-                  style={{ ...ROUND_BTN, right: 16, pointerEvents: "auto" }}
-                >
-                  <span className="sr-only">Mute/Unmute video</span>
-                  <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
-                  <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
-                </a>
-              </div>
-              {/* Live progress bar (wrapped.html modals 509570/509574/509578):
-                  a SIBLING of the controls wrapper — always visible — not
-                  inside it: at xl the controls wrapper is opacity-0 until
-                  hover, which used to hide the progress bar too. */}
-              <div
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  zIndex: 20,
-                  height: 6,
-                  width: "100%",
-                  background: "rgba(255,255,255,0.2)",
-                }}
-              >
-                <div
-                  data-bv-progress={vid}
-                  style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
-                />
-              </div>
-            </div>
           </div>
         </div>
       );
@@ -828,7 +844,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}.bv-modal-close{position:absolute;top:16px;right:16px;z-index:20;width:40px;height:40px;background:rgba(75,85,99,0.7);color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:absolute;inset:0;z-index:20;pointer-events:none;transition:opacity .3s ease}@media(min-width:1280px){.bv-modal-close{display:none}.bv-modal-controls{opacity:0}.showreel-modal-inner:hover .bv-modal-controls{opacity:1}}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}.bv-modal-close{position:absolute;top:16px;right:16px;z-index:20;width:40px;height:40px;background:var(--lime);color:var(--text);border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:absolute;inset:0;z-index:20;pointer-events:none;transition:opacity .3s ease;opacity:1}",
         }}
       />
       <section className="sharing">
@@ -998,10 +1014,15 @@ export default async function BlogPostPage({
             SOUND (muted retry if the browser blocks sound) and the page
             scroll locks; on close it pauses and the progress bar resets
             to 0%. The modal stays mounted with opacity-0 (see the video
-            case) so its sr-only control labels stay in innerText. */}
+            case) so its sr-only control labels stay in innerText. While
+            a modal is open its in-page preview is paused + hidden (the
+            modal opens as a single centred video panel) and the open
+            modal is raised above the other closed modals so its own
+            Play/Pause + Mute links stay the topmost, clickable ones;
+            on close the preview is shown again and resumes playing. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();}function close(){player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
+            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');var preview=q('[data-bv-preview="'+id+'"]');var previewWrap=q('[data-bv-preview-wrap="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';modal.style.zIndex='101';if(playBtn)playBtn.style.pointerEvents='auto';if(muteBtn)muteBtn.style.pointerEvents='auto';if(preview)preview.pause();if(previewWrap)previewWrap.style.visibility='hidden';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();}function close(){player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';modal.style.zIndex='';if(playBtn)playBtn.style.pointerEvents='none';if(muteBtn)muteBtn.style.pointerEvents='none';if(previewWrap)previewWrap.style.visibility='';if(preview){var pp=preview.play();if(pp&&pp.catch)pp.catch(function(){});}}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
           }}
         />
       </section>

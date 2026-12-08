@@ -76,7 +76,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     a: "We offer a full branding service in-house here at Shape. We win awards for our websites, and in particular specialise in building websites in Craft CMS and Shopify. We also offer SEO, hosting, and Shape Support to look after your site once live. We also have content writers who understand tone of voice, messaging, and SEO.",
   },
   {
-    q: "We’re not based in Manchester, does that matter?",
+    q: "We're not based in Manchester, does that matter?",
     a: "We work with clients all over the UK... all over the world in fact. So location does not matter. We will guide you through the process and communicate clearly at certain stages via email and sometimes Zoom. If available, we are happy to have face-to-face meetings.",
   },
   {
@@ -183,16 +183,12 @@ export default function ContactPage() {
             <span className="dot" /> Our Manchester Studio
           </span>
           <h2 className="section-title">Our Manchester Studio</h2>
-          {/* Live contact page: the studio photo in this position is Shape
-              April 2022 HR 18 (the only studio photo on the live contact
-              page, verified from its HTML 2026-12-09) — not HR 219. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
-            alt="Shape April 2022 HR 18"
-            loading="lazy"
-            style={{ width: "100%", maxWidth: 900, borderRadius: 24, marginTop: 24 }}
-          />
+          {/* Live order (verified in the fresh live contact HTML
+              2026-12-09, DOM offsets): intro paragraph (71087) → "Studio
+              Address" + address (71435/71868) → "Follow us" + socials
+              (72037) → "Get directions" (78758) → studio photo HR-18
+              (80258) → FAQs → second social set, no heading (111648).
+              "Follow us" appears exactly ONCE on the live page. */}
           <p style={{ marginTop: 24 }}>
             Just a short drive from Manchester city centre, our Studio is in a
             very convenient location, near two train stations, a motorway, and
@@ -211,15 +207,6 @@ export default function ContactPage() {
                 Atherton Manchester
                 <br />
                 M46 0SU
-              </p>
-              <p>
-                <a
-                  href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Get directions
-                </a>
               </p>
             </div>
             {/* "Follow us" lives in the Studio section on the live page,
@@ -257,6 +244,25 @@ export default function ContactPage() {
               </ul>
             </div>
           </div>
+          <p style={{ marginTop: 24 }}>
+            <a
+              href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions
+            </a>
+          </p>
+          {/* Live contact page: the studio photo in this position is Shape
+              April 2022 HR 18 (the only studio photo on the live contact
+              page, verified from its HTML 2026-12-09) — not HR 219. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
+            alt="Shape April 2022 HR 18"
+            loading="lazy"
+            style={{ width: "100%", maxWidth: 900, borderRadius: 24, marginTop: 24 }}
+          />
         </div>
       </section>
 
@@ -280,13 +286,12 @@ export default function ContactPage() {
           {/* Live contact page carries the five social links TWICE (10 in
               total): once under "Follow us" in "Our Manchester Studio"
               above, and once more further down the page (in the live HTML
-              the second set sits in the footer at offset ~111630, after
-              the FAQ answers). The site footer is not this file's scope,
-              so the duplicate set lives here at the end of the FAQ area
-              — same five links, same lime-circle style — bringing the
-              contact page total to 10, as live. */}
+              the second set sits after the FAQ answers, at offset ~111648).
+              "Follow us" appears exactly ONCE on the live page, so the
+              second set has NO heading here — same five links, same
+              lime-circle style — bringing the contact page total to 10,
+              as live. */}
           <div style={{ marginTop: 48 }}>
-            <h3 style={{ marginTop: 0 }}>Follow us</h3>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
               {SOCIAL_LINKS.map((s) => (
                 <li key={s.href}>

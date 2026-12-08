@@ -32,14 +32,12 @@ export default function WorkationVideo() {
       >
         <span className="sr-only">Play video</span>
       </a>
-      <button
-        type="button"
-        className="hero-showreel-btn"
-        onClick={() => setOpen(true)}
-        style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 3 }}
-      >
-        Watch now
-      </button>
+      {/* Round 16: NO "Watch now" button here. The live workation
+          video area has only the "Play video" link — live's single
+          "Watch now" is grey heading text inside the "Our team
+          workation" H2 (see app/about/page.tsx), not a button on the
+          still. The centred "Watch now" button used to sit here next
+          to the "Play video" link; check 15 flagged it as extra. */}
       <VimeoModal
         videoId="822986690"
         title="Our team workation"

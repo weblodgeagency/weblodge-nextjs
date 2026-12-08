@@ -2096,43 +2096,60 @@ section {
 }
 
 /* ---------- About hero arched photo fan (live /about/ + 404) ----------
-   STATIC fan (round 15): the live site fans 9 (/about/) / 8 (404)
-   photos around a huge circle and slowly rotates it (GSAP -360deg over
-   150s/200s/300s + a re-index cycle), so only ~5 photos sit inside
-   the window at any instant — the outer ones cut off at the viewport
-   edges — and the fan visibly scrolls with a blank delay on load.
-   The replica renders the static fan the browser sees instead:
-   exactly the 5 live photos nearest the apex, at -24/-12/0/+12/+24deg
-   (the live desktop 12deg step, centred on 0), centre highest, ends
-   lowest, all fully visible, eager, no rotation, no re-indexing, no
-   scroll scrub, no fade-in, no triplication. The circle is sized per
-   breakpoint so the outer photos fit inside the 100vw window —
-   150vw mobile (40vw photos), 160vw tablet (25vw), 180vw desktop
-   (20vw); with the live 250vw circle they would be cut off at the
-   sides. Window heights stay live (70vw / 65vw / 35vw). The heading
-   overlaps the top of the arch (-40px, -56px at lg), like the live
-   -mb-10/-mb-14. */
+   Round 16 rebuild — the live mechanism, verified from the fresh live
+   HTML (~/workspace/r16/about.html and 404.html, 2026-12-09): the live
+   site fans ALL 9 (/about) / 8 (404) photos around a huge circle
+   (window h-70vw / h-65vw / h-35vw, circle w-350vw mobile / w-250vw
+   tablet+desktop, photos w-40vw / w-25vw / w-20vw) at
+   rotate(index * multiply - 55deg) translateX(-50%), origin
+   bottom-left, and slowly spins the whole circle -360deg over
+   150s / 200s / 300s (linear, infinite) while re-indexing the first
+   photo to the end every 8s / 9.5s / 10s. With the live 250vw circle
+   at desktop, adjacent photo centres sit 12deg apart on a ~115vw
+   radius — ~24vw of arc for a 20vw photo — so there is a real WHITE
+   GAP between neighbouring photos, and only the ~5-6 photos nearest
+   the apex sit inside the 35vw window; the outer ones are clipped at
+   the viewport edges. (Round 15 shrank the circle to 180vw and
+   rendered only 5 photos: the arc between centres was ~19vw, less
+   than the 20vw photo width, so the photos overlapped into a single
+   continuous band with no gaps and no visible tilt, and nothing
+   moved.) --arch-multiply / --arch-duration are the live per-
+   breakpoint configs; --arch-index is set inline per photo by
+   ArchedHero.tsx, which also runs the re-index interval. Photos are
+   eager with no fade-in delay, so they show immediately. */
 .about-hero-heading { position: relative; z-index: 30; margin-bottom: -40px; }
 @media (min-width: 1024px) { .about-hero-heading { margin-bottom: -56px; } }
 .arch-hero-wrap { position: relative; }
-/* With an overlay (404): room below the arch window for the centred
-   "Hmm, it looks like you're lost." text + team button, which sits
-   overlaid on the bottom of the fan like the live page (live:
-   -bottom-0 | lg:bottom-20 | xl:-bottom-5 | 2xl:bottom-0). */
-.arch-hero-wrap-overlay { padding-bottom: 40px; margin-bottom: 40px; }
-@media (min-width: 1024px) { .arch-hero-wrap-overlay { padding-bottom: 64px; margin-bottom: 80px; } }
+/* With an overlay (404): the live overlay sits at the bottom of the
+   fan itself (-bottom-0 | lg:bottom-20 | xl:-bottom-5 | 2xl:bottom-0),
+   so the "Hmm, it looks like you're lost." text + team button
+   overlap the fan's bottom edge — no extra room is added below the
+   window. (Round 15 added 40/64px padding + 40/80px margin below
+   the window, which pushed the button to the very bottom edge of a
+   900px viewport.) */
+.arch-hero-wrap-overlay { margin-bottom: 0; }
 .arch-window {
   position: relative;
   overflow: hidden;
   height: 70vw;
   padding-top: 20px;
   pointer-events: none;
+  /* Live rotateArchedImages configs per breakpoint (see ArchedHero):
+     mobile 150s / 18deg, tablet 200s / 15deg, desktop 300s / 12deg. */
+  --arch-duration: 150s;
+  --arch-multiply: 18;
 }
 .arch-circle {
   position: relative;
-  width: 150vw;
-  height: 150vw;
-  margin-left: -25vw;
+  width: 350vw;
+  height: 350vw;
+  margin-left: -125vw;
+  /* Live GSAP spin: -360deg over the live duration, linear, infinite
+     — the slow pan that drifts the photos (1.2deg/s at desktop). */
+  animation: arch-spin var(--arch-duration) linear infinite;
+}
+@keyframes arch-spin {
+  to { transform: rotate(-360deg); }
 }
 .arch-inner { width: 100%; height: 100%; position: relative; }
 .arch-photo {
@@ -2142,8 +2159,10 @@ section {
   height: 50%;
   width: 40vw;
   transform-origin: bottom left;
+  /* Live: rotate(index * multiply - 55deg) translateX(-50%). */
+  transform: rotate(calc(var(--arch-index, 0) * var(--arch-multiply) * 1deg - 55deg)) translateX(-50%);
 }
-.arch-photo-square { position: relative; overflow: hidden; width: 100%; padding-top: 100%; }
+.arch-photo-square { position: relative; overflow: hidden; width: 100%; padding-top: 100%; background: #f9fafb; }
 .arch-photo-square img {
   position: absolute;
   top: 0;
@@ -2155,19 +2174,20 @@ section {
   display: block;
 }
 /* Overlay at the bottom of the arch (live 404): centred text + button
-   over the bottom of the fan. bottom: 0 (not the old 80px/-20px
-   jumps) so the button stays inside the hero and in the viewport. */
+   over the bottom of the fan, inside the hero — not below it. */
 .arch-overlay { position: absolute; left: 0; bottom: 0; width: 100%; text-align: center; padding: 0 16px 32px; z-index: 30; }
 @media (min-width: 768px) {
-  .arch-window { height: 65vw; }
-  .arch-circle { width: 160vw; height: 160vw; margin-left: -30vw; }
+  .arch-window { height: 65vw; --arch-duration: 200s; --arch-multiply: 15; }
+  .arch-circle { width: 250vw; height: 250vw; margin-left: -75vw; }
   .arch-photo { width: 25vw; }
 }
-@media (min-width: 1280px) {
-  .arch-window { height: 35vw; }
-  .arch-circle { width: 180vw; height: 180vw; margin-left: -40vw; }
-  .arch-photo { width: 20vw; }
+@media (min-width: 1024px) {
   .arch-photo-square img { border-radius: 24px; }
+}
+@media (min-width: 1280px) {
+  .arch-window { height: 35vw; --arch-duration: 300s; --arch-multiply: 12; }
+  .arch-circle { width: 250vw; height: 250vw; margin-left: -75vw; }
+  .arch-photo { width: 20vw; }
 }
 
 /* ---------- Work card tag pills (live site: white notch, top-right) ---------- */

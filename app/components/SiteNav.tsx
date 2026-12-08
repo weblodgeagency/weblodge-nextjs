@@ -151,7 +151,7 @@ export default function SiteNav() {
       {/* Showreel modal — the iframe is always in the DOM (as on the live
           site) and only made visible when opened; the modal carries the
           live site's own Play/Pause + Mute links. */}
-      <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
+      <VimeoModal videoId="922839949" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
       <header className="nav">
       <div className="container nav-inner">
         <a href="/" className="wordmark">

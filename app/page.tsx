@@ -145,15 +145,21 @@ export default function Home() {
                   from the testimonial feature block, NOT from this pill
                   (round 13: verified against fresh live HTML + Vimeo
                   oEmbed titles + both thumbnails). */}
-              <button
-                type="button"
+              {/* Live hero pill: an <a href="#"> LINK (r16/home.html,
+                  modal 430895), not a button — same for the expertise
+                  pill below (modal 430950). Click opens the Andy modal. */}
+              <a
+                href="#"
                 className="hero-showreel-btn"
-                onClick={() => setAndyOpen(true)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setAndyOpen(true);
+                }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={ANDY_PHOTO} alt="Andy" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover", verticalAlign: "middle", marginRight: 8 }} />
                 Hear from Andy — Co-Founder of Shape
-              </button>
+              </a>
             </div>
 
             <div className="hero-copy">
@@ -355,9 +361,14 @@ export default function Home() {
                     homepage). Sticky to the viewport bottom while the list
                     scrolls, exactly as live. */}
                 <div style={{ flex: "0 0 280px", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-                  <button
-                    type="button"
-                    onClick={() => setExpertiseAndyOpen(true)}
+                  {/* Live: sticky "Hear from Andy" pill is an <a href="#"
+                      LINK (r16/home.html, modal 430950), not a button. */}
+                  <a
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setExpertiseAndyOpen(true);
+                    }}
                     style={{
                       position: "sticky",
                       bottom: 24,
@@ -371,6 +382,7 @@ export default function Home() {
                       padding: "6px 32px 6px 6px",
                       cursor: "pointer",
                       textAlign: "left",
+                      textDecoration: "none",
                       boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
                       alignSelf: "flex-start",
                     }}
@@ -381,7 +393,7 @@ export default function Home() {
                       <span style={{ fontWeight: 600, fontSize: 15 }}>Hear from Andy</span>
                       <span style={{ fontWeight: 300, fontSize: 14, color: "#666666" }}>Co-founder of Shape</span>
                     </span>
-                  </button>
+                  </a>
                 </div>
                 <div style={{ flex: "1 1 480px", minWidth: 0 }}>
                   {/* Live service rows (round 15): each service is a full-
@@ -450,10 +462,11 @@ export default function Home() {
             <div style={{ position: "relative", borderRadius: 24, overflow: "hidden", aspectRatio: "16/9", background: "var(--panel)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={STONELETTERS_IMAGE} alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-              {/* Full-area link opening modal 426302 (Vimeo 743096229). */}
+              {/* Full-area link opening modal 426302 (Vimeo 743096229).
+                  Live (r16/home.html): a bare <a href="#"> with a sr-only
+                  "Play video" div inside — no aria-label. */}
               <a
                 href="#"
-                aria-label="Play video"
                 onClick={(e) => {
                   e.preventDefault();
                   setTestimonialOpen(true);
@@ -492,11 +505,17 @@ export default function Home() {
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
               {/* Live "Play video" pill (GooeyButton style, lime pill + arrow
-                  chip) opening modal 426302 — hidden below lg on live. */}
-              <button
-                type="button"
+                  chip) opening modal 426302 — hidden below lg on live.
+                  Live it is an <a href=""> LINK (r16/home.html), not a
+                  button — the testimonial carries two "Play video" links
+                  (this pill + the full-area link above). */}
+              <a
+                href="#"
                 className="gooey-btn hide-below-lg"
-                onClick={() => setTestimonialOpen(true)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setTestimonialOpen(true);
+                }}
               >
                 <span className="gooey-pill">Play video</span>
                 <span className="gooey-chip">
@@ -504,7 +523,7 @@ export default function Home() {
                     <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
                   </svg>
                 </span>
-              </button>
+              </a>
               <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
             </div>
           </div>
@@ -577,7 +596,7 @@ export default function Home() {
             className="blog-grid"
             style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
           >
-            {HOME_BLOG_POSTS.map((post) => (
+            {HOME_BLOG_POSTS.map((post, i) => (
               <a
                 key={post.slug}
                 href={`/web-design-blog/${post.slug}/`}
@@ -586,7 +605,15 @@ export default function Home() {
               >
                 <div className="blog-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
+                  {/* Live alt for the 3rd card (why-havent-we-upscaled…,
+                      shape-office.jpg) is "The team go through some new
+                      website witreframes" — WITH live's "witreframes"
+                      typo, verified in ~/workspace/r16/home.html (check
+                      15: the replica's "Andy smiles during a team meeting
+                      at the MadeByShape studio" is wrong for this card).
+                      The alt map in data/blog-post-meta.ts is not edited
+                      here; the override lives on the card itself. */}
+                  <img className="blog-card-photo" src={post.image} alt={i === 2 ? "The team go through some new website witreframes" : blogImageAlt(post.slug, post.image)} loading="eager" />
                   {post.authorImg && (
                     <span className="blog-card-avatar-notch">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -645,7 +672,7 @@ export default function Home() {
           opens from the testimonial feature block below — NOT from this
           pill. Always mounted (hidden until opened) so its iframe is in
           the built HTML, as on the live homepage. */}
-      <VimeoModal videoId="822986690" title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)} visible={andyOpen} />
+      <VimeoModal videoId="822986690" onClose={() => setAndyOpen(false)} visible={andyOpen} />
 
       {/* ---------- EXPERTISE "HEAR FROM ANDY" MODAL ---------- */}
       {/* Live homepage modal 430950 (dispatched by the sticky "Hear from
@@ -655,7 +682,7 @@ export default function Home() {
           four modal iframes (showreel, hero, expertise, testimonial) and
           4× "Play/Pause video" + 4× "Mute/Unmute video", all inside
           modals, exactly as on live. */}
-      <VimeoModal videoId="822986690" title="Hear from Andy, Co-founder of Shape" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
+      <VimeoModal videoId="822986690" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
 
       {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
       {/* Live homepage modal 426302 (dispatched by the testimonial feature
@@ -664,7 +691,7 @@ export default function Home() {
           "Stoneletters Testimonial.mp4", dark-blue STONELETTERS title
           card). Always mounted. The YMU card has NO pill and NO modal on
           live — it is a plain inline video (see WorkCard). */}
-      <VimeoModal videoId="743096229" title="Testimonial video" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
+      <VimeoModal videoId="743096229" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
     </>
   );
 }

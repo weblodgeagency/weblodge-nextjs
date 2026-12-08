@@ -1,5 +1,5 @@
 // Vimeo modal player, exactly as the live site's showreel/testimonial
-// modals (verified from ~/workspace/r15/home.html, modal 423709, fresh
+// modals (verified from ~/workspace/r16/home.html, modal 423709, fresh
 // 2026-12-09): the modal is a PLAIN <div> — no role="dialog", no
 // aria-modal, no aria-hidden anywhere on the live page (both counts are
 // zero in home.html) — hidden with opacity-0 + pointer-events-none, with
@@ -7,10 +7,12 @@
 // full-area close layer (data-icon="xmark") over the video. The close
 // control is an <a href="#"> link (top-4 right-4, 40px grey circle,
 // sr-only "Close modal", xmark SVG, xl:hidden), NOT a "Close ✕" button.
-// The Vimeo iframe (autoplay=0, mute=1, controls=0 — the same URL params
-// as live) plus the live site's own round Play/Pause and Mute <a> links
-// overlaid on the video, driven through the Vimeo postMessage API.
-// The video autoplays when the modal opens, as on the live site.
+// The Vimeo iframe is UNTITLED on live (no title attribute on any of the
+// four homepage modals) and carries the same URL params as live
+// (autoplay=0, mute=1, controls=0), plus the live site's own round
+// Play/Pause and Mute <a> links overlaid on the video, driven through
+// the Vimeo postMessage API. The video autoplays when the modal opens,
+// as on the live site.
 //
 // Live pattern (modal 423709):
 // - Outer: `fixed top-0 left-0 w-screen h-screen flex justify-center
@@ -102,12 +104,17 @@ const CLOSE_ICON = (
 
 export default function VimeoModal({
   videoId,
-  title,
   onClose,
   visible = true,
 }: {
   videoId: string;
-  title: string;
+  // Accepted for caller compatibility but intentionally NOT rendered:
+  // the live site's Vimeo iframes carry NO title attribute (verified in
+  // ~/workspace/r16/home.html — all four homepage modals, 423709 /
+  // 430895 / 430950 / 426302, have untitled iframes), and a titled
+  // iframe showed up in the top-of-page structure as "Watch our
+  // Showreel" (check 15). Callers may still pass a title; it is ignored.
+  title?: string;
   onClose: () => void;
   // When false the modal stays mounted but hidden (its iframe is always in
   // the DOM, as on the live site) and the video is paused. Hidden with
@@ -206,15 +213,21 @@ export default function VimeoModal({
     setMuted(next);
   };
 
-  // Live modal 423709 structure (r15/home.html): a plain <div> — no
+  // Live modal 423709 structure (r16/home.html): a plain <div> — no
   // role="dialog", no aria-modal, no aria-hidden — hidden with opacity-0
   // + pointer-events-none; a .modal-background layer closes on click;
   // the video box carries the full-area close layer, the <a> close link
   // (xl:hidden), the Play/Pause + Mute links and the progress bar.
   // The inner box needs z-20 so it sits above the z-10 background layer.
+  // The close link is hidden at >=1280px by the <style> below (live's
+  // xl:hidden class), NOT by JS matchMedia: the replica's old
+  // `display: isXl ? "none" : "flex"` only applied after hydration, so
+  // the static HTML still carried a visible "Close modal" link at the
+  // top of the page (check 15). The stylesheet rule hides it in the
+  // server-rendered HTML too, exactly as live.
   return (
     <div
-      className="showreel-modal"
+      className="showreel-modal fixed top-0 left-0 w-screen h-screen flex justify-center items-center"
       style={{
         display: "flex",
         opacity: visible ? 1 : 0,
@@ -222,26 +235,28 @@ export default function VimeoModal({
         transition: "opacity 0.3s ease",
       }}
     >
+      <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
       <div
         className="absolute top-0 left-0 w-full h-full z-10 duration-300 transition-all modal-background"
         onClick={onClose}
         style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
       />
       <div
-        className="showreel-modal-inner group"
+        className="showreel-modal-inner group relative rounded-2xl overflow-hidden"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         style={{ zIndex: 20 }}
       >
+        {/* Live iframe (modal 423709): NO title attribute — the live
+            iframe is untitled. class carries the live js-modal-video hook. */}
         <iframe
           ref={iframeRef}
           src={`https://player.vimeo.com/video/${videoId}?autoplay=0&loop=1&autopause=0&mute=1&controls=0`}
-          className="w-full h-full absolute top-0 left-0"
+          className="w-full h-full absolute top-0 left-0 js-modal-video"
           style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
           frameBorder="0"
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
-          title={title}
         />
         {/* Live full-area close layer: clicking the video area closes
             the modal (live: absolute top-0 left-0 w-full h-full z-20,
@@ -254,17 +269,17 @@ export default function VimeoModal({
         />
         {/* Live close link: <a href="#">, absolute top-4 right-4, 40px
             grey circle, sr-only "Close modal", xmark SVG, xl:hidden
-            (hidden at >=1280px, as on live). */}
+            (hidden at >=1280px, as on live — via the <style> rule above,
+            so it is hidden in the server-rendered HTML too). */}
         <a
           href="#"
-          className="absolute top-4 right-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center xl:hidden"
+          className="vimeo-modal-close-link absolute top-4 right-4 z-20 w-10 h-10 bg-gray-600 bg-opacity-70 text-white rounded-full flex items-center justify-center xl:hidden"
           style={{
             ...CONTROL_LINK_STYLE,
             top: 16,
             right: 16,
             left: "auto",
             bottom: "auto",
-            display: isXl ? "none" : "flex",
             // Live's links inherit pointer-events:none from the hidden
             // modal; the replica's links must too — otherwise the close
             // link of a CLOSED modal (all four modals share the same
@@ -321,8 +336,10 @@ export default function VimeoModal({
             {muted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
           </a>
         </div>
-        {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
+        {/* Live modal progress bar: h-1.5 white/20 track, lime fill
+            (live classes carried verbatim; geometry from inline style). */}
         <div
+          className="absolute bottom-0 left-0 z-20 h-1.5 w-full bg-white bg-opacity-20"
           style={{
             position: "absolute",
             bottom: 0,
@@ -334,6 +351,7 @@ export default function VimeoModal({
           }}
         >
           <div
+            className="h-1.5 bg-primary-600 transition"
             style={{
               height: 6,
               background: "var(--lime)",
