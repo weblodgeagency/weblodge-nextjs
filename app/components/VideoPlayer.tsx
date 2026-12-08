@@ -11,7 +11,8 @@
 // out once the video has started; THREE "Toggle play/pause" toggles in the
 // DOM at all times — a full-area overlay with the big lime play button (at
 // rest), a full-area pause overlay (once started), and the round bottom-bar
-// button next to the timer; NO sound toggle; a lime progress bar along the
+// button next to the timer; all three toggles are <a href="#"> LINKS, as on
+// the live site (round 11); NO sound toggle; a lime progress bar along the
 // very bottom. That variant is opt-in via the qaPlayer prop, so the
 // contact player keeps its verified two-control layout (Play/Pause +
 // "00:00" + sound toggle) untouched.
@@ -130,10 +131,13 @@ export default function VideoPlayer({
         </div>
       )}
       {(qaPlayer || !playing) && (
-        <button
-          type="button"
+        <a
+          href="#"
           className="r8-video-play-overlay"
-          onClick={togglePlay}
+          onClick={(e) => {
+            e.preventDefault();
+            togglePlay();
+          }}
           aria-label="Toggle play/pause"
           style={
             qaPlayer
@@ -151,13 +155,16 @@ export default function VideoPlayer({
               <path d="M384 256L0 32v448l384-224z" />
             </svg>
           </span>
-        </button>
+        </a>
       )}
       {(qaPlayer || playing) && (
-        <button
-          type="button"
+        <a
+          href="#"
           className="r8-video-pause-overlay"
-          onClick={togglePlay}
+          onClick={(e) => {
+            e.preventDefault();
+            togglePlay();
+          }}
           aria-label="Toggle play/pause"
           style={
             qaPlayer
@@ -170,7 +177,7 @@ export default function VideoPlayer({
           }
         >
           <span className="sr-only">Toggle play/pause</span>
-        </button>
+        </a>
       )}
       <div
         className="video-player-controls"
@@ -184,10 +191,13 @@ export default function VideoPlayer({
             : undefined
         }
       >
-        <button
-          type="button"
+        <a
+          href="#"
           className="video-player-btn"
-          onClick={togglePlay}
+          onClick={(e) => {
+            e.preventDefault();
+            togglePlay();
+          }}
           aria-label="Toggle play/pause"
         >
           <span className="sr-only">Toggle play/pause</span>
@@ -200,7 +210,7 @@ export default function VideoPlayer({
               <path d="M384 256L0 32v448l384-224z" />
             </svg>
           )}
-        </button>
+        </a>
         <span className="video-player-time">{time}</span>
         {/* Live Q&A players have no sound toggle — only the default
             (contact / showreel) players do. */}

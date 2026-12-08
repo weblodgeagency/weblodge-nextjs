@@ -51,14 +51,13 @@ export default function SiteFooter() {
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Explore</p>
                 <ul>
                   <li><a href="/">Home</a></li>
-                  {/* Live footer: the "New" pill is a SEPARATE label element
-                      sitting beside the Work link in the same row (lime
-                      pill, uppercase) — it is NOT part of the Work link and
-                      the Work link itself carries no "NEW" label. */}
+                  {/* Live footer: the "New" pill is a plain <div> beside the
+                      Work link in the same <li> (lime pill, uppercase) — a
+                      plain div with NO aria-hidden, exactly like the live
+                      markup, so text-based page dumps can see it. */}
                   <li style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <a href="/work/">Work</a>
-                    <span
-                      aria-hidden="true"
+                    <div
                       style={{
                         background: "var(--lime)",
                         color: "#010202",
@@ -72,7 +71,7 @@ export default function SiteFooter() {
                       }}
                     >
                       New
-                    </span>
+                    </div>
                   </li>
                   <li><a href="/services/">Services</a></li>
                   <li><a href="/careers/">Careers</a></li>

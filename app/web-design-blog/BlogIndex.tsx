@@ -88,20 +88,30 @@ export default function BlogIndex({
 
   return (
     <>
-      {/* Category words as large lowercase links with counts, like the live
-          blog header (they filter this page's posts client-side). */}
+      {/* Category words as large lowercase LINKS with counts, like the live
+          blog header (live: <a> elements to the blog index / category
+          URLs). Clicking still filters this page's posts client-side —
+          no category routes exist in this replica — so the click is
+          intercepted; the href stays a real link in the HTML. */}
       <div className="blog-categories" role="list">
         {BLOG_CATEGORIES.map((c) => (
-          <button
+          <a
             key={c.label}
-            type="button"
+            href={
+              c.label === "Explore all"
+                ? "/web-design-blog/"
+                : `/web-design-blog/category/${CATEGORY_SLUG[c.label] ?? ""}/`
+            }
             className={`blog-category${c.label === active ? " active" : ""}`}
-            onClick={() => setActive(c.label)}
-            aria-pressed={c.label === active}
+            onClick={(e) => {
+              e.preventDefault();
+              setActive(c.label);
+            }}
+            aria-current={c.label === active ? "page" : undefined}
           >
             {c.label}
             <span className="blog-category-count">{c.count}</span>
-          </button>
+          </a>
         ))}
       </div>
 
@@ -154,9 +164,16 @@ export default function BlogIndex({
           if (hi < TOTAL_PAGES - 1) items.push("…", TOTAL_PAGES);
           return items.map((item, i) =>
             item === "…" ? (
-              <span key={`ellipsis-${i}`} className="work-filter" aria-hidden="true">
-                <span>…</span>
-              </span>
+              // Live pagination ellipsis: a small centred "…" div (w-6 h-8
+              // flex items-center justify-center), NOT a link and with NO
+              // aria-hidden — aria-hidden made it invisible to text-based
+              // page dumps, which is why checks kept reporting it missing.
+              <div
+                key={`ellipsis-${i}`}
+                style={{ width: 24, height: 32, display: "flex", alignItems: "center", justifyContent: "center" }}
+              >
+                <div>…</div>
+              </div>
             ) : item === page ? (
               <span key={item} className="work-filter active" aria-current="page">
                 <span>{item}</span>

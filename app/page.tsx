@@ -302,7 +302,7 @@ export default function Home() {
               <WorkCard project={nth} />
             </div>
             <div className="work-grid-item">
-              <WorkCard project={ymu} />
+              <WorkCard project={ymu} videoModalId="822986690" />
             </div>
           </div>
         </div>
@@ -321,7 +321,7 @@ export default function Home() {
                   <div style={{ flex: "1 1 320px", minWidth: 280 }}>
                     <div className="hero-panel-video" style={{ aspectRatio: "16/9" }}>
                       <iframe
-                        src="https://player.vimeo.com/video/822986690?autoplay=0&loop=1&autopause=0&mute=0&controls=1"
+                        src="https://player.vimeo.com/video/743096229?autoplay=0&loop=1&autopause=0&mute=0&controls=1"
                         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
                         allow="autoplay; fullscreen"
                         title="Hear from Andy, Co-Founder of Shape"
@@ -526,14 +526,16 @@ export default function Home() {
       )}
 
       {/* ---------- ANDY VIDEO MODAL ---------- */}
-      {andyOpen && (
-        <VimeoModal videoId="822986690" title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)} />
-      )}
+      {/* Live homepage: the "Hear from Andy" video is Vimeo 743096229.
+          Always mounted (hidden until opened) so its iframe is in the
+          built HTML, as on the live homepage. */}
+      <VimeoModal videoId="743096229" title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)} visible={andyOpen} />
 
       {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
-      {testimonialOpen && (
-        <VimeoModal videoId="743096229" title="Testimonial video" onClose={() => setTestimonialOpen(false)} />
-      )}
+      {/* Live homepage: the Stoneletters testimonial video is Vimeo
+          822986690 — the second of the two 822986690 "Play video" pills
+          on the page (the other is the YMU card). Always mounted. */}
+      <VimeoModal videoId="822986690" title="Testimonial video" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
     </>
   );
 }

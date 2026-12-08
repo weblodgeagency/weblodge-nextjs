@@ -268,13 +268,11 @@ export default function ContactPage() {
 
       <section>
         <div className="container" style={{ paddingBottom: 96 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
-            alt="Shape April 2022 HR 18"
-            loading="lazy"
-            style={{ width: "100%", borderRadius: 24 }}
-          />
+          {/* Live contact has the HR-18 studio photo exactly ONCE (in "Our
+              Manchester Studio" above) — the duplicate standalone copy that
+              used to sit here was removed (round 11). The FAQ block below
+              stays: the live page has "Anything else?" / "The answers to
+              your questions." here. */}
           <span className="section-label" style={{ marginTop: 32 }}>
             <span className="dot" /> Anything else?
           </span>

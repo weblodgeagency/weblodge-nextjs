@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import GooeyButton from "../components/GooeyButton";
 import BlogCarousel from "../components/BlogCarousel";
 import PhotoStrip from "../components/PhotoStrip";
 import VideoPlayer from "../components/VideoPlayer";
+import WorkationVideo from "./WorkationVideo";
 import ReviewsCarousel from "./ReviewsCarousel";
 import { TeamCarousel } from "../meet-the-team/page";
 import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
@@ -29,6 +31,82 @@ const AI_MADEBYSHAPE_LINKS = [
   { name: "MadeByShape", href: "https://instagram.com/madebyshape" },
   { name: "MadeByShape", href: "https://www.behance.net/madebyshape" },
 ];
+
+// About stats (live /about/: Swiper carousel of 4 slides, each an H3
+// label + a big animated digit-roller number + a description paragraph).
+// Numbers verified from the live page: Clients 250+, Referrals 55%,
+// Male:Female ratio 56:44, Burritos consumed 189. Descriptions are the
+// live ones, already present in the replica.
+const ABOUT_STATS = [
+  {
+    label: "Clients",
+    value: "250+",
+    desc: "With over a decade of experience, Shape is an energetic, fresh and vibrant team offering creative talent and industry knowledge.",
+  },
+  {
+    label: "Referrals",
+    value: "55%",
+    desc: "Over 55% of our projects are referrals from clients already with us. Our clients love to spread the love far and wide.",
+  },
+  {
+    label: "Male:Female ratio",
+    value: "56:44",
+    desc: "In a male-dominated industry, we are proud to say we're striving for equal gender roles at Shape.",
+  },
+  {
+    label: "Burritos consumed",
+    value: "189",
+    desc: "We're not lying. We love a burrito and know a good one when we try it. Our favourite spot is Panchos (not an ad, we wish)",
+  },
+];
+
+// Digit-roller number, like the live site's Alpine countUp: every digit is
+// a vertical 0–9 strip, every symbol a vertical strip of the live symbol
+// set (: % . + , £ M B K); the strips sit on "0" until the stats scroll
+// into view, when a small inline script flips data-inview and CSS
+// translates each strip to its target character. data-value / aria-label
+// carry the final number as plain text (the live HTML never contains
+// "56:44" contiguously either — the digits are separate elements there).
+const ROLLER_SYMBOLS = [":", "%", ".", "+", ",", "£", "M", "B", "K"];
+
+function StatNumber({ value }: { value: string }) {
+  return (
+    <div
+      className="about-stat-number"
+      data-value={value}
+      data-inview="false"
+      role="img"
+      aria-label={value}
+    >
+      {value.split("").map((ch, i) => {
+        const isDigit = /[0-9]/.test(ch);
+        const target = isDigit
+          ? Number(ch)
+          : ROLLER_SYMBOLS.indexOf(ch);
+        const chars = isDigit
+          ? ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+          : ROLLER_SYMBOLS;
+        return (
+          <span key={i} className="about-stat-digit" aria-hidden="true">
+            <span
+              className="about-stat-strip"
+              style={
+                {
+                  "--digit": target,
+                  transitionDelay: `${i * 70}ms`,
+                } as CSSProperties
+              }
+            >
+              {chars.map((c) => (
+                <span key={c}>{c}</span>
+              ))}
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 const HERO_PHOTOS = [
   `${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-201.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142747&s=ac2c8013dee87f79b22c4e0c0aae7dab`,
@@ -95,8 +173,22 @@ export default function AboutPage() {
               <img key={i} src={src} alt="" loading="lazy" className={`about-hero-photo about-hero-photo-${i}`} />
             ))}
           </div>
+          {/* Live /about/: lime gooey "Learn about us" button below the
+              hero photo strip, linking to the #178 anchor at the start of
+              the intro section (live: <a href="#178"
+              class="...bg-primary-600...">Learn about us</a> with the
+              buttonFilter gooey SVG filter — GooeyButton is the replica's
+              lime pill + arrow chip). */}
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
+            <GooeyButton href="#178">Learn about us</GooeyButton>
+          </div>
         </div>
       </section>
+
+      {/* Live /about/ anchor target for the "Learn about us" button:
+          the live page has an empty <div id="178"></div> here, directly
+          before the intro section. */}
+      <div id="178" />
 
       <section>
         <div className="container">
@@ -126,19 +218,53 @@ export default function AboutPage() {
             management system of choice is{" "}
             <a href="/craft-cms/">Craft CMS</a>.
           </p>
-          {/* Inline looping showreel player right after the intro, as on
-              live /about/ (x-data="videoFile", autoplay/muted/loop with
-              Play/Pause + volume controls) — the VideoPlayer component
-              renders exactly those controls. */}
-          <div style={{ marginTop: 32 }}>
-            <VideoPlayer
-              src={`${SERVD}/videos/shape-showreel-2024_looping-v3.mp4`}
-              poster="/showreel-poster.jpg"
-              loop
+          {/* Live /about/ intro showreel: a PLAIN autoplay muted loop
+              <video> (muted autoplay playsinline loop, controlslist
+              "nodownload nofullscreen noremoteplayback", source
+              shape-showreel-2024_looping-v3.mp4) — NO controls, NO "Play"
+              link, NO timer. Same first-frame treatment as the homepage
+              hero: the poster frame (/showreel-poster.jpg, the "BRINGING
+              IDEAS TO LIFE" frame) is painted as the container background
+              and the video stays hidden (data-ready="false") until its
+              currentTime passes 0.9s, because the showreel's first ~1s is
+              a blank beige field and its moov atom sits at the end of the
+              24 MB file. The gate is a tiny inline script (this page is a
+              server component with a metadata export, so it cannot use
+              hooks): it only flips the data-ready attribute, which React
+              does not manage, so hydration cannot undo it. */}
+          <div
+            className="hero-panel-video"
+            style={{
+              marginTop: 32,
+              backgroundImage: "url(/showreel-poster.jpg)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <video
+              id="about-intro-video"
+              className="about-intro-video"
+              data-ready="false"
               autoPlay
-              className="hero-panel-video"
-            />
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/showreel-poster.jpg"
+              controlsList="nodownload nofullscreen noremoteplayback"
+            >
+              <source
+                src={`${SERVD}/videos/shape-showreel-2024_looping-v3.mp4`}
+                type="video/mp4"
+              />
+            </video>
           </div>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){var v=document.getElementById('about-intro-video');if(!v)return;var check=function(){if(v.currentTime>0.9){v.setAttribute('data-ready','true');}};v.addEventListener('timeupdate',check);v.addEventListener('play',check);check();})();`,
+            }}
+          />
         </div>
       </section>
 
@@ -162,37 +288,25 @@ export default function AboutPage() {
           <div style={{ marginTop: 32 }}>
             <TeamCarousel members={ABOUT_TEAM} showYouCard youCardIndex={3} />
           </div>
-          <div className="faq-list" style={{ marginTop: 32 }}>
-            <div className="faq-item">
-              <h3>Clients</h3>
-              <p>
-                With over a decade of experience, Shape is an energetic, fresh
-                and vibrant team offering creative talent and industry
-                knowledge.
-              </p>
-            </div>
-            <div className="faq-item">
-              <h3>Referrals</h3>
-              <p>
-                Over 55% of our projects are referrals from clients already
-                with us. Our clients love to spread the love far and wide.
-              </p>
-            </div>
-            <div className="faq-item">
-              <h3>Male:Female ratio</h3>
-              <p>
-                In a male-dominated industry, we are proud to say we&apos;re
-                striving for equal gender roles at Shape.
-              </p>
-            </div>
-            <div className="faq-item">
-              <h3>Burritos consumed</h3>
-              <p>
-                We&apos;re not lying. We love a burrito and know a good one when
-                we try it. Our favourite spot is Panchos (not an ad, we wish)
-              </p>
-            </div>
+          {/* Live /about/ stats: a carousel of 4 slides, each an H3 label
+              + a big animated digit-roller number + a description
+              paragraph (see ABOUT_STATS / StatNumber above). A small
+              inline script flips data-inview when the stats scroll into
+              view; CSS then rolls each digit strip to its target. */}
+          <div className="faq-list about-stats" style={{ marginTop: 32 }}>
+            {ABOUT_STATS.map((s) => (
+              <div key={s.label} className="faq-item">
+                <h3>{s.label}</h3>
+                <StatNumber value={s.value} />
+                <p>{s.desc}</p>
+              </div>
+            ))}
           </div>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){var els=document.querySelectorAll('.about-stat-number');if(!els.length)return;var show=function(el){el.setAttribute('data-inview','true');};if(!('IntersectionObserver' in window)){els.forEach(show);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){io.observe(el);});})();`,
+            }}
+          />
         </div>
       </section>
 
@@ -207,19 +321,11 @@ export default function AboutPage() {
           <div style={{ marginTop: 24 }}>
             <GooeyButton href="/contact/">Get in touch today</GooeyButton>
           </div>
-          {/* Showreel player with Play/Pause + sound controls, like the live
-              "Shameful Plug" section, plus a "Play video" link. */}
-          <div style={{ marginTop: 32, maxWidth: 900 }}>
-            <VideoPlayer
-              src={`${SERVD}/videos/shape-showreel-2024_looping-v3.mp4`}
-              loop
-            />
-          </div>
-          <div style={{ marginTop: 16 }}>
-            <a href="/#showreel" className="text-link">
-              Play video →
-            </a>
-          </div>
+          {/* Live /about "Shameful Plug" section has NO video here — just
+              the H2 and the "Get in touch today" button (verified from the
+              live HTML 2026-12-09). The inline showreel player that used
+              to sit here added two "Toggle play/pause" links the live
+              page does not have, so it was removed (round 11). */}
         </div>
       </section>
 
@@ -229,7 +335,7 @@ export default function AboutPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${CDN}/images/Google-Review-Badge-Alt-Black.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706291&s=ae6f561a5930b62e50456bae8387eb0b`}
-            alt="Google Review Badge"
+            alt="Google Review Badge Alt Black"
             loading="lazy"
             style={{ maxWidth: 220 }}
           />
@@ -252,16 +358,11 @@ export default function AboutPage() {
             <span className="dot" /> Behind the scenes
           </span>
           <h2 className="section-title">Our team workation</h2>
-          <div style={{ position: "relative", paddingTop: "56.25%", maxWidth: 900, marginTop: 24 }}>
-            <iframe
-              src="https://player.vimeo.com/video/822986690"
-              title="Our team workation"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0, borderRadius: 24 }}
-            />
-          </div>
-          <p style={{ marginTop: 16 }}>Watch now</p>
+          {/* Live /about: the workation video is a still image
+              (4O2A8545.jpg) with a "Watch now" button that opens a Vimeo
+              modal (822986690) — no inline iframe (verified from the live
+              HTML 2026-12-09, round 11). */}
+          <WorkationVideo />
           <div style={{ marginTop: 16 }}>
             <a
               className="btn btn-secondary"
