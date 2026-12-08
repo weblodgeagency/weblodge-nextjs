@@ -47,10 +47,12 @@ export default function BlogIndex({
       <a href={`/web-design-blog/${post.slug}/`} style={{ display: "block", textDecoration: "none", color: "inherit" }}>
         <div className="blog-card-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.image} alt="" loading="eager" />
+          <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
           {post.authorImg && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+            <span className="blog-card-avatar-notch">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+            </span>
           )}
         </div>
         <div className="blog-card-body">
@@ -69,17 +71,19 @@ export default function BlogIndex({
 
   return (
     <>
-      <div className="work-filters" style={{ marginBottom: 32 }} role="list">
+      {/* Category words as large lowercase links with counts, like the live
+          blog header (they filter this page's posts client-side). */}
+      <div className="blog-categories" role="list">
         {BLOG_CATEGORIES.map((c) => (
           <button
             key={c.label}
             type="button"
-            className={`work-filter${c.label === active ? " active" : ""}`}
+            className={`blog-category${c.label === active ? " active" : ""}`}
             onClick={() => setActive(c.label)}
             aria-pressed={c.label === active}
           >
-            <span>{c.label}</span>
-            <span className="work-filter-count">{c.count}</span>
+            {c.label}
+            <span className="blog-category-count">{c.count}</span>
           </button>
         ))}
       </div>
@@ -116,8 +120,8 @@ export default function BlogIndex({
           Verified against the live p1/p2/p3/p4/p14/p26/p27 pages. */}
       <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
         {page > 1 && (
-          <a className="work-filter" href={pageHref(page - 1)}>
-            <span>Previous page</span>
+          <a className="work-filter" href={pageHref(page - 1)} aria-label="Previous page">
+            <span aria-hidden="true">←</span>
           </a>
         )}
         {(() => {
@@ -144,8 +148,8 @@ export default function BlogIndex({
           );
         })()}
         {page < TOTAL_PAGES && (
-          <a className="work-filter" href={pageHref(page + 1)}>
-            <span>Next page</span>
+          <a className="work-filter" href={pageHref(page + 1)} aria-label="Next page">
+            <span aria-hidden="true">→</span>
           </a>
         )}
       </nav>

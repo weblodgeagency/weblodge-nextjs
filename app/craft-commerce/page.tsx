@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Craft Commerce Agency | Craft Commerce Developer | MadeByShape",
@@ -107,6 +108,8 @@ export default function CraftCommercePage() {
           </p>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

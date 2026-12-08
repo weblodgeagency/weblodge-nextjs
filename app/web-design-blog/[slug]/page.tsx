@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
 import CtaBand from "../../components/CtaBand";
+import PhotoStrip from "../../components/PhotoStrip";
+import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import BlogIndex from "../BlogIndex";
 import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
+import { BLOG_POST_META } from "../../data/blog-post-meta";
 import { BLOG_INDEX_POSTS } from "../../data/site";
-import { PHOTO_STRIP_6 } from "../../data/team";
 
 // Read time per post slug, from the live blog index data (the live post
 // page hero shows the read time as its eyebrow, e.g. "10 min read").
@@ -84,12 +86,11 @@ export default async function BlogPostPage({
       <>
         <section className="page-hero">
           <div className="container">
-            <h1>The Blog</h1>
-            <p>
-              News, views and digital insights around the topics of Branding,
-              Web Design and Digital Agency from MadeByShape, a Brand and Web
-              Agency in Manchester, UK.
-            </p>
+            <h1>
+              <span className="section-label">
+                <span className="dot" /> The Blog
+              </span>
+            </h1>
           </div>
         </section>
 
@@ -99,23 +100,9 @@ export default async function BlogPostPage({
           </div>
         </section>
 
-        {/* 6-photo strip, like the live blog index (after pagination). */}
-        <section>
-          <div className="container">
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-                gap: 12,
-              }}
-            >
-              {PHOTO_STRIP_6.map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-              ))}
-            </div>
-          </div>
-        </section>
+        <WorkTogetherMarquee />
+
+        <PhotoStrip />
 
         <section className="ai-section">
           <div className="container">
@@ -139,41 +126,242 @@ export default async function BlogPostPage({
   const post = ALL_POSTS[slug];
   if (!post) notFound();
 
+  const meta = BLOG_POST_META[slug];
   const body = post.blocks.filter((b) => b.tag !== "h1");
+  const readTime = READ_TIMES[slug];
+
+  // Hero photo: the live post's hero image; when the live hero could not be
+  // isolated, fall back to the post's blog-index image (the same image the
+  // live card uses).
+  const indexImage =
+    BLOG_INDEX_POSTS.find((p) => p.slug === slug)?.image ??
+    Object.values(BLOG_PAGE_POSTS)
+      .flat()
+      .find((p) => p.slug === slug)?.image ??
+    "";
+  const heroImage = meta?.heroImage ?? indexImage;
+
+  // Inline article images, interleaved through the body (after every 3rd
+  // paragraph), like the live post pages.
+  const inlineImages = meta?.inlineImages ?? [];
+  const bodyWithImages: React.ReactNode[] = [];
+  let imgIdx = 0;
+  let pCount = 0;
+  body.forEach((b, i) => {
+    if (b.tag === "h2" || b.tag === "h3") {
+      bodyWithImages.push(
+        <h2 key={i} style={{ fontSize: 32, marginTop: 48 }}>
+          {b.text}
+        </h2>
+      );
+    } else {
+      pCount += 1;
+      bodyWithImages.push(<p key={i}>{b.text}</p>);
+      if (pCount % 3 === 0 && imgIdx < inlineImages.length) {
+        const src = inlineImages[imgIdx];
+        imgIdx += 1;
+        bodyWithImages.push(
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={`img-${i}`}
+            src={src}
+            alt=""
+            loading="lazy"
+            style={{ width: "100%", borderRadius: 16, marginTop: 32 }}
+          />
+        );
+      }
+    }
+  });
+
+  // Related articles: the live post's own related slugs where we have the
+  // post locally, otherwise the most recent other posts from the index.
+  const allSlugs = Object.keys(ALL_POSTS);
+  const liveRelated = (meta?.related ?? []).filter((s) => ALL_POSTS[s] && s !== slug);
+  const fallbackRelated = allSlugs.filter((s) => s !== slug).slice(0, 4);
+  const relatedSlugs = (liveRelated.length > 0 ? liveRelated : fallbackRelated).slice(0, 4);
+  const relatedPosts = relatedSlugs
+    .map((s) => {
+      const p = ALL_POSTS[s];
+      const img =
+        BLOG_INDEX_POSTS.find((x) => x.slug === s)?.image ??
+        Object.values(BLOG_PAGE_POSTS)
+          .flat()
+          .find((x) => x.slug === s)?.image ??
+        BLOG_POST_META[s]?.heroImage ??
+        "";
+      return p ? { slug: s, title: p.title, image: img, readTime: READ_TIMES[s] ?? "" } : null;
+    })
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const postUrl = `https://madebyshape.co.uk/web-design-blog/${slug}/`;
+  const shareLinks = [
+    {
+      name: "LinkedIn",
+      href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(post.title)}`,
+    },
+    {
+      name: "X",
+      href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`,
+    },
+    {
+      name: "Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
+    },
+  ];
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          {READ_TIMES[slug] && (
-            <span className="section-label">
-              <span className="dot" /> {READ_TIMES[slug]}
-            </span>
-          )}
-          <h1>{post.title}</h1>
-          {post.updated && <p>Updated on {post.updated}</p>}
+          <div style={{ display: "flex", gap: 48, flexWrap: "wrap", alignItems: "flex-start" }}>
+            <div style={{ flex: "1 1 420px" }}>
+              {readTime && (
+                <span className="section-label">
+                  <span className="dot" /> {readTime}
+                </span>
+              )}
+              <h1>{post.title}</h1>
+              {post.updated && <p>Updated on {post.updated}</p>}
+              {meta?.author && (
+                <div className="testimonial-author" style={{ marginTop: 24 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={meta.authorImg}
+                    alt={meta.author}
+                    loading="lazy"
+                    style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
+                  />
+                  <div>
+                    <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
+                    <strong style={{ display: "block" }}>{meta.author}</strong>
+                    <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+            {heroImage && (
+              <div style={{ flex: "1 1 320px", borderRadius: 24, overflow: "hidden" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={heroImage}
+                  alt={post.title}
+                  loading="eager"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
       <section className="sharing">
         <div className="container">
-          {body.map((b, i) =>
-            b.tag === "h2" || b.tag === "h3" ? (
-              <h2 key={i} style={{ fontSize: 32, marginTop: 48 }}>
-                {b.text}
-              </h2>
-            ) : (
-              <p key={i}>{b.text}</p>
-            )
+          {meta?.bannerYears != null && (
+            <div
+              style={{
+                display: "inline-flex",
+                borderRadius: 999,
+                background: "var(--panel)",
+                padding: "6px 16px",
+                marginBottom: 32,
+                fontSize: 14,
+              }}
+            >
+              Caution! This article is {meta.bannerYears} years old, and our
+              opinions may have changed.
+            </div>
           )}
-          {post.author && (
-            <p style={{ marginTop: 48 }}>
-              <em>{post.author}</em>
-            </p>
+          {bodyWithImages}
+          {meta?.author && (
+            <div
+              className="testimonial-author"
+              style={{ marginTop: 48, padding: 24, background: "var(--panel)", borderRadius: 16 }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={meta.authorImg}
+                alt={meta.author}
+                loading="lazy"
+                style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
+              />
+              <div>
+                <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
+                <strong style={{ display: "block" }}>{meta.author}</strong>
+                <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
+              </div>
+            </div>
           )}
+          <div style={{ marginTop: 32 }}>
+            <span style={{ fontSize: 14, color: "var(--muted)" }}>Share</span>
+            <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
+              {shareLinks.map((l) => (
+                <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  {l.name}
+                </a>
+              ))}
+            </div>
+          </div>
           <p style={{ marginTop: 32 }}>
             <a href="/web-design-blog/">← Back to the blog</a>
           </p>
+        </div>
+      </section>
+
+      {relatedPosts.length > 0 && (
+        <section>
+          <div className="container">
+            <span className="section-label">
+              <span className="dot" /> The Blog
+            </span>
+            <h2 className="section-title">Related Articles</h2>
+            <div style={{ marginBottom: 24 }}>
+              <a href="/web-design-blog/" className="btn btn-primary">
+                View our Blog
+              </a>
+            </div>
+            <div className="scroller">
+              {relatedPosts.map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/web-design-blog/${p.slug}/`}
+                  className="blog-card"
+                  style={{ minWidth: 320, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}
+                >
+                  {p.image ? (
+                    <div className="blog-card-media">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="blog-card-photo" src={p.image} alt="" loading="lazy" />
+                    </div>
+                  ) : (
+                    <div className="blog-thumb" />
+                  )}
+                  <div className="blog-card-body">
+                    {p.readTime && <div className="blog-card-read">{p.readTime}</div>}
+                    <h3>{p.title}</h3>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <WorkTogetherMarquee />
+
+      <PhotoStrip />
+
+      <section className="ai-section">
+        <div className="container">
+          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <h1>See what AI has to say about us</h1>
+          <div className="ai-buttons">
+            {AI_LINKS.map((l) => (
+              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

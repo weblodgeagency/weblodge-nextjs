@@ -1,6 +1,7 @@
 import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
 import CtaBand from "../components/CtaBand";
+import VideoPlayer from "../components/VideoPlayer";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -109,31 +110,43 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* Hero video, then the intro beside the form — like the live page:
-          left column intro + "Hate contact forms?" line, right column form. */}
+      {/* Live contact hero: H1 "Contact" (dot eyebrow), H2 "It's nice to meet
+          ya" with a scroll-down arrow, and the small portrait video player
+          (play button, time, sound toggle) in a narrow column beside it. */}
       <section className="page-hero">
         <div className="container">
-          <div className="hero-panel-video">
-            {/* Live contact hero: with-sound video, autoplay, NO loop. */}
-            <video
-              src={`${SERVD}/videos/C-240304%20-%20Shape%20-%20P1.mp4`}
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-            />
+          <span className="section-label">
+            <span className="dot" /> Contact
+          </span>
+          <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
+            <div style={{ flex: "1 1 420px" }}>
+              <h1>Contact</h1>
+              <h2 style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, marginTop: 16 }}>
+                It&apos;s nice to <br /> meet ya{" "}
+                <a
+                  href="#contact-form"
+                  className="btn btn-primary"
+                  aria-label="Scroll to the contact form"
+                  style={{ display: "inline-flex", width: 48, height: 48, borderRadius: "50%", alignItems: "center", justifyContent: "center", padding: 0, verticalAlign: "middle" }}
+                >
+                  ↓
+                </a>
+              </h2>
+            </div>
+            <div style={{ flex: "0 0 200px", maxWidth: "45vw" }}>
+              <VideoPlayer
+                src={`${SERVD}/videos/C-240304%20-%20Shape%20-%20P1.mp4`}
+                portrait
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="contact">
+      <section className="contact" id="contact-form">
         <div className="container">
           <div className="contact-wrap">
             <div className="contact-info">
-              <span className="section-label">
-                <span className="dot" /> Contact
-              </span>
-              <h1>It&apos;s nice to meet ya</h1>
               <p>
                 We work with businesses of all sizes, all over the world —
                 from our studio in Manchester, UK.
@@ -145,36 +158,11 @@ export default function ContactPage() {
                 </a>
               </p>
               <p>
-                MadeByShape, Gibfield Enterprise Centre, 1 Gibfield Park
-                Avenue, Atherton, Manchester M46 0SU, United Kingdom
-              </p>
-              <p>
-                <a
-                  href="https://what3words.com/topped.little.pirate"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ///topped.little.pirate
-                </a>
-              </p>
-              <p>
                 All of our staff work from home at the moment, and
                 occasionally go into the studio. So it&apos;s quicker to email
                 us and organise a time for a discussion, rather than just
                 ringing the studio number.
               </p>
-              <div style={{ marginTop: 24 }}>
-                <h3>Follow us</h3>
-                <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 16, flexWrap: "wrap", marginTop: 8 }}>
-                  {SOCIALS.map((s) => (
-                    <li key={s.label}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer">
-                        {s.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
             <ContactForm />
@@ -201,24 +189,42 @@ export default function ContactPage() {
             the east Lancashire road.
           </p>
           <h3 style={{ marginTop: 24 }}>Studio Address</h3>
-          <p>
-            MadeByShape
-            <br />
-            1 Gibfield Park Avenue
-            <br />
-            Atherton Manchester
-            <br />
-            M46 0SU
-          </p>
-          <p>
-            <a
-              href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get directions
-            </a>
-          </p>
+          <div style={{ display: "flex", gap: 48, flexWrap: "wrap" }}>
+            <div>
+              <p>
+                MadeByShape
+                <br />
+                1 Gibfield Park Avenue
+                <br />
+                Atherton Manchester
+                <br />
+                M46 0SU
+              </p>
+              <p>
+                <a
+                  href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get directions
+                </a>
+              </p>
+            </div>
+            {/* "Follow us" lives in the Studio section on the live page,
+                not in the intro area. */}
+            <div>
+              <h3 style={{ marginTop: 0 }}>Follow us</h3>
+              <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
+                {SOCIALS.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

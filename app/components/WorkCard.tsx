@@ -13,15 +13,11 @@ export default function WorkCard({ project }: { project: WorkProject }) {
     <a href={`/work/${project.slug}/`} className="work-card">
       <div className="work-media">
         {project.media?.type === "video" ? (
-          <video
-            className="work-video"
-            src={project.media.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          />
+          // Live card video markup: plain autoplay/muted/loop video with a
+          // <source> child — no iframe, no controls.
+          <video className="work-video" autoPlay muted loop playsInline preload="auto">
+            <source src={project.media.src} type="video/mp4" />
+          </video>
         ) : project.media?.type === "image" ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img className="work-img" src={project.media.src} alt={project.client} loading="lazy" />

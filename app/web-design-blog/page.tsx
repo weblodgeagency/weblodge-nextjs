@@ -1,7 +1,8 @@
 import CtaBand from "../components/CtaBand";
+import PhotoStrip from "../components/PhotoStrip";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import BlogIndex from "./BlogIndex";
 import { BLOG_INDEX_POSTS } from "../data/site";
-import { PHOTO_STRIP_6 } from "../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -23,14 +24,16 @@ export const metadata = {
 export default function BlogIndexPage() {
   return (
     <>
+      {/* Live blog header: only the small "• The Blog" eyebrow as the H1;
+          the large category words are rendered by BlogIndex below. No intro
+          paragraph on the live page. */}
       <section className="page-hero">
         <div className="container">
-          <h1>The Blog</h1>
-          <p>
-            News, views and digital insights around the topics of Branding,
-            Web Design and Digital Agency from MadeByShape, a Brand and Web
-            Agency in Manchester, UK.
-          </p>
+          <h1>
+            <span className="section-label">
+              <span className="dot" /> The Blog
+            </span>
+          </h1>
         </div>
       </section>
 
@@ -40,23 +43,9 @@ export default function BlogIndexPage() {
         </div>
       </section>
 
-      {/* 6-photo strip, like the live blog index (after pagination). */}
-      <section>
-        <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-              gap: 12,
-            }}
-          >
-            {PHOTO_STRIP_6.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <WorkTogetherMarquee />
+
+      <PhotoStrip />
 
       <section className="ai-section">
         <div className="container">

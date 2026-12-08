@@ -1,4 +1,6 @@
 import CtaBand from "../components/CtaBand";
+import PhotoStrip from "../components/PhotoStrip";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -24,16 +26,6 @@ const CLAUSES = [
   "By accepting this policy statement you consent to the use (including processing and storage), transfer and disclosure of your information and data referred to in this policy statement for the purposes set out in this policy statement.",
 ];
 
-// The 6-photo strip from the live privacy page, in live order.
-const PHOTO_STRIP = [
-  `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-204.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011711&s=91407c70e950560795c76d21d0a0c1bc`,
-  `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-202.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143474&s=6287da9827b1456800f83ab0af89d419`,
-  `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-189.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143461&s=b388995734b9c3dc3eb7a85c1ae836af`,
-  `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-45.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011948&s=01f1a1363e579fe5a60a4880176712f7`,
-  `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-34.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143425&s=eb9064e7c492b57edae97bf204c20027`,
-  `${CDN}/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-231.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143372&s=802e7c480c2cd22bec35271e02d4c91b`,
-];
-
 export const metadata = {
   title: "Privacy Policy | MadeByShape",
   description:
@@ -57,8 +49,12 @@ export default function PrivacyPolicyPage() {
               <span className="section-label">
                 <span className="dot" /> The boring legal stuff
               </span>
-              <h1>Privacy Policy</h1>
-              <p>Because your privacy is important to us.</p>
+              {/* Live privacy page: "Privacy Policy" is a level-2 heading
+                  and "Because your privacy is important to us." is a second
+                  level-2 heading; there is no H1 for the title (the only H1
+                  on the page is the AI section's). */}
+              <h2>Privacy Policy</h2>
+              <h2>Because your privacy is important to us.</h2>
             </div>
             <div>
               <ol className="faq-list" style={{ listStyle: "none", padding: 0 }}>
@@ -91,23 +87,9 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <section>
-        <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-              gap: 12,
-              marginTop: 32,
-            }}
-          >
-            {PHOTO_STRIP.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <WorkTogetherMarquee />
+
+      <PhotoStrip />
 
       <section className="ai-section">
         <div className="container" style={{ paddingBottom: 96 }}>

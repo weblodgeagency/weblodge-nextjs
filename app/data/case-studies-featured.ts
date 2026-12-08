@@ -104,7 +104,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     ],
     vimeo: "1108090149",
     caseTags: ["Branding", "Website", "SEO", "Repositioning"],
-    heroImage: `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape.jpg?w=1200&h=630&q=82&auto=format&fit=crop&dm=1755685783&s=06c36a6f3a9c8cfffa6c86ee49445a14`,
+    heroImage: `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/category-leaders-rise-madebyshape.jpg?w=1200&h=675&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754573324&s=47b4d7b1f9ec6e27f585f6e455c2c79b`,
     sections: [
       { label: "", heading: "", text: "Rise at Seven have never been shy. They've built their reputation on being bold, noisy, and unapologetically different in the SEO world. But as the agency grew, its old branding and website started to feel stuck in the past. The challenge was to take that raw energy and shape it into something more mature. They wanted to mature, but still keep the spark, bite, and personality that makes Rise at Seven who they are.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/stage-v3.2-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686849&s=d402adb40f20fc17ec3c04d15e97a0b1`,

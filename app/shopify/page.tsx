@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Shopify Agency Manchester | Shopify Developer | MadeByShape",
@@ -110,6 +111,8 @@ export default function ShopifyPage() {
           </div>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

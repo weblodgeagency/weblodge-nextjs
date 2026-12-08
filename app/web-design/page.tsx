@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import GooeyButton from "../components/GooeyButton";
 import WorkCard from "../components/WorkCard";
 import { WORK_PROJECTS, HOME_BLOG_POSTS, STONELETTERS_IMAGE, HANNAH_PHOTO } from "../data/site";
@@ -401,7 +402,7 @@ export default function WebDesignPage() {
                 {post.image ? (
                   <div className="blog-card-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.image} alt="" loading="eager" />
+                    <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
                   </div>
                 ) : (
                   <div className="blog-thumb" />
@@ -419,6 +420,8 @@ export default function WebDesignPage() {
           </div>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

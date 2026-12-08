@@ -2,6 +2,9 @@
 
 import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
+import BlogCarousel from "../components/BlogCarousel";
+import PhotoStrip from "../components/PhotoStrip";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import { BLOG_PAGE_POSTS } from "../data/blog-pages";
 import { TEAM_MEMBERS, TEAM_QA_VIDEOS } from "../data/team";
 
@@ -147,6 +150,24 @@ export default function TeamPage() {
         </div>
       </section>
 
+      {/* Blog carousel */}
+      <section>
+        <div className="container">
+          <span className="section-label">
+            <span className="dot" /> Blog
+          </span>
+          <h2 className="section-title">Articles from inside the studio</h2>
+          <BlogCarousel posts={studioPosts} />
+          <div style={{ marginTop: 40, paddingBottom: 96 }}>
+            <GooeyButton href="/web-design-blog/">View the Blog</GooeyButton>
+          </div>
+        </div>
+      </section>
+
+      <WorkTogetherMarquee />
+
+      <PhotoStrip />
+
       {/* AI section */}
       <section className="ai-section">
         <div className="container">
@@ -159,50 +180,6 @@ export default function TeamPage() {
               </a>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Blog carousel */}
-      <section>
-        <div className="container" style={{ paddingBottom: 96 }}>
-          <span className="section-label">
-            <span className="dot" /> Blog
-          </span>
-          <h2 className="section-title">Articles from inside the studio</h2>
-          <div className="blog-grid">
-            {studioPosts.map((post) => (
-              <a key={post.slug} href={`/web-design-blog/${post.slug}/`} className="blog-card">
-                {post.image ? (
-                  <div className="blog-card-media">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.image} alt="" loading="eager" />
-                  </div>
-                ) : (
-                  <div className="blog-thumb" />
-                )}
-                <div className="blog-card-body">
-                  {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
-                  <h3>{post.title}</h3>
-                  <p>{post.excerpt}</p>
-                  <div className="testimonial-author" style={{ marginTop: 16 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.authorImg} alt={post.author} loading="lazy" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
-                    <div>
-                      <strong>{post.author}</strong>
-                    </div>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-          <div style={{ marginTop: 40 }}>
-            <GooeyButton href="/web-design-blog/">View the Blog</GooeyButton>
-          </div>
-          <p style={{ marginTop: 32 }}>
-            Want to work with this lot?{" "}
-            <a href="/careers/">View open roles</a> ·{" "}
-            <a href="/culture/">Our culture</a>
-          </p>
         </div>
       </section>
 

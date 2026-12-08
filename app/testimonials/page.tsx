@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "MadeByShape Reviews - Client Testimonials | MadeByShape",
@@ -49,6 +50,8 @@ export default function TestimonialsPage() {
           </div>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

@@ -1,20 +1,12 @@
 "use client";
 
 export default function SiteFooter() {
+  // The "Let's work together." ticker is NOT in the footer on the live
+  // site — it sits mid-page (before the photo strip / sneak strip) and is
+  // rendered per page by WorkTogetherMarquee. The footer holds the
+  // wordmark, columns, copyright and back-to-top button only.
   return (
-    <>
-      {/* "Let's work together." marquee — the live site's footer ticker,
-          repeated 6 times, each a link to /contact/. */}
-      <section className="footer-marquee" aria-label="Let's work together">
-        <div className="footer-marquee-track">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <a key={i} href="/contact/" className="footer-marquee-item">
-              Let&apos;s work together.
-            </a>
-          ))}
-        </div>
-      </section>
-      <footer className="footer">
+    <footer className="footer">
       <div className="container">
         <div className="footer-panel">
           <div className="container">
@@ -83,6 +75,5 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
-    </>
   );
 }

@@ -1,8 +1,12 @@
 import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
+import BlogCarousel from "../components/BlogCarousel";
+import PhotoStrip from "../components/PhotoStrip";
+import VideoPlayer from "../components/VideoPlayer";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import ReviewsCarousel from "./ReviewsCarousel";
 import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
-import { TEAM_MEMBERS, ABOUT_TEAM_ORDER, AWARD_IMAGES, TEAM_QA_VIDEOS, PHOTO_STRIP_6 } from "../data/team";
+import { TEAM_MEMBERS, ABOUT_TEAM_ORDER, AWARD_IMAGES, TEAM_QA_VIDEOS } from "../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
@@ -206,6 +210,19 @@ export default function AboutPage() {
           <div style={{ marginTop: 24 }}>
             <GooeyButton href="/contact/">Get in touch today</GooeyButton>
           </div>
+          {/* Showreel player with Play/Pause + sound controls, like the live
+              "Shameful Plug" section, plus a "Play video" link. */}
+          <div style={{ marginTop: 32, maxWidth: 900 }}>
+            <VideoPlayer
+              src={`${SERVD}/videos/shape-showreel-2024_looping-v3.mp4`}
+              loop
+            />
+          </div>
+          <div style={{ marginTop: 16 }}>
+            <a href="/#showreel" className="text-link">
+              Play video →
+            </a>
+          </div>
         </div>
       </section>
 
@@ -380,55 +397,16 @@ export default function AboutPage() {
             <span className="dot" /> Blog
           </span>
           <h2 className="section-title">Latest from our studio</h2>
-          <div className="blog-grid">
-            {ABOUT_BLOG.map((post) => (
-              <a key={post.slug} href={`/web-design-blog/${post.slug}/`} className="blog-card">
-                {post.image ? (
-                  <div className="blog-card-media">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.image} alt="" loading="eager" />
-                  </div>
-                ) : (
-                  <div className="blog-thumb" />
-                )}
-                <div className="blog-card-body">
-                  {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
-                  <h3>{post.title}</h3>
-                  <p>{post.excerpt}</p>
-                  <div className="testimonial-author" style={{ marginTop: 16 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.authorImg} alt={post.author} loading="lazy" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
-                    <div>
-                      <strong>{post.author}</strong>
-                    </div>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
+          <BlogCarousel posts={ABOUT_BLOG} />
           <div style={{ marginTop: 40 }}>
             <GooeyButton href="/web-design-blog/">View the Blog</GooeyButton>
           </div>
         </div>
       </section>
 
-      {/* Photo strip + AI section */}
-      <section>
-        <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-              gap: 12,
-            }}
-          >
-            {PHOTO_STRIP_6.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <WorkTogetherMarquee />
+
+      <PhotoStrip />
 
       <section className="ai-section">
         <div className="container">

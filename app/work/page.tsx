@@ -1,5 +1,7 @@
 import WorkGrid from "./WorkGrid";
 import CtaBand from "../components/CtaBand";
+import PhotoStrip from "../components/PhotoStrip";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import { ARCHIVE_IMAGES } from "../data/site";
 
 export const metadata = {
@@ -21,6 +23,12 @@ export default function WorkPage() {
       </section>
 
       <WorkGrid />
+
+      {/* Live /work order: ticker → photo strip → "Sexy stuff" → CTA band
+          (no AI section on the /work page). */}
+      <WorkTogetherMarquee href="/project-planner/" />
+
+      <PhotoStrip />
 
       <section>
         <div className="container center" style={{ paddingBottom: 96 }}>

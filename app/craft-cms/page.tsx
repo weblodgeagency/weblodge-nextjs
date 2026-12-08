@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Craft CMS Agency | Craft CMS Developer Manchester | MadeByShape",
@@ -116,6 +117,8 @@ export default function CraftCmsPage() {
           </p>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

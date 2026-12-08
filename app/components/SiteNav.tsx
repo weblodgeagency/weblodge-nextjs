@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import GooeyButton from "./GooeyButton";
+import StickyContactButton from "./StickyContactButton";
 
 const SERVICE_LINKS = [
   { href: "/web-design/", title: "Web Design", desc: "Deliver your business to a wider audience" },
@@ -60,6 +61,7 @@ export default function SiteNav() {
   };
 
   return (
+    <>
     <header className="nav">
       <div className="container nav-inner">
         <a href="/" className="wordmark">
@@ -216,5 +218,7 @@ export default function SiteNav() {
         </div>
       </div>
     </header>
+    <StickyContactButton />
+    </>
   );
 }

@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
 import CtaBand from "../../components/CtaBand";
+import PhotoStrip from "../../components/PhotoStrip";
+import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
+import CaseVideo from "../CaseVideo";
+import MoreGoodStuff from "../MoreGoodStuff";
 import { WorkFilters, FlatWorkGrid, FightLabel } from "../WorkGrid";
 import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS, ARCHIVE_IMAGES } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
-import { PHOTO_STRIP_6 } from "../../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -40,6 +43,26 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // Filter-route pages: "Fashion | MadeByShape", etc. (live titles).
+  if (FILTER_ORDER[slug]) {
+    const label =
+      slug === "fitness-sport"
+        ? "Fitness & Sport"
+        : slug === "food-drink"
+          ? "Food & Drink"
+          : slug === "ecommerce"
+            ? "eCommerce"
+            : slug === "b2b"
+              ? "B2B"
+              : slug === "b2c"
+                ? "B2C"
+                : slug === "archive"
+                  ? "Archive"
+                  : slug === "shopify"
+                    ? "Shopify"
+                    : slug.charAt(0).toUpperCase() + slug.slice(1);
+    return { title: `${label} | MadeByShape` };
+  }
   const project = WORK_PROJECTS.find((p) => p.slug === slug);
   const detail = CASE_STUDIES_FEATURED[slug];
   const study = CASE_STUDIES[slug];
@@ -50,23 +73,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function CaseFooter() {
   return (
     <>
-      <section>
-        <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-              gap: 12,
-              marginTop: 32,
-            }}
-          >
-            {PHOTO_STRIP_6.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <PhotoStrip />
 
       <section className="ai-section">
         <div className="container">
@@ -131,8 +138,11 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
-        {/* "Sexy stuff" sneak-preview strip + AI block, like the live
-            filter pages (and the /work page). */}
+        {/* Live filter pages: the "Let's work together." ticker sits
+            mid-page before the "Sexy stuff" sneak strip, and the 6-photo
+            strip sits after it. */}
+        <WorkTogetherMarquee href="/project-planner/" />
+
         <section>
           <div className="container center" style={{ paddingBottom: 96 }}>
             <span className="section-label">
@@ -171,6 +181,8 @@ export default async function CaseStudyPage({
             </div>
           </div>
         </section>
+
+        <PhotoStrip />
 
         <section className="ai-section">
           <div className="container">
@@ -275,16 +287,7 @@ export default async function CaseStudyPage({
                 ))}
               </div>
             )}
-            {detail.vimeo && (
-              <div className="hero-panel-video" style={{ marginTop: 32 }}>
-                <iframe
-                  src={`https://player.vimeo.com/video/${detail.vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
-                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-                  allow="autoplay; fullscreen"
-                  title={`${project.client} video`}
-                />
-              </div>
-            )}
+            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
             {detail.sections.slice(1).map((s, i) => (
               <div key={i}>
                 {s.label && (
@@ -318,26 +321,7 @@ export default async function CaseStudyPage({
         </section>
 
         {moreProjects.length > 0 && (
-          <section>
-            <div className="container">
-              <span className="section-label">
-                <span className="dot" /> More good stuff
-              </span>
-              <h2 className="section-title">What next?</h2>
-              <div style={{ marginTop: 16 }}>
-                <a href="/work/" className="text-link" style={{ fontSize: 18, fontWeight: 700 }}>
-                  Browse more Work →
-                </a>
-              </div>
-              <div className="scroller" style={{ marginTop: 24 }}>
-                {moreProjects.map((n) => (
-                  <div key={n.slug} style={{ minWidth: 300, flex: "0 0 auto" }}>
-                    <WorkCard project={n} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <MoreGoodStuff projects={moreProjects} />
         )}
 
         <CaseFooter />

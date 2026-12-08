@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "eCommerce Website Design & Custom Web Development | MadeByShape",
@@ -87,6 +88,8 @@ export default function EcommercePage() {
           </div>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

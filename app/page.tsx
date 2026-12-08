@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import GooeyButton from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import CtaBand from "./components/CtaBand";
+import PhotoStrip from "./components/PhotoStrip";
+import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 
 const SHOWREEL_DESKTOP =
@@ -348,7 +350,7 @@ export default function Home() {
               >
                 <div className="blog-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={post.image} alt="" loading="eager" />
+                  <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
@@ -370,6 +372,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------- "LET'S WORK TOGETHER" TICKER + PHOTO STRIP ---------- */}
+      {/* Live homepage order: blog → ticker → photo strip → AI → footer. */}
+      <WorkTogetherMarquee />
+
+      <PhotoStrip />
 
       {/* ---------- AI SECTION ---------- */}
       <section className="ai-section">

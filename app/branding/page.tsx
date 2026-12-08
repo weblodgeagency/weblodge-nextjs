@@ -1,4 +1,5 @@
 import CtaBand from "../components/CtaBand";
+import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Branding Agency Manchester | Brand Agency | MadeByShape",
@@ -88,6 +89,8 @@ export default function BrandingPage() {
           </p>
         </div>
       </section>
+
+      <WorkTogetherMarquee />
 
       <CtaBand />
     </>
