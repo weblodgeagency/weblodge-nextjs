@@ -5,6 +5,7 @@ import GooeyButton from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import CtaBand from "./components/CtaBand";
 import PhotoStrip from "./components/PhotoStrip";
+import VimeoModal from "./components/VimeoModal";
 import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 
@@ -23,34 +24,6 @@ const AI_LINKS = [
   { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
-
-function VideoModal({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-  return (
-    <div className="showreel-modal" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <button
-        type="button"
-        className="showreel-modal-close"
-        style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
-        }}
-      >
-        Close ✕
-      </button>
-      <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   const [showreelOpen, setShowreelOpen] = useState(false);
@@ -85,7 +58,13 @@ export default function Home() {
         <div className="container">
           <div className="hero-panel-wrap">
             <div className="hero-panel-video">
-              <video autoPlay muted loop playsInline preload="auto">
+              {/* Live hero video markup: plain autoplay/muted/loop video
+                  with two <source> children (portrait ≤1023px, desktop
+                  ≥1024px), loading="lazy", no preload — exactly as live.
+                  The poster is frame 1 of the desktop showreel itself, so
+                  the hero shows content immediately while the 24 MB video
+                  buffers instead of a blank beige box. */}
+              <video autoPlay muted loop playsInline preload="none" poster="/showreel-poster.jpg">
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
               </video>
@@ -351,18 +330,17 @@ export default function Home() {
                 <div className="blog-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
+                  {post.authorImg && (
+                    <span className="blog-card-avatar-notch">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+                    </span>
+                  )}
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>
-                  <div className="testimonial-author" style={{ marginTop: 16 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.authorImg} alt={post.author} loading="lazy" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
-                    <div>
-                      <strong>{post.author}</strong>
-                    </div>
-                  </div>
                 </div>
               </a>
             ))}
@@ -398,38 +376,17 @@ export default function Home() {
 
       {/* ---------- SHOWREEL MODAL ---------- */}
       {showreelOpen && (
-        <VideoModal title="Watch our Showreel" onClose={() => setShowreelOpen(false)}>
-          <iframe
-            src="https://player.vimeo.com/video/922839949?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
-            style={{ width: "100%", height: "100%", border: 0 }}
-            allow="autoplay; fullscreen"
-            title="Watch our Showreel"
-          />
-        </VideoModal>
+        <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} />
       )}
 
       {/* ---------- ANDY VIDEO MODAL ---------- */}
       {andyOpen && (
-        <VideoModal title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)}>
-          <iframe
-            src="https://player.vimeo.com/video/822986690?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
-            style={{ width: "100%", height: "100%", border: 0 }}
-            allow="autoplay; fullscreen"
-            title="Hear from Andy, Co-Founder of Shape"
-          />
-        </VideoModal>
+        <VimeoModal videoId="822986690" title="Hear from Andy, Co-Founder of Shape" onClose={() => setAndyOpen(false)} />
       )}
 
       {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
       {testimonialOpen && (
-        <VideoModal title="Testimonial video" onClose={() => setTestimonialOpen(false)}>
-          <iframe
-            src="https://player.vimeo.com/video/743096229?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
-            style={{ width: "100%", height: "100%", border: 0 }}
-            allow="autoplay; fullscreen"
-            title="Testimonial video"
-          />
-        </VideoModal>
+        <VimeoModal videoId="743096229" title="Testimonial video" onClose={() => setTestimonialOpen(false)} />
       )}
     </>
   );

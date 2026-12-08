@@ -21,19 +21,19 @@ export type WorkProject = {
   // dark pill, separate from the tag list).
   badge?: string;
   tagline: string;
-  media?: { type: "video" | "image"; src: string };
+  media?: { type: "video" | "image"; src: string; poster?: string };
 };
 
 export const WORK_PROJECTS: WorkProject[] = [
-  { slug: "gary-neville", client: "Gary Neville", year: "2023", services: ["Branding", "Website", "SEO"], overflow: "+ 1", tagline: "Refreshing Gary Neville's digital presence", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/gary-neville-thumbnail_2024-06-03-125526_bljp.mp4" } },
+  { slug: "gary-neville", client: "Gary Neville", year: "2023", services: ["Branding", "Website", "SEO"], overflow: "+ 1", tagline: "Refreshing Gary Neville's digital presence", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/gary-neville-thumbnail_2024-06-03-125526_bljp.mp4", poster: "/card-gary-neville-poster.jpg" } },
   { slug: "rise-at-seven", client: "Rise At Seven", year: "2025", services: ["Branding", "Website", "SEO"], overflow: "+ 1", tagline: "Maturing a brand, without losing its bite", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755685783&s=4c8816462ff5ce6f8076e8f7cc69ed19" } },
   { slug: "enabl", client: "Enabl", year: "2024", services: ["Branding", "Website", "Content Writing"], overflow: "+ 1", tagline: "Reimagining the built environment", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Enabl/Flyer.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707131053&s=7861ca79805dedd16ef84369c4acd70a" } },
-  { slug: "found", client: "Found", year: "2024", services: ["Branding", "Website"], tagline: "Live. Work. Experience.", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/found-thumbnail.mp4" } },
-  { slug: "a-game", client: "A-Game", year: "2025", services: ["Shopify", "Website"], tagline: "Bring your A-Game", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/thumbnail.mp4" } },
+  { slug: "found", client: "Found", year: "2024", services: ["Branding", "Website"], tagline: "Live. Work. Experience.", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/found-thumbnail.mp4", poster: "/card-found-poster.jpg" } },
+  { slug: "a-game", client: "A-Game", year: "2025", services: ["Shopify", "Website"], tagline: "Bring your A-Game", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/thumbnail.mp4", poster: "/card-a-game-poster.jpg" } },
   { slug: "forma", client: "Forma", year: "2024", services: ["Branding", "Website"], tagline: "Bringing architectural ideas to life", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Forma/23011_TheOneAtelier_TOA_EyeLevel01_StreetCorner.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706702591&s=b85ca62e6a97d54f0e79306c08b547b5" } },
   { slug: "releve-clothing", client: "Relevé Clothing", year: "2020", services: ["Branding", "Website", "Shopify"], overflow: "+ 1", tagline: "A new vision for a fashion store in Toronto.", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Releve/releve-front.jpeg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625559861&s=98bd7634a1489d578c533ca7447edf40" } },
   { slug: "flashmasters", client: "Flashmasters", year: "2024", services: ["Website"], overflow: "+ -1", tagline: "A photography community built to inspire", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Flashmasters/flashmasters-thumb.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1731341506&s=d17231b6bd57ccf64ddd2e7c24d41475" } },
-  { slug: "ymu", client: "YMU", year: "2024", services: ["Website"], overflow: "+ -1", tagline: "Redefining a leading global talent group", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/ymu-thumbnail.mp4" } },
+  { slug: "ymu", client: "YMU", year: "2024", services: ["Website"], overflow: "+ -1", tagline: "Redefining a leading global talent group", media: { type: "video", src: "https://servd-made-byshape.b-cdn.net/production/uploads/videos/ymu-thumbnail.mp4", poster: "/card-ymu-poster.jpg" } },
   { slug: "nth-degree", client: "Nth Degree", year: "2024", services: ["Shopify", "Website"], tagline: "Furniture designed to the greatest extent", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=4a82e30e2ceb6bca6116379e9d72df5d" } },
   { slug: "sketch-studios", client: "Sketch Studios", year: "2024", services: ["Website", "SEO", "Brand Repositioning"], overflow: "+ 1", tagline: "A workplace consultancy creating inspiring environments", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=8aada66e324d89bda82f3f617af21d0e" } },
   { slug: "natterjack", client: "Natterjack", year: "2023", services: ["Branding", "Website"], tagline: "Overhauling a people-first marketing agency", media: { type: "image", src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Natterjack/natterjack-thumbnail.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674047547&s=2ffa724a83cf93b3802b436490142137" } },
@@ -118,23 +118,24 @@ export const ARCHIVE_PROJECTS: WorkProject[] = [
 ];
 
 // Live DOM order of every /work/<filter>/ page, fetched 2026-12-08.
-// "TESTIMONIAL" marks the Fight Label testimonial interstitial, which the
-// live site places 2nd on several filter pages. The "Agency" filter's live
-// page shows 9 cards (k.os-visuals has no card on the live site) even
-// though the filter pill count is 10; the Archive filter shows 19 projects.
+// "TESTIMONIAL" marks the Fight Label (Sophie Whittam) testimonial
+// interstitial; "TESTIMONIAL_APPLE" is Daniel Morrison / Apple,
+// "TESTIMONIAL_RILEY" is Olivia Dowie / Riley Studio and
+// "TESTIMONIAL_MICHILD" is Adam Sage / MiChild Nurseries — the live site
+// shows a different testimonial per filter page, always 2nd in the grid.
 export const FILTER_ORDER: Record<string, string[]> = {
   fashion: ["a-game", "TESTIMONIAL", "releve-clothing", "enibas", "odolls-collection", "njorun-active", "boys-by-girls", "riley-studio", "missie-swimwear"],
-  "fitness-sport": ["time", "studio-25", "a-game"],
+  "fitness-sport": ["time", "TESTIMONIAL_APPLE", "studio-25", "a-game"],
   education: ["flashmasters", "TESTIMONIAL", "heard", "michild", "sacha-lord"],
-  health: ["heard", "sferacare", "ssp-health", "millennium-care", "olgam-life"],
-  property: ["sketch-studios", "enabl", "forma", "found", "alliance-city-living", "charlie-horner", "area", "alliance-investments", "loop-interiors", "inside-out-contracts"],
+  health: ["heard", "TESTIMONIAL_APPLE", "sferacare", "ssp-health", "millennium-care", "olgam-life"],
+  property: ["sketch-studios", "TESTIMONIAL_RILEY", "enabl", "forma", "found", "alliance-city-living", "charlie-horner", "area", "alliance-investments", "loop-interiors", "inside-out-contracts"],
   corporate: ["sacha-lord", "TESTIMONIAL", "forma", "nufox", "kent", "iet", "manchester-confidential"],
   "food-drink": ["three-little-words", "TESTIMONIAL", "the-blonde-hedghehog", "prestige-drinks", "pale-fox", "the-plough-at-lupton", "rosebud-preserves"],
-  agency: ["rise-at-seven", "forma", "monday-clicks", "genesis-creative", "natterjack", "linkbuilder", "skew-studio", "this-is-digital", "social-shepherd"],
-  ecommerce: ["nth-degree", "enibas", "a-game", "unpolished", "odolls-collection", "pale-fox", "idyll-home", "prestige-drinks", "painters-world", "riley-studio", "gee-hair", "decor8-northern", "tw-services", "njorun-active", "anna-eshwood", "rosebud-preserves", "missie-swimwear", "moude"],
-  b2b: ["sketch-studios", "forma", "ymu", "go2", "enabl", "this-is-digital", "gary-neville", "area", "skew-studio", "the-invisible-orthodontist", "linkbuilder", "decor8-northern", "nufox", "painters-world", "anna-eshwood", "monday-clicks", "natterjack", "kent", "social-shepherd", "alliance-investments", "charlie-horner", "inside-out-contracts", "coandco"],
+  agency: ["rise-at-seven", "TESTIMONIAL_APPLE", "forma", "monday-clicks", "genesis-creative", "k.os-visuals", "natterjack", "linkbuilder", "skew-studio", "this-is-digital", "social-shepherd"],
+  ecommerce: ["nth-degree", "TESTIMONIAL_MICHILD", "enibas", "a-game", "unpolished", "odolls-collection", "pale-fox", "idyll-home", "prestige-drinks", "painters-world", "riley-studio", "gee-hair", "decor8-northern", "tw-services", "njorun-active", "anna-eshwood", "rosebud-preserves", "missie-swimwear", "moude"],
+  b2b: ["sketch-studios", "TESTIMONIAL_RILEY", "forma", "ymu", "go2", "enabl", "this-is-digital", "gary-neville", "area", "skew-studio", "the-invisible-orthodontist", "linkbuilder", "decor8-northern", "nufox", "painters-world", "anna-eshwood", "monday-clicks", "natterjack", "kent", "social-shepherd", "alliance-investments", "charlie-horner", "inside-out-contracts", "coandco"],
   b2c: ["unpolished", "TESTIMONIAL", "stoneletters", "idyll-home", "hartington-hills", "the-national-wedding-show", "the-invisible-orthodontist", "painters-world", "mysa-skincare", "gee-hair", "anna-eshwood", "henry-jacques", "decor8-northern", "tw-services", "moude"],
-  shopify: ["odolls-collection", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
+  shopify: ["odolls-collection", "TESTIMONIAL_RILEY", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
   archive: ["riley-studio", "TESTIMONIAL", "enibas", "linkbuilder", "coandco", "decor8-northern", "alliance-investments", "anna-eshwood", "shape-christmas", "moude", "tw-services", "henry-jacques", "the-plough-at-lupton", "gee-hair", "social-shepherd", "manchester-confidential", "unpolished", "the-blonde-hedghehog", "olgam-life", "heard"],
 };
 

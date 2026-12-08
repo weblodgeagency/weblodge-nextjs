@@ -2,7 +2,7 @@
 // in the shared Drive folder (saved copies of
 // madebyshape.co.uk/web-design-blog/<slug>/ pages). Text only.
 export type BlogBlock = { tag: string; text: string };
-export const BLOG_POSTS: Record<string, { title: string; blocks: BlogBlock[] }> = {
+export const BLOG_POSTS: Record<string, { title: string; updated?: string; blocks: BlogBlock[] }> = {
   "our-culture-our-value-our-studio": {
     title: "Our Culture, Our Value & Our Studio",
     blocks: [
@@ -68,6 +68,7 @@ export const BLOG_POSTS: Record<string, { title: string; blocks: BlogBlock[] }> 
   },
   "why-did-rise-at-seven-choose-madebyshape": {
     title: "Why did Rise at Seven choose MadeByShape?",
+    updated: "09 Jul 2025",
     blocks: [
       { tag: "h1", text: "Why did Rise at Seven choose MadeByShape?" },
       { tag: "h2", text: "A collaboration that perfectly fits" },
@@ -110,6 +111,7 @@ export const BLOG_POSTS: Record<string, { title: string; blocks: BlogBlock[] }> 
   },
   "why-every-agency-should-give-their-team-two-weeks-off-at-christmas": {
     title: "Why Every Agency Should Give Their Team Two Weeks Off…",
+    updated: "07 May 2026",
     blocks: [
       { tag: "h1", text: "Why Every Agency Should Give Their Team Two Weeks Off at Christmas" },
       { tag: "p", text: "The run-up to Christmas when you work in an agency is no joke. Clients want everything wrapped up before the holidays. Timelines tighten. Expectations go up. You’re juggling final deadlines, last-minute requests, and trying to hit end-of-year goals – all while pretending you’re not one mince pie away from a breakdown 🥧." },

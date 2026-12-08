@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import GooeyButton from "./GooeyButton";
 import StickyContactButton from "./StickyContactButton";
+import VimeoModal from "./VimeoModal";
 
 const SERVICE_LINKS = [
   { href: "/web-design/", title: "Web Design", desc: "Deliver your business to a wider audience" },
@@ -186,37 +187,9 @@ export default function SiteNav() {
       )}
 
       {/* Showreel modal — the iframe is always in the DOM (as on the live
-          site) and only made visible when opened. */}
-      <div
-        className="showreel-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Watch our Showreel"
-        style={{
-          display: showreelOpen ? "flex" : "none",
-        }}
-        onClick={() => setShowreelOpen(false)}
-      >
-        <button
-          type="button"
-          className="showreel-modal-close"
-          style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
-          onClick={(e) => {
-            e.stopPropagation();
-            setShowreelOpen(false);
-          }}
-        >
-          Close ✕
-        </button>
-        <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
-          <iframe
-            src="https://player.vimeo.com/video/922839949?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
-            style={{ width: "100%", height: "100%", border: 0 }}
-            allow="autoplay; fullscreen"
-            title="Watch our Showreel"
-          />
-        </div>
-      </div>
+          site) and only made visible when opened; the modal carries the
+          live site's own Play/Pause + Mute buttons. */}
+      <VimeoModal videoId="922839949" title="Watch our Showreel" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
     </header>
     <StickyContactButton />
     </>

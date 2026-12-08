@@ -6,7 +6,7 @@ import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
 import CaseVideo from "../CaseVideo";
 import MoreGoodStuff from "../MoreGoodStuff";
-import { WorkFilters, FlatWorkGrid, FightLabel } from "../WorkGrid";
+import { WorkFilters, FightLabel } from "../WorkGrid";
 import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS, ARCHIVE_IMAGES } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
@@ -30,6 +30,63 @@ function findProject(slug: string) {
   return (
     WORK_PROJECTS.find((p) => p.slug === slug) ??
     ARCHIVE_PROJECTS.find((p) => p.slug === slug)
+  );
+}
+
+// Testimonial interstitials with an initial-letter avatar (no photo), as
+// on the live filter pages: Daniel Morrison / Apple, Olivia Dowie / Riley
+// Studio, Adam Sage / MiChild Nurseries. (The Sophie Whittam / Fight Label
+// interstitial, with her photo, is FightLabel in WorkGrid.)
+function TestimonialTile({
+  quote,
+  name,
+  company,
+  initial,
+}: {
+  quote: string;
+  name: string;
+  company: string;
+  initial: string;
+}) {
+  return (
+    <div className="fight-label work-grid-item">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 17 11"
+        fill="currentColor"
+        aria-hidden="true"
+        style={{ color: "var(--muted)", marginBottom: 12 }}
+      >
+        <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+      </svg>
+      <h2 style={{ fontSize: 28, lineHeight: 1.2, fontWeight: 700, marginBottom: 20, maxWidth: 480 }}>
+        {quote}
+      </h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span
+          aria-hidden="true"
+          style={{
+            width: 48,
+            height: 48,
+            borderRadius: 8,
+            background: "var(--lime)",
+            color: "var(--text)",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 20,
+            fontWeight: 700,
+          }}
+        >
+          {initial}
+        </span>
+        <div style={{ lineHeight: 1.3 }}>
+          <div style={{ fontWeight: 600 }}>{name}</div>
+          <div style={{ fontSize: 14, color: "var(--muted)" }}>{company}</div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -119,7 +176,15 @@ export default async function CaseStudyPage({
                     ? "Shopify"
                     : slug.charAt(0).toUpperCase() + slug.slice(1);
     const items = FILTER_ORDER[slug].map((s) =>
-      s === "TESTIMONIAL" ? ("TESTIMONIAL" as const) : findProject(s)
+      s === "TESTIMONIAL"
+        ? ("TESTIMONIAL" as const)
+        : s === "TESTIMONIAL_APPLE"
+          ? ("TESTIMONIAL_APPLE" as const)
+          : s === "TESTIMONIAL_RILEY"
+            ? ("TESTIMONIAL_RILEY" as const)
+            : s === "TESTIMONIAL_MICHILD"
+              ? ("TESTIMONIAL_MICHILD" as const)
+              : findProject(s)
     ).filter((p): p is NonNullable<typeof p> => Boolean(p));
     return (
       <>
@@ -134,7 +199,46 @@ export default async function CaseStudyPage({
         <WorkFilters active={activeLabel} />
         <section>
           <div className="container" style={{ paddingBottom: 96 }}>
-            <FlatWorkGrid items={items} />
+            <div className="work-grid">
+              {items.map((item) => {
+                if (item === "TESTIMONIAL") return <FightLabel key="testimonial" />;
+                if (item === "TESTIMONIAL_APPLE")
+                  return (
+                    <TestimonialTile
+                      key="testimonial-apple"
+                      quote="Your company shows great design which is important for us at Apple"
+                      name="Daniel Morrison"
+                      company="Apple"
+                      initial="D"
+                    />
+                  );
+                if (item === "TESTIMONIAL_RILEY")
+                  return (
+                    <TestimonialTile
+                      key="testimonial-riley"
+                      quote="Fantastic agency - MadeByShape built our new website and it was a pain free experience! Would highly recommend."
+                      name="Olivia Dowie"
+                      company="Riley studio"
+                      initial="O"
+                    />
+                  );
+                if (item === "TESTIMONIAL_MICHILD")
+                  return (
+                    <TestimonialTile
+                      key="testimonial-michild"
+                      quote="Shape implicitly understood our vision for the brand and were able to translate our ideas into a tangible and exciting new concept."
+                      name="Adam Sage"
+                      company="MiChild Nurseries"
+                      initial="A"
+                    />
+                  );
+                return (
+                  <div key={item.slug} className="work-grid-item">
+                    <WorkCard project={item} />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -353,7 +457,7 @@ export default async function CaseStudyPage({
           <div className="container">
             <div className="hero-panel-video">
               {project.media.type === "video" ? (
-                <video src={project.media.src} autoPlay muted loop playsInline preload="auto" />
+                <video src={project.media.src} autoPlay muted loop playsInline preload="none" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

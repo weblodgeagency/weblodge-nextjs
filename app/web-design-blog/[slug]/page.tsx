@@ -8,7 +8,8 @@ import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META } from "../../data/blog-post-meta";
-import { BLOG_INDEX_POSTS } from "../../data/site";
+import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
+import { BLOG_INDEX_POSTS, HOME_BLOG_POSTS } from "../../data/site";
 
 // Read time per post slug, from the live blog index data (the live post
 // page hero shows the read time as its eyebrow, e.g. "10 min read").
@@ -20,6 +21,12 @@ for (const posts of Object.values(BLOG_PAGE_POSTS)) {
   for (const p of posts) {
     if (p.readTime) READ_TIMES[p.slug] = p.readTime;
   }
+}
+
+// Live homepage excerpts for the "You might also like" cards.
+const HOME_EXCERPTS: Record<string, string> = {};
+for (const p of HOME_BLOG_POSTS) {
+  if (p.excerpt) HOME_EXCERPTS[p.slug] = p.excerpt;
 }
 
 const AI_QUESTION =
@@ -43,6 +50,165 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_NEWER,
   ...BLOG_NEWER_2,
 };
+
+// Escape plain text for the legacy-blocks fallback (the full bodies in
+// blog-post-bodies.ts already carry safe inline HTML).
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function stripTags(html: string): string {
+  return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
+
+// Excerpt for a related card: the live homepage excerpt where we have one,
+// otherwise the post's own first paragraph, trimmed.
+function relatedExcerpt(slug: string): string {
+  if (HOME_EXCERPTS[slug]) return HOME_EXCERPTS[slug];
+  const blocks = BLOG_POST_BODIES[slug];
+  const firstP = blocks?.find((b) => b.tag === "p");
+  if (!firstP || firstP.tag !== "p") return "";
+  const text = stripTags(firstP.html);
+  return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
+}
+
+function renderBlock(b: BlogPostBlock, i: number) {
+  switch (b.tag) {
+    case "h2":
+      return (
+        <h2
+          key={i}
+          style={{ fontSize: 32, marginTop: 48 }}
+          dangerouslySetInnerHTML={{ __html: b.html }}
+        />
+      );
+    case "h3":
+      return (
+        <h3
+          key={i}
+          style={{ fontSize: 26, marginTop: 40 }}
+          dangerouslySetInnerHTML={{ __html: b.html }}
+        />
+      );
+    case "h4":
+      return (
+        <h4
+          key={i}
+          style={{ fontSize: 20, marginTop: 32 }}
+          dangerouslySetInnerHTML={{ __html: b.html }}
+        />
+      );
+    case "p":
+      return <p key={i} dangerouslySetInnerHTML={{ __html: b.html }} />;
+    case "blockquote":
+      return (
+        <blockquote
+          key={i}
+          style={{
+            fontSize: 22,
+            lineHeight: 1.5,
+            margin: "32px 0",
+            paddingLeft: 24,
+            borderLeft: "4px solid var(--border)",
+            color: "var(--muted)",
+          }}
+          dangerouslySetInnerHTML={{ __html: b.html }}
+        />
+      );
+    case "ul":
+      return (
+        <ul key={i} style={{ paddingLeft: 24, margin: "16px 0 24px" }}>
+          {b.items.map((item, j) => (
+            <li
+              key={j}
+              style={{ marginBottom: 8 }}
+              dangerouslySetInnerHTML={{ __html: item }}
+            />
+          ))}
+        </ul>
+      );
+    case "ol":
+      return (
+        <ol key={i} style={{ paddingLeft: 24, margin: "16px 0 24px" }}>
+          {b.items.map((item, j) => (
+            <li
+              key={j}
+              style={{ marginBottom: 8 }}
+              dangerouslySetInnerHTML={{ __html: item }}
+            />
+          ))}
+        </ol>
+      );
+    case "img":
+      return (
+        <figure key={i} style={{ margin: "32px 0 0" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={b.src}
+            srcSet={b.srcset}
+            sizes="100vw"
+            alt={b.alt}
+            loading="lazy"
+            style={{ width: "100%", borderRadius: 16, display: "block" }}
+          />
+          {b.caption && (
+            <figcaption style={{ fontSize: 14, color: "var(--muted)", marginTop: 8 }}>
+              {b.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    case "video":
+      return (
+        // eslint-disable-next-line jsx-a11y/media-has-caption
+        <video
+          key={i}
+          src={b.src}
+          poster={b.poster}
+          controls
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          style={{ width: "100%", borderRadius: 16, marginTop: 32, display: "block" }}
+        />
+      );
+    case "iframe":
+      return (
+        <div
+          key={i}
+          style={{
+            position: "relative",
+            width: "100%",
+            aspectRatio: "16 / 9",
+            marginTop: 32,
+            borderRadius: 16,
+            overflow: "hidden",
+          }}
+        >
+          <iframe
+            src={b.src}
+            title={b.title ?? "Embedded video"}
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
+          />
+        </div>
+      );
+    case "table":
+      return (
+        <div key={i} className="post-table" style={{ overflowX: "auto", marginTop: 32 }}>
+          <div dangerouslySetInnerHTML={{ __html: b.html }} />
+        </div>
+      );
+    default:
+      return null;
+  }
+}
 
 export function generateStaticParams() {
   const slugs = Object.keys(ALL_POSTS).map((slug) => ({ slug }));
@@ -127,8 +293,18 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const meta = BLOG_POST_META[slug];
-  const body = post.blocks.filter((b) => b.tag !== "h1");
   const readTime = READ_TIMES[slug];
+
+  // Full article body from the live post pages; fall back to the legacy
+  // (truncated) blocks for any slug without a full body.
+  const bodyBlocks: BlogPostBlock[] = BLOG_POST_BODIES[slug] ??
+    post.blocks
+      .filter((b) => b.tag !== "h1")
+      .map((b) => ({
+        tag: (b.tag === "h2" || b.tag === "h3" ? b.tag : "p") as "h2" | "h3" | "p",
+        html: escapeHtml(b.text),
+      }));
+  const hasTable = bodyBlocks.some((b) => b.tag === "table");
 
   // Hero photo: the live post's hero image; when the live hero could not be
   // isolated, fall back to the post's blog-index image (the same image the
@@ -141,48 +317,38 @@ export default async function BlogPostPage({
     "";
   const heroImage = meta?.heroImage ?? indexImage;
 
-  // Inline article images, interleaved through the body (after every 3rd
-  // paragraph), like the live post pages.
-  const inlineImages = meta?.inlineImages ?? [];
-  const bodyWithImages: React.ReactNode[] = [];
-  let imgIdx = 0;
-  let pCount = 0;
-  body.forEach((b, i) => {
-    if (b.tag === "h2" || b.tag === "h3") {
-      bodyWithImages.push(
-        <h2 key={i} style={{ fontSize: 32, marginTop: 48 }}>
-          {b.text}
-        </h2>
-      );
-    } else {
-      pCount += 1;
-      bodyWithImages.push(<p key={i}>{b.text}</p>);
-      if (pCount % 3 === 0 && imgIdx < inlineImages.length) {
-        const src = inlineImages[imgIdx];
-        imgIdx += 1;
-        bodyWithImages.push(
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={`img-${i}`}
-            src={src}
-            alt=""
-            loading="lazy"
-            style={{ width: "100%", borderRadius: 16, marginTop: 32 }}
-          />
-        );
-      }
-    }
-  });
-
   // Related articles: the live post's own related slugs where we have the
-  // post locally, otherwise the most recent other posts from the index.
+  // post locally, topped up to 6 with the most recent other posts.
   const allSlugs = Object.keys(ALL_POSTS);
   const liveRelated = (meta?.related ?? []).filter((s) => ALL_POSTS[s] && s !== slug);
-  const fallbackRelated = allSlugs.filter((s) => s !== slug).slice(0, 4);
-  const relatedSlugs = (liveRelated.length > 0 ? liveRelated : fallbackRelated).slice(0, 4);
+  const relatedSlugs = [...liveRelated];
+  const recentOrder = [
+    ...BLOG_INDEX_POSTS.map((p) => p.slug),
+    ...Object.values(BLOG_PAGE_POSTS)
+      .flat()
+      .map((p) => p.slug),
+  ];
+  const seen = new Set([slug, ...relatedSlugs]);
+  for (const s of recentOrder) {
+    if (relatedSlugs.length >= 6) break;
+    if (!seen.has(s) && ALL_POSTS[s]) {
+      relatedSlugs.push(s);
+      seen.add(s);
+    }
+  }
+  if (relatedSlugs.length < 6) {
+    for (const s of allSlugs) {
+      if (relatedSlugs.length >= 6) break;
+      if (!seen.has(s)) {
+        relatedSlugs.push(s);
+        seen.add(s);
+      }
+    }
+  }
   const relatedPosts = relatedSlugs
     .map((s) => {
       const p = ALL_POSTS[s];
+      if (!p) return null;
       const img =
         BLOG_INDEX_POSTS.find((x) => x.slug === s)?.image ??
         Object.values(BLOG_PAGE_POSTS)
@@ -190,39 +356,88 @@ export default async function BlogPostPage({
           .find((x) => x.slug === s)?.image ??
         BLOG_POST_META[s]?.heroImage ??
         "";
-      return p ? { slug: s, title: p.title, image: img, readTime: READ_TIMES[s] ?? "" } : null;
+      const idx = BLOG_INDEX_POSTS.find((x) => x.slug === s);
+      const pageEntry = Object.values(BLOG_PAGE_POSTS)
+        .flat()
+        .find((x) => x.slug === s);
+      const authorMeta = BLOG_POST_META[s];
+      return {
+        slug: s,
+        title: p.title,
+        image: img,
+        readTime: READ_TIMES[s] ?? "",
+        excerpt: relatedExcerpt(s),
+        author: authorMeta?.author ?? idx?.author ?? pageEntry?.author ?? "",
+        authorImg: authorMeta?.authorImg ?? idx?.authorImg ?? pageEntry?.authorImg ?? "",
+      };
     })
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const postUrl = `https://madebyshape.co.uk/web-design-blog/${slug}/`;
   const shareLinks = [
     {
-      name: "LinkedIn",
+      name: "Share on LinkedIn",
       href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(postUrl)}&title=${encodeURIComponent(post.title)}`,
     },
     {
-      name: "X",
-      href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}`,
+      name: "Share on Twitter",
+      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${post.title} - ${postUrl}`)}`,
     },
     {
-      name: "Facebook",
+      name: "Share on Facebook",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`,
     },
   ];
 
   return (
     <>
+      {hasTable && (
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              ".post-table table{width:100%;border-collapse:collapse}.post-table th,.post-table td{border:1px solid var(--border);padding:10px 14px;text-align:left;font-size:15px;vertical-align:top}.post-table th{background:var(--panel);font-weight:700}",
+          }}
+        />
+      )}
+
+      {/* Hero: full-width photo with the title in a white card overlapping it,
+          like the live post page. */}
       <section className="page-hero">
         <div className="container">
-          <div style={{ display: "flex", gap: 48, flexWrap: "wrap", alignItems: "flex-start" }}>
-            <div style={{ flex: "1 1 420px" }}>
+          <div style={{ position: "relative" }}>
+            {heroImage && (
+              <div style={{ borderRadius: 24, overflow: "hidden" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={heroImage}
+                  alt={post.title}
+                  loading="eager"
+                  style={{ width: "100%", height: "clamp(240px, 40vw, 480px)", objectFit: "cover", display: "block" }}
+                />
+              </div>
+            )}
+            <div
+              style={{
+                background: "#fff",
+                color: "#1a1b1e",
+                borderRadius: "0 24px 24px 0",
+                padding: "32px 36px",
+                marginTop: heroImage ? -120 : 0,
+                position: "relative",
+                zIndex: 2,
+                maxWidth: 640,
+                boxShadow: "0 24px 48px rgba(0,0,0,0.12)",
+              }}
+            >
               {readTime && (
-                <span className="section-label">
+                <span className="section-label" style={{ color: "#1a1b1e" }}>
                   <span className="dot" /> {readTime}
                 </span>
               )}
-              <h1>{post.title}</h1>
-              {post.updated && <p>Updated on {post.updated}</p>}
+              <h1 style={{ color: "#1a1b1e" }}>{post.title}</h1>
+              {post.updated && (
+                <p style={{ color: "#5a5a5a" }}>Updated on {post.updated}</p>
+              )}
               {meta?.author && (
                 <div className="testimonial-author" style={{ marginTop: 24 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -233,24 +448,13 @@ export default async function BlogPostPage({
                     style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
                   />
                   <div>
-                    <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
-                    <strong style={{ display: "block" }}>{meta.author}</strong>
-                    <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
+                    <span style={{ fontSize: 12, color: "#5a5a5a" }}>Written by</span>
+                    <strong style={{ display: "block", color: "#1a1b1e" }}>{meta.author}</strong>
+                    <span style={{ fontSize: 13, color: "#5a5a5a" }}>{meta.authorRole}</span>
                   </div>
                 </div>
               )}
             </div>
-            {heroImage && (
-              <div style={{ flex: "1 1 320px", borderRadius: 24, overflow: "hidden" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={heroImage}
-                  alt={post.title}
-                  loading="eager"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                />
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -272,7 +476,7 @@ export default async function BlogPostPage({
               opinions may have changed.
             </div>
           )}
-          {bodyWithImages}
+          {bodyBlocks.map((b, i) => renderBlock(b, i))}
           {meta?.author && (
             <div
               className="testimonial-author"
@@ -300,7 +504,22 @@ export default async function BlogPostPage({
                   {l.name}
                 </a>
               ))}
+              {/* The live site's "Share on Email" button copies the post URL
+                  and shows "Copied!". */}
+              <button
+                type="button"
+                id="share-copy-btn"
+                className="btn btn-secondary"
+                data-share-url={postUrl}
+              >
+                Share on Email
+              </button>
             </div>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `(function(){var b=document.getElementById('share-copy-btn');if(!b)return;b.addEventListener('click',function(){var u=b.getAttribute('data-share-url')||window.location.href;function done(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){done();});}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});})();`,
+              }}
+            />
           </div>
           <p style={{ marginTop: 32 }}>
             <a href="/web-design-blog/">← Back to the blog</a>
@@ -314,13 +533,19 @@ export default async function BlogPostPage({
             <span className="section-label">
               <span className="dot" /> The Blog
             </span>
-            <h2 className="section-title">Related Articles</h2>
-            <div style={{ marginBottom: 24 }}>
+            <h2 className="section-title">You might also like</h2>
+            <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap", alignItems: "center" }}>
               <a href="/web-design-blog/" className="btn btn-primary">
                 View our Blog
               </a>
+              <button type="button" id="related-prev" className="btn btn-secondary">
+                ← Previous Slide
+              </button>
+              <button type="button" id="related-next" className="btn btn-secondary">
+                Next Slide →
+              </button>
             </div>
-            <div className="scroller">
+            <div className="scroller" id="related-scroller">
               {relatedPosts.map((p) => (
                 <a
                   key={p.slug}
@@ -332,6 +557,12 @@ export default async function BlogPostPage({
                     <div className="blog-card-media">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img className="blog-card-photo" src={p.image} alt="" loading="lazy" />
+                      {p.authorImg && (
+                        <span className="blog-card-avatar-notch">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img className="blog-card-avatar" src={p.authorImg} alt={p.author} loading="lazy" />
+                        </span>
+                      )}
                     </div>
                   ) : (
                     <div className="blog-thumb" />
@@ -339,15 +570,24 @@ export default async function BlogPostPage({
                   <div className="blog-card-body">
                     {p.readTime && <div className="blog-card-read">{p.readTime}</div>}
                     <h3>{p.title}</h3>
+                    {p.excerpt && <p>{p.excerpt}</p>}
+                    {p.author && (
+                      <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 12 }}>
+                        By {p.author}
+                      </div>
+                    )}
                   </div>
                 </a>
               ))}
             </div>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');return c?c.getBoundingClientRect().width+16:336;}function upd(){p.style.opacity=s.scrollLeft<=4?'0.3':'1';n.style.opacity=s.scrollLeft+s.clientWidth>=s.scrollWidth-4?'0.3':'1';}p.addEventListener('click',function(){s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(){s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
+              }}
+            />
           </div>
         </section>
       )}
-
-      <WorkTogetherMarquee />
 
       <PhotoStrip />
 

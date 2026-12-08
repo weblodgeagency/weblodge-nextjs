@@ -2367,7 +2367,10 @@ section {
 
 /* Author avatar in a white notch at the BOTTOM-LEFT of the card image, like
    the live site (48px, 64px on lg). The avatar is a separate element from the
-   post photo: the photo fills the media, the avatar stays small. */
+   post photo: the photo fills the media, the avatar stays small.
+   Live behaviour: on xl screens the notch sits translated off the corner
+   (down + left) at rest and slides in on card hover; below xl it is
+   always visible. */
 .blog-card-avatar-notch {
   position: absolute;
   left: 0;
@@ -2377,6 +2380,16 @@ section {
   border-radius: 0 16px 0 0;
   padding: 8px 8px 0 0;
   display: flex;
+  transition: transform 0.4s;
+}
+
+@media (min-width: 1280px) {
+  .blog-card-avatar-notch {
+    transform: translate(-100%, 100%);
+  }
+  .blog-card:hover .blog-card-avatar-notch {
+    transform: translate(0, 0);
+  }
 }
 
 .blog-card-avatar {

@@ -14,8 +14,11 @@ export default function WorkCard({ project }: { project: WorkProject }) {
       <div className="work-media">
         {project.media?.type === "video" ? (
           // Live card video markup: plain autoplay/muted/loop video with a
-          // <source> child — no iframe, no controls.
-          <video className="work-video" autoPlay muted loop playsInline preload="auto">
+          // <source> child — no iframe, no controls. The poster is a frame
+          // extracted from the video itself so the card shows content
+          // immediately while the video buffers (the live video is the
+          // same file; the live site shows its first frame the same way).
+          <video className="work-video" autoPlay muted loop playsInline preload="none" poster={project.media.poster}>
             <source src={project.media.src} type="video/mp4" />
           </video>
         ) : project.media?.type === "image" ? (

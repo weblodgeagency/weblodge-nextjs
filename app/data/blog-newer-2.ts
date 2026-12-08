@@ -1,6 +1,6 @@
 export type BlogBlock = { tag: string; text: string };
 export const BLOG_NEWER_2: Record<string, { title: string; updated: string; author: string; blocks: BlogBlock[] }> = {
-  "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio": { title: "How Luxury Travel Sites Sell a Harbour as Small as Bonifacio", updated: "", author: "", blocks: [
+  "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio": { title: "How Luxury Travel Sites Sell a Harbour as Small as Bonifacio", updated: "17 Nov 2026", author: "", blocks: [
     { tag: "h2", text: "1. Lead with the approach, not the quay" },
     { tag: "p", text: "The most memorable moment in Bonifacio is sailing in, with cliffs on both sides and the old town above. Good sites show that view first. A shot of the harbour wall from street level wouldn't sell anything." },
     { tag: "h2", text: "2. Let the ship's size become the story" },
@@ -30,7 +30,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "h2", text: "Off Plan Apartments Are Bought on Belief, Not Bricks" },
     { tag: "p", text: "With a resale home, the building does the selling. With off-plan apartments, the developer has to." },
   ] },
-  "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring": { title: "Choosing a digital product design agency: 10 criteria to evaluate before hiring", updated: "", author: "", blocks: [
+  "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring": { title: "Choosing a digital product design agency: 10 criteria to evaluate before hiring", updated: "17 Nov 2026", author: "", blocks: [
     { tag: "p", text: "Hiring a design firm sets the direction for your product long after the contract ends. The right team ships work your users adopt and your investors notice. The wrong team leaves you rebuilding six months later, behind schedule and short on trust with your own stakeholders." },
     { tag: "p", text: "Approaching the choice between product design companies based on portfolio shots puts you in a position where you miss the things that matter the most: how a team handles a tight deadline, a stakeholder who changes direction mid-sprint, or a codebase that resists every design decision. Price sheets and case study decks look similar across the board once you've seen ten of them. What separates a team worth hiring from one worth passing on shows up in the details — how they answer a hard question on a call, how they structure a contract, how they talk about a project that didn't go as planned." },
     { tag: "p", text: "We built this list at Goodface agency after watching founders ask us the wrong questions. The right ones are below." },
@@ -46,7 +46,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "Pay attention to variety too. A digital product design agency that has only designed marketing sites will approach a complex SaaS dashboard differently from a team that has shipped multi-role platforms. Either one can be the right choice, depending on what you're building." },
     { tag: "p", text: "Ask for two or three references you can call directly, and set aside the time to actually call them. The most useful question is a simple one: what surprised you about working with this team, good or bad? An agency confident in its client relationships sends names and phone numbers within a day." },
   ] },
-  "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe": { title: "PHP2Shell: Critical PHP Vulnerabilities and Why Your Site Is Safe", updated: "", author: "", blocks: [
+  "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe": { title: "PHP2Shell: Critical PHP Vulnerabilities and Why Your Site Is Safe", updated: "29 Oct 2026", author: "", blocks: [
     { tag: "p", text: "Last week the PHP project disclosed two critical security vulnerabilities, CVE-2026-109618 and CVE-2026-109619, nicknamed \"PHP2Shell\". Both are rated 9.2 out of 10 for severity and, in the worst case, could let an attacker run their own code on a web server without needing to log in. Because they sit in PHP itself, they affect almost every PHP website on the internet, including the ones we build and look after." },
     { tag: "p", text: "The short version: every site we host has been patched, and you don't need to do anything. Here's how it played out." },
     { tag: "h2", text: "The timeline" },
@@ -91,7 +91,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "It also isn't a speed problem you can wave away. A controlled study of experienced open-source developers found they were actually 19% slower with AI tools allowed, mostly because reviewing and correcting the output took longer than expected. If the agent can push to live, that review step is the only thing standing between a wrong guess and a broken site." },
     { tag: "h2", text: "Where agentic AI gets its keys" },
   ] },
-  "designing-an-itinerary-page-for-a-rhine-river-trip": { title: "Designing an Itinerary Page for a Rhine River Trip", updated: "", author: "", blocks: [
+  "designing-an-itinerary-page-for-a-rhine-river-trip": { title: "Designing an Itinerary Page for a Rhine River Trip", updated: "17 Nov 2026", author: "", blocks: [
     { tag: "p", text: "Here's the structure we'd sketch first." },
     { tag: "h2", text: "The summary strip" },
     { tag: "p", text: "Before any detail, give people the whole trip in one glance. Start city, end city, number of nights on land and on the river, and the month. On mobile, this works best as a compact horizontal strip that sits just below the hero image." },
@@ -106,7 +106,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "h2", text: "Land stays as cards" },
     { tag: "p", text: "Each before or after stay deserves its own card. City name, hotel tier, what's included and one striking image. Keep the cards consistent so people can compare them quickly." },
   ] },
-  "how-small-businesses-can-align-seo-and-content-marketing-to-build-brand-visibility": { title: "How Small Businesses Can Align SEO and Content Marketing to Build Brand Visibility", updated: "", author: "", blocks: [
+  "how-small-businesses-can-align-seo-and-content-marketing-to-build-brand-visibility": { title: "How Small Businesses Can Align SEO and Content Marketing to Build Brand Visibility", updated: "17 Nov 2026", author: "", blocks: [
     { tag: "p", text: "You have just started your small business. Or maybe you created it years ago. It doesn't matter. What matters is that you have reached the point where you started thinking about how to make it visible." },
     { tag: "p", text: "And you are on the right track. Brand visibility is becoming more important than ever. With the rise of AI tools and growing competition, simply doing basic SEO and content marketing is not enough. But doing good SEO and content can be exactly what helps your business stand out and get noticed." },
     { tag: "p", text: "In this guide, we'll walk through four SEO and content marketing strategies that can help you build your online brand visibility and support your overall digital marketing efforts." },
@@ -122,7 +122,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "This is where blog posts come in. They are a great way to add more content to your website and make SEO integration part of your content strategy at the same time." },
     { tag: "p", text: "With the right content planning, you can also cover more topics your audience actually cares about." },
   ] },
-  "why-charity-donate-pages-shouldnt-leave-your-website": { title: "Why Charity Donate Pages Shouldn't Leave Your Website", updated: "", author: "", blocks: [
+  "why-charity-donate-pages-shouldnt-leave-your-website": { title: "Why Charity Donate Pages Shouldn't Leave Your Website", updated: "22 Oct 2026", author: "", blocks: [
     { tag: "p", text: "Trust is the headline benefit. But it is far from the only one." },
     { tag: "h2", text: "Gift Aid at the Right Moment" },
     { tag: "p", text: "For UK charities, Gift Aid is huge. Through Gift Aid rules, charities can claim an extra 25p for every £1 donated by eligible taxpayers, at no extra cost to the donor." },
@@ -186,7 +186,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "This is the important bit: desktop-first doesn't mean desktop-only." },
     { tag: "p", text: "We're creating one responsive website, not separate desktop, tablet and mobile websites." },
   ] },
-  "the-most-important-steps-in-a-successful-ai-transformation": { title: "The Most Important Steps in a Successful AI Transformation", updated: "", author: "", blocks: [
+  "the-most-important-steps-in-a-successful-ai-transformation": { title: "The Most Important Steps in a Successful AI Transformation", updated: "28 Sept 2026", author: "", blocks: [
     { tag: "p", text: "Artificial Intelligence is growing more and more significant in the way businesses operate, make decisions, and customer interaction. AI is being adopted to automate routine tasks, analyze vast amounts of data, enhance customer experiences, and assist employees in their tasks. But taking an AI tool doesn't mean an AI transformation is a success." },
     { tag: "p", text: "To make a meaningful transformation, technology, data, workflows and sometimes team–approaches must change. To effectively implement AI in a business, it is essential for them to know what to do, have the infrastructure ready, and then introduce AI with control and measurement. An organized systematic approach may prevent the unnecessary expenditure of resources, and direct efforts towards applications that have real use." },
     { tag: "h2", text: "Define Clear Business Objectives" },
@@ -202,7 +202,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "Customer service, document processing, forecasting, data analysis, product information management, and workflow automation are examples of areas where businesses may explore AI. The most suitable use cases will depend on the organization's industry, data, processes, and objectives." },
     { tag: "p", text: "When evaluating potential applications, companies can consider factors such as expected business value, implementation complexity, availability of data, potential risks, and the number of employees or customers affected." },
   ] },
-  "how-to-choose-a-web-design-and-ux-agency-in-london": { title: "How to Choose a Web Design and UX Agency in London", updated: "", author: "", blocks: [
+  "how-to-choose-a-web-design-and-ux-agency-in-london": { title: "How to Choose a Web Design and UX Agency in London", updated: "28 Sept 2026", author: "", blocks: [
     { tag: "p", text: "Finding the right agency to build or refine a website takes careful planning. London hosts hundreds of digital studios, making the selection process challenging for growing brands. Screening candidates with a clear framework protects your budget and delivers a product that converts." },
     { tag: "p", text: "Teams that prioritize user needs build products that retain visitors and increase revenue. Spending time upfront to evaluate potential partners saves resources throughout development. Keep reading to learn more." },
     { tag: "h2", text: "Define Your Digital Product Goals" },
@@ -234,7 +234,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "Let's view some of the best aspects the tool offers." },
     { tag: "h2", text: "Our Test and Feedback" },
   ] },
-  "proven-strategies-to-stay-on-top-of-google-search-rankings": { title: "Proven Strategies to Stay on Top of Google Search Rankings", updated: "", author: "", blocks: [
+  "proven-strategies-to-stay-on-top-of-google-search-rankings": { title: "Proven Strategies to Stay on Top of Google Search Rankings", updated: "13 Aug 2026", author: "", blocks: [
     { tag: "p", text: "Search engine optimization continues to evolve as search engines become more sophisticated in how they evaluate websites and rank content. Achieving and maintaining high rankings is no longer about relying on simple keyword placement or outdated optimization tactics. Instead, modern SEO focuses on creating valuable content, providing exceptional user experiences, and building long-term authority within a particular industry or subject." },
     { tag: "p", text: "Businesses and website owners who want to remain visible in search results must recognize that SEO is an ongoing process rather than a one-time project. Search engine algorithms change regularly, often introducing new ways of evaluating content quality, technical performance, and user engagement." },
     { tag: "h2", text: "Prioritize Content Depth Over Keyword Density" },
@@ -250,7 +250,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "p", text: "Informational searches benefit from detailed explanations, clear examples, practical recommendations, and logical organization that makes complex ideas easier to understand. Visitors should be able to find answers quickly while also discovering additional information that expands their understanding of the topic." },
     { tag: "h2", text: "Refine Meta Titles and Description Snippets" },
   ] },
-  "practical-ways-to-run-a-remote-first-creative-studio": { title: "Practical Ways to Run a Remote-First Creative Studio", updated: "", author: "", blocks: [
+  "practical-ways-to-run-a-remote-first-creative-studio": { title: "Practical Ways to Run a Remote-First Creative Studio", updated: "28 Sept 2026", author: "", blocks: [
     { tag: "h2", text: "Why Remote-First Works for Creative Studios" },
     { tag: "p", text: "Creative work is deep work." },
     { tag: "p", text: "Designers. Illustrators. Editors. Writers. They all require large blocks of uninterrupted time to produce their best work. Open-plan offices kill that." },
@@ -266,7 +266,7 @@ export const BLOG_NEWER_2: Record<string, { title: string; updated: string; auth
     { tag: "h2", text: "Building the Right Communication Stack" },
     { tag: "p", text: "Communication is where most remote studios fall apart." },
   ] },
-  "shape-wrapped-2026-a-year-at-madebyshape": { title: "Shape Wrapped 2026: A Year at MadeByShape", updated: "", author: "Kerry", blocks: [
+  "shape-wrapped-2026-a-year-at-madebyshape": { title: "Shape Wrapped 2026: A Year at MadeByShape", updated: "08 Dec 2026", author: "Kerry", blocks: [
     { tag: "h1", text: "Shape Wrapped 2026: A Year at MadeByShape" },
     { tag: "p", text: "We've worked on over 40 projects with clients all over the world this year, across branding, web design, development, content and SEO. We've welcomed some lovely new clients, continued working with familiar faces and produced some work we're super proud of." },
     { tag: "p", text: "But there's a lot more that goes into a year at Shape than the work you see in our portfolio and we thought it'd be quite funny to give you an insight into that side of things too." },

@@ -110,18 +110,17 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* Live contact hero: H1 "Contact" (dot eyebrow), H2 "It's nice to meet
-          ya" with a scroll-down arrow, and the small portrait video player
-          (play button, time, sound toggle) in a narrow column beside it. */}
+      {/* Live contact hero: H1 "Contact" as the small "• Contact" eyebrow,
+          then the large H2 "It's nice to meet ya" with a scroll-down arrow,
+          and the small portrait video player in a narrow column beside it. */}
       <section className="page-hero">
         <div className="container">
-          <span className="section-label">
+          <h1 className="section-label">
             <span className="dot" /> Contact
-          </span>
+          </h1>
           <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
             <div style={{ flex: "1 1 420px" }}>
-              <h1>Contact</h1>
-              <h2 style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, marginTop: 16 }}>
+              <h2 style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1 }}>
                 It&apos;s nice to <br /> meet ya{" "}
                 <a
                   href="#contact-form"
@@ -148,9 +147,16 @@ export default function ContactPage() {
           <div className="contact-wrap">
             <div className="contact-info">
               <p>
-                We work with businesses of all sizes, all over the world —
-                from our studio in Manchester, UK.
+                For general enquiries, please fill out the form to get in
+                touch. Alternatively, if you know your project details — head
+                over to our project planner for a more refined step-by-step
+                process.
               </p>
+              <div style={{ marginTop: 24 }}>
+                <a href="/project-planner/" className="btn btn-primary">
+                  Go to Project Planner
+                </a>
+              </div>
               <p style={{ marginTop: 24 }}>
                 Hate contact forms?{" "}
                 <a href="mailto:hello@madebyshape.co.uk">

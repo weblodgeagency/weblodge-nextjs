@@ -122,7 +122,8 @@ export default function AboutPage() {
               muted
               loop
               playsInline
-              preload="auto"
+              preload="none"
+              poster="/showreel-poster.jpg"
             />
           </div>
         </div>
@@ -137,33 +138,73 @@ export default function AboutPage() {
           <div style={{ marginTop: 24 }}>
             <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
           </div>
-          {/* Team-profiles carousel, live /about/ order */}
+          {/* Team-profiles carousel, live /about/ order: portrait + the
+              full set of fun photos cycling on hover, first name + role
+              (as on the live page), LinkedIn + profile buttons. */}
+          <style>{`
+            .team-hover-stack { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s ease; }
+            .team-card:hover .team-hover-stack { opacity: 1; }
+            .team-hover-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; border-radius: 0; }
+            .team-card:hover .team-hover-stack img { animation-name: team-fun-cycle; animation-timing-function: linear; animation-iteration-count: infinite; }
+            @keyframes team-fun-cycle { 0% { opacity: 0; } 8% { opacity: 1; } 20% { opacity: 1; } 28% { opacity: 0; } 100% { opacity: 0; } }
+          `}</style>
           <div className="scroller" style={{ marginTop: 32 }}>
-            {ABOUT_TEAM.map((m) => (
-              <a key={m.slug} href={m.profile} className="work-card" style={{ minWidth: 200, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}>
-                <div className="work-card-media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.portrait} alt={m.name} loading="lazy" />
-                  {m.hover && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.hover} alt="" aria-hidden="true" loading="lazy" className="work-card-hover" />
-                  )}
+            {ABOUT_TEAM.map((m) => {
+              const fun = m.hoverImages ?? (m.hover ? [m.hover] : []);
+              return (
+                <div key={m.slug} className="team-card" style={{ minWidth: 200, flex: "0 0 auto" }}>
+                  <div className="team-media">
+                    <a href={m.profile} aria-label={`${m.short}'s profile`} style={{ display: "block" }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={m.portrait} alt={m.name} loading="lazy" />
+                      {fun.length > 0 && (
+                        <span className="team-hover-stack" aria-hidden="true">
+                          {fun.map((src, i) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              key={src}
+                              src={src}
+                              alt=""
+                              loading="lazy"
+                              style={{ animationDuration: `${fun.length}s`, animationDelay: `${i}s` }}
+                            />
+                          ))}
+                        </span>
+                      )}
+                      <span className="team-card-btn" aria-hidden="true">+</span>
+                    </a>
+                    {m.linkedin && (
+                      <a
+                        href={m.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="team-card-linkedin"
+                        aria-label={`${m.name} on LinkedIn`}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                          <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
+                  <h3>
+                    <a href={m.profile} style={{ textDecoration: "none", color: "inherit" }}>{m.short}</a>
+                  </h3>
+                  <p>{m.role}</p>
                 </div>
-                <div className="work-card-body">
-                  <h3>{m.short}</h3>
-                  <p className="work-card-client">{m.role}</p>
-                </div>
-              </a>
-            ))}
-            <a href="/careers/" className="work-card" style={{ minWidth: 200, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}>
-              <div className="work-card-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)" }}>
-                <span style={{ fontSize: 64 }}>+</span>
+              );
+            })}
+            <div className="team-card" style={{ minWidth: 200, flex: "0 0 auto" }}>
+              <div className="team-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)", aspectRatio: "3 / 4" }}>
+                <a href="/careers/" aria-label="Want to work at Shape?" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", textDecoration: "none", color: "inherit" }}>
+                  <span style={{ fontSize: 64 }}>+</span>
+                </a>
               </div>
-              <div className="work-card-body">
-                <h3>You</h3>
-                <p className="work-card-client">Want to work at Shape?</p>
-              </div>
-            </a>
+              <h3>
+                <a href="/careers/" style={{ textDecoration: "none", color: "inherit" }}>You</a>
+              </h3>
+              <p>Want to work at Shape?</p>
+            </div>
           </div>
           <div className="faq-list" style={{ marginTop: 32 }}>
             <div className="faq-item">

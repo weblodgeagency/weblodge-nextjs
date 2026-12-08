@@ -6,7 +6,7 @@ import { PHOTO_STRIP_6 } from "../data/team";
 
 export default function PhotoStrip() {
   return (
-    <section className="photo-strip" aria-hidden="true">
+    <section className="photo-strip">
       <div className="container">
         <div className="photo-strip-inner">
           {PHOTO_STRIP_6.map((src, i) => (
@@ -15,7 +15,7 @@ export default function PhotoStrip() {
               key={i}
               src={src}
               alt=""
-              loading="lazy"
+              loading="eager"
               className={`photo-strip-img photo-strip-img-${i}`}
             />
           ))}

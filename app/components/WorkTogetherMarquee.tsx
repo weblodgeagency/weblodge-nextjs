@@ -4,7 +4,10 @@
 // the footer, and links to /contact/ (homepage) or /project-planner/ (work
 // filter pages). It is a text link, not a "MadeByShape" logo marquee.
 export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: string }) {
-  const items = [0, 1, 2, 3];
+  // Live homepage ticker: 6 repeats of the giant "Let's work together."
+  // text link (the live carousel duplicates 2 static items; the visible
+  // count on the homepage is 6).
+  const items = [0, 1, 2];
   return (
     <section className="work-together" aria-label="Let's work together">
       <div className="work-together-track">

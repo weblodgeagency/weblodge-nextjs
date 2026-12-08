@@ -46,6 +46,12 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
               <div className="blog-card-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
+                {post.authorImg && (
+                  <span className="blog-card-avatar-notch">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+                  </span>
+                )}
               </div>
             ) : (
               <div className="blog-thumb" />
@@ -54,13 +60,6 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
               {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
               <h3>{post.title}</h3>
               <p>{post.excerpt}</p>
-              <div className="testimonial-author" style={{ marginTop: 16 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={post.authorImg} alt={post.author} loading="lazy" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
-                <div>
-                  <strong>{post.author}</strong>
-                </div>
-              </div>
             </div>
           </a>
         ))}

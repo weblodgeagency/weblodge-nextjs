@@ -32,16 +32,16 @@ export default function ContactForm() {
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="name">Name</label>
-          <input id="name" name="name" type="text" required placeholder="Jane Smith" />
+          <input id="name" name="name" type="text" required placeholder=" " />
         </div>
         <div className="form-field">
           <label htmlFor="email">Email Address</label>
-          <input id="email" name="email" type="email" required placeholder="jane@company.com" />
+          <input id="email" name="email" type="email" required placeholder=" " />
         </div>
       </div>
       <div className="form-field">
         <label htmlFor="phone">Phone (Optional)</label>
-        <input id="phone" name="phone" type="tel" placeholder="01942 000 000" />
+        <input id="phone" name="phone" type="tel" placeholder=" " />
       </div>
       <div className="form-field">
         <label htmlFor="how">How did you hear about Shape?</label>
@@ -63,7 +63,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           required
-          placeholder="Tell us about your project"
+          placeholder=" "
         />
       </div>
       <div className="form-field">
