@@ -131,6 +131,67 @@ export function WorkFilters({ active }: { active: string }) {
   );
 }
 
+// Gary Neville card (round 17): the live /work card video is a faststart
+// 1.9 MB mp4 (moov at byte 28 — verified 2026-12-09 from the live file),
+// yet on the replica the card sat blank white/grey for ~6s after reload
+// while live showed its first frame immediately. WorkCard renders the
+// video with NO poster, so the card shows only the grey .work-media
+// background until the video has buffered a frame — and the replica's
+// ~46 autoplay card videos all start fetching at once and compete for
+// bandwidth. The data model already carries this card's poster
+// (/card-gary-neville-poster.jpg, in public/) — this local copy of the
+// WorkCard video-card markup adds poster={...} (eager preload="auto")
+// so the card shows the video's first frame at first paint. Classes and
+// structure are otherwise identical to WorkCard, so the card is
+// indistinguishable from the other cards once the video is playing.
+function GaryCard({ project }: { project: WorkProject }) {
+  const tags = project.services;
+  return (
+    <a href={`/work/${project.slug}/`} className="work-card">
+      <div className="work-media">
+        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+        <video
+          className="work-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={project.media?.poster}
+        >
+          <source src={project.media?.src} type="video/mp4" />
+        </video>
+        {(tags.length > 0 || project.overflow || project.badge) && (
+          <div className="work-tags">
+            {tags.slice(0, 2).map((t) => (
+              <span key={t} className="work-tag">
+                {t}
+              </span>
+            ))}
+            {tags[2] && (
+              <span key={tags[2]} className="work-tag work-tag-desktop">
+                {tags[2]}
+              </span>
+            )}
+            {project.badge && (
+              <span className="work-tag work-tag-badge">{project.badge}</span>
+            )}
+            {project.overflow && (
+              <span className="work-tag-overflow">{project.overflow}</span>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="work-meta">
+        <span>{project.year}</span>
+        <span className="dot" />
+        <span>{project.client}</span>
+      </div>
+      <h2>{project.tagline}</h2>
+    </a>
+  );
+}
+
 // Flat grid in DOM order (no column split). `items` may contain the
 // "TESTIMONIAL" / "STILL_HERE" interstitial markers.
 export function FlatWorkGrid({
@@ -150,7 +211,9 @@ export function FlatWorkGrid({
             key={item.slug}
             className={`work-grid-item${firstItemOffset && i === 0 ? " work-grid-first" : ""}`}
           >
-            <WorkCard project={item} />
+            {/* Round 17: the Gary Neville card renders with its poster so
+                its first frame is present at first paint (see GaryCard). */}
+            {item.slug === "gary-neville" ? <GaryCard project={item} /> : <WorkCard project={item} />}
           </div>
         );
       })}

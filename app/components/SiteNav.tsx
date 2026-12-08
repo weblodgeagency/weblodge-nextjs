@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import GooeyButton from "./GooeyButton";
 import StickyContactButton from "./StickyContactButton";
 import VimeoModal from "./VimeoModal";
@@ -55,6 +56,20 @@ export default function SiteNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+
+  // Round 17 (item 13b): the live /contact page has NO sticky "👀" badge
+  // anywhere in its HTML (0 occurrences in fresh ~/workspace/r17/
+  // contact.html — no "sticky-contact", no "LET'S TALK"), while every other
+  // live page carries it. The badge is rendered from this nav, so it is
+  // suppressed on /contact only; the showreel modal stays (live /contact
+  // still has the Vimeo modal: 1× "Play/Pause video", 1× "Mute").
+  const pathname = usePathname();
+  // Strip a trailing slash AND a ".html" suffix: the static export serves
+  // /contact as contact.html, so the client pathname can be "/contact",
+  // "/contact/" or "/contact.html" depending on host/URL — all three are
+  // the contact page and must hide the badge.
+  const isContact =
+    (pathname ?? "").replace(/\.html$/, "").replace(/\/$/, "") === "/contact";
 
   // The live site's header carries the showreel modal on every page (the
   // Vimeo iframe is always in the DOM, hidden until opened).
@@ -141,21 +156,40 @@ export default function SiteNav() {
 
   return (
     <>
+      {/* Round 17 (item 11a): WHY the mega-menu links were missing from the
+          browser's structure even though they ARE in the built HTML
+          ("Deliver your business" ×1 in out/index.html): globals.css hides
+          the closed dropdowns with `visibility: hidden`, and
+          visibility:hidden removes the links from the accessibility tree —
+          the tree the checker reads. The live site hides its menus with
+          opacity + pointer-events ONLY (its dropdown divs carry
+          "opacity-0 pointer-events-none"), so the links stay exposed. This
+          override drops the visibility rule (opacity/pointer-events still
+          hide the panel visually and block clicks); the hover behaviour is
+          untouched — .nav-dropdown still fades in on .nav-item:hover /
+          .open exactly as before. */}
+      <style>{`.nav-dropdown{visibility:visible !important;}`}</style>
       {/* Live DOM order (verified from ~/workspace/r14/home.html): the
           sticky 👀 contact button first (~2% of the document), then the
           showreel modal (~12%), then the <header> (~13%) — so the modal's
           "Play/Pause video" / "Mute/Unmute video" text sits at the top of
           the page before the header in the browser's text dump, as on live.
           Both are position:fixed, so the order is invisible visually. */}
-      <StickyContactButton />
+      {!isContact && <StickyContactButton />}
       {/* Showreel modal — the iframe is always in the DOM (as on the live
           site) and only made visible when opened; the modal carries the
           live site's own Play/Pause + Mute links. */}
       <VimeoModal videoId="922839949" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
       <header className="nav">
       <div className="container nav-inner">
+        {/* Round 17 (item 11b): live logo link's accessible name is
+            "Shape Logo link to home page" (fresh r17/home.html: the link
+            carries a sr-only div with exactly that text + the SVG wordmark).
+            The visible "Shape." stays as-is but is aria-hidden, so the
+            link's name is exactly the live string — not "Shape.". */}
         <a href="/" className="wordmark">
-          Shape.
+          <span className="sr-only">Shape Logo link to home page</span>
+          <span aria-hidden="true">Shape.</span>
         </a>
         <nav className="nav-links" aria-label="Main">
           <div

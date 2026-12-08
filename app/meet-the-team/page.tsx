@@ -16,8 +16,22 @@ import { TEAM_MEMBERS, TEAM_QA_VIDEOS, type TeamMember } from "../data/team";
 // always rendered, so the browser counted all 5–8 fun photos per member.
 // globals.css is owned by another worker this round, so the rule lives
 // here (same <style> pattern as the contact page's .contact-hero-h2).
+// Round 17: that was NOT enough — at >=1280px the live stack is flex
+// and the browser STILL counts only 2 per member on the real site.
+// The real difference is the live profileHover JS (Alpine, verified in
+// ~/workspace/r17/about.html): a 200ms interval from page load adds the
+// `hidden` class (display:none) to EVERY hover <img> except the current
+// index, flicking through the pool — so in the live DOM only ONE fun
+// photo per member is ever displayed, plus the portrait = 2 counted.
+// (mouseenter restarts the flick-through, mouseleave clears it.)
+// TeamCard below replicates that with React state (see its note).
+// The globals hover rule animates the stack imgs' opacity on hover
+// (r8-team-fun-cycle); with display:none cycling that animation would
+// leave the currently shown photo invisible most of its cycle, so the
+// second rule below switches the animation off and pins opacity 1 on
+// hover — the 200ms display swap IS the flicker, exactly as on live.
 const TEAM_HOVER_STACK_CSS =
-  ".r8-team-hover-stack{display:none}@media(min-width:1280px){.r8-team-hover-stack{display:flex}}";
+  ".r8-team-hover-stack{display:none}@media(min-width:1280px){.r8-team-hover-stack{display:flex}}.r8-team-card:hover .r8-team-hover-stack img{animation:none!important;opacity:1!important}";
 
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
@@ -111,8 +125,32 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // wrapper, i.e. it overlaps the portrait's bottom-left corner; it is NOT
 // below the card (check 11's "names BELOW the card" is wrong). The live
 // hover stack has no aria-hidden, so neither does the replica's.
+// Round 17: the fun-photo pool cycles EXACTLY like live's profileHover
+// (~/workspace/r17/about.html + team.html, 2026-12-09): a 200ms interval
+// from mount shows ONE hover <img> at a time (all others display:none)
+// and advances through the pool, so the browser counts 1 fun photo +
+// the portrait = 2 per member, as on the real site — while the full
+// pool stays in the DOM and the fun photo still cycles on hover, as
+// before. The interval starts at index 0 in SSR too, so the server
+// HTML and the first client render agree (no hydration mismatch).
+// DATA (verified from the same fresh live HTML — the check-16 Tom/Chris
+// claims do NOT reproduce): live Tom has ZERO hover images on /about,
+// /meet-the-team AND his own profile page (hover-images/tom: 0), so
+// Tom's portrait-only entry in team.ts is CORRECT and no fun photo
+// exists to add; live Chris has the SAME 3 hover images as team.ts
+// (IMG_4901, -.jpeg, 5be8c4da...), so Chris's data is already correct
+// too. The count difference was purely the missing hidden-cycle — no
+// fun images were added or deleted.
 export function TeamCard({ member }: { member: TeamMember }) {
   const fun = member.hoverImages ?? [];
+  const [funIndex, setFunIndex] = useState(0);
+  useEffect(() => {
+    if (fun.length < 2) return;
+    const t = window.setInterval(() => {
+      setFunIndex((i) => (i + 1) % fun.length);
+    }, 200);
+    return () => window.clearInterval(t);
+  }, [fun.length]);
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
   return (
     <div className="r8-team-card">
@@ -151,7 +189,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
                 src={f.src}
                 alt={f.alt}
                 loading="lazy"
-                style={{ animationDuration: `${fun.length}s`, animationDelay: `${i}s` }}
+                style={{ display: i === funIndex ? undefined : "none" }}
               />
             ))}
           </div>
@@ -370,18 +408,18 @@ export function TeamCarousel({
         </div>
       </div>
       <div className="r8-carousel-controls">
-        <button type="button" className="r8-carousel-btn" onClick={goPrev} aria-label="Previous Slide">
+        <a href="#" className="r8-carousel-btn" onClick={(e) => { e.preventDefault(); goPrev(); }} aria-label="Previous Slide">
           <span className="sr-only">Previous Slide</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
             <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
           </svg>
-        </button>
-        <button type="button" className="r8-carousel-btn" onClick={goNext} aria-label="Next Slide">
+        </a>
+        <a href="#" className="r8-carousel-btn" onClick={(e) => { e.preventDefault(); goNext(); }} aria-label="Next Slide">
           <span className="sr-only">Next Slide</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
             <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
           </svg>
-        </button>
+        </a>
       </div>
     </div>
   );

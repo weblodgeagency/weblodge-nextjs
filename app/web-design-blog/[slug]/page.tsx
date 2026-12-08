@@ -133,14 +133,16 @@ const HAS_CONTENTS = new Set([
 ]);
 
 // Round modal-player buttons (the live modal controls are <a href="">
-// LINKS — "Play/Pause video" bottom-6 left-4, "Mute/Unmute video"
-// bottom-6 right-4, w-10 h-10, bg-gray-600 bg-opacity-70 — with an
-// sr-only text label and play/pause/volume SVG icons, NOT <button>s;
-// verified 2026-12-09 from the fresh live Shape Wrapped HTML, modals
-// 509570/509574/509578) and icons for in-post video modals.
+// LINKS — "Play/Pause video" and "Mute/Unmute video", w-10 h-10,
+// bg-gray-600 bg-opacity-70 — with an sr-only text label and
+// play/pause/volume SVG icons, NOT <button>s; verified 2026-12-09 from
+// the fresh live Shape Wrapped HTML, modals 509570/509574/509578). Round
+// 17 rebuild (check 16: the live browser shows the controls in normal
+// flow BELOW the video panel, visible immediately, not overlaid inside
+// the panel's bottom corners): the buttons are static flex items in the
+// .bv-modal-controls row under the panel — no absolute positioning.
 const ROUND_BTN: React.CSSProperties = {
-  position: "absolute",
-  bottom: 24,
+  position: "static",
   zIndex: 20,
   width: 40,
   height: 40,
@@ -327,29 +329,36 @@ function renderBlock(b: BlogPostBlock, i: number) {
       // muted loop preview with NO native controls, a full-area overlay
       // <a> with the big lime play circle bottom-left (w-14 h-14,
       // md:w-16 md:h-16, bg-primary-600), and a dark-grey "Play video"
-      // pill (bg-gray-600, text-white, play-triangle icon). The modal is
-      // a native <video> (NOT a Vimeo iframe) in ONE centred box on a
-      // dark backdrop, with round Play/Pause + Mute/Unmute <a> LINKS
-      // (w-10 h-10, bg-gray-600 bg-opacity-70, sr-only labels, bottom-6
-      // left-4 / right-4), a full-area close layer, and a lime
-      // progress bar. The modal is a plain fixed <div> (NOT a dialog —
-      // live modals 509570/509574/509578 carry no role/aria-label) and
-      // it comes FIRST in the data-bv block, before the preview and the
-      // "Play video" pill, exactly as live: the Play/Pause + Mute links
-      // are plain sibling links that precede the pill in DOM order. The
-      // close is a VISIBLE lime-green 40px circle (top-4 right-4) at
-      // every width, and the controls are visible immediately on open
-      // (no opacity-0-until-hover at xl). While a modal is open the
-      // in-page preview is paused + hidden, so the modal opens as a
-      // single centred video panel with no duplicate panel ghosting
-      // around it through the backdrop. On open live rewinds to 0 and
-      // plays WITH SOUND (video.currentTime = 0; video.play()); on
-      // close it pauses and resets the progress bar to 0%. Exactly ONE
-      // modal per video is mounted (verified in the round-13 built
-      // HTML: one data-bv-modal per data-bv block, no duplicate
-      // mount). The modal is wired by the single blog-video script at
-      // the end of the article (same pattern as the share-copy script
-      // in this file).
+      // pill (bg-gray-600, text-white, play-triangle icon). Round 17
+      // rebuild of the modal (check 16 live-browser observation):
+      // the overlay is a BLURRED page background (live
+      // .modal-background is backdrop-filter: blur(10px) over a
+      // translucent light background — verified in the fresh live
+      // app CSS), the video panel sits at the TOP of the viewport
+      // (max-w-6xl, 1152px — not the old 960px centred box), the
+      // green 40px circular close sits at the panel's BOTTOM-right
+      // edge, and the round Play/Pause + Mute/Unmute <a> LINKS sit
+      // in normal flow WELL BELOW the panel, visible immediately on
+      // open (no opacity-0-until-hover). The modal is a plain fixed
+      // <div> (NOT a dialog — live modals 509570/509574/509578 carry
+      // no role/aria-label) and it comes FIRST in the data-bv block,
+      // before the preview and the "Play video" pill, exactly as
+      // live: the Play/Pause + Mute links are plain sibling links
+      // that precede the pill in DOM order. There is NO "Close modal"
+      // link anywhere in the post: live's three "Close modal" sr-only
+      // texts sit inside xl:hidden links (display:none at desktop, so
+      // the live browser reports none) — the green close here is
+      // named "Close" instead, so the replica also reports none.
+      // While a modal is open the in-page preview is paused + hidden,
+      // so the modal opens as a single video panel with no duplicate
+      // panel ghosting around it through the backdrop. On open live
+      // rewinds to 0 and plays WITH SOUND (video.currentTime = 0;
+      // video.play()); on close it pauses and resets the progress bar
+      // to 0%. Exactly ONE modal per video is mounted (verified in
+      // the round-13 built HTML: one data-bv-modal per data-bv block,
+      // no duplicate mount). The modal is wired by the single
+      // blog-video script at the end of the article (same pattern as
+      // the share-copy script in this file).
       const vid = `bv-${i}`;
       return (
         <div key={i} data-bv={vid} style={{ position: "relative", marginTop: 32, cursor: "pointer" }}>
@@ -372,32 +381,63 @@ function renderBlock(b: BlogPostBlock, i: number) {
             data-bv-modal={vid}
             style={{ display: "flex", opacity: 0, pointerEvents: "none", transition: "opacity 0.3s ease" }}
           >
-            <div className="showreel-modal-inner">
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video
-                data-bv-player={vid}
-                src={b.src}
-                poster={b.poster}
-                loop
-                playsInline
-                preload="auto"
-                style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
-              />
-              {/* Live: clicking anywhere on the video closes the modal. */}
-              <div
-                aria-hidden="true"
-                data-bv-close={vid}
-                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20, cursor: "pointer" }}
-              />
-              <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close modal">
-                <span className="sr-only">Close modal</span>
-                {CLOSE_X_ICON}
-              </a>
+            <div className="bv-modal-stack">
+              <div className="bv-modal-panel-wrap">
+                <div className="showreel-modal-inner">
+                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                  <video
+                    data-bv-player={vid}
+                    src={b.src}
+                    poster={b.poster}
+                    loop
+                    playsInline
+                    preload="auto"
+                    style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
+                  />
+                  {/* Live: clicking anywhere on the video closes the modal. */}
+                  <div
+                    aria-hidden="true"
+                    data-bv-close={vid}
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20, cursor: "pointer" }}
+                  />
+                  {/* Live progress bar (wrapped.html modals
+                      509570/509574/509578): a SIBLING of the controls
+                      wrapper — always visible — not inside it, so it
+                      never inherits the controls' visibility. */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      zIndex: 20,
+                      height: 6,
+                      width: "100%",
+                      background: "rgba(255,255,255,0.2)",
+                    }}
+                  >
+                    <div
+                      data-bv-progress={vid}
+                      style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
+                    />
+                  </div>
+                </div>
+                {/* Green circular close at the panel's BOTTOM-right edge
+                    (straddling the edge, -20px). Named "Close", NOT
+                    "Close modal" — live reports no "Close modal" links
+                    at desktop (its three are inside xl:hidden links). */}
+                <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close">
+                  {CLOSE_X_ICON}
+                </a>
+              </div>
+              {/* Play/Pause + Mute/Unmute in normal flow BELOW the panel
+                  (flex row, play left / mute right), visible immediately
+                  on open — not overlaid inside the panel. */}
               <div className="bv-modal-controls">
                 <a
                   href="#"
                   data-bv-play={vid}
-                  style={{ ...ROUND_BTN, left: 16, pointerEvents: "none" }}
+                  style={{ ...ROUND_BTN, pointerEvents: "none" }}
                 >
                   <span className="sr-only">Play/Pause video</span>
                   <span data-bv-play-icon={vid} style={{ display: "none" }}>{PLAY_ICON}</span>
@@ -406,32 +446,12 @@ function renderBlock(b: BlogPostBlock, i: number) {
                 <a
                   href="#"
                   data-bv-mute={vid}
-                  style={{ ...ROUND_BTN, right: 16, pointerEvents: "none" }}
+                  style={{ ...ROUND_BTN, pointerEvents: "none" }}
                 >
                   <span className="sr-only">Mute/Unmute video</span>
                   <span data-bv-vol-on={vid}>{VOLUME_ON_ICON}</span>
                   <span data-bv-vol-off={vid} style={{ display: "none" }}>{VOLUME_OFF_ICON}</span>
                 </a>
-              </div>
-              {/* Live progress bar (wrapped.html modals 509570/509574/509578):
-                  a SIBLING of the controls wrapper — always visible — not
-                  inside it, so it never inherits the controls' visibility. */}
-              <div
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  zIndex: 20,
-                  height: 6,
-                  width: "100%",
-                  background: "rgba(255,255,255,0.2)",
-                }}
-              >
-                <div
-                  data-bv-progress={vid}
-                  style={{ height: 6, background: "var(--lime)", width: "0%", transition: "width 0.3s linear" }}
-                />
               </div>
             </div>
           </div>
@@ -844,7 +864,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}.bv-modal-close{position:absolute;top:16px;right:16px;z-index:20;width:40px;height:40px;background:var(--lime);color:var(--text);border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:absolute;inset:0;z-index:20;pointer-events:none;transition:opacity .3s ease;opacity:1}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:flex-start;padding:20px 24px 48px;background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[data-bv-modal] .showreel-modal-inner{max-width:1152px;border-radius:24px}.bv-modal-stack{position:relative;width:100%;max-width:1152px;display:flex;flex-direction:column}.bv-modal-panel-wrap{position:relative;width:100%}.bv-modal-close{position:absolute;bottom:-20px;right:16px;z-index:30;width:40px;height:40px;background:var(--lime);color:var(--text);border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding:0 4px;pointer-events:none;transition:opacity .3s ease;opacity:1}",
         }}
       />
       <section className="sharing">
@@ -1063,14 +1083,19 @@ export default async function BlogPostPage({
                 >
                   {p.image ? (
                     <div className="blog-card-media">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="blog-card-photo" src={p.image} alt={blogImageAlt(p.slug, p.image)} loading="lazy" />
+                      {/* Live card order (wrapped.html "You might also
+                          like"): the AUTHOR image comes BEFORE the article
+                          image in DOM order (author notch first, article
+                          photo second). The notch is absolutely positioned,
+                          so the swap changes no visuals. */}
                       {p.authorImg && (
                         <span className="blog-card-avatar-notch">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img className="blog-card-avatar" src={p.authorImg} alt={blogAvatarAlt(p.author, p.authorImg)} loading="lazy" />
                         </span>
                       )}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="blog-card-photo" src={p.image} alt={blogImageAlt(p.slug, p.image)} loading="lazy" />
                     </div>
                   ) : (
                     <div className="blog-thumb" />

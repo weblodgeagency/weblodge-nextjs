@@ -258,23 +258,31 @@ export default function AboutPage() {
             <span className="dot" /> About Digital Agency Manchester
           </span>
           <h1 className="about-hero-heading" style={{ textAlign: "center" }}>Good design makes life better.</h1>
-          {/* Live /about/ hero (round 16, live fan): the live page fans
-              ALL 9 studio photos around a huge circle (250vw desktop,
-              20vw photos, 12deg step, offset 55deg) and slowly spins
-              the circle -360deg over 300s while re-indexing the first
-              photo to the end every 10s, so the fan pans through the
-              whole set and only the ~5-6 photos nearest the apex sit
-              inside the 35vw window, with white gaps between them and
-              the outer ones clipped at the viewport edges. ArchedHero
-              replicates that mechanism (see its note); the pages pass
-              the full live set, in live order. The heading overlaps
-              the top of the arch, as on live. */}
-          <ArchedHero
-            photos={HERO_PHOTOS.map((src, i) => ({
-              src,
-              alt: HERO_PHOTO_ALTS[i] ?? "",
-            }))}
-          />
+        </div>
+        {/* Round 17: the fan is a DIRECT child of the section, NOT inside
+            .container. The live fan window is w-full (~/workspace/r17/
+            about.html, 2026-12-09) while .container keeps 64px padding
+            per side at 1440px, so inside the container the window was
+            only 1312px wide: the circle centre sat 64px right of the
+            viewport centre and the two end photos (indices 2 and 7)
+            fell outside the window, leaving only 4 visible in a
+            flatter-looking arch — exactly check 16's finding. Full
+            width restores the live geometry (indices 2-7 visible,
+            centre highest, ends clipped at the viewport edges) and
+            the visible sequence starts on the live photo, not one
+            later. The DOM order itself already matches live exactly
+            (201, 200, 163, 198, 208, Tom, 101, 175, 215 — verified
+            against the fresh live desktop fan). ArchedHero still
+            replicates the live mechanism (see its note); the pages
+            pass the full live set, in live order. The heading
+            overlaps the top of the arch, as on live. */}
+        <ArchedHero
+          photos={HERO_PHOTOS.map((src, i) => ({
+            src,
+            alt: HERO_PHOTO_ALTS[i] ?? "",
+          }))}
+        />
+        <div className="container" style={{ textAlign: "center" }}>
           {/* Live /about/: lime gooey "Learn about us" button below the
               hero photo strip, linking to the #178 anchor at the start of
               the intro section (live: <a href="#178"
@@ -400,7 +408,6 @@ export default function AboutPage() {
               muted
               loop
               playsInline
-              preload="auto"
               poster="/showreel-poster.jpg"
               controlsList="nodownload nofullscreen noremoteplayback"
             >
@@ -454,7 +461,7 @@ export default function AboutPage() {
                 <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
               </svg>
               <div className="about-video-controls-inner">
-                {/* Live /about/ intro Play link (round 16): the live
+                {/* Live /about/ intro Play link (round 17): the live
                     control is an <a href=""> with
                     x-on:click.prevent="toggleVideo('312636')" and text
                     x-text="playing ? 'Pause' : 'Play'" — a LINK, not a
@@ -464,19 +471,23 @@ export default function AboutPage() {
                     so on load — while the 24MB showreel is still
                     buffering and genuinely paused — the control reads
                     "Play", and only flips to "Pause" once the video
-                    actually plays (verified: ~/workspace/r16/about.
-                    html, videoFile data + initVideoFile). The replica
-                    used to read "Pause" from the first paint: its SSR
-                    label was "Pause" and the inline script called
-                    v.play() at parse time, which flips video.paused
-                    to false synchronously even with no data loaded
-                    (readyState 0, currentTime 0) — proven in a local
-                    headless probe of the round-15 build. So the SSR
-                    label is now "Play" (play icon showing) and sync()
-                    below only reports "Pause" when the video is
-                    genuinely playing (!paused AND readyState >= 2),
-                    matching live's on-load "Play" and its steady
-                    "Pause" once playing. */}
+                    actually plays (verified: ~/workspace/r17/about.
+                    html, videoFile data + initVideoFile, 2026-12-09).
+                    Live NEVER calls play() on load: its tag is a plain
+                    muted autoplay loop <video> with no preload
+                    attribute, and the 100ms poll only READS state.
+                    Round 16's replica still read "Pause" after
+                    waiting because its inline script called v.play()
+                    immediately and re-issued it every 500ms for 60s,
+                    forcing the video to play while live's stayed
+                    paused/buffering. Round 17 removes the forced
+                    play() calls and the preload="auto": the script
+                    now only syncs the label from !paused on a 100ms
+                    poll (live's exact rule) plus play/pause events,
+                    and re-wires listeners after hydration (#418).
+                    SSR label stays "Play"; it flips to "Pause" only
+                    when the browser itself starts playback, exactly
+                    as live does in the same browser. */}
                 <a
                   href=""
                   id="about-intro-playpause"
@@ -514,7 +525,7 @@ export default function AboutPage() {
           </div>
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){var userPaused=false;function sync(){var v=document.getElementById('about-intro-video');if(!v)return;var playing=!v.paused&&v.readyState>=2;var label=document.getElementById('about-intro-playpause-label');var icPause=document.getElementById('about-intro-pause-icon');var icPlay=document.getElementById('about-intro-play-icon');if(label)label.textContent=playing?'Pause':'Play';if(icPause)icPause.style.display=playing?'':'none';if(icPlay)icPlay.style.display=playing?'none':'';}function syncVol(){var v=document.getElementById('about-intro-video');if(!v)return;var volOn=document.getElementById('about-intro-vol-on');var volOff=document.getElementById('about-intro-vol-off');if(volOn)volOn.style.display=v.muted?'none':'';if(volOff)volOff.style.display=v.muted?'':'none';}function wire(){var v=document.getElementById('about-intro-video');if(!v)return;if(v.currentTime>0.9)v.setAttribute('data-ready','true');if(v.paused&&!userPaused){var p=v.play();if(p&&p.catch)p.catch(function(){});}var btn=document.getElementById('about-intro-playpause');if(btn&&!btn.__wired){btn.__wired=true;btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var vv=document.getElementById('about-intro-video');if(!vv)return;if(vv.paused){userPaused=false;vv.play();}else{userPaused=true;vv.pause();}sync();});}var vol=document.getElementById('about-intro-vol');if(vol&&!vol.__wired){vol.__wired=true;vol.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(vv){vv.muted=!vv.muted;syncVol();}});}if(!v.__wired){v.__wired=true;v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',function(){if(v.currentTime>0.9)v.setAttribute('data-ready','true');});v.addEventListener('click',function(){v.muted=!v.muted;syncVol();});}sync();syncVol();}wire();var tries=0;var timer=setInterval(function(){tries++;var v=document.getElementById('about-intro-video');if(v&&v.getAttribute('data-ready')==='true'&&tries>20){clearInterval(timer);return;}wire();if(tries>120)clearInterval(timer);},500);})();`,
+              __html: `(function(){var userPaused=false;function sync(){var v=document.getElementById('about-intro-video');if(!v)return;var playing=!v.paused;var label=document.getElementById('about-intro-playpause-label');var icPause=document.getElementById('about-intro-pause-icon');var icPlay=document.getElementById('about-intro-play-icon');if(label)label.textContent=playing?'Pause':'Play';if(icPause)icPause.style.display=playing?'':'none';if(icPlay)icPlay.style.display=playing?'none':'';}function syncVol(){var v=document.getElementById('about-intro-video');if(!v)return;var volOn=document.getElementById('about-intro-vol-on');var volOff=document.getElementById('about-intro-vol-off');if(volOn)volOn.style.display=v.muted?'none':'';if(volOff)volOff.style.display=v.muted?'':'none';}function wire(){var v=document.getElementById('about-intro-video');if(!v)return;if(v.currentTime>0.9)v.setAttribute('data-ready','true');var btn=document.getElementById('about-intro-playpause');if(btn&&!btn.__wired){btn.__wired=true;btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var vv=document.getElementById('about-intro-video');if(!vv)return;if(vv.paused){userPaused=false;vv.play();}else{userPaused=true;vv.pause();}sync();});}var vol=document.getElementById('about-intro-vol');if(vol&&!vol.__wired){vol.__wired=true;vol.addEventListener('click',function(e){e.stopPropagation();var vv=document.getElementById('about-intro-video');if(vv){vv.muted=!vv.muted;syncVol();}});}if(!v.__wired){v.__wired=true;v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',function(){if(v.currentTime>0.9)v.setAttribute('data-ready','true');});v.addEventListener('click',function(){v.muted=!v.muted;syncVol();});}sync();syncVol();}wire();var tries=0;var timer=setInterval(function(){tries++;wire();sync();var v=document.getElementById('about-intro-video');if(v&&v.getAttribute('data-ready')==='true'&&tries>20){clearInterval(timer);return;}if(tries>600)clearInterval(timer);},100);})();`,
             }}
           />
         </div>
@@ -587,28 +598,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Reviews carousel */}
-      <section>
-        <div className="container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${CDN}/images/Google-Review-Badge-Alt-Black.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706291&s=ae6f561a5930b62e50456bae8387eb0b`}
-            alt="Google Review Badge Alt Black"
-            loading="lazy"
-            style={{ maxWidth: 220 }}
-          />
-          <h2 className="section-title" style={{ marginTop: 24 }}>
-            People love us, and we love them
-          </h2>
-          <div style={{ marginBottom: 24 }}>
-            {/* Live: "Read more Reviews" is a lime gooey pill with the SVG
-                arrow chip — no arrow character in the link text. */}
-            <GooeyButton href="https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1">Read more Reviews</GooeyButton>
-          </div>
-          <ReviewsCarousel reviews={REVIEWS} />
-        </div>
-      </section>
-
       {/* Behind the scenes — our team workation */}
       <section>
         <div className="container">
@@ -678,6 +667,28 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Reviews carousel */}
+      <section>
+        <div className="container">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${CDN}/images/Google-Review-Badge-Alt-Black.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706291&s=ae6f561a5930b62e50456bae8387eb0b`}
+            alt="Google Review Badge Alt Black"
+            loading="lazy"
+            style={{ maxWidth: 220 }}
+          />
+          <h2 className="section-title" style={{ marginTop: 24 }}>
+            People love us, and we love them
+          </h2>
+          <div style={{ marginBottom: 24 }}>
+            {/* Live: "Read more Reviews" is a lime gooey pill with the SVG
+                arrow chip — no arrow character in the link text. */}
+            <GooeyButton href="https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1">Read more Reviews</GooeyButton>
+          </div>
+          <ReviewsCarousel reviews={REVIEWS} />
         </div>
       </section>
 

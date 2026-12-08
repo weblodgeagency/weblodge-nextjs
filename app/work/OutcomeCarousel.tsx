@@ -4,7 +4,7 @@
 // remaining images form a Swiper-style carousel — wide 4:3 slides
 // (w-10/12 | md:w-8/16 | xl:w-6/12) with real <img> elements (object-cover),
 // repeated 3x so the carousel loops like the live site's (5 slides × 3 =
-// 15 slides on Rise), with the live round Previous / Next slide buttons
+// 15 slides on Rise), with the live round Previous / Next slide LINKS
 // (w-10 h-10, dark circle, sr-only "Previous Slide" / "Next Slide")
 // centred below.
 "use client";
@@ -102,6 +102,11 @@ export default function OutcomeCarousel({ images }: { images: string[] }) {
               </div>
             ))}
           </div>
+          {/* Round 17 (item 11c): live carousel controls are LINKS — <a
+              href="#"> with sr-only "Previous Slide" / "Next Slide" (fresh
+              r17/home.html) — not buttons. Same click behaviour, same
+              round-button styling; href="#" + preventDefault keeps the page
+              in place. */}
           <div
             style={{
               display: "flex",
@@ -110,28 +115,28 @@ export default function OutcomeCarousel({ images }: { images: string[] }) {
               marginTop: 40,
             }}
           >
-            <button
-              type="button"
+            <a
+              href="#"
               style={ROUND_BTN}
-              onClick={() => scrollBy(-1)}
+              onClick={(e) => { e.preventDefault(); scrollBy(-1); }}
               aria-label="Previous Slide"
             >
               <span className="sr-only">Previous Slide</span>
               <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
               </svg>
-            </button>
-            <button
-              type="button"
+            </a>
+            <a
+              href="#"
               style={ROUND_BTN}
-              onClick={() => scrollBy(1)}
+              onClick={(e) => { e.preventDefault(); scrollBy(1); }}
               aria-label="Next Slide"
             >
               <span className="sr-only">Next Slide</span>
               <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
               </svg>
-            </button>
+            </a>
           </div>
         </>
       )}

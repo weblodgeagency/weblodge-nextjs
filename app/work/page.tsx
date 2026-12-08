@@ -2,6 +2,12 @@ import WorkGrid from "./WorkGrid";
 import WorkStrip from "../components/WorkStrip";
 import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import AiSocialLinks from "../components/AiSocialLinks";
+import { WORK_PROJECTS } from "../data/site";
+
+// Round 17: the Gary Neville card is the first card on /work/ — its video
+// and poster are preloaded so the card's first frame is available at
+// first paint instead of a blank grey box (see GaryCard in WorkGrid).
+const GARY_MEDIA = WORK_PROJECTS.find((p) => p.slug === "gary-neville")?.media;
 
 export const metadata = {
   title: "Web Design Portfolio | Work | MadeByShape",
@@ -12,6 +18,12 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <>
+      {GARY_MEDIA?.src && (
+        <link rel="preload" as="video" href={GARY_MEDIA.src} fetchPriority="high" />
+      )}
+      {GARY_MEDIA?.poster && (
+        <link rel="preload" as="image" href={GARY_MEDIA.poster} fetchPriority="high" />
+      )}
       {/* Live /work/ heading: the H1 is SMALL and sits INLINE with the
           category cloud — a dot + "Our Work" label (font-light text-sm /
           lg:text-base), absolutely positioned at the top-left of the

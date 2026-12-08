@@ -203,6 +203,23 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
+      {/* Live homepage modal 430895 (dispatched by the hero "Hear from
+          Andy" pill): Vimeo 822986690. Vimeo titles that video "MadeByShape
+          Airbnb Workation" — it opens on the aerial shot of the Whalley
+          Airbnb house, which is what the live pill opens (round 13:
+          verified against fresh live HTML + Vimeo oEmbed titles +
+          thumbnails). The Stoneletters testimonial video is 743096229 and
+          opens from the testimonial feature block below — NOT from this
+          pill. Always mounted (hidden until opened) so its iframe is in
+          the built HTML, as on the live homepage. Round 17: the modal
+          sits HERE, right after its trigger section — on live all four
+          homepage modals come before the AI section (home.html modal
+          430895 ~line 895, AI section ~line 3379); rendering the three
+          page modals after the AI section put their iframes in the AI
+          section's region. */}
+      <VimeoModal videoId="822986690" onClose={() => setAndyOpen(false)} visible={andyOpen} />
+
       {/* ---------- STATEMENT ---------- */}
       <section className="statement">
         <div className="container">
@@ -443,6 +460,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- EXPERTISE "HEAR FROM ANDY" MODAL ---------- */}
+      {/* Live homepage modal 430950 (dispatched by the sticky "Hear from
+          Andy" pill beside the expertise list): Vimeo 822986690, the
+          second instance of that video on the live homepage. Always
+          mounted, like the other modals — so the built homepage carries
+          four modal iframes (showreel, hero, expertise, testimonial) and
+          4× "Play/Pause video" + 4× "Mute/Unmute video", all inside
+          modals, exactly as on live. Round 17: sits right after its
+          trigger section, before the AI section (see the hero modal
+          note above). */}
+      <VimeoModal videoId="822986690" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
+
       {/* ---------- TESTIMONIAL FEATURE BLOCK ---------- */}
       {/* Live homepage: the Stoneletters testimonial is a full-width
           feature block, NOT a side-by-side card. A full-area link covers
@@ -530,6 +559,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
+      {/* Live homepage modal 426302 (dispatched by the testimonial feature
+          block's full-area link and its "Play video" pill): Vimeo
+          743096229, the Stoneletters testimonial video (Vimeo title
+          "Stoneletters Testimonial.mp4", dark-blue STONELETTERS title
+          card). Always mounted. The YMU card has NO pill and NO modal on
+          live — it is a plain inline video (see WorkCard). Round 17:
+          sits right after its trigger section, before the AI section
+          (see the hero modal note above). */}
+      <VimeoModal videoId="743096229" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
+
       {/* ---------- SHARING THE LOVE ---------- */}
       <section className="sharing">
         <div className="container">
@@ -578,18 +618,18 @@ export default function Home() {
             </h2>
           </div>
           <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
-            <button type="button" className="carousel-nav-btn" onClick={() => scrollBlog(-1)} aria-label="Previous Slide">
+            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-label="Previous Slide">
               <span className="sr-only">Previous Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
               </svg>
-            </button>
-            <button type="button" className="carousel-nav-btn" onClick={() => scrollBlog(1)} aria-label="Next Slide">
+            </a>
+            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(1); }} aria-label="Next Slide">
               <span className="sr-only">Next Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
               </svg>
-            </button>
+            </a>
           </div>
           <div
             ref={blogTrackRef}
@@ -604,6 +644,16 @@ export default function Home() {
                 style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}
               >
                 <div className="blog-card-media">
+                  {/* Live card order (home.html): the AUTHOR image comes
+                      BEFORE the article image in DOM order (author notch
+                      first, article photo second). The notch is absolutely
+                      positioned, so the swap changes no visuals. */}
+                  {post.authorImg && (
+                    <span className="blog-card-avatar-notch">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="blog-card-avatar" src={post.authorImg} alt={blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
+                    </span>
+                  )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {/* Live alt for the 3rd card (why-havent-we-upscaled…,
                       shape-office.jpg) is "The team go through some new
@@ -611,15 +661,15 @@ export default function Home() {
                       typo, verified in ~/workspace/r16/home.html (check
                       15: the replica's "Andy smiles during a team meeting
                       at the MadeByShape studio" is wrong for this card).
-                      The alt map in data/blog-post-meta.ts is not edited
-                      here; the override lives on the card itself. */}
-                  <img className="blog-card-photo" src={post.image} alt={i === 2 ? "The team go through some new website witreframes" : blogImageAlt(post.slug, post.image)} loading="eager" />
-                  {post.authorImg && (
-                    <span className="blog-card-avatar-notch">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="blog-card-avatar" src={post.authorImg} alt={blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
-                    </span>
-                  )}
+                      Live alt for the 4th card (why-our-studio-just-
+                      outside-of-manchester-works-for-us, Shape-2018-
+                      LR-15.jpg) is "3d printer S on a desk beside some
+                      plants", verified in ~/workspace/r17/home.html —
+                      the alt map's "MadeByShape letter S on a desk" is
+                      wrong for this card. The alt map in
+                      data/blog-post-meta.ts is not edited here; the
+                      overrides live on the card itself. */}
+                  <img className="blog-card-photo" src={post.image} alt={i === 2 ? "The team go through some new website witreframes" : i === 3 ? "3d printer S on a desk beside some plants" : blogImageAlt(post.slug, post.image)} loading="eager" />
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
@@ -662,36 +712,6 @@ export default function Home() {
       </section>
 
 
-      {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
-      {/* Live homepage modal 430895 (dispatched by the hero "Hear from
-          Andy" pill): Vimeo 822986690. Vimeo titles that video "MadeByShape
-          Airbnb Workation" — it opens on the aerial shot of the Whalley
-          Airbnb house, which is what the live pill opens (round 13:
-          verified against fresh live HTML + Vimeo oEmbed titles +
-          thumbnails). The Stoneletters testimonial video is 743096229 and
-          opens from the testimonial feature block below — NOT from this
-          pill. Always mounted (hidden until opened) so its iframe is in
-          the built HTML, as on the live homepage. */}
-      <VimeoModal videoId="822986690" onClose={() => setAndyOpen(false)} visible={andyOpen} />
-
-      {/* ---------- EXPERTISE "HEAR FROM ANDY" MODAL ---------- */}
-      {/* Live homepage modal 430950 (dispatched by the sticky "Hear from
-          Andy" pill beside the expertise list): Vimeo 822986690, the
-          second instance of that video on the live homepage. Always
-          mounted, like the other modals — so the built homepage carries
-          four modal iframes (showreel, hero, expertise, testimonial) and
-          4× "Play/Pause video" + 4× "Mute/Unmute video", all inside
-          modals, exactly as on live. */}
-      <VimeoModal videoId="822986690" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
-
-      {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
-      {/* Live homepage modal 426302 (dispatched by the testimonial feature
-          block's full-area link and its "Play video" pill): Vimeo
-          743096229, the Stoneletters testimonial video (Vimeo title
-          "Stoneletters Testimonial.mp4", dark-blue STONELETTERS title
-          card). Always mounted. The YMU card has NO pill and NO modal on
-          live — it is a plain inline video (see WorkCard). */}
-      <VimeoModal videoId="743096229" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
     </>
   );
 }

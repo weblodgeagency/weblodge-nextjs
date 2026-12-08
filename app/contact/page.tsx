@@ -210,11 +210,15 @@ export default function ContactPage() {
               </p>
             </div>
             {/* "Follow us" lives in the Studio section on the live page,
-                not in the intro area. Live renders the five socials as
-                icon-only lime 32px circles (same as the AI section) — no
-                visible text, sr-only "MadeByShape" + brand SVG. */}
+                not in the intro area. Live renders it as PLAIN TEXT, not a
+                heading — <div class="text-gray-400 font-light mb-2">Follow
+                us</div> (fresh r17/contact.html) — so this is a plain div
+                in the same muted light style as the "Studio Address" label.
+                Live renders the five socials as icon-only lime 32px circles
+                (same as the AI section) — no visible text, sr-only
+                "MadeByShape" + brand SVG. */}
             <div>
-              <h3 style={{ marginTop: 0 }}>Follow us</h3>
+              <div style={{ color: "var(--muted)", fontWeight: 300, marginBottom: 8 }}>Follow us</div>
               <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
                 {SOCIAL_LINKS.map((s) => (
                   <li key={s.href}>

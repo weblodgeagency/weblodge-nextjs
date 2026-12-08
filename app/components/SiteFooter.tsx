@@ -1,6 +1,7 @@
 "use client";
 
 import CtaBand from "./CtaBand";
+import { SOCIAL_LINKS } from "./AiSocialLinks";
 
 export default function SiteFooter() {
   // The "Let's work together." ticker is NOT in the footer on the live
@@ -11,9 +12,71 @@ export default function SiteFooter() {
   // (back-to-top directly ABOVE the CTA heading). CtaBand lives here now,
   // not in the pages (round 10).
   return (
+    <>
+      {/* Round 17 (item 12): live footer evidence (fresh
+          ~/workspace/r17/home.html):
+          (a) "Crafting since 2010" is a GIANT centered display line in its
+          own row ABOVE the bottom row — <div class="w-full justify-center
+          mb-10 hidden | lg:flex lg:mb-5"><div class="text-white
+          leading-none tracking-tight text-3xl text-center |
+          lg:text-10vw">Crafting since 2010</div></div> — hidden below lg,
+          10vw at lg+. It is NOT small text inside .footer-bottom.
+          (b) A vertical row of FIVE lime social circles runs down the LEFT
+          EDGE of the dark panel: absolute top-0 left-0 wrapper (pr-5 pb-5,
+          z-30) with a flex column (space-y-1.5) of 32px lime circles
+          (bg-primary-600, text-gray-600), each a link with sr-only
+          "MadeByShape" + brand SVG — LinkedIn, Twitter, GitHub, Instagram,
+          Behance, in that order. The panel is made position:relative so the
+          column anchors to it, and the back-to-top link gets a left margin
+          so it clears the column (live puts its back-to-top at the right;
+          the replica's stays top-left, shifted right past the icons). */}
+      <style>{`
+        .footer-panel{position:relative;}
+        .footer-social-col{position:absolute;top:0;left:0;z-index:30;padding:0 20px 20px 0;}
+        .footer-social-col-inner{display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+        .footer-backtotop{margin-left:40px;}
+        .footer-crafting{display:none;}
+        @media (min-width:1024px){
+          .footer-crafting{display:flex;justify-content:center;margin-bottom:20px;}
+          /* Live is 10vw, but the replica must not copy live's font: at
+             10vw Space Grotesk measures 1348px for this line vs the
+             panel's 1312px at 1440px, so it wraps to two lines. 9.5vw
+             (1281px) renders the same single giant line with room to
+             spare at every width ≥1024px; nowrap guards it regardless. */
+          .footer-crafting>div{color:#ffffff;font-family:var(--font-display),sans-serif;font-size:9.5vw;line-height:1;letter-spacing:-0.025em;text-align:center;white-space:nowrap;}
+        }
+      `}</style>
     <footer className="footer">
       <div className="container">
         <div className="footer-panel">
+          <div className="footer-social-col">
+            <div className="footer-social-col-inner">
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="MadeByShape"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: "var(--lime)",
+                    color: "var(--text)",
+                    borderRadius: 999,
+                    width: 32,
+                    height: 32,
+                  }}
+                >
+                  <span className="sr-only">MadeByShape</span>
+                  <svg width={14} height={14} viewBox={s.viewBox} fill="currentColor" aria-hidden="true">
+                    <path d={s.path} />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
           <div className="container">
             {/* Live footer: the back-to-top is a LINK at the TOP of the
                 footer panel ("Sh*t I've gone too far, send me back up" +
@@ -110,8 +173,19 @@ export default function SiteFooter() {
                 </ul>
               </div>
             </div>
+            {/* Round 17 (item 12a): "Crafting since 2010" is a giant
+                centered display line in its OWN full-panel-width row above
+                the bottom row — like live, where it is a direct child of
+                the dark panel (<div class="w-full justify-center ...">),
+                NOT inside the padded content container (at 10vw it wraps
+                inside the container's narrower width). The bottom row below
+                keeps its own container so its padding is unchanged. */}
+          </div>
+          <div className="footer-crafting">
+            <div>Crafting since 2010</div>
+          </div>
+          <div className="container">
             <div className="footer-bottom">
-              <span>Crafting since 2010</span>
               {/* Live footer bottom (round 13): two groups with standalone
                   "|" separators, exactly as on live — "© MadeByShape Ltd
                   2026 | Company Reg Number 10529058" and "Web Design
@@ -137,5 +211,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
