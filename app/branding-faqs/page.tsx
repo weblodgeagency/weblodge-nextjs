@@ -1,5 +1,4 @@
 import CtaBand from "../components/CtaBand";
-import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Frequently Asked Branding Questions | MadeByShape",
@@ -85,7 +84,6 @@ export default function BrandingFaqPage() {
         </div>
       </section>
 
-      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

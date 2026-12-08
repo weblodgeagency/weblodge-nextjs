@@ -4,7 +4,7 @@ import CtaBand from "../../components/CtaBand";
 import PhotoStrip from "../../components/PhotoStrip";
 import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
-import CaseVideo from "../CaseVideo";
+import CaseVideo, { CaseVisitButton } from "../CaseVideo";
 import MoreGoodStuff from "../MoreGoodStuff";
 import { WorkFilters, FightLabel } from "../WorkGrid";
 import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS, ARCHIVE_IMAGES } from "../../data/site";
@@ -191,7 +191,7 @@ export default async function CaseStudyPage({
         <section className="page-hero">
           <div className="container">
             <span className="section-label">
-              <span className="dot" /> Web Design Portfolio
+              <span className="dot" /> Our Work
             </span>
             <h1>Our Work</h1>
           </div>
@@ -326,44 +326,42 @@ export default async function CaseStudyPage({
 
     return (
       <>
-        <section className="page-hero">
+        {/* Live hero composition: tags top-left; "2025 • Client" + title in a
+            white card overlapping the top-right of the photo; the photo
+            (laptop shot) pulled up under the card; "Visit Website" as a
+            fixed bottom-centre button (CaseVisitButton, below). No tagline
+            in the hero — the live page does not render one. */}
+        <section className="case-hero">
           <div className="container">
-            <p style={{ fontSize: 16, marginBottom: 12 }}>
-              {project.year} <span aria-hidden="true">•</span> {project.client}
-            </p>
-            <h1>{detail.title}</h1>
-            <p>{project.tagline}</p>
-            {detail.visitUrl && (
-              <p style={{ marginTop: 16 }}>
-                <a href={detail.visitUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                  {detail.visitLabel ?? "Visit Website"} ↗
-                </a>
-              </p>
-            )}
-          </div>
-        </section>
-
-        <section>
-          <div className="container">
-            <div className="hero-panel-video">
+            <div className="case-hero-top">
+              <div className="case-hero-tags">
+                {tags.map((t) => (
+                  <span key={t} className="work-tag">{t}</span>
+                ))}
+              </div>
+              <div className="case-hero-card">
+                <p className="case-hero-meta">
+                  {project.year} <span className="case-hero-meta-dot" aria-hidden="true" /> {project.client}
+                </p>
+                <h1>{detail.title}</h1>
+              </div>
+            </div>
+            <div className="case-hero-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={detail.heroImage}
-                alt={project.client}
-                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-              />
-              <div className="work-tags">
+              <img src={detail.heroImage} alt={project.client} />
+              <div className="case-hero-notch">
                 {tags.slice(0, 2).map((t) => (
                   <span key={t} className="work-tag">{t}</span>
                 ))}
-                {tags.slice(2).map((t) => (
-                  <span key={t} className="work-tag work-tag-desktop">{t}</span>
-                ))}
-                {overflow && <span className="work-tag work-tag-overflow">{overflow}</span>}
+                {overflow && <span className="case-hero-overflow">{overflow}</span>}
               </div>
             </div>
           </div>
         </section>
+
+        {detail.visitUrl && (
+          <CaseVisitButton href={detail.visitUrl} label={detail.visitLabel ?? "Visit Website"} />
+        )}
 
         <section className="sharing">
           <div className="container">
@@ -457,7 +455,7 @@ export default async function CaseStudyPage({
           <div className="container">
             <div className="hero-panel-video">
               {project.media.type === "video" ? (
-                <video src={project.media.src} autoPlay muted loop playsInline preload="none" />
+                <video src={project.media.src} autoPlay muted loop playsInline preload="auto" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

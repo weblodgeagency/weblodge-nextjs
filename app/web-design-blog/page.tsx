@@ -1,6 +1,5 @@
 import CtaBand from "../components/CtaBand";
 import PhotoStrip from "../components/PhotoStrip";
-import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import BlogIndex from "./BlogIndex";
 import { BLOG_INDEX_POSTS } from "../data/site";
 
@@ -26,24 +25,27 @@ export default function BlogIndexPage() {
     <>
       {/* Live blog header: only the small "• The Blog" eyebrow as the H1;
           the large category words are rendered by BlogIndex below. No intro
-          paragraph on the live page. */}
-      <section className="page-hero">
+          paragraph on the live page. The H1's own font metrics are reset
+          inline: .page-hero h1 is clamp(40px, 6vw, 88px), which left a tall
+          blank line-box around the 15px eyebrow text. The hero's bottom
+          padding and the next section's top padding are also zeroed so the
+          eyebrow and the large category words read as one header block,
+          like the live page. */}
+      <section className="page-hero" style={{ paddingBottom: 0 }}>
         <div className="container">
-          <h1>
-            <span className="section-label">
+          <h1 style={{ fontSize: 15, lineHeight: 1.4, margin: "0 0 8px" }}>
+            <span className="section-label" style={{ marginBottom: 0 }}>
               <span className="dot" /> The Blog
             </span>
           </h1>
         </div>
       </section>
 
-      <section>
+      <section style={{ paddingTop: 0 }}>
         <div className="container" style={{ paddingBottom: 96 }}>
           <BlogIndex posts={BLOG_INDEX_POSTS} page={1} />
         </div>
       </section>
-
-      <WorkTogetherMarquee />
 
       <PhotoStrip />
 

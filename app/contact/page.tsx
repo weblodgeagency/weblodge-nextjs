@@ -110,12 +110,15 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* Live contact hero: H1 "Contact" as the small "• Contact" eyebrow,
-          then the large H2 "It's nice to meet ya" with a scroll-down arrow,
-          and the small portrait video player in a narrow column beside it. */}
       <section className="page-hero">
         <div className="container">
-          <h1 className="section-label">
+          {/* Live contact hero: the H1 is the SMALL "• Contact" eyebrow
+              (inline size overrides .page-hero h1's giant clamp), then the
+              LARGE H2 "It's nice to meet ya" with the scroll-down arrow. */}
+          <h1
+            className="section-label"
+            style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.4, marginBottom: 20 }}
+          >
             <span className="dot" /> Contact
           </h1>
           <div style={{ display: "flex", gap: 32, alignItems: "flex-start", flexWrap: "wrap" }}>
@@ -125,9 +128,10 @@ export default function ContactPage() {
                 <a
                   href="#contact-form"
                   className="btn btn-primary"
-                  aria-label="Scroll to the contact form"
+                  aria-label="Scroll to next section"
                   style={{ display: "inline-flex", width: 48, height: 48, borderRadius: "50%", alignItems: "center", justifyContent: "center", padding: 0, verticalAlign: "middle" }}
                 >
+                  <span className="sr-only">Scroll to next section</span>
                   ↓
                 </a>
               </h2>

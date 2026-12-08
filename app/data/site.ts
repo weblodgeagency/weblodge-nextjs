@@ -223,6 +223,28 @@ export const HOME_BLOG_POSTS: BlogPost[] = [
   { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", readTime: "4 min read", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", image: `${CDN}/images/Shape-Cards-011.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604417189&s=be141550ee3ac65b0d581aac5c2128e2`, author: "Ella", authorImg: ELLA_PHOTO },
 ];
 
+// Avatar alt text on the live site is "{FirstName} Made By Shape" (e.g.
+// "Andy Made By Shape", "Kerry Made By Shape") — first name only, even
+// when the data holds a full name ("Kerry Hounslea"). Normalize so a name
+// already ending in "Made By Shape" is not doubled.
+export function blogAuthorAlt(author: string): string {
+  if (!author) return "";
+  if (author.endsWith("Made By Shape")) return author;
+  return `${author.split(" ")[0]} Made By Shape`;
+}
+
+// Exact live excerpts for posts whose related-card excerpt is NOT their
+// first body paragraph (the live card text, verified against the live
+// related carousel). These posts are NOT homepage carousel entries, so
+// they do not belong in HOME_BLOG_POSTS (which the homepage maps whole);
+// relatedExcerpt() in [slug]/page.tsx consults this map first.
+export const RELATED_EXCERPTS: Record<string, string> = {
+  "shape-wrapped-2026-a-year-at-madebyshape":
+    "Shape Wrapped 2026, our Spotify-inspired interactive website celebrating a year of web design, branding, digital projects and life at MadeByShape",
+  "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing":
+    "Here's how to build a creative career in the UK, from design to digital marketing. Explore transferable skills, career opportunities and job vacancies.",
+};
+
 // Blog index page 1 (18 posts, live order, from the live blog index).
 // Titles, authors, read times, card images and author avatars are the
 // live values. The "Interviewing for an Email Marketing Role" post sits

@@ -5,6 +5,7 @@
 "use client";
 
 import { useRef } from "react";
+import { blogAuthorAlt } from "../data/site";
 
 export type BlogCarouselPost = {
   slug: string;
@@ -49,7 +50,7 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
                 {post.authorImg && (
                   <span className="blog-card-avatar-notch">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+                    <img className="blog-card-avatar" src={post.authorImg} alt={blogAuthorAlt(post.author)} loading="lazy" />
                   </span>
                 )}
               </div>

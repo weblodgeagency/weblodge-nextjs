@@ -11,6 +11,7 @@ import {
   BLOG_CATEGORIES,
   BLOG_CATEGORY_MEMBERSHIP,
   MAILING_LIST_IMAGE,
+  blogAuthorAlt,
 } from "../data/site";
 import type { BlogIndexPost } from "../data/site";
 
@@ -51,7 +52,7 @@ export default function BlogIndex({
           {post.authorImg && (
             <span className="blog-card-avatar-notch">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+              <img className="blog-card-avatar" src={post.authorImg} alt={blogAuthorAlt(post.author)} loading="lazy" />
             </span>
           )}
         </div>

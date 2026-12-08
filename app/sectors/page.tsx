@@ -1,6 +1,5 @@
 import CtaBand from "../components/CtaBand";
 import PhotoStrip from "../components/PhotoStrip";
-import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -136,7 +135,6 @@ export default function SectorsPage() {
         </div>
       </section>
 
-      <WorkTogetherMarquee />
 
       <PhotoStrip />
 

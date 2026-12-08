@@ -1,5 +1,4 @@
 import PlannerForm from "./PlannerForm";
-import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Project Planner | MadeByShape",
@@ -56,7 +55,6 @@ export default function ProjectPlannerPage() {
         </div>
       </section>
 
-      <WorkTogetherMarquee />
     </>
   );
 }

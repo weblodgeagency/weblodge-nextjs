@@ -4,6 +4,12 @@
 // the live site has a real player (not a bare <video>). The homepage hero
 // and work-card videos are plain autoplay videos on the live site, so they
 // deliberately do NOT use this component.
+//
+// Live "Hear it from our team" players: the toggle is a link whose sr-only
+// text is "Toggle play/pause", the timer starts at "00:00", and a big lime
+// play button sits in the middle until the video is playing. This component
+// mirrors that: the sr-only "Toggle play/pause" text is rendered in the
+// button (and in the centre overlay when paused) so it is in the HTML.
 "use client";
 
 import { useRef, useState } from "react";
@@ -12,17 +18,19 @@ export default function VideoPlayer({
   src,
   poster,
   loop = false,
+  autoPlay = true,
   className = "",
   portrait = false,
 }: {
   src: string;
   poster?: string;
   loop?: boolean;
+  autoPlay?: boolean;
   className?: string;
   portrait?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(autoPlay);
   const [muted, setMuted] = useState(true);
   const [time, setTime] = useState("00:00");
 
@@ -59,7 +67,7 @@ export default function VideoPlayer({
         ref={videoRef}
         src={src}
         poster={poster}
-        autoPlay
+        autoPlay={autoPlay}
         muted
         loop={loop}
         playsInline
@@ -68,13 +76,29 @@ export default function VideoPlayer({
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
+      {!playing && (
+        <button
+          type="button"
+          className="r8-video-play-overlay"
+          onClick={togglePlay}
+          aria-label="Toggle play/pause"
+        >
+          <span className="sr-only">Toggle play/pause</span>
+          <span className="r8-video-play-circle" aria-hidden="true">
+            <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+              <path d="M384 256L0 32v448l384-224z" />
+            </svg>
+          </span>
+        </button>
+      )}
       <div className="video-player-controls">
         <button
           type="button"
           className="video-player-btn"
           onClick={togglePlay}
-          aria-label={playing ? "Pause video" : "Play video"}
+          aria-label="Toggle play/pause"
         >
+          <span className="sr-only">Toggle play/pause</span>
           {playing ? (
             <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
               <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
@@ -84,7 +108,6 @@ export default function VideoPlayer({
               <path d="M384 256L0 32v448l384-224z" />
             </svg>
           )}
-          <span className="sr-only">{playing ? "Pause video" : "Play video"}</span>
         </button>
         <span className="video-player-time">{time}</span>
         <button

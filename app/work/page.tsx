@@ -16,7 +16,7 @@ export default function WorkPage() {
       <section className="page-hero">
         <div className="container">
           <span className="section-label">
-            <span className="dot" /> Web Design Portfolio
+            <span className="dot" /> Our Work
           </span>
           <h1>Our Work</h1>
         </div>

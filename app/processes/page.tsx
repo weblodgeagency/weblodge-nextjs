@@ -1,5 +1,4 @@
 import CtaBand from "../components/CtaBand";
-import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
   title: "Our Processes | MadeByShape",
@@ -81,7 +80,6 @@ export default function ProcessesPage() {
         </div>
       </section>
 
-      <WorkTogetherMarquee />
 
       <CtaBand />
     </>

@@ -32,22 +32,22 @@ export default function ContactForm() {
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="name">Name</label>
-          <input id="name" name="name" type="text" required placeholder=" " />
+          <input id="name" name="name" type="text" required placeholder="Name" />
         </div>
         <div className="form-field">
           <label htmlFor="email">Email Address</label>
-          <input id="email" name="email" type="email" required placeholder=" " />
+          <input id="email" name="email" type="email" required placeholder="Email Address" />
         </div>
       </div>
       <div className="form-field">
         <label htmlFor="phone">Phone (Optional)</label>
-        <input id="phone" name="phone" type="tel" placeholder=" " />
+        <input id="phone" name="phone" type="tel" placeholder="Phone (Optional)" />
       </div>
       <div className="form-field">
         <label htmlFor="how">How did you hear about Shape?</label>
         <select id="how" name="how" required defaultValue="">
           <option value="" disabled>
-            Please select
+            How did you hear about Shape?
           </option>
           <option value="google">Google</option>
           <option value="friend-or-family">Friend or family</option>
@@ -63,7 +63,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           required
-          placeholder=" "
+          placeholder="Tell us about your project"
         />
       </div>
       <div className="form-field">
@@ -80,10 +80,6 @@ export default function ContactForm() {
       <p style={{ marginTop: 16 }}>
         By submitting this form I accept the{" "}
         <a href="/privacy-policy/">Privacy Policy</a> of this site.
-      </p>
-      <p style={{ marginTop: 16 }}>
-        Got a bigger brief?{" "}
-        <a href="/project-planner/">Go to Project Planner →</a>
       </p>
     </form>
   );

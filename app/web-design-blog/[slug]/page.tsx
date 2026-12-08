@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import CtaBand from "../../components/CtaBand";
 import PhotoStrip from "../../components/PhotoStrip";
-import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import BlogIndex from "../BlogIndex";
 import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
@@ -9,7 +8,7 @@ import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
-import { BLOG_INDEX_POSTS, HOME_BLOG_POSTS } from "../../data/site";
+import { BLOG_INDEX_POSTS, HOME_BLOG_POSTS, RELATED_EXCERPTS, blogAuthorAlt } from "../../data/site";
 
 // Read time per post slug, from the live blog index data (the live post
 // page hero shows the read time as its eyebrow, e.g. "10 min read").
@@ -65,9 +64,11 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 }
 
-// Excerpt for a related card: the live homepage excerpt where we have one,
-// otherwise the post's own first paragraph, trimmed.
+// Excerpt for a related card: the live excerpt override where we have one,
+// then the live homepage excerpt, otherwise the post's own first paragraph,
+// trimmed.
 function relatedExcerpt(slug: string): string {
+  if (RELATED_EXCERPTS[slug]) return RELATED_EXCERPTS[slug];
   if (HOME_EXCERPTS[slug]) return HOME_EXCERPTS[slug];
   const blocks = BLOG_POST_BODIES[slug];
   const firstP = blocks?.find((b) => b.tag === "p");
@@ -250,23 +251,24 @@ export default async function BlogPostPage({
     if (!posts) notFound();
     return (
       <>
-        <section className="page-hero">
+        {/* Same header fix as the page-1 index: reset the H1's font metrics
+            (see app/web-design-blog/page.tsx) and keep the eyebrow tight
+            against the large category words below. */}
+        <section className="page-hero" style={{ paddingBottom: 0 }}>
           <div className="container">
-            <h1>
-              <span className="section-label">
+            <h1 style={{ fontSize: 15, lineHeight: 1.4, margin: "0 0 8px" }}>
+              <span className="section-label" style={{ marginBottom: 0 }}>
                 <span className="dot" /> The Blog
               </span>
             </h1>
           </div>
         </section>
 
-        <section>
+        <section style={{ paddingTop: 0 }}>
           <div className="container" style={{ paddingBottom: 96 }}>
             <BlogIndex posts={posts} page={n} />
           </div>
         </section>
-
-        <WorkTogetherMarquee />
 
         <PhotoStrip />
 
@@ -400,52 +402,52 @@ export default async function BlogPostPage({
         />
       )}
 
-      {/* Hero: full-width photo with the title in a white card overlapping it,
-          like the live post page. */}
-      <section className="page-hero">
+      {/* Hero: the live post page's split layout — on desktop the photo is
+          absolute on the right, full height, starting ~5/16 from the left,
+          and the white title card on the left (7/16 wide) overlaps the
+          photo's left edge; the byline sits below the card in the same
+          left column. On mobile the photo is on top and the title card
+          sits below it. */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}",
+        }}
+      />
+      <section className="page-hero post-hero">
         <div className="container">
-          <div style={{ position: "relative" }}>
-            {heroImage && (
-              <div style={{ borderRadius: 24, overflow: "hidden" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={heroImage}
-                  alt={post.title}
-                  loading="eager"
-                  style={{ width: "100%", height: "clamp(240px, 40vw, 480px)", objectFit: "cover", display: "block" }}
-                />
+          <div className="post-hero-inner">
+            <div className="post-hero-copy">
+              <div className="post-hero-card">
+                {readTime && (
+                  <span className="section-label" style={{ color: "#1a1b1e", marginBottom: 16 }}>
+                    <span className="dot" /> {readTime}
+                  </span>
+                )}
+                <h1
+                  style={{
+                    color: "#1a1b1e",
+                    fontSize: "clamp(32px, 3.4vw, 56px)",
+                    lineHeight: 1.05,
+                    letterSpacing: "-0.025em",
+                    fontWeight: 700,
+                    margin: 0,
+                  }}
+                >
+                  {post.title}
+                </h1>
+                {post.updated && (
+                  <p style={{ color: "#5a5a5a", marginTop: 16 }}>Updated on {post.updated}</p>
+                )}
               </div>
-            )}
-            <div
-              style={{
-                background: "#fff",
-                color: "#1a1b1e",
-                borderRadius: "0 24px 24px 0",
-                padding: "32px 36px",
-                marginTop: heroImage ? -120 : 0,
-                position: "relative",
-                zIndex: 2,
-                maxWidth: 640,
-                boxShadow: "0 24px 48px rgba(0,0,0,0.12)",
-              }}
-            >
-              {readTime && (
-                <span className="section-label" style={{ color: "#1a1b1e" }}>
-                  <span className="dot" /> {readTime}
-                </span>
-              )}
-              <h1 style={{ color: "#1a1b1e" }}>{post.title}</h1>
-              {post.updated && (
-                <p style={{ color: "#5a5a5a" }}>Updated on {post.updated}</p>
-              )}
               {meta?.author && (
-                <div className="testimonial-author" style={{ marginTop: 24 }}>
+                <div className="testimonial-author post-hero-byline">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={meta.authorImg}
-                    alt={meta.author}
+                    alt={blogAuthorAlt(meta.author)}
                     loading="lazy"
-                    style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
+                    style={{ width: 64, height: 64, borderRadius: 12, objectFit: "cover" }}
                   />
                   <div>
                     <span style={{ fontSize: 12, color: "#5a5a5a" }}>Written by</span>
@@ -455,6 +457,14 @@ export default async function BlogPostPage({
                 </div>
               )}
             </div>
+            {heroImage && (
+              <div className="post-hero-photo">
+                <div className="post-hero-photo-inner">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={heroImage} alt={post.title} loading="eager" />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -472,8 +482,7 @@ export default async function BlogPostPage({
                 fontSize: 14,
               }}
             >
-              Caution! This article is {meta.bannerYears} years old, and our
-              opinions may have changed.
+              {`Caution! This article is ${meta.bannerYears} years old, and our opinions may have changed.`}
             </div>
           )}
           {bodyBlocks.map((b, i) => renderBlock(b, i))}
@@ -485,7 +494,7 @@ export default async function BlogPostPage({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={meta.authorImg}
-                alt={meta.author}
+                alt={blogAuthorAlt(meta.author)}
                 loading="lazy"
                 style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
               />
@@ -505,19 +514,40 @@ export default async function BlogPostPage({
                 </a>
               ))}
               {/* The live site's "Share on Email" button copies the post URL
-                  and shows "Copied!". */}
-              <button
-                type="button"
-                id="share-copy-btn"
-                className="btn btn-secondary"
-                data-share-url={postUrl}
-              >
-                Share on Email
-              </button>
+                  and shows a "Copied!" tooltip below the button. */}
+              <span style={{ position: "relative", display: "inline-flex" }}>
+                <button
+                  type="button"
+                  id="share-copy-btn"
+                  className="btn btn-secondary"
+                  data-share-url={postUrl}
+                >
+                  Share on Email
+                </button>
+                <span
+                  id="share-copied-tip"
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: "50%",
+                    transform: "translate(-50%, 40px)",
+                    paddingTop: 12,
+                    fontSize: 12,
+                    lineHeight: 1.2,
+                    letterSpacing: "-0.01em",
+                    whiteSpace: "nowrap",
+                    opacity: 0,
+                    transition: "opacity 0.3s, transform 0.3s",
+                    pointerEvents: "none",
+                  }}
+                >
+                  Copied!
+                </span>
+              </span>
             </div>
             <script
               dangerouslySetInnerHTML={{
-                __html: `(function(){var b=document.getElementById('share-copy-btn');if(!b)return;b.addEventListener('click',function(){var u=b.getAttribute('data-share-url')||window.location.href;function done(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){done();});}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});})();`,
+                __html: `(function(){var b=document.getElementById('share-copy-btn');var t=document.getElementById('share-copied-tip');if(!b||!t)return;b.addEventListener('click',function(){var u=b.getAttribute('data-share-url')||window.location.href;function done(){t.style.opacity='1';t.style.transform='translate(-50%, 24px)';setTimeout(function(){t.style.opacity='0';t.style.transform='translate(-50%, 40px)';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){done();});}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});})();`,
               }}
             />
           </div>
@@ -560,7 +590,7 @@ export default async function BlogPostPage({
                       {p.authorImg && (
                         <span className="blog-card-avatar-notch">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img className="blog-card-avatar" src={p.authorImg} alt={p.author} loading="lazy" />
+                          <img className="blog-card-avatar" src={p.authorImg} alt={blogAuthorAlt(p.author)} loading="lazy" />
                         </span>
                       )}
                     </div>
@@ -571,11 +601,6 @@ export default async function BlogPostPage({
                     {p.readTime && <div className="blog-card-read">{p.readTime}</div>}
                     <h3>{p.title}</h3>
                     {p.excerpt && <p>{p.excerpt}</p>}
-                    {p.author && (
-                      <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 12 }}>
-                        By {p.author}
-                      </div>
-                    )}
                   </div>
                 </a>
               ))}

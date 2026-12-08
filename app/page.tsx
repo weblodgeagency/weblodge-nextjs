@@ -60,11 +60,14 @@ export default function Home() {
             <div className="hero-panel-video">
               {/* Live hero video markup: plain autoplay/muted/loop video
                   with two <source> children (portrait ≤1023px, desktop
-                  ≥1024px), loading="lazy", no preload — exactly as live.
-                  The poster is frame 1 of the desktop showreel itself, so
-                  the hero shows content immediately while the 24 MB video
-                  buffers instead of a blank beige box. */}
-              <video autoPlay muted loop playsInline preload="none" poster="/showreel-poster.jpg">
+                  ≥1024px), no controls — exactly as live. preload="auto"
+                  (the live loading="lazy" attribute is not emittable by
+                  React; preload="none" stalls autoplay and leaves the hero
+                  stuck on its first frame). The poster is frame 1 of the
+                  desktop showreel itself, so the hero shows content
+                  immediately while the 24 MB video buffers instead of a
+                  blank beige box. */}
+              <video autoPlay muted loop playsInline preload="auto" poster="/showreel-poster.jpg">
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
               </video>
@@ -333,7 +336,7 @@ export default function Home() {
                   {post.authorImg && (
                     <span className="blog-card-avatar-notch">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="blog-card-avatar" src={post.authorImg} alt={post.author} loading="lazy" />
+                      <img className="blog-card-avatar" src={post.authorImg} alt={post.author.endsWith("Made By Shape") ? post.author : `${post.author} Made By Shape`} loading="lazy" />
                     </span>
                   )}
                 </div>

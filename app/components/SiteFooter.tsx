@@ -13,7 +13,7 @@ export default function SiteFooter() {
             <div className="footer-wordmark">MadeByShape</div>
             <div className="footer-cols">
               <div>
-                <h4>Learn</h4>
+                <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Learn</p>
                 <ul>
                   <li><a href="/about/">About</a></li>
                   <li><a href="/culture/">Culture</a></li>
@@ -25,7 +25,7 @@ export default function SiteFooter() {
                 </ul>
               </div>
               <div>
-                <h4>Explore</h4>
+                <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Explore</p>
                 <ul>
                   <li><a href="/">Home</a></li>
                   <li><a href="/work/">Work <span className="nav-count">NEW</span></a></li>
@@ -38,7 +38,7 @@ export default function SiteFooter() {
                 </ul>
               </div>
               <div>
-                <h4>Get in touch</h4>
+                <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Get in touch</p>
                 <ul>
                   <li><a href="tel:01942894596">01942 894 596</a></li>
                   <li><a href="mailto:hello@madebyshape.co.uk">hello@madebyshape.co.uk</a></li>
@@ -59,10 +59,11 @@ export default function SiteFooter() {
               <span>© MadeByShape Ltd 2026 | Company Reg Number 10529058</span>
               <span>
                 <a href="/">Web Design Manchester</a>
-                {" · "}
+                {" | "}
+                All Rights Reserved
+                {" | "}
                 <a href="/privacy-policy/">Privacy Policy (you really care?)</a>
               </span>
-              <span>All Rights Reserved</span>
             </div>
             <button
               type="button"
