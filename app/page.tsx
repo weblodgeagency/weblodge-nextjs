@@ -165,9 +165,16 @@ export default function Home() {
             <h2 className="work-title">Take a look at our projects</h2>
           </div>
 
+          {/* Live homepage work order: Gary, Sketch, "Like what you see?"
+              tile 3rd, Nth Degree, YMU — flat grid in DOM order. */}
           <div className="work-grid">
-            <div className="work-col-left">
+            <div className="work-grid-item work-grid-first">
               <WorkCard project={gary} />
+            </div>
+            <div className="work-grid-item">
+              <WorkCard project={sketch} />
+            </div>
+            <div className="work-grid-item">
               <a href="/contact/" className="work-card like-tile">
                 <div className="work-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 320, background: "var(--lime)", borderRadius: 24 }}>
                   <h3 style={{ fontSize: 32, textAlign: "center", padding: 32 }}>
@@ -177,11 +184,12 @@ export default function Home() {
                   </h3>
                 </div>
               </a>
-              <WorkCard project={ymu} />
             </div>
-            <div className="work-col-right">
-              <WorkCard project={sketch} />
+            <div className="work-grid-item">
               <WorkCard project={nth} />
+            </div>
+            <div className="work-grid-item">
+              <WorkCard project={ymu} />
             </div>
           </div>
         </div>
@@ -367,11 +375,15 @@ export default function Home() {
       {/* ---------- AI SECTION ---------- */}
       <section className="ai-section">
         <div className="container">
-          <h2>
-            Don&apos;t believe the hype?
-            <br />
-            See what AI has to say about us
-          </h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://made-byshape.transforms.svdcdn.com/production/uploads/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3"
+            alt="Google Review Badge White"
+            loading="lazy"
+            style={{ maxWidth: 220, margin: "0 auto 40px", display: "block" }}
+          />
+          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <h2>See what AI has to say about us</h2>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">

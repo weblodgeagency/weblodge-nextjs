@@ -1,8 +1,13 @@
+// Blog index grid, shared by /web-design-blog/ (page 1) and the
+// /web-design-blog/p2/ … /p27/ pages. The live index shows 18 posts per
+// page, a newsletter block after the 12th post, and pagination
+// "1, 2, 3 … 27, Next page". Cards show the post image, read time and
+// title, with the author's avatar overlaid on the image (no author name
+// text, like the live cards).
 "use client";
 
 import { useState } from "react";
 import {
-  BLOG_INDEX_POSTS,
   BLOG_CATEGORIES,
   BLOG_CATEGORY_MEMBERSHIP,
   MAILING_LIST_IMAGE,
@@ -19,13 +24,21 @@ const CATEGORY_SLUG: Record<string, string> = {
   "Archive": "archive",
 };
 
-export default function BlogIndex() {
+const TOTAL_PAGES = 27;
+
+export default function BlogIndex({
+  posts: pagePosts,
+  page = 1,
+}: {
+  posts: BlogIndexPost[];
+  page?: number;
+}) {
   const [active, setActive] = useState("Explore all");
 
   const posts =
     active === "Explore all"
-      ? BLOG_INDEX_POSTS
-      : BLOG_INDEX_POSTS.filter((p) =>
+      ? pagePosts
+      : pagePosts.filter((p) =>
           (BLOG_CATEGORY_MEMBERSHIP[CATEGORY_SLUG[active] ?? ""] ?? []).includes(p.slug)
         );
 
@@ -43,7 +56,6 @@ export default function BlogIndex() {
         <div className="blog-card-body">
           {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
           <h3>{post.title}</h3>
-          {post.author && <p style={{ marginTop: 12 }}>{post.author}</p>}
         </div>
       </a>
     </article>
@@ -51,6 +63,9 @@ export default function BlogIndex() {
 
   const firstTwelve = posts.slice(0, 12);
   const rest = posts.slice(12);
+
+  const pageHref = (n: number) =>
+    n === 1 ? "/web-design-blog/" : `/web-design-blog/p${n}/`;
 
   return (
     <>
@@ -94,26 +109,45 @@ export default function BlogIndex() {
         <p style={{ marginTop: 32 }}>No posts in this category yet.</p>
       )}
 
-      {/* Pagination — 27 pages on the real site; this replica serves page 1. */}
+      {/* Pagination — 27 pages on the real site. */}
       <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
-        <span className="work-filter active" aria-current="page">
-          <span>1</span>
-        </span>
-        <a className="work-filter" href="/web-design-blog/p2/">
-          <span>2</span>
-        </a>
-        <a className="work-filter" href="/web-design-blog/p3/">
-          <span>3</span>
-        </a>
+        {page === 1 ? (
+          <span className="work-filter active" aria-current="page">
+            <span>1</span>
+          </span>
+        ) : (
+          <a className="work-filter" href="/web-design-blog/">
+            <span>1</span>
+          </a>
+        )}
+        {[2, 3].map((n) =>
+          n === page ? (
+            <span key={n} className="work-filter active" aria-current="page">
+              <span>{n}</span>
+            </span>
+          ) : (
+            <a key={n} className="work-filter" href={pageHref(n)}>
+              <span>{n}</span>
+            </a>
+          )
+        )}
         <span className="work-filter" aria-hidden="true">
           <span>…</span>
         </span>
-        <a className="work-filter" href="/web-design-blog/p27/">
-          <span>27</span>
-        </a>
-        <a className="work-filter" href="/web-design-blog/p2/">
-          <span>Next page</span>
-        </a>
+        {page === TOTAL_PAGES ? (
+          <span className="work-filter active" aria-current="page">
+            <span>27</span>
+          </span>
+        ) : (
+          <a className="work-filter" href="/web-design-blog/p27/">
+            <span>27</span>
+          </a>
+        )}
+        {page < TOTAL_PAGES && (
+          <a className="work-filter" href={pageHref(page + 1)}>
+            <span>Next page</span>
+          </a>
+        )}
       </nav>
     </>
   );

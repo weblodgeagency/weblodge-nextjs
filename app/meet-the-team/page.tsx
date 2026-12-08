@@ -1,6 +1,8 @@
+"use client";
+
 import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
-import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
+import { BLOG_PAGE_POSTS } from "../data/blog-pages";
 import { TEAM_MEMBERS, TEAM_QA_VIDEOS } from "../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -14,30 +16,55 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
-const STUDIO_POSTS = [
-  { ...HOME_BLOG_POSTS[1], readTime: "6 min read" }, // Our Culture, Our Value & Our Studio
-  { ...HOME_BLOG_POSTS[2], readTime: "10 min read" }, // Why haven't we upscaled our web design business?
-  { ...HOME_BLOG_POSTS[5], readTime: "3 min read" }, // Why I chose to work for a small design agency
-  { ...HOME_BLOG_POSTS[3], readTime: "4 min read" }, // Why our studio just outside of Manchester works for us
-  { ...HOME_BLOG_POSTS[4], readTime: "6 min read" }, // Types of clients we want to work with
-  {
-    slug: "joe-buckley-why-i-chose-shape",
-    title: "Joe Buckley, why I chose Shape",
-    readTime: "2 min read",
-    excerpt: "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...",
-    image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a",
-    author: "Joe",
-    authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`,
-  },
+// Live team-page blog carousel, in live order (from the live
+// /meet-the-team/ page and the live blog index).
+const TEAM_BLOG_SLUGS = [
+  "our-culture-our-value-our-studio",
+  "andy-golpys-right-aligned-events-video-conversation",
+  "our-workation-to-whalley-via-airbnb",
+  "why-i-chose-to-work-for-a-small-design-agency",
+  "why-our-studio-just-outside-of-manchester-works-for-us",
+  "joe-buckley-why-i-chose-shape",
 ];
 
-export const metadata = {
-  title: "Meet the Team | MadeByShape",
-  description:
-    "Experts at Branding, Websites and SEO — meet the MadeByShape team in our Manchester office.",
+// Excerpts for the carousel cards (from the live blog index / post pages).
+const TEAM_BLOG_EXCERPTS: Record<string, string> = {
+  "our-culture-our-value-our-studio":
+    "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape",
+  "andy-golpys-right-aligned-events-video-conversation":
+    "Andy Golpys, Co-Founder of MadeByShape, in conversation with Right Aligned Events about video, events and the studio.",
+  "our-workation-to-whalley-via-airbnb":
+    "The Shape team headed to Whalley for a workation — a week of working, walking and eating together, away from the studio.",
+  "why-i-chose-to-work-for-a-small-design-agency":
+    "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...",
+  "why-our-studio-just-outside-of-manchester-works-for-us":
+    "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I pr...",
+  "joe-buckley-why-i-chose-shape":
+    "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...",
 };
 
+function findBlogPost(slug: string) {
+  for (const page of Object.values(BLOG_PAGE_POSTS)) {
+    const p = page.find((x) => x.slug === slug);
+    if (p) return p;
+  }
+  return null;
+}
+
 export default function TeamPage() {
+  const studioPosts = TEAM_BLOG_SLUGS.map((slug) => {
+    const p = findBlogPost(slug);
+    return {
+      slug,
+      title: p?.title ?? slug,
+      readTime: p?.readTime ?? "",
+      image: p?.image ?? "",
+      author: p?.author ?? "",
+      authorImg: p?.authorImg ?? "",
+      excerpt: TEAM_BLOG_EXCERPTS[slug] ?? "",
+    };
+  });
+
   return (
     <>
       <section className="page-hero">
@@ -45,8 +72,10 @@ export default function TeamPage() {
           <span className="section-label">
             <span className="dot" /> Meet the Team
           </span>
-          <h1>Meet the team</h1>
-          <p>Experts at Branding, Websites and SEO</p>
+          <h1>Meet the Team</h1>
+          <p className="section-sub" style={{ fontSize: 28, fontWeight: 700, color: "var(--text)", maxWidth: 720 }}>
+            Experts at Branding, Websites and SEO
+          </p>
           <p>
             Our team spans Branding, Web Design, Web Development and Organic
             and Technical SEO — all from our Manchester office.
@@ -59,20 +88,35 @@ export default function TeamPage() {
           <div className="team-grid">
             {TEAM_MEMBERS.map((m) => (
               <a key={m.slug} href={m.profile} className="team-card" style={{ textDecoration: "none", color: "inherit" }}>
-                <div className="work-card-media">
+                <div className="team-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.portrait} alt={m.name} loading="lazy" />
+                  <img src={m.portrait} alt={m.name} />
                   {m.hover && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={m.hover} alt="" aria-hidden="true" loading="lazy" className="work-card-hover" />
                   )}
+                  {m.linkedin && (
+                    <a
+                      href={m.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="team-card-linkedin"
+                      aria-label={`${m.name} on LinkedIn`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                        <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" />
+                      </svg>
+                    </a>
+                  )}
+                  <span className="team-card-btn" aria-hidden="true">+</span>
                 </div>
                 <h3>{m.name}</h3>
                 <p>{m.role}</p>
               </a>
             ))}
             <a href="/careers/" className="team-card" style={{ textDecoration: "none", color: "inherit" }}>
-              <div className="work-card-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)" }}>
+              <div className="team-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)", aspectRatio: "3 / 4" }}>
                 <span style={{ fontSize: 64 }}>+</span>
               </div>
               <h3>This could be you...</h3>
@@ -118,11 +162,8 @@ export default function TeamPage() {
 
       <section className="ai-section">
         <div className="container">
-          <h2>
-            Don&apos;t believe the hype?
-            <br />
-            See what AI has to say about us
-          </h2>
+          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <h2>See what AI has to say about us</h2>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
@@ -146,7 +187,7 @@ export default function TeamPage() {
           </span>
           <h2 className="section-title">Articles from inside the studio</h2>
           <div className="blog-grid">
-            {STUDIO_POSTS.map((post) => (
+            {studioPosts.map((post) => (
               <a key={post.slug} href={`/web-design-blog/${post.slug}/`} className="blog-card">
                 {post.image ? (
                   <div className="blog-card-media">

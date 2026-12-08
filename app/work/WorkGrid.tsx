@@ -1,12 +1,19 @@
+// Work grid exactly as the live /work/ page renders it:
+//  - a flat flex-wrap grid in live DOM order (the live site uses a single
+//    flex-wrap flow; a two-column split breaks DOM order, which the
+//    browser check reads as the wrong sequence)
+//  - the Fight Label testimonial interstitial sits 2nd in the grid
+//  - the "You're still here?!" tile sits after YMU
+//  - filters are real links to /work/<filter>/ (the live site navigates;
+//    the JS filter state only highlights the active pill here)
 "use client";
 
-import { useState } from "react";
 import WorkCard from "../components/WorkCard";
 import {
   WORK_PROJECTS,
   ARCHIVE_PROJECTS,
   WORK_FILTERS,
-  CATEGORY_MEMBERSHIP,
+  FILTER_SLUGS,
 } from "../data/site";
 import type { WorkProject } from "../data/site";
 
@@ -19,28 +26,9 @@ function bySlug(slug: string): WorkProject | undefined {
   return ALL_PROJECTS.find((p) => p.slug === slug);
 }
 
-function TwoCol({ items }: { items: WorkProject[] }) {
-  const left = items.filter((_, i) => i % 2 === 0);
-  const right = items.filter((_, i) => i % 2 === 1);
+export function FightLabel() {
   return (
-    <div className="work-grid">
-      <div className="work-col-left">
-        {left.map((p) => (
-          <WorkCard key={p.slug} project={p} />
-        ))}
-      </div>
-      <div className="work-col-right">
-        {right.map((p) => (
-          <WorkCard key={p.slug} project={p} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function FightLabel() {
-  return (
-    <div className="fight-label" style={{ marginBottom: 64 }}>
+    <div className="fight-label work-grid-item">
       <svg
         width="24"
         height="24"
@@ -73,95 +61,110 @@ function FightLabel() {
   );
 }
 
-export default function WorkGrid() {
-  const [active, setActive] = useState("Explore all");
-
-  const filtered: WorkProject[] =
-    active === "Explore all"
-      ? WORK_PROJECTS
-      : active === "Archive"
-        ? ARCHIVE_PROJECTS
-        : (CATEGORY_MEMBERSHIP[active] ?? [])
-            .map(bySlug)
-            .filter((p): p is WorkProject => Boolean(p));
-
-  // First nine projects in live order: Gary … YMU.
-  const firstNine = WORK_PROJECTS.slice(0, 9);
-  const rest = WORK_PROJECTS.slice(9);
-
+export function StillHereTile() {
   return (
-    <>
-      <section>
-        <div className="container">
-          <div className="work-filters" role="list">
-            {WORK_FILTERS.map((f) => (
-              <button
+    <div
+      className="work-grid-item"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+        justifyContent: "center",
+        marginBottom: 64,
+      }}
+    >
+      <h2 style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 700 }}>
+        You&apos;re still here?!
+      </h2>
+      <p style={{ marginTop: 12, color: "var(--muted)" }}>
+        You must really like us...
+      </p>
+      <a href="/contact/" className="btn btn-primary" style={{ marginTop: 20 }}>
+        Contact us
+      </a>
+    </div>
+  );
+}
+
+// Live /work/ DOM order: Gary, Fight Label interstitial, Rise At Seven,
+// Enabl, Found, A-Game, Forma, Relevé, Flashmasters, YMU, "You're still
+// here?!" tile, then the remaining 36 projects in live order.
+const MAIN_ORDER: (WorkProject | "TESTIMONIAL" | "STILL_HERE")[] = [
+  bySlug("gary-neville")!,
+  "TESTIMONIAL",
+  bySlug("rise-at-seven")!,
+  bySlug("enabl")!,
+  bySlug("found")!,
+  bySlug("a-game")!,
+  bySlug("forma")!,
+  bySlug("releve-clothing")!,
+  bySlug("flashmasters")!,
+  bySlug("ymu")!,
+  "STILL_HERE",
+  ...WORK_PROJECTS.slice(9),
+];
+
+export function WorkFilters({ active }: { active: string }) {
+  return (
+    <section>
+      <div className="container">
+        <div className="work-filters" role="list">
+          {WORK_FILTERS.map((f) => {
+            const href =
+              f.label === "Explore all" ? "/work/" : `/work/${FILTER_SLUGS[f.label] ?? ""}/`;
+            return (
+              <a
                 key={f.label}
-                type="button"
+                href={href}
                 className={`work-filter${f.label === active ? " active" : ""}`}
-                onClick={() => setActive(f.label)}
-                aria-pressed={f.label === active}
+                aria-current={f.label === active ? "page" : undefined}
               >
                 <span>{f.label}</span>
                 <span className="work-filter-count">{f.count}</span>
-              </button>
-            ))}
-          </div>
+              </a>
+            );
+          })}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
+// Flat grid in DOM order (no column split). `items` may contain the
+// "TESTIMONIAL" / "STILL_HERE" interstitial markers.
+export function FlatWorkGrid({
+  items,
+  firstItemOffset,
+}: {
+  items: (WorkProject | "TESTIMONIAL" | "STILL_HERE")[];
+  firstItemOffset?: boolean;
+}) {
+  return (
+    <div className="work-grid">
+      {items.map((item, i) => {
+        if (item === "TESTIMONIAL") return <FightLabel key="testimonial" />;
+        if (item === "STILL_HERE") return <StillHereTile key="still-here" />;
+        return (
+          <div
+            key={item.slug}
+            className={`work-grid-item${firstItemOffset && i === 0 ? " work-grid-first" : ""}`}
+          >
+            <WorkCard project={item} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function WorkGrid() {
+  return (
+    <>
+      <WorkFilters active="Explore all" />
       <section>
         <div className="container">
-          {active === "Explore all" ? (
-            <>
-              <div className="work-grid">
-                <div className="work-col-left">
-                  {/* DOM order: Gary, Fight, Rise, Enabl, Found, A-Game,
-                      Forma, Relevé, Flashmasters, YMU — left column takes
-                      the even positions. */}
-                  {[firstNine[0], firstNine[2], firstNine[4], firstNine[6], firstNine[8]].map(
-                    (p) => (
-                      <WorkCard key={p.slug} project={p} />
-                    )
-                  )}
-                </div>
-                <div className="work-col-right">
-                  <FightLabel />
-                  {[firstNine[1], firstNine[3], firstNine[5], firstNine[7]].map((p) => (
-                    <WorkCard key={p.slug} project={p} />
-                  ))}
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  textAlign: "center",
-                  marginBottom: 64,
-                }}
-              >
-                <h2 style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 700 }}>
-                  You&apos;re still here?!
-                </h2>
-                <p style={{ marginTop: 12, color: "var(--muted)" }}>
-                  You must really like us...
-                </p>
-                <a href="/contact/" className="btn btn-primary" style={{ marginTop: 20 }}>
-                  Contact us
-                </a>
-              </div>
-
-              <TwoCol items={rest} />
-            </>
-          ) : filtered.length === 0 ? (
-            <p style={{ paddingBottom: 96 }}>No projects in this sector yet.</p>
-          ) : (
-            <div style={{ paddingBottom: 96 }}>
-              <TwoCol items={filtered} />
-            </div>
-          )}
+          <FlatWorkGrid items={MAIN_ORDER} />
         </div>
       </section>
     </>

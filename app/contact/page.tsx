@@ -1,4 +1,5 @@
 import ContactForm from "./ContactForm";
+import FaqAccordion from "./FaqAccordion";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -107,17 +108,11 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
+      {/* Hero video, then the intro beside the form — like the live page:
+          left column intro + "Hate contact forms?" line, right column form. */}
       <section className="page-hero">
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Contact
-          </span>
-          <h1>It&apos;s nice to meet ya</h1>
-          <p>
-            We work with businesses of all sizes, all over the world — from
-            our studio in Manchester, UK.
-          </p>
-          <div className="hero-panel-video" style={{ marginTop: 32 }}>
+          <div className="hero-panel-video">
             <video
               src={`${SERVD}/videos/C-240304%20-%20Shape%20-%20P1.mp4`}
               autoPlay
@@ -133,14 +128,20 @@ export default function ContactPage() {
         <div className="container">
           <div className="contact-wrap">
             <div className="contact-info">
-              <a className="contact-line" href="tel:01942894596">
-                <span>Phone</span>
-                01942 894 596
-              </a>
-              <a className="contact-line" href="mailto:hello@madebyshape.co.uk">
-                <span>Email</span>
-                hello@madebyshape.co.uk
-              </a>
+              <span className="section-label">
+                <span className="dot" /> Contact
+              </span>
+              <h1>It&apos;s nice to meet ya</h1>
+              <p>
+                We work with businesses of all sizes, all over the world —
+                from our studio in Manchester, UK.
+              </p>
+              <p style={{ marginTop: 24 }}>
+                Hate contact forms?{" "}
+                <a href="mailto:hello@madebyshape.co.uk">
+                  hello@madebyshape.co.uk
+                </a>
+              </p>
               <p>
                 MadeByShape, Gibfield Enterprise Centre, 1 Gibfield Park
                 Avenue, Atherton, Manchester M46 0SU, United Kingdom
@@ -221,18 +222,23 @@ export default function ContactPage() {
 
       <section>
         <div className="container" style={{ paddingBottom: 96 }}>
-          <span className="section-label">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
+            alt="Shape April 2022 HR 18"
+            loading="lazy"
+            style={{ width: "100%", borderRadius: 24 }}
+          />
+          <span className="section-label" style={{ marginTop: 32 }}>
             <span className="dot" /> Anything else?
           </span>
-          <h2 className="section-title">Anything else?</h2>
-          <div className="faq-list">
-            {FAQS.map((f) => (
-              <div key={f.q} className="faq-item">
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
+          <h2 className="section-title">The answers to your questions.</h2>
+          <div style={{ marginTop: 24, marginBottom: 32 }}>
+            <a href="/frequently-asked-questions/" className="btn btn-primary">
+              View all FAQs
+            </a>
           </div>
+          <FaqAccordion faqs={FAQS} />
         </div>
       </section>
     </>

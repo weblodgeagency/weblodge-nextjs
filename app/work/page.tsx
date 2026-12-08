@@ -23,6 +23,18 @@ export default function WorkPage() {
       <WorkGrid />
 
       <section>
+        <div className="container center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://made-byshape.transforms.svdcdn.com/production/uploads/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3"
+            alt="Google Review Badge White"
+            loading="lazy"
+            style={{ maxWidth: 220 }}
+          />
+        </div>
+      </section>
+
+      <section>
         <div className="container center" style={{ paddingBottom: 96 }}>
           <span className="section-label">
             <span className="dot" /> Sexy stuff we&apos;re working on right now

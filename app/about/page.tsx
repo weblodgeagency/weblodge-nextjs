@@ -431,11 +431,8 @@ export default function AboutPage() {
 
       <section className="ai-section">
         <div className="container">
-          <h2>
-            Don&apos;t believe the hype?
-            <br />
-            See what AI has to say about us
-          </h2>
+          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <h2>See what AI has to say about us</h2>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">

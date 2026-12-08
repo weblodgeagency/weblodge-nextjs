@@ -2,7 +2,19 @@
 
 export default function SiteFooter() {
   return (
-    <footer className="footer">
+    <>
+      {/* "Let's work together." marquee — the live site's footer ticker,
+          repeated 6 times, each a link to /contact/. */}
+      <section className="footer-marquee" aria-label="Let's work together">
+        <div className="footer-marquee-track">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <a key={i} href="/contact/" className="footer-marquee-item">
+              Let&apos;s work together.
+            </a>
+          ))}
+        </div>
+      </section>
+      <footer className="footer">
       <div className="container">
         <div className="footer-panel">
           <div className="container">
@@ -69,16 +81,8 @@ export default function SiteFooter() {
             </button>
           </div>
         </div>
-        <div className="logo-marquee" aria-hidden="true">
-          <div className="logo-marquee-track">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <span key={i} className="footer-wordmark" style={{ marginBottom: 0 }}>
-                MadeByShape
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </footer>
+    </>
   );
 }

@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
 import CtaBand from "../../components/CtaBand";
 import GooeyButton from "../../components/GooeyButton";
-import { WORK_PROJECTS, ARCHIVE_PROJECTS } from "../../data/site";
+import { WorkFilters, FlatWorkGrid, FightLabel } from "../WorkGrid";
+import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
 import { PHOTO_STRIP_6 } from "../../data/team";
@@ -32,6 +33,8 @@ function findProject(slug: string) {
 export function generateStaticParams() {
   const slugs = new Set<string>(WORK_PROJECTS.map((p) => p.slug));
   for (const s of ARCHIVE_SLUGS) slugs.add(s);
+  // Real filter-route pages: /work/fashion/, /work/b2b/, …
+  for (const f of Object.keys(FILTER_ORDER)) slugs.add(f);
   return [...slugs].map((slug) => ({ slug }));
 }
 
@@ -74,11 +77,8 @@ function CaseFooter() {
 
       <section className="ai-section">
         <div className="container">
-          <h2>
-            Don&apos;t believe the hype?
-            <br />
-            See what AI has to say about us
-          </h2>
+          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <h2>See what AI has to say about us</h2>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
@@ -103,6 +103,50 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  // Filter-route pages: /work/fashion/ etc. render the filtered grid in
+  // the live page's own DOM order, with the testimonial interstitial.
+  if (FILTER_ORDER[slug]) {
+    const activeLabel =
+      slug === "fitness-sport"
+        ? "Fitness & Sport"
+        : slug === "food-drink"
+          ? "Food & Drink"
+          : slug === "ecommerce"
+            ? "eCommerce"
+            : slug === "b2b"
+              ? "B2B"
+              : slug === "b2c"
+                ? "B2C"
+                : slug === "archive"
+                  ? "Archive"
+                  : slug === "shopify"
+                    ? "Shopify"
+                    : slug.charAt(0).toUpperCase() + slug.slice(1);
+    const items = FILTER_ORDER[slug].map((s) =>
+      s === "TESTIMONIAL" ? ("TESTIMONIAL" as const) : findProject(s)
+    ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+    return (
+      <>
+        <section className="page-hero">
+          <div className="container">
+            <span className="section-label">
+              <span className="dot" /> Web Design Portfolio
+            </span>
+            <h1>Our Work</h1>
+          </div>
+        </section>
+        <WorkFilters active={activeLabel} />
+        <section>
+          <div className="container" style={{ paddingBottom: 96 }}>
+            <FlatWorkGrid items={items} />
+          </div>
+        </section>
+        <CtaBand />
+      </>
+    );
+  }
+
   const project = WORK_PROJECTS.find((p) => p.slug === slug);
   const detail = CASE_STUDIES_FEATURED[slug];
   const study = CASE_STUDIES[slug];
@@ -206,14 +250,21 @@ export default async function CaseStudyPage({
                 )}
                 {s.heading && <h2 style={{ fontSize: 32, marginTop: s.label ? 12 : 48 }}>{s.heading}</h2>}
                 <p>{s.text}</p>
-                {s.images && (
+                {s.images && s.label === "Outcome" ? (
+                  <div className="scroller" style={{ marginTop: 24 }}>
+                    {s.images.map((src) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={src} src={src} alt="" loading="lazy" style={{ flex: "0 0 auto", width: 320, borderRadius: 12 }} />
+                    ))}
+                  </div>
+                ) : s.images ? (
                   <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
                     {s.images.map((src) => (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img key={src} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
                     ))}
                   </div>
-                )}
+                ) : null}
               </div>
             ))}
             {detail.gallery && (
@@ -234,20 +285,17 @@ export default async function CaseStudyPage({
                 <span className="dot" /> More good stuff
               </span>
               <h2 className="section-title">What next?</h2>
+              <div style={{ marginTop: 16 }}>
+                <a href="/work/" className="text-link" style={{ fontSize: 18, fontWeight: 700 }}>
+                  Browse more Work →
+                </a>
+              </div>
               <div className="scroller" style={{ marginTop: 24 }}>
                 {moreProjects.map((n) => (
                   <div key={n.slug} style={{ minWidth: 300, flex: "0 0 auto" }}>
                     <WorkCard project={n} />
                   </div>
                 ))}
-                <a href="/work/" className="work-card" style={{ minWidth: 300, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}>
-                  <div className="work-card-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)" }}>
-                    <span style={{ fontSize: 20, fontWeight: 700 }}>Browse more Work →</span>
-                  </div>
-                  <div className="work-card-body">
-                    <h3>Browse more Work</h3>
-                  </div>
-                </a>
               </div>
             </div>
           </section>

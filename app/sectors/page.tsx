@@ -71,7 +71,11 @@ export default function SectorsPage() {
               </div>
               <div className="blog-card-body">
                 <h3>Branding</h3>
-                <p>Creating brands you&apos;re proud of</p>
+                <p>
+                  Working with small business and startup brands in various
+                  industry sectors through to large global organisations, we
+                  can help create a new brand identity to wow your audience.
+                </p>
               </div>
             </a>
             <a href="/web-design/" className="blog-card">
@@ -85,7 +89,11 @@ export default function SectorsPage() {
               </div>
               <div className="blog-card-body">
                 <h3>Web Design</h3>
-                <p>Deliver your business to a wider audience</p>
+                <p>
+                  Whether it&apos;s bespoke website solutions built in Craft
+                  CMS, or customised Shopify projects we have experience in a
+                  range of industry sectors.
+                </p>
               </div>
             </a>
           </div>
@@ -103,16 +111,23 @@ export default function SectorsPage() {
               <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
             ))}
           </div>
+
+          <div style={{ marginTop: 40 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${CDN}/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3`}
+              alt="Google Review Badge White"
+              loading="lazy"
+              style={{ maxWidth: 220 }}
+            />
+          </div>
         </div>
       </section>
 
       <section className="ai-section">
         <div className="container" style={{ paddingBottom: 96 }}>
-          <h2>
-            Don&apos;t believe the hype?
-            <br />
-            See what AI has to say about us
-          </h2>
+          <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
+          <h2>See what AI has to say about us</h2>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} className="btn btn-dark" href={l.href} target="_blank" rel="noopener noreferrer">
