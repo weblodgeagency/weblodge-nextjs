@@ -28,8 +28,8 @@ export default function SiteFooter() {
                   <li><a href="/services/">Services</a></li>
                   <li><a href="/careers/">Careers</a></li>
                   <li><a href="/sectors/">Sectors</a></li>
-                  <li><a href="/hex/">Hex</a></li>
-                  <li><a href="/test/">Test</a></li>
+                  <li><a href="/hex-test/">Hex Test</a></li>
+                  <li><a href="https://2026.madebyshape.co.uk/" target="_blank" rel="noopener noreferrer">Shape Wrapped</a></li>
                   <li><a href="/contact/">Contact</a></li>
                 </ul>
               </div>
@@ -38,6 +38,7 @@ export default function SiteFooter() {
                 <ul>
                   <li><a href="tel:01942894596">01942 894 596</a></li>
                   <li><a href="mailto:hello@madebyshape.co.uk">hello@madebyshape.co.uk</a></li>
+                  <li>MadeByShape</li>
                   <li>1 Gibfield Park Avenue</li>
                   <li>Atherton Manchester</li>
                   <li>M46 0SU</li>
@@ -50,7 +51,7 @@ export default function SiteFooter() {
               </div>
             </div>
             <div className="footer-bottom">
-              <span>© 2010 — 2026</span>
+              <span>Crafting since 2010</span>
               <span>© MadeByShape Ltd 2026 | Company Reg Number 10529058</span>
               <span>
                 <a href="/">Web Design Manchester</a>
@@ -70,7 +71,7 @@ export default function SiteFooter() {
         </div>
         <div className="logo-marquee" aria-hidden="true">
           <div className="logo-marquee-track">
-            {Array.from({ length: 6 }).map((_, i) => (
+            {Array.from({ length: 5 }).map((_, i) => (
               <span key={i} className="footer-wordmark" style={{ marginBottom: 0 }}>
                 MadeByShape
               </span>

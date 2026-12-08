@@ -1,6 +1,14 @@
 import type { WorkProject } from "../data/site";
 
+// Work card exactly as the live /work/ page renders it:
+//  - 4:3 media with the tag pills overlaid in a white notch at the top-right
+//    corner (desktop shows up to 3 pills, the 3rd hidden below lg; mobile
+//    shows the first 2 pills plus the verbatim overflow pill, e.g. "+ 1" —
+//    and the live site really does render "+ -1" for one-tag projects)
+//  - meta row: year • client
+//  - tagline heading
 export default function WorkCard({ project }: { project: WorkProject }) {
+  const tags = project.services;
   return (
     <a href={`/work/${project.slug}/`} className="work-card">
       <div className="work-media">
@@ -33,15 +41,28 @@ export default function WorkCard({ project }: { project: WorkProject }) {
             </div>
           </div>
         )}
+        {(tags.length > 0 || project.overflow || project.badge) && (
+          <div className="work-tags">
+            {tags.slice(0, 2).map((t) => (
+              <span key={t} className="work-tag">
+                {t}
+              </span>
+            ))}
+            {tags[2] && (
+              <span key={tags[2]} className="work-tag work-tag-desktop">
+                {tags[2]}
+              </span>
+            )}
+            {project.badge && (
+              <span className="work-tag work-tag-badge">{project.badge}</span>
+            )}
+            {project.overflow && (
+              <span className="work-tag-overflow">{project.overflow}</span>
+            )}
+          </div>
+        )}
       </div>
       <div className="work-meta">
-        {project.services.map((s, i) => (
-          <span key={s}>
-            {i > 0 && <span className="dot" />}
-            {s}
-          </span>
-        ))}
-        <span className="dot" />
         <span>{project.year}</span>
         <span className="dot" />
         <span>{project.client}</span>

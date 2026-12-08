@@ -29,6 +29,25 @@ export type CaseStudyDetail = {
   heroImage: string;
   sections: CaseStudySection[];
   gallery?: string[];
+  // Tag pills shown on the live case page (may add a tag vs the work card,
+  // e.g. Rise adds "Repositioning", Sketch adds "Content Writing").
+  caseTags?: string[];
+};
+
+// "More good stuff / What next?" carousel items per case page, from the live
+// site (2026-12-08). Slugs resolve against WORK_PROJECTS + ARCHIVE_PROJECTS.
+export const MORE_GOOD_STUFF: Record<string, string[]> = {
+  "gary-neville": ["this-is-digital", "monday-clicks", "area", "skew-studio"],
+  "rise-at-seven": ["this-is-digital", "genesis-creative", "k.os-visuals", "ymu", "loop-interiors"],
+  "enabl": ["forma", "sketch-studios", "area", "gary-neville", "time"],
+  "found": ["forma", "sketch-studios", "area", "gary-neville", "time"],
+  "a-game": ["nth-degree", "unpolished", "charlie-horner", "idyll-home", "releve-clothing"],
+  "forma": ["natterjack", "iet", "gary-neville", "area", "monday-clicks"],
+  "releve-clothing": ["njorun-active", "riley-studio", "mysa-skincare", "odolls-collection"],
+  "flashmasters": ["enabl", "area", "forma", "gary-neville", "natterjack"],
+  "ymu": ["enabl", "area", "forma", "gary-neville", "natterjack"],
+  "nth-degree": ["unpolished", "charlie-horner", "idyll-home", "releve-clothing", "missie-swimwear"],
+  "sketch-studios": ["area", "forma", "gary-neville", "natterjack", "sacha-lord"],
 };
 
 export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
@@ -84,31 +103,32 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
       { name: "Tom", img: AV.tom },
     ],
     vimeo: "1108090149",
-    heroImage: `${CDN}/images/workImages/Rise-At-Seven/category-leaders-rise-madebyshape.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754573324&s=046419bb1bd1912ed2d612e88e2c96be`,
+    caseTags: ["Branding", "Website", "SEO", "Repositioning"],
+    heroImage: `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/category-leaders-rise-madebyshape.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754573324&s=a8a03dd1be38dd8478424acc94892749`,
     sections: [
       { label: "", heading: "", text: "Rise at Seven have never been shy. They've built their reputation on being bold, noisy, and unapologetically different in the SEO world. But as the agency grew, its old branding and website started to feel stuck in the past. The challenge was to take that raw energy and shape it into something more mature. They wanted to mature, but still keep the spark, bite, and personality that makes Rise at Seven who they are.", images: [
-        `${CDN}/images/workImages/Rise-At-Seven/stage-v3.2-min.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686849&s=d321c4d959b4ff8e6d959e28c4d0d05b`,
-        `${CDN}/images/workImages/Rise-At-Seven/Beanie-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686808&s=bc8e122d63f0eaecb1a9f70625d6384d`,
-        `${CDN}/images/workImages/Rise-At-Seven/Coffee-Sup-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686827&s=1e62344581dfffabfb51ef6e864c832c`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/stage-v3.2-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686849&s=d402adb40f20fc17ec3c04d15e97a0b1`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Beanie-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686808&s=3390462bcc37ca71c751eea77d4968bb`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Coffee-Sup-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686827&s=59628f6e19623b647a263f1f82dc1711`,
       ] },
       { label: "Brand Identity", heading: "Playful in the right places, serious when it needs to be", text: "We reimagined the brand identity to feel more refined, but never boring. Clean, confident typography and a tighter colour palette bring clarity and polish, while playful graphic devices and bold layouts make sure the personality doesn't get lost. The result is an identity that looks sharper and more considered, but still has that rebellious streak. It's mature, but Rise at Seven didn't tone it down - they just levelled it up, big time.", images: [
-        `${CDN}/images/workImages/Rise-At-Seven/Box-min.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686820&s=3ee872bc604b7703b974c37c64f54aee`,
-        `${CDN}/images/workImages/Rise-At-Seven/Socks-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686841&s=87ceb7809472e8c58e9ca56821c21e39`,
-        `${CDN}/images/workImages/Rise-At-Seven/linkedin-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686834&s=45f05f5ed591a884afe85013aa509afb`,
-        `${CDN}/images/workImages/Rise-At-Seven/billboard-min.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686813&s=6c1db34a42074a6ba40b3af8bdba9d1f`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Box-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686820&s=4624857119d8182cf653e6238e14dbd9`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Socks-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686841&s=aea2f28485e917c1e33063f85beec2e7`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/linkedin-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686834&s=49a390d52b58a8bc2f4e36d197e5a37b`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/billboard-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686813&s=67eba3424fa9ce4f830413c327c5482f`,
       ] },
       { label: "Website", heading: "Not just a portfolio, but a statement", text: "Rise at Seven's old site was rigid, dated, and didn't give the team any room to show off their personality or the scale of their work. We designed and built the new site to be flexible, dynamic, and responsive, with layouts and micro-interactions that let the content breathe, acting as a hub for anyone interacting with the brand. We wanted the site to feel alive, but not overwhelming. It's fast, responsive, and built around storytelling, turning the Rise at Seven brand into an experience that works just as well for a new client as it does for a potential hire.", images: [
-        `${CDN}/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755685783&s=c16783296232b52c63d0a87a2ca59649`,
-        `${CDN}/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape_desktop.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755688805&s=43a5066eb4fbdc6c8aafa5d7da803c2b`,
-        `${CDN}/images/workImages/Rise-At-Seven/687f4b20c7b74740770044.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754572312&s=c9b22d1172a33935d0a0b0a0268a333b`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755685783&s=70cdf8c22e7b4c67ad3d0e759c603fc5`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape_desktop.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755688805&s=fc057083b11b5887e388652a14111e96`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/687f4b20c7b74740770044.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754572312&s=6528babf062e262548d5b9375fdc7ece`,
       ] },
       { label: "Outcome", heading: "Moving with the business", text: "Put simply, Rise at Seven now has a brand and digital presence that matches their energy, expertise, and fearless ambition, ready for the next chapter. Cheers to Rise at Seven for partnering with us on this relaunch and trusting us to bring their vision to life.", images: [
-        `${CDN}/images/workImages/Rise-At-Seven/Tram-min.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686853&s=9b4e8f53f835284250f00ea7fa65b0b4`,
-        `${CDN}/images/workImages/Rise-At-Seven/0B5A7381.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686196&s=caf9e91d7f6a0efece679d4eeef3deac`,
-        `${CDN}/images/workImages/Rise-At-Seven/0B5A7337.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686186&s=c50fed0945b73db91166c044c5b313a3`,
-        `${CDN}/images/workImages/Rise-At-Seven/0B5A7284.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686176&s=b52291e77af1b3fc01fb55c32f683918`,
-        `${CDN}/images/workImages/Rise-At-Seven/0B5A7192.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686157&s=4d99786f1c16a77708770e9fa60bd42a`,
-        `${CDN}/images/workImages/Rise-At-Seven/0B5A6501.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686142&s=aaf7ca275bdb61200a700786374c121f`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Tram-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686853&s=8799ca38acda0284ada78d1bbdd6c4dd`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7381.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686196&s=734e341682c35232f19ea78e9ee39e08`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7337.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686186&s=56ff2668c8cdf437a0c9ba1b8b850ffb`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7284.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686176&s=c36fda7d44a8b15f44c36d955b91ad13`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7192.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686157&s=ac0754a337cf6f541b0236a7fe856387`,
+        `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A6501.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686142&s=5dc311034bdf3dd314adc23fbfb09535`,
       ] },
     ],
   },
@@ -213,7 +233,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/workImages/A-Game/Yoga.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693224&s=4eb43ad4acac362ba011f138dad07346`,
         `${CDN}/images/workImages/A-Game/Womens_Tops.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693223&s=6e0c2cb5932e5753f21ec5568de6a986`,
         `${CDN}/images/workImages/A-Game/Running.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693221&s=a1ebe29137d79b1afbf70b68f5dbc853`,
-        `${CDN}/images/workImages/A-Game/Gym.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693219&s=a87972ce43894287f1968544fcd3a515`,
+        `${CDN}/images/workImages/A-Game/Gym.jpeg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693220&s=a1dcda1b969b663e286cc2d0b410d3a9`,
         `${CDN}/images/workImages/A-Game/Boxing.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755693219&s=a87972ce43894287f1968544fcd3a515`,
       ] },
     ],
@@ -278,7 +298,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/Projects/Releve/releve-tissue.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605698970&s=2562d0fb3212769c7683e78e4ed717bf`,
         `${CDN}/images/Projects/Releve/brochure.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605699095&s=d6df465a664b7d85dc2e5e8750e15286`,
         `${CDN}/images/Projects/Releve/releve-front.jpeg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625559861&s=c55155f0d07dd533128552f85fa9c258`,
-        `${CDN}/images/Projects/Releve/releve-model.jpeg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625561627&s=96805d188bdcd7f4d1feccd0b`,
+        `${CDN}/images/Projects/Releve/releve-model.jpeg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625561627&s=031ca5477736329cb0c23285e03f6abf`,
       ] },
     ],
   },
@@ -402,6 +422,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
       { name: "Mike", img: AV.mike },
     ],
     vimeo: "937665760",
+    caseTags: ["Website", "SEO", "Brand Repositioning", "Content Writing"],
     heroImage: `${CDN}/images/workImages/Sketch/Sketch-Madebyshape.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707127178&s=dada1d9f065e9fe47bac75b93389c1f6`,
     sections: [
       { label: "", heading: "", text: "Partnering with us on Brand Strategy, Content Writing, Web Design, and Development, the transformation aimed to reflect Sketch Studios' innovative approach, enhance brand visibility, and create an interactive digital platform that showcases their expertise in crafting modern workspaces.", images: [

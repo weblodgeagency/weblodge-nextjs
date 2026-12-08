@@ -1205,6 +1205,47 @@ section {
 
 /* Huge service names: text-8vw / lg:text-7vw / 4xl:text-6vw, leading-tighter */
 .expertise-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.expertise-card {
+  display: block;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--dark-card);
+  text-decoration: none;
+}
+
+.expertise-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.expertise-card-body {
+  padding: 24px;
+}
+
+.expertise-card-body h3 {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.expertise-card-body p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.expertise-row {
   border-top: 1px solid var(--divider-dark);
 }
 
@@ -1983,33 +2024,145 @@ section {
   display: block;
 }
 
-/* ---------- Work filters ---------- */
+/* ---------- About hero arc ---------- */
+.about-hero-arc {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 40px;
+  overflow: visible;
+  flex-wrap: wrap;
+}
+
+.about-hero-photo {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 16px;
+  flex: 0 0 auto;
+}
+
+.about-hero-photo-0 { transform: rotate(-8deg) translateY(28px); }
+.about-hero-photo-1 { transform: rotate(-6deg) translateY(12px); }
+.about-hero-photo-2 { transform: rotate(-3deg) translateY(2px); }
+.about-hero-photo-3 { transform: rotate(-1deg) translateY(-4px); }
+.about-hero-photo-4 { transform: rotate(0deg) translateY(-8px); }
+.about-hero-photo-5 { transform: rotate(1deg) translateY(-4px); }
+.about-hero-photo-6 { transform: rotate(3deg) translateY(2px); }
+.about-hero-photo-7 { transform: rotate(6deg) translateY(12px); }
+.about-hero-photo-8 { transform: rotate(8deg) translateY(28px); }
+
+/* ---------- Work card tag pills (live site: white notch, top-right) ---------- */
+.work-tags {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--surface);
+  padding: 12px 0 12px 12px;
+  border-bottom-left-radius: 24px;
+  max-width: 78%;
+}
+
+.work-tag {
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.2;
+  padding: 8px 16px 6px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.work-tag-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .work-tag-desktop {
+    display: inline-flex;
+  }
+}
+
+.work-tag-badge {
+  background: #4b5563;
+  color: #fff;
+}
+
+.work-tag-overflow {
+  font-size: 14px;
+  color: var(--muted);
+  padding-right: 24px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .work-tag-overflow {
+    display: none;
+  }
+}
+
+/* Fight Label testimonial interstitial: desktop only, like the live site */
+.fight-label {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .fight-label {
+    display: block;
+  }
+}
+
+/* ---------- Work filters: large lowercase text links (live site) ---------- */
 .work-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: flex-end;
+  gap: 8px 40px;
   margin: 32px 0 48px;
+  list-style: none;
+  padding: 0;
 }
 
 .work-filter {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  padding: 9px 18px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+  color: var(--muted);
+  opacity: 0.45;
+  background: none;
+  border: 0;
+  padding: 0;
   cursor: pointer;
 }
 
 .work-filter:hover {
-  border-color: var(--text);
+  opacity: 0.8;
 }
 
 .work-filter.active {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: #010202;
+  color: var(--text);
+  opacity: 1;
+}
+
+.work-filter .work-filter-count {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: 0;
 }
 
 /* ---------- Testimonial ---------- */
@@ -2135,6 +2288,20 @@ section {
   aspect-ratio: 16 / 10;
   background: var(--panel);
   overflow: hidden;
+  position: relative;
+}
+
+/* Author avatar overlaid top-left of the card image, like the live site */
+.blog-card-avatar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  z-index: 2;
 }
 
 .blog-card-media img {

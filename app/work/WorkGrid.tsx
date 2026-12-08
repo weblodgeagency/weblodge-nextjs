@@ -2,81 +2,98 @@
 
 import { useState } from "react";
 import WorkCard from "../components/WorkCard";
-import { WORK_PROJECTS, WORK_FILTERS, ARCHIVE_IMAGES } from "../data/site";
+import {
+  WORK_PROJECTS,
+  ARCHIVE_PROJECTS,
+  WORK_FILTERS,
+  CATEGORY_MEMBERSHIP,
+} from "../data/site";
 import type { WorkProject } from "../data/site";
 
-// Sector membership is derived from each project's verified industry /
-// tagline / services (live /work/ and case-study pages). The live /work/
-// page does not expose per-project sector tags in text, so membership for
-// a few sectors is best-effort; the counts shown are the real site's own.
-const CATEGORY_MATCH: Record<string, (p: WorkProject) => boolean> = {
-  "Fashion": (p) =>
-    ["releve-clothing", "odolls-collection", "missie-swimwear", "boys-by-girls", "njorun-active", "mysa-skincare", "pale-fox"].includes(p.slug),
-  "Fitness & Sport": (p) =>
-    ["a-game", "time", "njorun-active"].includes(p.slug),
-  "Education": (p) =>
-    ["michild", "studio-25", "inside-out-contracts", "iet"].includes(p.slug),
-  "Health": (p) =>
-    ["millennium-care", "ssp-health", "sferacare", "the-invisible-orthodontist", "mysa-skincare"].includes(p.slug),
-  "Property": (p) =>
-    ["enabl", "found", "area", "loop-interiors", "sketch-studios", "inside-out-contracts", "hartington-hills", "genesis-creative", "natterjack", "stoneletters"].includes(p.slug),
-  "Corporate": (p) =>
-    ["gary-neville", "ymu", "sketch-studios", "sacha-lord", "kent", "go2"].includes(p.slug),
-  "Food & Drink": (p) =>
-    ["three-little-words", "prestige-drinks", "pale-fox", "rosebud-preserves", "sacha-lord", "the-national-wedding-show"].includes(p.slug),
-  "Agency": (p) =>
-    ["rise-at-seven", "natterjack", "this-is-digital", "genesis-creative", "ymu", "sacha-lord"].includes(p.slug),
-  "eCommerce": (p) =>
-    p.services.includes("eCommerce") || p.services.includes("Shopify"),
-  "B2B": (p) =>
-    ["sketch-studios", "enabl", "found", "area", "loop-interiors", "inside-out-contracts", "kent", "go2", "iet", "ymu", "gary-neville", "natterjack", "this-is-digital", "genesis-creative", "millennium-care", "ssp-health", "sferacare", "hartington-hills", "stoneletters", "forma", "flashmasters", "charlie-horner", "rosebud-preserves", "nufox"].includes(p.slug),
-  "B2C": (p) =>
-    ["gary-neville", "rise-at-seven", "a-game", "releve-clothing", "nth-degree", "mysa-skincare", "sacha-lord", "three-little-words", "prestige-drinks", "pale-fox", "missie-swimwear", "odolls-collection", "idyll-home", "boys-by-girls"].includes(p.slug),
-  "Shopify": (p) => p.services.includes("Shopify"),
-};
+const SOPHIE_PHOTO =
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sophie-whittam-profile-image.jpeg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1709291350&s=3bd94afbab68da2a31dcc2aee37269e6";
+
+const ALL_PROJECTS = [...WORK_PROJECTS, ...ARCHIVE_PROJECTS];
+
+function bySlug(slug: string): WorkProject | undefined {
+  return ALL_PROJECTS.find((p) => p.slug === slug);
+}
+
+function TwoCol({ items }: { items: WorkProject[] }) {
+  const left = items.filter((_, i) => i % 2 === 0);
+  const right = items.filter((_, i) => i % 2 === 1);
+  return (
+    <div className="work-grid">
+      <div className="work-col-left">
+        {left.map((p) => (
+          <WorkCard key={p.slug} project={p} />
+        ))}
+      </div>
+      <div className="work-col-right">
+        {right.map((p) => (
+          <WorkCard key={p.slug} project={p} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FightLabel() {
+  return (
+    <div className="fight-label" style={{ marginBottom: 64 }}>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 17 11"
+        fill="currentColor"
+        aria-hidden="true"
+        style={{ color: "var(--muted)", marginBottom: 12 }}
+      >
+        <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+      </svg>
+      <h2 style={{ fontSize: 28, lineHeight: 1.2, fontWeight: 700, marginBottom: 20, maxWidth: 480 }}>
+        Super creative, forward thinking and can totally transform your business
+      </h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={SOPHIE_PHOTO}
+          alt="Sophie Whittam profile image"
+          loading="lazy"
+          width={48}
+          height={48}
+          style={{ borderRadius: 8, objectFit: "cover" }}
+        />
+        <div style={{ lineHeight: 1.3 }}>
+          <div style={{ fontWeight: 600 }}>Sophie Whittam</div>
+          <div style={{ fontSize: 14, color: "var(--muted)" }}>Fight Label</div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function WorkGrid() {
   const [active, setActive] = useState("Explore all");
 
-  const filtered =
+  const filtered: WorkProject[] =
     active === "Explore all"
       ? WORK_PROJECTS
       : active === "Archive"
-        ? []
-        : WORK_PROJECTS.filter((p) => CATEGORY_MATCH[active]?.(p) ?? false);
+        ? ARCHIVE_PROJECTS
+        : (CATEGORY_MEMBERSHIP[active] ?? [])
+            .map(bySlug)
+            .filter((p): p is WorkProject => Boolean(p));
 
-  // Grid items in real order, with the "You're still here?!" tile after YMU.
-  type Item = { kind: "project"; project: WorkProject } | { kind: "tile" };
-  const items: Item[] =
-    active === "Explore all"
-      ? [
-          ...WORK_PROJECTS.slice(0, 9).map((project): Item => ({ kind: "project", project })),
-          { kind: "tile" },
-          ...WORK_PROJECTS.slice(9).map((project): Item => ({ kind: "project", project })),
-        ]
-      : filtered.map((project): Item => ({ kind: "project", project }));
-
-  const left = items.filter((_, i) => i % 2 === 0);
-  const right = items.filter((_, i) => i % 2 === 1);
-
-  const renderItem = (item: Item, key: string) =>
-    item.kind === "tile" ? (
-      <a key={key} href="/contact/" className="work-card like-tile">
-        <div className="work-media" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 320, background: "var(--lime)", borderRadius: 24, padding: 32, textAlign: "center" }}>
-          <h3 style={{ fontSize: 32 }}>You&apos;re still here?!</h3>
-          <p style={{ marginTop: 8 }}>You must really like us...</p>
-          <span className="btn btn-dark" style={{ marginTop: 16 }}>Contact us</span>
-        </div>
-      </a>
-    ) : (
-      <WorkCard key={key} project={item.project} />
-    );
+  // First nine projects in live order: Gary … YMU.
+  const firstNine = WORK_PROJECTS.slice(0, 9);
+  const rest = WORK_PROJECTS.slice(9);
 
   return (
     <>
       <section>
         <div className="container">
-          <div className="work-filters">
+          <div className="work-filters" role="list">
             {WORK_FILTERS.map((f) => (
               <button
                 key={f.label}
@@ -85,7 +102,8 @@ export default function WorkGrid() {
                 onClick={() => setActive(f.label)}
                 aria-pressed={f.label === active}
               >
-                {f.label} {f.count}
+                <span>{f.label}</span>
+                <span className="work-filter-count">{f.count}</span>
               </button>
             ))}
           </div>
@@ -94,36 +112,54 @@ export default function WorkGrid() {
 
       <section>
         <div className="container">
-          {active === "Archive" ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                gap: 16,
-                paddingBottom: 96,
-              }}
-            >
-              {Array.from({ length: 19 }).map((_, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={i}
-                  src={ARCHIVE_IMAGES[i % ARCHIVE_IMAGES.length]}
-                  alt="Sneak preview of work in progress"
-                  loading="lazy"
-                  style={{ width: "100%", borderRadius: 12 }}
-                />
-              ))}
-            </div>
+          {active === "Explore all" ? (
+            <>
+              <div className="work-grid">
+                <div className="work-col-left">
+                  {/* DOM order: Gary, Fight, Rise, Enabl, Found, A-Game,
+                      Forma, Relevé, Flashmasters, YMU — left column takes
+                      the even positions. */}
+                  {[firstNine[0], firstNine[2], firstNine[4], firstNine[6], firstNine[8]].map(
+                    (p) => (
+                      <WorkCard key={p.slug} project={p} />
+                    )
+                  )}
+                </div>
+                <div className="work-col-right">
+                  <FightLabel />
+                  {[firstNine[1], firstNine[3], firstNine[5], firstNine[7]].map((p) => (
+                    <WorkCard key={p.slug} project={p} />
+                  ))}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  textAlign: "center",
+                  marginBottom: 64,
+                }}
+              >
+                <h2 style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 700 }}>
+                  You&apos;re still here?!
+                </h2>
+                <p style={{ marginTop: 12, color: "var(--muted)" }}>
+                  You must really like us...
+                </p>
+                <a href="/contact/" className="btn btn-primary" style={{ marginTop: 20 }}>
+                  Contact us
+                </a>
+              </div>
+
+              <TwoCol items={rest} />
+            </>
           ) : filtered.length === 0 ? (
             <p style={{ paddingBottom: 96 }}>No projects in this sector yet.</p>
           ) : (
-            <div className="work-grid">
-              <div className="work-col-left">
-                {left.map((item, i) => renderItem(item, `l-${i}`))}
-              </div>
-              <div className="work-col-right">
-                {right.map((item, i) => renderItem(item, `r-${i}`))}
-              </div>
+            <div style={{ paddingBottom: 96 }}>
+              <TwoCol items={filtered} />
             </div>
           )}
         </div>

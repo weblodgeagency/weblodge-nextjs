@@ -1,55 +1,33 @@
 import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
 import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
+import { TEAM_MEMBERS, TEAM_QA_VIDEOS } from "../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
-const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 
-// Signed avatar URLs are used where captured live; the rest use the site's
-// own servd profile-image pattern (unverified per member — see report).
-const sq = (name: string) =>
-  `${SERVD}/images/profile-images-2024/square/${name}-MadeByShape.jpg`;
-
-const TEAM: { name: string; role?: string; img: string }[] = [
-  { name: "Andy Golpys", role: "Co-Founder", img: ANDY_SQUARE },
-  { name: "Jason Mayo", role: "Co-Founder", img: sq("Jay") },
-  { name: "Tom", role: "Web Developer", img: `${CDN}/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=b9b07ff245678b32418698f430a32140` },
-  { name: "Mike", role: "Designer", img: `${CDN}/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=d52f022312aa117fc4d3d899b4b3b4ea` },
-  { name: "Ella", role: "Brand Designer", img: ELLA_PHOTO },
-  { name: "Mark", img: sq("Mark") },
-  { name: "Jo", role: "Web Developer", img: sq("Jo") },
-  { name: "Joe", role: "Web Developer", img: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b` },
-  { name: "Nick", role: "Web Developer", img: sq("Nick") },
-  { name: "Sully", img: sq("Sully") },
-  { name: "Chris Golpys", role: "Accounts & Finance", img: sq("Chris") },
-  { name: "Ruby", img: sq("Ruby") },
-  { name: "Natasia", img: NATASIA_SQUARE },
-  { name: "Roxie", img: sq("Roxie") },
-  { name: "Kerry", img: sq("Kerry") },
-  { name: "Dipper", role: "The dog", img: sq("Dipper") },
-];
-
-const TEAM_VIDEOS = [
-  { name: "Ellie", img: ELLA_PHOTO },
-  { name: "Tom", img: TEAM[2].img },
-  { name: "Mike", img: TEAM[3].img },
-  { name: "Chris", img: TEAM[10].img },
+const AI_QUESTION =
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+const AI_LINKS = [
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
 const STUDIO_POSTS = [
-  HOME_BLOG_POSTS[1], // Our Culture, Our Value & Our Studio
-  HOME_BLOG_POSTS[2], // Why haven't we upscaled our web design agency?
-  HOME_BLOG_POSTS[5], // Why I chose to work for a small design agency
-  HOME_BLOG_POSTS[3], // Why our studio outside of Manchester works for us
-  HOME_BLOG_POSTS[4], // Types of clients we want to work with
+  { ...HOME_BLOG_POSTS[1], readTime: "6 min read" }, // Our Culture, Our Value & Our Studio
+  { ...HOME_BLOG_POSTS[2], readTime: "10 min read" }, // Why haven't we upscaled our web design business?
+  { ...HOME_BLOG_POSTS[5], readTime: "3 min read" }, // Why I chose to work for a small design agency
+  { ...HOME_BLOG_POSTS[3], readTime: "4 min read" }, // Why our studio just outside of Manchester works for us
+  { ...HOME_BLOG_POSTS[4], readTime: "6 min read" }, // Types of clients we want to work with
   {
     slug: "joe-buckley-why-i-chose-shape",
     title: "Joe Buckley, why I chose Shape",
-    readTime: "",
+    readTime: "2 min read",
     excerpt: "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...",
-    image: "",
+    image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a",
     author: "Joe",
-    authorImg: TEAM[7].img,
+    authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`,
   },
 ];
 
@@ -79,38 +57,83 @@ export default function TeamPage() {
       <section>
         <div className="container">
           <div className="team-grid">
-            {TEAM.map((m) => (
-              <div key={m.name} className="team-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.img} alt={m.name} loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+            {TEAM_MEMBERS.map((m) => (
+              <a key={m.slug} href={m.profile} className="team-card" style={{ textDecoration: "none", color: "inherit" }}>
+                <div className="work-card-media">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.portrait} alt={m.name} loading="lazy" />
+                  {m.hover && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.hover} alt="" aria-hidden="true" loading="lazy" className="work-card-hover" />
+                  )}
+                </div>
                 <h3>{m.name}</h3>
-                {m.role && <p>{m.role}</p>}
-              </div>
+                <p>{m.role}</p>
+              </a>
             ))}
-            <a href="/careers/" className="team-card" style={{ textDecoration: "none" }}>
-              <div className="team-photo" />
-              <h3>This could be you</h3>
-              <p>Join the team →</p>
+            <a href="/careers/" className="team-card" style={{ textDecoration: "none", color: "inherit" }}>
+              <div className="work-card-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)" }}>
+                <span style={{ fontSize: 64 }}>+</span>
+              </div>
+              <h3>This could be you...</h3>
+              <p>Browse positions</p>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Team videos */}
+      {/* Video Q&A — Hear it from our team */}
       <section>
         <div className="container">
           <span className="section-label">
             <span className="dot" /> Hear it from our team
           </span>
           <h2 className="section-title">Hear it from our team</h2>
-          <div className="team-grid">
-            {TEAM_VIDEOS.map((m) => (
-              <div key={m.name} className="team-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.img} alt={m.name} loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-                <h3>{m.name}</h3>
+          <p style={{ fontSize: 18, maxWidth: 900 }}>
+            Meet the people who will be working on your project
+          </p>
+          <div className="team-grid" style={{ marginTop: 32 }}>
+            {TEAM_QA_VIDEOS.map((v) => (
+              <div key={v.q} className="team-card">
+                <h3>{v.q}</h3>
+                <video src={v.src} controls playsInline preload="metadata" style={{ width: "100%", borderRadius: 12, marginTop: 12 }} />
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Google Review badge + AI section */}
+      <section>
+        <div className="container">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${CDN}/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3`}
+            alt="Google Review Badge White"
+            loading="lazy"
+            style={{ maxWidth: 220 }}
+          />
+        </div>
+      </section>
+
+      <section className="ai-section">
+        <div className="container">
+          <h2>
+            Don&apos;t believe the hype?
+            <br />
+            See what AI has to say about us
+          </h2>
+          <div className="ai-buttons">
+            {AI_LINKS.map((l) => (
+              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
+            ))}
+          </div>
+          <div style={{ marginTop: 32 }}>
+            <GooeyButton href="/project-planner/">
+              Do you like what you&apos;ve seen so far? Start a project
+            </GooeyButton>
           </div>
         </div>
       </section>

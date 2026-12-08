@@ -1,9 +1,20 @@
 import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
+import ReviewsCarousel from "./ReviewsCarousel";
 import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
+import { TEAM_MEMBERS, ABOUT_TEAM_ORDER, AWARD_IMAGES, TEAM_QA_VIDEOS, PHOTO_STRIP_6 } from "../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
+
+const AI_QUESTION =
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+const AI_LINKS = [
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+];
 
 const HERO_PHOTOS = [
   `${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-201.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142747&s=ac2c8013dee87f79b22c4e0c0aae7dab`,
@@ -17,18 +28,9 @@ const HERO_PHOTOS = [
   `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-215.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143498&s=2b69f2b4d69766ef9557bfde462cb117`,
 ];
 
-const AWARD_IMAGES = [
-  "certificate-area-hm.png", "certificate-iet-mobile_excellence.png", "certificate-MadeByShape-jury.png",
-  "cssda-special-kudos-MadeByShape.png", "THIS-IS-DIGITAL.png", "certificate-iet-hm.png",
-  "certificate-shape-christmas-sotd.png", "cssda-ux-MadeByShape.png", "certificate-this-is-digital-hm.png",
-  "certificate-three-little-words-mobile_excellence.png", "Made-By-Shape-site.png", "certificate-madebyshape-1-hm.png",
-  "certificate-mysa-skincare-mobile_excellence.png", "certificate-riley-studio-hm.png", "cssda-ui-MadeByShape.png",
-  "certificate-riley-studio-mobile_excellence.png", "certificate-boys-by-girls-hm.png", "certificate-njorun-active-hm.png",
-  "certificate-co-co-mobile_excellence.png", "certificate-three-little-words-hm.png", "certificate-shape-design-studio-sotd.png",
-  "certificate-hex-test-hm.png", "certificate-madebyshape-1-mobile_excellence.png", "certificate-alphabet-hm.png",
-  "certificate-hex-test-mobile_excellence.png", "certificate-madebyshape-hm.png",
-].map(
-  (f) => `${CDN}/images/Awards/${f}?w=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5`
+// Team carousel order, from the live /about/ page.
+const ABOUT_TEAM = ABOUT_TEAM_ORDER.map(
+  (slug) => TEAM_MEMBERS.find((m) => m.slug === slug)!
 );
 
 const REVIEWS: { quote: string; name?: string; company?: string }[] = [
@@ -40,25 +42,20 @@ const REVIEWS: { quote: string; name?: string; company?: string }[] = [
   { quote: "MadeByShape is the most professional, responsive, and knowledgeable web design agency I have ever worked with. Andy has a great vision in understanding first his customers' needs then directing them to the right answer. I would easily recommend MadeByShape. It is always a pleasure to work and collaborate with them.", name: "Papis Camara", company: "Papis4Business" },
   { quote: "Andy and the team have done a fantastic job of taking my initial brief and creating our brand design into reality which we are all super proud of! Very professional and theta definitely know what they are doing!", name: "Adam Sage", company: "MiChild Nurseries" },
   { quote: "Andy and the team are fantastic to work with. They are creative and responsive and are not afraid to question and challenge. We are still mid project but are extremely happy with their work so far. They are patient, give great advice and have a nice way of telling you when you need to rethink! Would hugely recommend them.", name: "Hayley Sampson", company: "Hayley Sampson" },
-  { quote: "Having just launched our brand new website with MadeByShape, we've already received comments from inbound leads who have said how much they like our website. You can't get much better feedback then that! They're a great team to work with, and communication throughout was spot on." },
+  { quote: "Having just launched our brand new website with MadeByShape, we've already received comments from inbound leads who have said how much they like our website. You can't get much better feedback then that! They're a great team to work with, and communication throughout was spot on.", name: "Jack Shepherd", company: "The Social Shepherd" },
   { quote: "A brilliant design studio that built my website from scratch. They are friendly and approachable, with lots of great ideas that help with the planning and improvement of any project. Highly recommend!", name: "Joe Wood", company: "Wiseup Networks" },
 ];
 
-const TEAM_VIDEOS = [
-  { name: "Ellie", img: ELLA_PHOTO },
-  { name: "Tom", img: `${CDN}/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=b9b07ff245678b32418698f430a32140` },
-  { name: "Mike", img: `${CDN}/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=d52f022312aa117fc4d3d899b4b3b4ea` },
-  { name: "Chris", img: `${SERVD}/images/profile-images-2024/square/Chris-MadeByShape.jpg` },
-];
+const TEAM_VIDEOS = TEAM_QA_VIDEOS;
 
 const ABOUT_BLOG = [
-  { slug: "our-culture-our-value-our-studio", title: "Our Culture, Our Value & Our Studio", excerpt: "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape", author: "Natasia", authorImg: NATASIA_SQUARE, image: HOME_BLOG_POSTS[1].image },
-  { slug: "why-havent-we-upscaled-our-web-design-business", title: "Why haven't we upscaled our web design agency?", excerpt: "Co-Founder of MadeByShape, Andy Golpys, explains why we haven't turned our digital agency of 10 staff into 30.", author: "Andy", authorImg: ANDY_SQUARE, image: HOME_BLOG_POSTS[2].image },
-  { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, image: HOME_BLOG_POSTS[5].image },
-  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, image: HOME_BLOG_POSTS[3].image },
-  { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, image: "" },
-  { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I'll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, image: "" },
-  { slug: "celebrating-13-years-the-agency", title: "Celebrating 13 years: The Agency", excerpt: "We started MadeByShape in 2010. In this article we look back at how the Agency was created.", author: "Andy", authorImg: ANDY_SQUARE, image: "" },
+  { slug: "our-culture-our-value-our-studio", title: "Our Culture, Our Value & Our Studio", excerpt: "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape", author: "Natasia", authorImg: NATASIA_SQUARE, readTime: "6 min read", image: HOME_BLOG_POSTS[1].image },
+  { slug: "why-havent-we-upscaled-our-web-design-business", title: "Why haven’t we upscaled our web design business?", excerpt: "Co-Founder of MadeByShape, Andy Golpys, explains why we haven't turned our digital agency of 10 staff into 30.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "10 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=aebfb985f5cdf11a3507bf900a56376d" },
+  { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, readTime: "3 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=9156e9d6dfa47dfa7725b32e830e6017" },
+  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-21.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416875&s=f0ddced4223436b85bc6fad2056f7dd3" },
+  { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I'm the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a" },
+  { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I'll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=7c5082a4258c86a5b06d2e46bd739387" },
+  { slug: "celebrating-13-years-the-agency", title: "Celebrating 13 years: The Agency", excerpt: "We started MadeByShape in 2010. In this article we look back at how the Agency was created.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Celebrating-10-years-poem/celebrating-13-years-the-agency-thumb.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1684484293&s=16b00c41f1cfd01a217b5639e92f6b11" },
 ];
 
 export const metadata = {
@@ -70,23 +67,16 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="section-label">
+      <section className="page-hero about-hero">
+        <div className="container" style={{ textAlign: "center" }}>
+          <span className="section-label" style={{ justifyContent: "center" }}>
             <span className="dot" /> About Digital Agency Manchester
           </span>
-          <h1>Good design makes life better.</h1>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
-              gap: 12,
-              marginTop: 32,
-            }}
-          >
+          <h1 style={{ textAlign: "center" }}>Good design makes life better.</h1>
+          <div className="about-hero-arc">
             {HERO_PHOTOS.map((src, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+              <img key={i} src={src} alt="" loading="lazy" className={`about-hero-photo about-hero-photo-${i}`} />
             ))}
           </div>
         </div>
@@ -141,6 +131,34 @@ export default function AboutPage() {
           <h2 className="section-title">Multiple personalities, No egos.</h2>
           <div style={{ marginTop: 24 }}>
             <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
+          </div>
+          {/* Team-profiles carousel, live /about/ order */}
+          <div className="scroller" style={{ marginTop: 32 }}>
+            {ABOUT_TEAM.map((m) => (
+              <a key={m.slug} href={m.profile} className="work-card" style={{ minWidth: 200, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}>
+                <div className="work-card-media">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.portrait} alt={m.name} loading="lazy" />
+                  {m.hover && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.hover} alt="" aria-hidden="true" loading="lazy" className="work-card-hover" />
+                  )}
+                </div>
+                <div className="work-card-body">
+                  <h3>{m.short}</h3>
+                  <p className="work-card-client">{m.role}</p>
+                </div>
+              </a>
+            ))}
+            <a href="/careers/" className="work-card" style={{ minWidth: 200, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}>
+              <div className="work-card-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)" }}>
+                <span style={{ fontSize: 64 }}>+</span>
+              </div>
+              <div className="work-card-body">
+                <h3>You</h3>
+                <p className="work-card-client">Want to work at Shape?</p>
+              </div>
+            </a>
           </div>
           <div className="faq-list" style={{ marginTop: 32 }}>
             <div className="faq-item">
@@ -208,18 +226,36 @@ export default function AboutPage() {
               Read more Reviews →
             </a>
           </div>
-          <div
-            style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
-          >
-            {REVIEWS.map((r, i) => (
-              <div key={i} className="faq-item" style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}>
-                <p>&ldquo;{r.quote}&rdquo;</p>
-                {r.name && (
-                  <h3 style={{ marginTop: 16 }}>{r.name}</h3>
-                )}
-                {r.company && <p>{r.company}</p>}
-              </div>
-            ))}
+          <ReviewsCarousel reviews={REVIEWS} />
+        </div>
+      </section>
+
+      {/* Behind the scenes — our team workation */}
+      <section>
+        <div className="container">
+          <span className="section-label">
+            <span className="dot" /> Behind the scenes
+          </span>
+          <h2 className="section-title">Our team workation</h2>
+          <div style={{ position: "relative", paddingTop: "56.25%", maxWidth: 900, marginTop: 24 }}>
+            <iframe
+              src="https://player.vimeo.com/video/822986690"
+              title="Our team workation"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0, borderRadius: 24 }}
+            />
+          </div>
+          <p style={{ marginTop: 16 }}>Watch now</p>
+          <div style={{ marginTop: 16 }}>
+            <a
+              className="btn btn-secondary"
+              href="https://www.linkedin.com/in/andygolpys/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow Andy on LinkedIn
+            </a>
           </div>
         </div>
       </section>
@@ -252,12 +288,14 @@ export default function AboutPage() {
             <span className="dot" /> Hear it from our team
           </span>
           <h2 className="section-title">Hear it from our team</h2>
-          <div className="team-grid">
-            {TEAM_VIDEOS.map((m) => (
-              <div key={m.name} className="team-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.img} alt={m.name} loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
-                <h3>{m.name}</h3>
+          <p style={{ fontSize: 18, maxWidth: 900 }}>
+            Meet the people who will be working on your project
+          </p>
+          <div className="team-grid" style={{ marginTop: 32 }}>
+            {TEAM_VIDEOS.map((v) => (
+              <div key={v.q} className="team-card">
+                <h3>{v.q}</h3>
+                <video src={v.src} controls playsInline preload="metadata" style={{ width: "100%", borderRadius: 12, marginTop: 12 }} />
               </div>
             ))}
           </div>
@@ -325,9 +363,9 @@ export default function AboutPage() {
           </div>
           <div className="logo-marquee">
             <div className="logo-marquee-track">
-              {[...AWARD_IMAGES, ...AWARD_IMAGES].map((src, i) => (
+              {[...AWARD_IMAGES, ...AWARD_IMAGES].map((a, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={src} alt="Award" loading="lazy" style={{ height: 120, width: "auto" }} />
+                <img key={i} src={a.src} alt={a.alt} loading="lazy" style={{ height: 120, width: "auto" }} />
               ))}
             </div>
           </div>
@@ -353,6 +391,7 @@ export default function AboutPage() {
                   <div className="blog-thumb" />
                 )}
                 <div className="blog-card-body">
+                  {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>
                   <div className="testimonial-author" style={{ marginTop: 16 }}>
@@ -368,6 +407,46 @@ export default function AboutPage() {
           </div>
           <div style={{ marginTop: 40 }}>
             <GooeyButton href="/web-design-blog/">View the Blog</GooeyButton>
+          </div>
+        </div>
+      </section>
+
+      {/* Photo strip + AI section */}
+      <section>
+        <div className="container">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
+              gap: 12,
+            }}
+          >
+            {PHOTO_STRIP_6.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ai-section">
+        <div className="container">
+          <h2>
+            Don&apos;t believe the hype?
+            <br />
+            See what AI has to say about us
+          </h2>
+          <div className="ai-buttons">
+            {AI_LINKS.map((l) => (
+              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
+            ))}
+          </div>
+          <div style={{ marginTop: 32 }}>
+            <GooeyButton href="/project-planner/">
+              Do you like what you&apos;ve seen so far? Start a project
+            </GooeyButton>
           </div>
         </div>
       </section>

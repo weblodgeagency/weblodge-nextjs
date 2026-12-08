@@ -90,12 +90,18 @@ export default function PlannerForm() {
             </div>
             <div className="form-row">
               <div className="form-field">
-                <label htmlFor="pp-budget-from">Budget — From £</label>
-                <input id="pp-budget-from" name="budget-from" type="text" inputMode="decimal" placeholder="From £" />
+                <label htmlFor="pp-budget-from">Budget — From</label>
+                <div style={{ position: "relative" }}>
+                  <input id="pp-budget-from" name="budget-from" type="text" inputMode="decimal" placeholder="From" style={{ width: "100%", paddingRight: 28 }} />
+                  <span aria-hidden="true" style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }}>£</span>
+                </div>
               </div>
               <div className="form-field">
-                <label htmlFor="pp-budget-to">Budget — To £</label>
-                <input id="pp-budget-to" name="budget-to" type="text" inputMode="decimal" placeholder="To £" />
+                <label htmlFor="pp-budget-to">Budget — To</label>
+                <div style={{ position: "relative" }}>
+                  <input id="pp-budget-to" name="budget-to" type="text" inputMode="decimal" placeholder="To" style={{ width: "100%", paddingRight: 28 }} />
+                  <span aria-hidden="true" style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }}>£</span>
+                </div>
               </div>
             </div>
           </>

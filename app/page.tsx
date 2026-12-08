@@ -51,7 +51,6 @@ function VideoModal({ title, children, onClose }: { title: string; children: Rea
 }
 
 export default function Home() {
-  const [openService, setOpenService] = useState<string | null>(null);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [andyOpen, setAndyOpen] = useState(false);
   const [testimonialOpen, setTestimonialOpen] = useState(false);
@@ -159,15 +158,6 @@ export default function Home() {
       {/* ---------- WORK ---------- */}
       <section id="work">
         <div className="container">
-          <div className="work-grid">
-            <div className="work-col-left">
-              <WorkCard project={gary} />
-            </div>
-            <div className="work-col-right">
-              <WorkCard project={sketch} />
-            </div>
-          </div>
-
           <div className="work-head">
             <span className="section-label">
               <span className="dot" /> Our Work
@@ -177,6 +167,7 @@ export default function Home() {
 
           <div className="work-grid">
             <div className="work-col-left">
+              <WorkCard project={gary} />
               <a href="/contact/" className="work-card like-tile">
                 <div className="work-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 320, background: "var(--lime)", borderRadius: 24 }}>
                   <h3 style={{ fontSize: 32, textAlign: "center", padding: 32 }}>
@@ -189,17 +180,10 @@ export default function Home() {
               <WorkCard project={ymu} />
             </div>
             <div className="work-col-right">
+              <WorkCard project={sketch} />
               <WorkCard project={nth} />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ---------- LIKE WHAT YOU SEE? ---------- */}
-      <section className="like">
-        <div className="container">
-          <h2>Like what you see?</h2>
-          <GooeyButton href="/contact/">Contact us</GooeyButton>
         </div>
       </section>
 
@@ -240,32 +224,14 @@ export default function Home() {
 
               <div className="expertise-list">
                 {SERVICES.map((s) => (
-                  <div key={s.title}>
-                    <button
-                      type="button"
-                      className="expertise-row"
-                      onClick={() =>
-                        setOpenService(openService === s.title ? null : s.title)
-                      }
-                      aria-expanded={openService === s.title}
-                    >
-                      <span className="expertise-name">{s.title}</span>
-                    </button>
-                    {openService === s.title && (
-                      <div className="expertise-detail">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={s.image} alt={s.title} loading="lazy" style={{ width: "100%", maxWidth: 400, borderRadius: 12, marginBottom: 16 }} />
-                        <p>{s.desc}</p>
-                        <div className="tags">
-                          {s.tags.map((t) => (
-                            <span key={t} className="tag">
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  <a key={s.title} href={s.href} className="expertise-card">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.image} alt={s.title} loading="lazy" />
+                    <div className="expertise-card-body">
+                      <h3>{s.title}</h3>
+                      <p>{s.desc}</p>
+                    </div>
+                  </a>
                 ))}
               </div>
             </div>
@@ -426,7 +392,12 @@ export default function Home() {
       {/* ---------- SHOWREEL MODAL ---------- */}
       {showreelOpen && (
         <VideoModal title="Watch our Showreel" onClose={() => setShowreelOpen(false)}>
-          <video src={SHOWREEL_DESKTOP} controls autoPlay playsInline />
+          <iframe
+            src="https://player.vimeo.com/video/922839949?autoplay=1&loop=1&autopause=0&mute=0&controls=1"
+            style={{ width: "100%", height: "100%", border: 0 }}
+            allow="autoplay; fullscreen"
+            title="Watch our Showreel"
+          />
         </VideoModal>
       )}
 

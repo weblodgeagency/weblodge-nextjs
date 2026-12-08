@@ -1,13 +1,33 @@
 import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
 import CtaBand from "../../components/CtaBand";
-import { WORK_PROJECTS } from "../../data/site";
+import GooeyButton from "../../components/GooeyButton";
+import { WORK_PROJECTS, ARCHIVE_PROJECTS } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
-import { CASE_STUDIES_FEATURED } from "../../data/case-studies-featured";
+import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
+import { PHOTO_STRIP_6 } from "../../data/team";
+
+const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
+
+const AI_QUESTION =
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
+const AI_LINKS = [
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+];
 
 const ARCHIVE_SLUGS = Object.keys(CASE_STUDIES).filter(
   (s) => !WORK_PROJECTS.some((p) => p.slug === s)
 );
+
+function findProject(slug: string) {
+  return (
+    WORK_PROJECTS.find((p) => p.slug === slug) ??
+    ARCHIVE_PROJECTS.find((p) => p.slug === slug)
+  );
+}
 
 export function generateStaticParams() {
   const slugs = new Set<string>(WORK_PROJECTS.map((p) => p.slug));
@@ -24,6 +44,59 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${project?.client ?? title} | MadeByShape` };
 }
 
+function CaseFooter() {
+  return (
+    <>
+      <section>
+        <div className="container">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${CDN}/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3`}
+            alt="Google Review Badge White"
+            loading="lazy"
+            style={{ maxWidth: 220 }}
+          />
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
+              gap: 12,
+              marginTop: 32,
+            }}
+          >
+            {PHOTO_STRIP_6.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ai-section">
+        <div className="container">
+          <h2>
+            Don&apos;t believe the hype?
+            <br />
+            See what AI has to say about us
+          </h2>
+          <div className="ai-buttons">
+            {AI_LINKS.map((l) => (
+              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.name}
+              </a>
+            ))}
+          </div>
+          <div style={{ marginTop: 32 }}>
+            <GooeyButton href="/project-planner/">
+              Do you like what you&apos;ve seen so far? Start a project
+            </GooeyButton>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export default async function CaseStudyPage({
   params,
 }: {
@@ -36,23 +109,26 @@ export default async function CaseStudyPage({
   if (!project && !study && !detail) notFound();
 
   const idx = WORK_PROJECTS.findIndex((p) => p.slug === slug);
-  const nextTiles =
-    idx >= 0
-      ? [WORK_PROJECTS[(idx + 1) % WORK_PROJECTS.length], WORK_PROJECTS[(idx + 2) % WORK_PROJECTS.length]]
-      : [];
 
   if (detail && project) {
+    // Tag pills exactly as on the live case page: all tags on desktop,
+    // first 2 + "+ N" overflow on mobile (only when there are more than 2).
+    const tags = detail.caseTags ?? project.services;
+    const overflow = tags.length > 2 ? `+ ${tags.length - 2}` : null;
+    const moreSlugs =
+      MORE_GOOD_STUFF[slug] ??
+      [1, 2, 3, 4, 5].map((n) => WORK_PROJECTS[(idx + n) % WORK_PROJECTS.length]?.slug).filter(Boolean);
+    const moreProjects = moreSlugs.map(findProject).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
     return (
       <>
         <section className="page-hero">
           <div className="container">
-            <span className="section-label">
-              <span className="dot" /> {project.client} · {project.year}
-            </span>
-            <h1>{detail.title}</h1>
-            <p>
-              {project.services.join(" · ")} — {project.tagline}
+            <p style={{ fontSize: 16, marginBottom: 12 }}>
+              {project.year} <span aria-hidden="true">•</span> {project.client}
             </p>
+            <h1>{detail.title}</h1>
+            <p>{project.tagline}</p>
             {detail.visitUrl && (
               <p style={{ marginTop: 16 }}>
                 <a href={detail.visitUrl} target="_blank" rel="noopener noreferrer" className="text-link">
@@ -72,6 +148,15 @@ export default async function CaseStudyPage({
                 alt={project.client}
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
               />
+              <div className="work-tags">
+                {tags.slice(0, 2).map((t) => (
+                  <span key={t} className="work-tag">{t}</span>
+                ))}
+                {tags.slice(2).map((t) => (
+                  <span key={t} className="work-tag work-tag-desktop">{t}</span>
+                ))}
+                {overflow && <span className="work-tag work-tag-overflow">{overflow}</span>}
+              </div>
             </div>
           </div>
         </section>
@@ -142,21 +227,33 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
-        {nextTiles.length > 0 && (
+        {moreProjects.length > 0 && (
           <section>
             <div className="container">
               <span className="section-label">
-                <span className="dot" /> Next project
+                <span className="dot" /> More good stuff
               </span>
-              <div className="work-grid" style={{ marginTop: 24 }}>
-                {nextTiles.map((n) => (
-                  <WorkCard key={n.slug} project={n} />
+              <h2 className="section-title">What next?</h2>
+              <div className="scroller" style={{ marginTop: 24 }}>
+                {moreProjects.map((n) => (
+                  <div key={n.slug} style={{ minWidth: 300, flex: "0 0 auto" }}>
+                    <WorkCard project={n} />
+                  </div>
                 ))}
+                <a href="/work/" className="work-card" style={{ minWidth: 300, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}>
+                  <div className="work-card-media" style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "var(--panel)" }}>
+                    <span style={{ fontSize: 20, fontWeight: 700 }}>Browse more Work →</span>
+                  </div>
+                  <div className="work-card-body">
+                    <h3>Browse more Work</h3>
+                  </div>
+                </a>
               </div>
             </div>
           </section>
         )}
 
+        <CaseFooter />
         <CtaBand />
       </>
     );
@@ -171,16 +268,12 @@ export default async function CaseStudyPage({
       <section className="page-hero">
         <div className="container">
           {project && (
-            <span className="section-label">
-              <span className="dot" /> {project.client} · {project.year}
-            </span>
-          )}
-          <h1>{title}</h1>
-          {project && (
-            <p>
-              {project.services.join(" · ")} — {project.tagline}
+            <p style={{ fontSize: 16, marginBottom: 12 }}>
+              {project.year} <span aria-hidden="true">•</span> {project.client}
             </p>
           )}
+          <h1>{title}</h1>
+          {project && <p>{project.tagline}</p>}
         </div>
       </section>
 
@@ -232,6 +325,7 @@ export default async function CaseStudyPage({
         </section>
       )}
 
+      <CaseFooter />
       <CtaBand />
     </>
   );

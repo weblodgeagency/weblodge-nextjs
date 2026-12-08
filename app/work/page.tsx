@@ -42,11 +42,11 @@ export default function WorkPage() {
               textAlign: "left",
             }}
           >
-            {Array.from({ length: 19 }).map((_, i) => (
+            {ARCHIVE_IMAGES.map((src, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={i}
-                src={ARCHIVE_IMAGES[i % ARCHIVE_IMAGES.length]}
+                src={src}
                 alt="Sneak preview of work in progress"
                 loading="lazy"
                 style={{ width: "100%", borderRadius: 12 }}

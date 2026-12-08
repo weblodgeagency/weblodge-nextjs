@@ -9,7 +9,7 @@ export default function CtaBand() {
           <br />
           what you see?
         </h2>
-        <GooeyButton href="/contact/">Let&apos;s work together.</GooeyButton>
+        <GooeyButton href="/project-planner/">Start a project</GooeyButton>
       </div>
     </section>
   );

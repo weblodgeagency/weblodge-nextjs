@@ -1,38 +1,91 @@
 import ContactForm from "./ContactForm";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
+const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
-const FAQS: { q: string; a: string }[] = [
+// The 9 FAQ questions and answers, verbatim from the live contact page.
+const FAQS: { q: string; a: React.ReactNode }[] = [
   {
-    q: "Timelines",
-    a: "Timelines depend on the spec of the website project, but here are some guidelines... Shopify projects usually take around four weeks. Craft CMS projects usually take a minimum of five weeks. Craft Commerce projects usually take a minimum of eight weeks. Branding projects usually take around four weeks.",
+    q: "How long does a website project usually take to complete?",
+    a: (
+      <>
+        Timelines depend on the spec of the website project, but here are some
+        guidelines...
+        <ul style={{ marginTop: 8, paddingLeft: 20 }}>
+          <li>Shopify projects usually take around four weeks.</li>
+          <li>Craft CMS projects usually take a minimum of five weeks.</li>
+          <li>Craft Commerce projects usually take a minimum of eight weeks.</li>
+          <li>Branding projects usually take around four weeks.</li>
+        </ul>
+      </>
+    ),
   },
   {
-    q: "Pricing",
-    a: "Unfortunately, we don't have set project prices. Every brief we work on has different requirements which alters the spec of the job. So, once we've received the brief, we can give you an indication of the cost and timescale. We wrote this article about the importance of a website budget a while back and it's still relevant.",
+    q: "How much does a website cost?",
+    a: (
+      <>
+        Unfortunately, we don&apos;t have set project prices. Every brief we
+        work on has different requirements which alters the spec of the job.
+        So, once we&apos;ve received the brief, we can give you an indication
+        of the cost and timescale. We wrote this article about the{" "}
+        <a href="/web-design-blog/the-importance-of-a-website-budget/">
+          importance of a website budget
+        </a>{" "}
+        a while back and it&apos;s still relevant.
+      </>
+    ),
   },
   {
-    q: "Who do we work with?",
-    a: "We work with a range of clients, from start-up brands to large global organisations such as the NHS and Blackberry. Our mindset is that we want to work with clients of the same vision. If you want to improve your brand online and understand the way we work (and the discussions are of mutual understanding) then we want to work with you. In terms of budget, the easiest way to find out if a project is possible is to let us know what your budget is. That way we can advise the best way of spending your money. We wrote this article about the importance of a website budget a while back and it's still relevant.",
+    q: "We have a limited budget, will you still work with us?",
+    a: (
+      <>
+        We work with a range of clients, from start-up brands to large global
+        organisations such as the NHS and Blackberry. Our mindset is that we
+        want to work with clients of the same vision. If you want to improve
+        your brand online and understand the way we work (and the discussions
+        are of mutual understanding) then we want to work with you. In terms
+        of budget, the easiest way to find out if a project is possible is to
+        let us know what your budget is. That way we can advise the best way
+        of spending your money. We wrote this article about the{" "}
+        <a href="/web-design-blog/the-importance-of-a-website-budget/">
+          importance of a website budget
+        </a>{" "}
+        a while back and it&apos;s still relevant.
+      </>
+    ),
   },
   {
-    q: "Do we outsource anything?",
-    a: "The only aspects we outsource (but offer full project management to the client on) are: Photography, Videography and Social Media Campaigns.",
+    q: "Do you outsource any work?",
+    a: (
+      <>
+        The only aspects we outsource (but offer full project management to
+        the client on) are:
+        <ul style={{ marginTop: 8, paddingLeft: 20 }}>
+          <li>Photography</li>
+          <li>Videography</li>
+          <li>Social Media Campaigns</li>
+        </ul>
+      </>
+    ),
   },
   {
-    q: "Do you work internationally?",
+    q: "What services do you offer?",
+    a: "We offer a full branding service in-house here at Shape. We win awards for our websites, and in particular specialise in building websites in Craft CMS and Shopify. We also offer SEO, hosting, and Shape Support to look after your site once live. We also have content writers who understand tone of voice, messaging, and SEO.",
+  },
+  {
+    q: "We're not based in Manchester, does that matter?",
     a: "We work with clients all over the UK... all over the world in fact. So location does not matter. We will guide you through the process and communicate clearly at certain stages via email and sometimes Zoom. If available, we are happy to have face-to-face meetings.",
   },
   {
-    q: "Payment terms",
+    q: "What are your payment terms?",
     a: "We usually do 50% upfront, 25% on design sign-off, and 25% on build. But these terms can be discussed if need be. We are flexible. We just want to work with the right partner.",
   },
   {
-    q: "Revisions",
+    q: "How many meetings can we have?",
     a: "As many as you want. But we guide you through this process and ask for your feedback at certain stages. We have vast experience in delivering brand + website projects. We will go through multiple stages in a hierarchy so that you never get to a stage where you don't feel comfortable with the progress.",
   },
   {
-    q: "Calls and meetings",
+    q: "Can we arrange a phone call to discuss?",
     a: "Yes of course, we can schedule a traditional phone call or zoom meeting into the diary that convenient for both parties. All of our staff work from home at the moment, and occasionally go into the studio. So it's quicker to email us and organise a time for a discussion, rather than just ringing the studio number.",
   },
 ];
@@ -66,7 +119,7 @@ export default function ContactPage() {
           </p>
           <div className="hero-panel-video" style={{ marginTop: 32 }}>
             <video
-              src={`${SERVD}/videos/shape-showreel-2024_looping-v3.mp4`}
+              src={`${SERVD}/videos/C-240304%20-%20Shape%20-%20P1.mp4`}
               autoPlay
               muted
               loop
@@ -129,27 +182,39 @@ export default function ContactPage() {
       <section>
         <div className="container">
           <span className="section-label">
-            <span className="dot" /> Manchester Studio
+            <span className="dot" /> Our Manchester Studio
           </span>
-          <h2 className="section-title">Manchester Studio</h2>
+          <h2 className="section-title">Our Manchester Studio</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=94bdc666dd26f4e52f73acab1f096c71`}
+            alt="Shape April 2022 HR 219"
+            loading="lazy"
+            style={{ width: "100%", maxWidth: 900, borderRadius: 24, marginTop: 24 }}
+          />
+          <p style={{ marginTop: 24 }}>
+            Just a short drive from Manchester city centre, our Studio is in a
+            very convenient location, near two train stations, a motorway, and
+            the east Lancashire road.
+          </p>
+          <h3 style={{ marginTop: 24 }}>Studio Address</h3>
           <p>
-            MadeByShape, Gibfield Enterprise Centre, 1 Gibfield Park Avenue,
-            Atherton, Manchester M46 0SU, United Kingdom
+            MadeByShape
+            <br />
+            1 Gibfield Park Avenue
+            <br />
+            Atherton Manchester
+            <br />
+            M46 0SU
           </p>
           <p>
             <a
-              href="https://what3words.com/topped.little.pirate"
+              href="https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1"
               target="_blank"
               rel="noopener noreferrer"
             >
-              ///topped.little.pirate
+              Get directions
             </a>
-          </p>
-          <p>
-            We work with clients all over the UK — all over the world in fact.
-            So location does not matter. We will guide you through the process
-            and communicate clearly at certain stages via email and sometimes
-            Zoom. If available, we are happy to have face-to-face meetings.
           </p>
         </div>
       </section>
