@@ -5,11 +5,16 @@
 // and work-card videos are plain autoplay videos on the live site, so they
 // deliberately do NOT use this component.
 //
-// Live "Hear it from our team" players: the toggle is a link whose sr-only
-// text is "Toggle play/pause", the timer starts at "00:00", and a big lime
-// play button sits in the middle until the video is playing. This component
-// mirrors that: the sr-only "Toggle play/pause" text is rendered in the
-// button (and in the centre overlay when paused) so it is in the HTML.
+// Live "Hear it from our team" players (videoFile, verified 2026-12-09
+// from the live /about/ and /meet-the-team/ HTML): a real thumbnail <img>
+// (ella-/tom-/kerry-/mike-thumbnail.jpg) layered OVER the video that fades
+// out once the video has started; THREE "Toggle play/pause" toggles in the
+// DOM at all times — a full-area overlay with the big lime play button (at
+// rest), a full-area pause overlay (once started), and the round bottom-bar
+// button next to the timer; NO sound toggle; a lime progress bar along the
+// very bottom. That variant is opt-in via the qaPlayer prop, so the
+// contact player keeps its verified two-control layout (Play/Pause +
+// "00:00" + sound toggle) untouched.
 "use client";
 
 import { useRef, useState } from "react";
@@ -21,6 +26,7 @@ export default function VideoPlayer({
   autoPlay = true,
   className = "",
   portrait = false,
+  qaPlayer = false,
 }: {
   src: string;
   poster?: string;
@@ -28,11 +34,17 @@ export default function VideoPlayer({
   autoPlay?: boolean;
   className?: string;
   portrait?: boolean;
+  qaPlayer?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(autoPlay);
   const [muted, setMuted] = useState(true);
   const [time, setTime] = useState("00:00");
+  // Live videoFile state: the thumbnail and the big lime play button only
+  // show before the video has ever started; once started the pause overlay
+  // and the bottom bar take over.
+  const [started, setStarted] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const togglePlay = () => {
     const v = videoRef.current;
@@ -40,6 +52,7 @@ export default function VideoPlayer({
     if (v.paused) {
       void v.play();
       setPlaying(true);
+      setStarted(true);
     } else {
       v.pause();
       setPlaying(false);
@@ -59,29 +72,78 @@ export default function VideoPlayer({
     const m = Math.floor(v.currentTime / 60);
     const s = Math.floor(v.currentTime % 60);
     setTime(`${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`);
+    if (isFinite(v.duration) && v.duration > 0) {
+      setProgress(v.currentTime / v.duration);
+    }
   };
+
+  // In QA mode both overlays stay in the DOM (visibility toggled like the
+  // live x-bind opacity classes), so all three "Toggle play/pause" toggles
+  // are always present; in default mode only the one matching the current
+  // state renders, exactly as before.
+  const playOverlayVisible = qaPlayer ? !started : !playing;
+  const pauseOverlayVisible = qaPlayer ? started : playing;
 
   return (
     <div className={`video-player${portrait ? " video-player-portrait" : ""} ${className}`}>
       <video
         ref={videoRef}
         src={src}
-        poster={poster}
+        // Live Q&A players carry no poster attribute: the thumbnail is a
+        // separate <img> layered over the video (below).
+        poster={qaPlayer ? undefined : poster}
         autoPlay={autoPlay}
         muted
         loop={loop}
         playsInline
-        preload="auto"
+        preload={qaPlayer ? undefined : "auto"}
+        controlsList={
+          qaPlayer ? "nodownload nofullscreen noremoteplayback" : undefined
+        }
         onTimeUpdate={onTimeUpdate}
-        onPlay={() => setPlaying(true)}
+        onPlay={() => {
+          setPlaying(true);
+          setStarted(true);
+        }}
         onPause={() => setPlaying(false)}
       />
-      {!playing && (
+      {/* Live thumbnail overlay: the per-question portrait photo over the
+          video, fading out once the video has started. */}
+      {qaPlayer && poster && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 3,
+            transition: "opacity 1s",
+            opacity: started ? 0 : 1,
+            pointerEvents: "none",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={poster}
+            alt=""
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        </div>
+      )}
+      {(qaPlayer || !playing) && (
         <button
           type="button"
           className="r8-video-play-overlay"
           onClick={togglePlay}
           aria-label="Toggle play/pause"
+          style={
+            qaPlayer
+              ? {
+                  visibility: playOverlayVisible ? "visible" : "hidden",
+                  opacity: playOverlayVisible ? 1 : 0,
+                  pointerEvents: playOverlayVisible ? "auto" : "none",
+                }
+              : undefined
+          }
         >
           <span className="sr-only">Toggle play/pause</span>
           <span className="r8-video-play-circle" aria-hidden="true">
@@ -91,17 +153,37 @@ export default function VideoPlayer({
           </span>
         </button>
       )}
-      {playing && (
+      {(qaPlayer || playing) && (
         <button
           type="button"
           className="r8-video-pause-overlay"
           onClick={togglePlay}
           aria-label="Toggle play/pause"
+          style={
+            qaPlayer
+              ? {
+                  visibility: pauseOverlayVisible ? "visible" : "hidden",
+                  opacity: pauseOverlayVisible ? 1 : 0,
+                  pointerEvents: pauseOverlayVisible ? "auto" : "none",
+                }
+              : undefined
+          }
         >
           <span className="sr-only">Toggle play/pause</span>
         </button>
       )}
-      <div className="video-player-controls">
+      <div
+        className="video-player-controls"
+        style={
+          qaPlayer
+            ? {
+                transition: "opacity 0.3s",
+                opacity: started ? 1 : 0,
+                pointerEvents: started ? "auto" : "none",
+              }
+            : undefined
+        }
+      >
         <button
           type="button"
           className="video-player-btn"
@@ -120,24 +202,54 @@ export default function VideoPlayer({
           )}
         </button>
         <span className="video-player-time">{time}</span>
-        <button
-          type="button"
-          className="video-player-btn"
-          onClick={toggleSound}
-          aria-label="Toggle sound"
-        >
-          {muted ? (
-            <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
-              <path d="M336 0v192l160 160V32L336 0zM288 0L0 160v192l96 96V192l192-192H288zM480 192l96-96v320l-96-96V192zM384 288l96 96v-96l-96-96v96z" />
-            </svg>
-          ) : (
-            <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
-              <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
-            </svg>
-          )}
-          <span className="sr-only">Toggle sound</span>
-        </button>
+        {/* Live Q&A players have no sound toggle — only the default
+            (contact / showreel) players do. */}
+        {!qaPlayer && (
+          <button
+            type="button"
+            className="video-player-btn"
+            onClick={toggleSound}
+            aria-label="Toggle sound"
+          >
+            {muted ? (
+              <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
+                <path d="M336 0v192l160 160V32L336 0zM288 0L0 160v192l96 96V192l192-192H288zM480 192l96-96v320l-96-96V192zM384 288l96 96v-96l-96-96v96z" />
+              </svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
+                <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
+              </svg>
+            )}
+            <span className="sr-only">Toggle sound</span>
+          </button>
+        )}
       </div>
+      {/* Live Q&A progress bar: h-0.5 white/20 track, lime fill. */}
+      {qaPlayer && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            zIndex: 20,
+            height: 2,
+            width: "100%",
+            background: "rgba(255,255,255,0.2)",
+            transition: "opacity 0.3s",
+            opacity: started ? 1 : 0,
+          }}
+        >
+          <div
+            style={{
+              height: 2,
+              background: "var(--lime)",
+              width: `${Math.round(progress * 100)}%`,
+              transition: "width 0.3s linear",
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

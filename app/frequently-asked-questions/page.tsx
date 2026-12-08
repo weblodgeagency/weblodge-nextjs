@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 
 export const metadata = {
   title: "Frequently Asked Web Design Questions | MadeByShape",
@@ -80,7 +79,6 @@ export default function FaqPage() {
       </section>
 
 
-      <CtaBand />
     </>
   );
 }

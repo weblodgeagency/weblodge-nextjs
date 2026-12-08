@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 
 export const metadata = {
@@ -92,7 +91,6 @@ export default function BrandingPage() {
 
       <WorkTogetherMarquee />
 
-      <CtaBand />
     </>
   );
 }

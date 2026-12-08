@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 
 export const metadata = {
   title: "Web Design Agency Jobs | Careers | MadeByShape",
@@ -98,7 +97,6 @@ export default function CareersPage() {
       </section>
 
 
-      <CtaBand />
     </>
   );
 }

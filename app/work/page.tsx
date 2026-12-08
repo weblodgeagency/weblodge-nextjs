@@ -1,10 +1,7 @@
 import WorkGrid from "./WorkGrid";
-import CtaBand from "../components/CtaBand";
-import PhotoStrip from "../components/PhotoStrip";
 import WorkStrip from "../components/WorkStrip";
 import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import AiSocialLinks from "../components/AiSocialLinks";
-import { ARCHIVE_IMAGES } from "../data/site";
 
 export const metadata = {
   title: "Web Design Portfolio | Work | MadeByShape",
@@ -28,14 +25,12 @@ export default function WorkPage() {
         <WorkGrid />
       </div>
 
-      {/* Live /work order: ticker → 7-image work strip → studio photo
-          strip → "Sexy stuff" → CTA band (no AI section on the /work
-          page, as live). */}
+      {/* Live /work order: ticker → 7-image work strip → "Sexy stuff"
+          heading + sub + button with NO photos (the 6 studio photos and
+          the 7 sneak-preview images are NOT in the live /work markup). */}
       <WorkTogetherMarquee href="/project-planner/" />
 
       <WorkStrip />
-
-      <PhotoStrip />
 
       <section>
         <div className="container center" style={{ paddingBottom: 96 }}>
@@ -48,26 +43,6 @@ export default function WorkPage() {
           <p className="section-sub">
             Shhhh... sneak previews, don&apos;t tell anyone
           </p>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-              gap: 16,
-              marginTop: 40,
-              textAlign: "left",
-            }}
-          >
-            {ARCHIVE_IMAGES.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={i}
-                src={src}
-                alt="Sneak preview of work in progress"
-                loading="lazy"
-                style={{ width: "100%", borderRadius: 12 }}
-              />
-            ))}
-          </div>
           <div style={{ marginTop: 40 }}>
             <a className="btn btn-primary" href="/project-planner/">
               Start your project
@@ -83,7 +58,6 @@ export default function WorkPage() {
         <AiSocialLinks />
       </div>
 
-      <CtaBand />
     </>
   );
 }

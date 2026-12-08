@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
-import CtaBand from "../../components/CtaBand";
+import AiSocialLinks from "../../components/AiSocialLinks";
 import PhotoStrip from "../../components/PhotoStrip";
 import BlogIndex from "../BlogIndex";
 import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
-import { BLOG_POST_META } from "../../data/blog-post-meta";
+import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogAvatarAlt } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
-import { BLOG_INDEX_POSTS, HOME_BLOG_POSTS, RELATED_EXCERPTS, blogAuthorAlt } from "../../data/site";
+import { BLOG_INDEX_POSTS, HOME_BLOG_POSTS, RELATED_EXCERPTS } from "../../data/site";
 
 // Read time per post slug, from the live blog index data (the live post
 // page hero shows the read time as its eyebrow, e.g. "10 min read").
@@ -37,38 +37,6 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
-const AI_SOCIALS = [
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/company/madebyshape/mycompany/",
-    viewBox: "0 0 448 512",
-    path: "M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z",
-  },
-  {
-    name: "X",
-    href: "https://twitter.com/madebyshape",
-    viewBox: "0 0 512 512",
-    path: "M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9L389.2 48zm-24.8 373.8h39.1L151.1 88h-42l255.3 333.8z",
-  },
-  {
-    name: "GitHub",
-    href: "https://github.com/madebyshape/",
-    viewBox: "0 0 496 512",
-    path: "M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z",
-  },
-  {
-    name: "Instagram",
-    href: "https://instagram.com/madebyshape",
-    viewBox: "0 0 448 512",
-    path: "M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z",
-  },
-  {
-    name: "Behance",
-    href: "https://www.behance.net/madebyshape",
-    viewBox: "0 0 576 512",
-    path: "M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z",
-  },
-];
 
 // The live byline is a link to the author's /about/ page, e.g.
 // https://madebyshape.co.uk/about/andy-golpys/ and
@@ -325,20 +293,10 @@ export default async function BlogPostPage({
                 </a>
               ))}
             </div>
-            <div className="ai-socials">
-              {AI_SOCIALS.map((s) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={`${s.name} — MadeByShape`}>
-                  <span className="sr-only">MadeByShape</span>
-                  <svg viewBox={s.viewBox} aria-hidden="true">
-                    <path d={s.path} />
-                  </svg>
-                </a>
-              ))}
-            </div>
+            <AiSocialLinks />
           </div>
         </section>
 
-        <CtaBand />
       </>
     );
   }
@@ -501,7 +459,7 @@ export default async function BlogPostPage({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={meta.authorImg}
-                    alt={blogAuthorAlt(meta.author)}
+                    alt={blogAvatarAlt(meta.author, meta.authorImg)}
                     loading="lazy"
                     style={{ width: 64, height: 64, borderRadius: 12, objectFit: "cover" }}
                   />
@@ -541,27 +499,36 @@ export default async function BlogPostPage({
               {`Caution! This article is ${meta.bannerYears} years old, and our opinions may have changed.`}
             </div>
           )}
-          {bodyBlocks.map((b, i) => renderBlock(b, i))}
+          {/* Live: the byline sits in the hero, then a second byline row
+              with the author's bio paragraph appears above the article
+              body (verified on live post pages for every author). The
+              bio is the author's own text, copied verbatim. */}
           {meta?.author && (
-            <a
-              href={authorHref(meta.author)}
-              className="testimonial-author"
-              style={{ marginTop: 48, padding: 24, background: "var(--panel)", borderRadius: 16, textDecoration: "none", color: "inherit" }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={meta.authorImg}
-                alt={blogAuthorAlt(meta.author)}
-                loading="lazy"
-                style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
-              />
-              <div>
-                <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
-                <strong style={{ display: "block" }}>{meta.author}</strong>
-                <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
-              </div>
-            </a>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start", marginBottom: 32 }}>
+              <a
+                href={authorHref(meta.author)}
+                className="testimonial-author"
+                style={{ textDecoration: "none", color: "inherit", flex: "0 0 auto" }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={meta.authorImg}
+                  alt={blogAvatarAlt(meta.author, meta.authorImg)}
+                  loading="lazy"
+                  style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
+                />
+                <div>
+                  <span style={{ fontSize: 12, color: "var(--muted)" }}>Written by</span>
+                  <strong style={{ display: "block" }}>{meta.author}</strong>
+                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{meta.authorRole}</span>
+                </div>
+              </a>
+              {AUTHOR_BIOS[meta.author] && (
+                <p style={{ flex: "1 1 280px", margin: 0, fontSize: 16, lineHeight: 1.75, fontWeight: 300 }}>{AUTHOR_BIOS[meta.author]}</p>
+              )}
+            </div>
           )}
+          {bodyBlocks.map((b, i) => renderBlock(b, i))}
           <div style={{ marginTop: 32 }}>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Share</span>
             <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
@@ -622,12 +589,20 @@ export default async function BlogPostPage({
               <a href="/web-design-blog/" className="btn btn-primary">
                 View our Blog
               </a>
-              <button type="button" id="related-prev" className="btn btn-secondary">
-                ← Previous Slide
-              </button>
-              <button type="button" id="related-next" className="btn btn-secondary">
-                Next Slide →
-              </button>
+              {/* Live: the carousel controls are <a href="#"> links with a
+                  sr-only label and an arrow icon, not <button>s. */}
+              <a href="#" id="related-prev" className="carousel-nav-btn" aria-label="Previous Slide">
+                <span className="sr-only">Previous Slide</span>
+                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                  <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
+                </svg>
+              </a>
+              <a href="#" id="related-next" className="carousel-nav-btn" aria-label="Next Slide">
+                <span className="sr-only">Next Slide</span>
+                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                  <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6 22.6 144-144z" />
+                </svg>
+              </a>
             </div>
             <div className="scroller" id="related-scroller">
               {relatedPosts.map((p) => (
@@ -640,11 +615,11 @@ export default async function BlogPostPage({
                   {p.image ? (
                     <div className="blog-card-media">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="blog-card-photo" src={p.image} alt="" loading="lazy" />
+                      <img className="blog-card-photo" src={p.image} alt={blogImageAlt(p.slug, p.image)} loading="lazy" />
                       {p.authorImg && (
                         <span className="blog-card-avatar-notch">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img className="blog-card-avatar" src={p.authorImg} alt={blogAuthorAlt(p.author)} loading="lazy" />
+                          <img className="blog-card-avatar" src={p.authorImg} alt={blogAvatarAlt(p.author, p.authorImg)} loading="lazy" />
                         </span>
                       )}
                     </div>
@@ -658,7 +633,10 @@ export default async function BlogPostPage({
                         {p.readTime}
                       </div>
                     )}
-                    <h2>{p.title}</h2>
+                    {/* Live card titles are plain text inside the link, not
+                        a heading — same 20px/700 styling as .blog-card h2,
+                        kept inline since globals.css must not change. */}
+                    <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{p.title}</span>
                     {p.excerpt && <p>{p.excerpt}</p>}
                   </div>
                 </a>
@@ -666,7 +644,7 @@ export default async function BlogPostPage({
             </div>
             <script
               dangerouslySetInnerHTML={{
-                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');return c?c.getBoundingClientRect().width+16:336;}function upd(){p.style.opacity=s.scrollLeft<=4?'0.3':'1';n.style.opacity=s.scrollLeft+s.clientWidth>=s.scrollWidth-4?'0.3':'1';}p.addEventListener('click',function(){s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(){s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
+                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');return c?c.getBoundingClientRect().width+16:336;}function upd(){p.style.opacity=s.scrollLeft<=4?'0.3':'1';n.style.opacity=s.scrollLeft+s.clientWidth>=s.scrollWidth-4?'0.3':'1';}p.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
               }}
             />
           </div>
@@ -686,20 +664,10 @@ export default async function BlogPostPage({
               </a>
             ))}
           </div>
-          <div className="ai-socials">
-            {AI_SOCIALS.map((s) => (
-              <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={`${s.name} — MadeByShape`}>
-                <span className="sr-only">MadeByShape</span>
-                <svg viewBox={s.viewBox} aria-hidden="true">
-                  <path d={s.path} />
-                </svg>
-              </a>
-            ))}
-          </div>
+          <AiSocialLinks />
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

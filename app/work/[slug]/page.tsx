@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
-import CtaBand from "../../components/CtaBand";
 import PhotoStrip from "../../components/PhotoStrip";
 import WorkStrip from "../../components/WorkStrip";
 import AiSocialLinks from "../../components/AiSocialLinks";
@@ -9,7 +8,7 @@ import OutcomeCarousel from "../OutcomeCarousel";
 import CaseVideo, { CaseVisitButton } from "../CaseVideo";
 import MoreGoodStuff from "../MoreGoodStuff";
 import { WorkFilters, FightLabel } from "../WorkGrid";
-import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS, ARCHIVE_IMAGES } from "../../data/site";
+import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
 
@@ -250,7 +249,9 @@ export default async function CaseStudyPage({
 
         {/* Live filter pages: the "Let's work together." ticker sits
             mid-page, then the 7-image work strip, then the "Sexy stuff"
-            sneak strip, then the 6-photo studio strip. */}
+            heading + sub + button with NO images (the 7 sneak-preview
+            images are NOT in the live markup), then the 6-photo studio
+            strip below it. */}
         <WorkTogetherMarquee href="/project-planner/" />
 
         <WorkStrip />
@@ -266,26 +267,6 @@ export default async function CaseStudyPage({
             <p className="section-sub">
               Shhhh... sneak previews, don&apos;t tell anyone
             </p>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                gap: 16,
-                marginTop: 40,
-                textAlign: "left",
-              }}
-            >
-              {ARCHIVE_IMAGES.map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={i}
-                  src={src}
-                  alt="Sneak preview of work in progress"
-                  loading="lazy"
-                  style={{ width: "100%", borderRadius: 12 }}
-                />
-              ))}
-            </div>
             <div style={{ marginTop: 40 }}>
               <a className="btn btn-primary" href="/project-planner/">
                 Start your project
@@ -313,7 +294,6 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
-        <CtaBand />
       </>
     );
   }
@@ -396,7 +376,7 @@ export default async function CaseStudyPage({
               <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 32 }}>
                 {detail.sections[0].images.map((src) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+                  <img key={src} src={src} alt="" loading="eager" style={{ width: "100%", borderRadius: 12 }} />
                 ))}
               </div>
             )}
@@ -416,7 +396,7 @@ export default async function CaseStudyPage({
                   <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
                     {s.images.map((src) => (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img key={src} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+                      <img key={src} src={src} alt="" loading="eager" style={{ width: "100%", borderRadius: 12 }} />
                     ))}
                   </div>
                 ) : null}
@@ -426,7 +406,7 @@ export default async function CaseStudyPage({
               <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 32 }}>
                 {detail.gallery.map((src) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt="" loading="lazy" style={{ width: "100%", borderRadius: 12 }} />
+                  <img key={src} src={src} alt="" loading="eager" style={{ width: "100%", borderRadius: 12 }} />
                 ))}
               </div>
             )}
@@ -438,7 +418,6 @@ export default async function CaseStudyPage({
         )}
 
         <CaseFooter />
-        <CtaBand />
       </>
     );
   }
@@ -510,7 +489,6 @@ export default async function CaseStudyPage({
       )}
 
       <CaseFooter />
-      <CtaBand />
     </>
   );
 }

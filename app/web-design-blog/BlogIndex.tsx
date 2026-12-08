@@ -11,8 +11,8 @@ import {
   BLOG_CATEGORIES,
   BLOG_CATEGORY_MEMBERSHIP,
   MAILING_LIST_IMAGE,
-  blogAuthorAlt,
 } from "../data/site";
+import { blogImageAlt, blogAvatarAlt, BLOG_POST_META } from "../data/blog-post-meta";
 import type { BlogIndexPost } from "../data/site";
 
 // Live category slugs for the filter links.
@@ -43,16 +43,23 @@ export default function BlogIndex({
           (BLOG_CATEGORY_MEMBERSHIP[CATEGORY_SLUG[active] ?? ""] ?? []).includes(p.slug)
         );
 
-  const renderCard = (post: BlogIndexPost) => (
+  const renderCard = (post: BlogIndexPost) => {
+    // Two index posts (both Steph Farrow's) carry no author in the index
+    // data, but the live cards still show her placeholder avatar — fall
+    // back to the per-post meta, which has the author and avatar.
+    const meta = BLOG_POST_META[post.slug];
+    const author = post.author || meta?.author || "";
+    const authorImg = post.authorImg || meta?.authorImg || "";
+    return (
     <article key={post.slug} className="blog-card">
       <a href={`/web-design-blog/${post.slug}/`} style={{ display: "block", textDecoration: "none", color: "inherit" }}>
         <div className="blog-card-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
-          {post.authorImg && (
+          <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
+          {authorImg && (
             <span className="blog-card-avatar-notch">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="blog-card-avatar" src={post.authorImg} alt={blogAuthorAlt(post.author)} loading="lazy" />
+              <img className="blog-card-avatar" src={authorImg} alt={blogAvatarAlt(author, authorImg)} loading="lazy" />
             </span>
           )}
         </div>
@@ -63,11 +70,15 @@ export default function BlogIndex({
               {post.readTime}
             </div>
           )}
-          <h2>{post.title}</h2>
+          {/* Live card titles are plain text inside the link, not a heading
+              — same 20px/700 styling as .blog-card h2, kept inline since
+              globals.css must not change. */}
+          <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{post.title}</span>
         </div>
       </a>
     </article>
-  );
+    );
+  };
 
   const firstTwelve = posts.slice(0, 12);
   const rest = posts.slice(12);
@@ -101,8 +112,12 @@ export default function BlogIndex({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={MAILING_LIST_IMAGE} alt="Mailing list" loading="lazy" style={{ width: 120, height: "auto" }} />
         <div style={{ flex: "1 1 280px" }}>
-          <h3>Spam Free Newsletter</h3>
-          <p>Receive the most up to date insights &amp; strategies</p>
+          {/* Live: "Spam Free Newsletter" is a small eyebrow with a dot, not
+              a heading — the block's only H3 is the line below. */}
+          <span className="section-label" style={{ marginBottom: 16 }}>
+            <span className="dot" /> Spam Free Newsletter
+          </span>
+          <h3 style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 700, margin: "0 0 12px" }}>Receive the most up to date insights &amp; strategies</h3>
           <form
             onSubmit={(e) => e.preventDefault()}
             style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}

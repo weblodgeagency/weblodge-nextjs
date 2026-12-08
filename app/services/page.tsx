@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 
 export const metadata = {
   title: "Web Design, SEO & Digital Marketing Services Manchester | MadeByShape",
@@ -131,7 +130,6 @@ export default function ServicesPage() {
       </section>
 
 
-      <CtaBand />
     </>
   );
 }

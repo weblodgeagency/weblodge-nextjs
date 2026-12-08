@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
 import BlogCarousel from "../components/BlogCarousel";
 import PhotoStrip from "../components/PhotoStrip";
@@ -6,7 +5,7 @@ import VideoPlayer from "../components/VideoPlayer";
 import ReviewsCarousel from "./ReviewsCarousel";
 import { TeamCarousel } from "../meet-the-team/page";
 import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
-import { TEAM_MEMBERS, ABOUT_TEAM_ORDER, AWARD_IMAGES, TEAM_QA_VIDEOS } from "../data/team";
+import { TEAM_MEMBERS, ABOUT_CAROUSEL_ORDER, AWARD_IMAGES, TEAM_QA_VIDEOS } from "../data/team";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
@@ -43,8 +42,10 @@ const HERO_PHOTOS = [
   `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-215.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143498&s=2b69f2b4d69766ef9557bfde462cb117`,
 ];
 
-// Team carousel order, from the live /about/ page.
-const ABOUT_TEAM = ABOUT_TEAM_ORDER.map(
+// Team carousel order: the live /about/ carousel's first visible set is
+// Nick / Roxie / Kerry / "You" (ABOUT_CAROUSEL_ORDER, rotated from the
+// live DOM order so the server HTML starts on Nick too).
+const ABOUT_TEAM = ABOUT_CAROUSEL_ORDER.map(
   (slug) => TEAM_MEMBERS.find((m) => m.slug === slug)!
 );
 
@@ -152,13 +153,14 @@ export default function AboutPage() {
           </div>
           {/* Team-profiles carousel, live /about/ order: the live card
               (fun photos under the portrait, portrait fades on hover,
-              white chip with first name + role, "+" and LinkedIn controls),
-              looping with Previous / Next Slide buttons, ending on the
-              "You" want-to-work card like the live page. It starts on Nick
-              (index 12) so the first visible set is Nick / Roxie / Kerry /
-              "You", as on the live page. */}
+              white chip with first name + role and LinkedIn control),
+              looping with Previous / Next Slide buttons. The member list
+              is rotated to start on Nick and the "You" card sits 4th, so
+              the first visible set is Nick / Roxie / Kerry / "You", as on
+              the live page — in the server HTML, not just after
+              hydration. */}
           <div style={{ marginTop: 32 }}>
-            <TeamCarousel members={ABOUT_TEAM} showYouCard initialIndex={12} />
+            <TeamCarousel members={ABOUT_TEAM} showYouCard youCardIndex={3} />
           </div>
           <div className="faq-list" style={{ marginTop: 32 }}>
             <div className="faq-item">
@@ -273,42 +275,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Work hard. Play harder. */}
-      <section>
-        <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Work hard. Play harder.
-          </span>
-          <h2 className="section-title">Work hard. Play harder.</h2>
-          <a href="/web-design-blog/our-workation-to-whalley-via-airbnb/" className="blog-card" style={{ display: "block", maxWidth: 640 }}>
-            <div className="blog-card-body">
-              <h2>Our workation to Whalley via Airbnb</h2>
-              <p>
-                We hired an Airbnb in Whalley for the whole team to work
-                together, and it was fantastic. In this blog post I&apos;ll
-                explain why we did it, how it...
-              </p>
-              <p style={{ marginTop: 12 }}><strong>Andy</strong></p>
-            </div>
-          </a>
-        </div>
-      </section>
+      {/* NOTE (round 10): a "Work hard. Play harder." section with a single
+          hardcoded workation card used to sit here. It is NOT on the live
+          /about page — "Work hard" / "Play harder" occur 0 times in the
+          live HTML, and the workation post already appears in the live
+          "Latest from our studio" blog carousel below, as it does here.
+          Deleted rather than "fixed": the section was invented copy. */}
 
-      {/* Hear it from our team */}
+      {/* Hear it from our team — live /about/: the eyebrow is "Hear it
+          from our team" and the H2 is "Meet the people who will be working
+          on your project"; each player has its live thumbnail, three
+          "Toggle play/pause" toggles (VideoPlayer qaPlayer) and the
+          question as an H2 below the video, as on the live page. */}
       <section>
         <div className="container">
           <span className="section-label">
             <span className="dot" /> Hear it from our team
           </span>
-          <h2 className="section-title">Hear it from our team</h2>
-          <p style={{ fontSize: 18, maxWidth: 900 }}>
-            Meet the people who will be working on your project
-          </p>
+          <h2 className="section-title">Meet the people who will be working on your project</h2>
           <div className="team-grid" style={{ marginTop: 32 }}>
             {TEAM_VIDEOS.map((v) => (
               <div key={v.q}>
-                <h3 style={{ fontSize: 18, marginBottom: 12 }}>{v.q}</h3>
-                <VideoPlayer src={v.src} poster={v.thumb} portrait autoPlay={false} />
+                <VideoPlayer src={v.src} poster={v.thumb} portrait autoPlay={false} qaPlayer />
+                <div style={{ position: "relative", marginTop: 32 }}>
+                  <svg width="20" height="20" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ position: "absolute", top: 0, left: 0 }}>
+                    <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+                  </svg>
+                  <h2 style={{ fontSize: 20, lineHeight: 1.3, fontWeight: 600, paddingLeft: 40, margin: 0 }}>{v.q}</h2>
+                </div>
               </div>
             ))}
           </div>
@@ -422,7 +416,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

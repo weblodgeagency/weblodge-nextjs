@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 
 export const metadata = {
   title: "Culture | MadeByShape",
@@ -112,7 +111,6 @@ export default function CulturePage() {
       </section>
 
 
-      <CtaBand />
     </>
   );
 }

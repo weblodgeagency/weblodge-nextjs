@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import CtaBand from "../components/CtaBand";
 import GooeyButton from "../components/GooeyButton";
 import BlogCarousel from "../components/BlogCarousel";
 import PhotoStrip from "../components/PhotoStrip";
@@ -67,10 +66,6 @@ function findBlogPost(slug: string) {
 const LINKEDIN_SVG_PATH =
   "M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z";
 
-const PLUS_SVG_PATH =
-  "M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z";
-
-// Corner-notch SVG from the live card chip (quarter-circle, 100x100).
 const NOTCH_SVG_PATH = "M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z";
 
 function TeamChip({ short, role }: { short: string; role: string }) {
@@ -93,8 +88,12 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // Live team member card, as on madebyshape.co.uk /about and /meet-the-team:
 // fun hover photos stacked UNDER the portrait (the portrait fades out on
 // hover, revealing them cycling), a white chip bottom-left overlapping the
-// portrait holding the FIRST name + role with corner notches, and "+" and
-// LinkedIn controls top-right.
+// portrait holding the FIRST name + role with corner notches, and the
+// LinkedIn + "+" controls top-right. (Round 10 correction: live DOES render
+// the lime "+" control on every team card — w-8 h-8 circle, top-right,
+// rotate-90 on hover, linking to the member's profile; verified 16× in the
+// live /meet-the-team HTML. Check 9's "real site does not show it" was
+// wrong — it is small and sits in the card's top-right corner.)
 export function TeamCard({ member }: { member: TeamMember }) {
   const fun = member.hoverImages ?? [];
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
@@ -121,7 +120,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
         <a href={member.profile} className="r8-team-plus" aria-label={`${member.short}'s profile`}>
           <span className="sr-only">{member.short}&apos;s profile</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d={PLUS_SVG_PATH} />
+            <path d="M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z" />
           </svg>
         </a>
       </div>
@@ -152,8 +151,9 @@ export function TeamCard({ member }: { member: TeamMember }) {
 
 // "You" card that ends the live /about team carousel (want-to-work card):
 // live it links to /about/want-to-work-at-madebyshape/, shows the
-// Male-Profile-Placeholder portrait, a "+" control top-right (no LinkedIn)
-// and the "You / Want to work at Shape?" chip — no fun photos.
+// Male-Profile-Placeholder portrait and the "You / Want to work at Shape?"
+// chip — no fun photos, but WITH the lime "+" control like every live
+// profile card (verified in the live /about HTML).
 const YOU_PLACEHOLDER =
   "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Male-Profile-Placeholder.jpg?w=400&h=533&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706004348&s=347928037c7bcb7846e8fd704a321982";
 
@@ -167,7 +167,7 @@ function YouCard() {
         <a href="/about/want-to-work-at-madebyshape/" className="r8-team-plus" aria-label="You's profile">
           <span className="sr-only">You&apos;s profile</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d={PLUS_SVG_PATH} />
+            <path d="M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z" />
           </svg>
         </a>
       </div>
@@ -223,17 +223,21 @@ function MeetYouCell() {
 
 // Real looping carousel: "Previous Slide" / "Next Slide" buttons step one
 // card at a time; the set is rendered twice so it cycles seamlessly.
-// initialIndex sets the first visible slide: the live /about/ carousel's
-// first visible set is Nick / Roxie / Kerry / "You", so the About page
-// passes initialIndex 12 (Nick) with the "You" card as the 16th slide.
+// youCardIndex places the "You" want-to-work card at that position in the
+// set instead of at the end: the live /about/ carousel's first visible set
+// is Nick / Roxie / Kerry / "You", so the About page passes the rotated
+// member order with youCardIndex 3 and initialIndex 0 — the SSR HTML then
+// starts on Nick with no hydration-dependent jump.
 export function TeamCarousel({
   members,
   showYouCard = false,
   initialIndex = 0,
+  youCardIndex,
 }: {
   members: TeamMember[];
   showYouCard?: boolean;
   initialIndex?: number;
+  youCardIndex?: number;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
@@ -286,24 +290,36 @@ export function TeamCarousel({
     }
   };
 
-  const slides = (keyPrefix: string) => (
-    <>
-      {members.map((m, i) => (
-        <div
-          key={`${keyPrefix}-${m.slug}`}
-          className="r8-carousel-slide"
-          ref={keyPrefix === "a" && i === 0 ? slideRef : undefined}
-        >
-          <TeamCard member={m} />
-        </div>
-      ))}
-      {showYouCard && (
-        <div key={`${keyPrefix}-you`} className="r8-carousel-slide">
-          <YouCard />
-        </div>
-      )}
-    </>
-  );
+  const slides = (keyPrefix: string) => {
+    const items: ({ kind: "member"; member: TeamMember } | { kind: "you" })[] =
+      members.map((m) => ({ kind: "member" as const, member: m }));
+    if (showYouCard) {
+      const at =
+        youCardIndex === undefined
+          ? items.length
+          : Math.max(0, Math.min(youCardIndex, items.length));
+      items.splice(at, 0, { kind: "you" });
+    }
+    return (
+      <>
+        {items.map((item, i) =>
+          item.kind === "you" ? (
+            <div key={`${keyPrefix}-you`} className="r8-carousel-slide">
+              <YouCard />
+            </div>
+          ) : (
+            <div
+              key={`${keyPrefix}-${item.member.slug}`}
+              className="r8-carousel-slide"
+              ref={keyPrefix === "a" && i === 0 ? slideRef : undefined}
+            >
+              <TeamCard member={item.member} />
+            </div>
+          )
+        )}
+      </>
+    );
+  };
 
   return (
     <div>
@@ -395,21 +411,29 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* Video Q&A — Hear it from our team */}
+      {/* Video Q&A — Hear it from our team (live: eyebrow "Hear it from
+          our team", H2 "Meet the people who will be working on your
+          project"; each player has its live thumbnail, three "Toggle
+          play/pause" toggles and the question as an H2 below the video).
+          The page's top video is the site-wide showreel modal (Vimeo
+          922839949, in the header via SiteNav) — the live page body has no
+          video above the team grid. */}
       <section>
         <div className="container">
           <span className="section-label">
             <span className="dot" /> Hear it from our team
           </span>
-          <h2 className="section-title">Hear it from our team</h2>
-          <p style={{ fontSize: 18, maxWidth: 900 }}>
-            Meet the people who will be working on your project
-          </p>
+          <h2 className="section-title">Meet the people who will be working on your project</h2>
           <div className="team-grid" style={{ marginTop: 32 }}>
             {TEAM_QA_VIDEOS.map((v) => (
               <div key={v.q}>
-                <h3 style={{ fontSize: 18, marginBottom: 12 }}>{v.q}</h3>
-                <VideoPlayer src={v.src} poster={v.thumb} portrait autoPlay={false} />
+                <VideoPlayer src={v.src} poster={v.thumb} portrait autoPlay={false} qaPlayer />
+                <div style={{ position: "relative", marginTop: 32 }}>
+                  <svg width="20" height="20" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ position: "absolute", top: 0, left: 0 }}>
+                    <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+                  </svg>
+                  <h2 style={{ fontSize: 20, lineHeight: 1.3, fontWeight: 600, paddingLeft: 40, margin: 0 }}>{v.q}</h2>
+                </div>
               </div>
             ))}
           </div>
@@ -454,7 +478,6 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

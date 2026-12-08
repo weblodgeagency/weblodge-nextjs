@@ -3,7 +3,10 @@
 // round lime buttons (w-8 h-8, bg-primary-600) whose only visible text is
 // the sr-only "MadeByShape" label plus a brand SVG. Rendered at the foot
 // of the AI section on the homepage, /work, filter and case pages.
-const LINKS: { href: string; viewBox: string; path: string }[] = [
+// The SVG paths below were verified against the live contact page HTML
+// (2026-12-09) — all five match the live site's own brand icons exactly.
+// Exported so the contact page "Follow us" row reuses the identical icons.
+export const SOCIAL_LINKS: { href: string; viewBox: string; path: string }[] = [
   {
     href: "https://www.linkedin.com/company/madebyshape/mycompany/",
     viewBox: "0 0 448 512",
@@ -47,7 +50,7 @@ export default function AiSocialLinks() {
         marginTop: 32,
       }}
     >
-      {LINKS.map((l) => (
+      {SOCIAL_LINKS.map((l) => (
         <a
           key={l.href}
           href={l.href}

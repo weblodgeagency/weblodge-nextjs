@@ -57,7 +57,7 @@ export default function OutcomeCarousel({ images }: { images: string[] }) {
         <img
           src={hero}
           alt=""
-          loading="lazy"
+          loading="eager"
           style={{
             position: "absolute",
             top: 0,
@@ -88,7 +88,7 @@ export default function OutcomeCarousel({ images }: { images: string[] }) {
                   <img
                     src={src}
                     alt=""
-                    loading="lazy"
+                    loading="eager"
                     style={{
                       position: "absolute",
                       top: 0,

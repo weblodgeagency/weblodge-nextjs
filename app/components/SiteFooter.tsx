@@ -1,10 +1,15 @@
 "use client";
 
+import CtaBand from "./CtaBand";
+
 export default function SiteFooter() {
   // The "Let's work together." ticker is NOT in the footer on the live
   // site — it sits mid-page (before the photo strip / sneak strip) and is
   // rendered per page by WorkTogetherMarquee. The footer holds the
-  // back-to-top link, wordmark, columns and copyright only.
+  // back-to-top link, the "Do you like what you see?" CTA band, the
+  // wordmark, columns and copyright — in that order, exactly as on live
+  // (back-to-top directly ABOVE the CTA heading). CtaBand lives here now,
+  // not in the pages (round 10).
   return (
     <footer className="footer">
       <div className="container">
@@ -12,8 +17,8 @@ export default function SiteFooter() {
           <div className="container">
             {/* Live footer: the back-to-top is a LINK at the TOP of the
                 footer panel ("Sh*t I've gone too far, send me back up" +
-                bouncing 👆), before the wordmark/columns — not a button
-                at the bottom. */}
+                bouncing 👆), directly above the "Do you like what you see?"
+                heading — not a button at the bottom. */}
             <a
               href="#"
               className="footer-backtotop"
@@ -27,6 +32,7 @@ export default function SiteFooter() {
                 👆
               </span>
             </a>
+            <CtaBand />
             <div className="footer-wordmark">MadeByShape</div>
             <div className="footer-cols">
               <div>
@@ -45,7 +51,29 @@ export default function SiteFooter() {
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Explore</p>
                 <ul>
                   <li><a href="/">Home</a></li>
-                  <li><a href="/work/">Work</a></li>
+                  {/* Live footer: the "New" pill is a SEPARATE label element
+                      sitting beside the Work link in the same row (lime
+                      pill, uppercase) — it is NOT part of the Work link and
+                      the Work link itself carries no "NEW" label. */}
+                  <li style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <a href="/work/">Work</a>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        background: "var(--lime)",
+                        color: "#010202",
+                        borderRadius: 999,
+                        fontSize: 12,
+                        lineHeight: 1.2,
+                        padding: "2px 8px",
+                        letterSpacing: "0.05em",
+                        textTransform: "uppercase",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      New
+                    </span>
+                  </li>
                   <li><a href="/services/">Services</a></li>
                   <li><a href="/careers/">Careers</a></li>
                   <li><a href="/sectors/">Sectors</a></li>

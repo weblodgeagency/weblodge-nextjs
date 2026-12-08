@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 import AiSocialLinks from "../components/AiSocialLinks";
 import PhotoStrip from "../components/PhotoStrip";
 
@@ -154,7 +153,6 @@ export default function SectorsPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

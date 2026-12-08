@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
 import GooeyButton from "../components/GooeyButton";
 import WorkCard from "../components/WorkCard";
@@ -423,7 +422,6 @@ export default function WebDesignPage() {
 
       <WorkTogetherMarquee />
 
-      <CtaBand />
     </>
   );
 }

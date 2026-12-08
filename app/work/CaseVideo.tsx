@@ -240,14 +240,19 @@ export default function CaseVideo({
         </button>
       </div>
 
-      {open && (
-        <div
-          className="showreel-modal"
-          onClick={close}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} video`}
-        >
+      {/* Live case pages carry TWO iframes for the case video in the DOM at
+          all times (inline background + modal) plus the site-wide showreel
+          modal iframe: the modal stays mounted but hidden when closed (its
+          iframe is always in the DOM, as on the live site), so the built
+          HTML contains the case Vimeo ID in two iframe tags. */}
+      <div
+        className="showreel-modal"
+        onClick={close}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} video`}
+        style={{ display: open ? "flex" : "none" }}
+      >
           <button
             type="button"
             className="showreel-modal-close"
@@ -309,7 +314,6 @@ export default function CaseVideo({
             </div>
           </div>
         </div>
-      )}
     </>
   );
 }

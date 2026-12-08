@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 
 export const metadata = {
   title: "Our Processes | MadeByShape",
@@ -81,7 +80,6 @@ export default function ProcessesPage() {
       </section>
 
 
-      <CtaBand />
     </>
   );
 }

@@ -33,6 +33,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
 // in the live /about/ carousel).
 export const ABOUT_TEAM_ORDER = ["andy-golpys", "jason-mayo", "tom-pickering", "jo-edwards", "mike-ashurst", "ella-dawson", "mark-hayes", "natasia-rubin", "joe-buckley", "chris-golpys", "ruby-jayne", "dipper", "nick-kingan", "roxie-rose", "kerry-hounslea"];
 
+// The order the live /about/ carousel VISIBLY starts on: Nick, Roxie,
+// Kerry, "You", Andy, Jason, Tom, Jo, ... — the live Swiper starts at
+// slide 12 of the DOM order above. The replica rotates the data itself so
+// the first visible set is Nick / Roxie / Kerry / "You" in the server
+// HTML too (an initialIndex alone only takes effect after hydration,
+// which is why the round-9 index-12 start still rendered Andy first).
+export const ABOUT_CAROUSEL_ORDER = ["nick-kingan", "roxie-rose", "kerry-hounslea", "andy-golpys", "jason-mayo", "tom-pickering", "jo-edwards", "mike-ashurst", "ella-dawson", "mark-hayes", "natasia-rubin", "joe-buckley", "chris-golpys", "ruby-jayne", "dipper"];
+
 // Named award/certificate images from the live /about/ page (26, signed URLs).
 export const AWARD_IMAGES: { src: string; alt: string }[] = [
   { src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Awards/certificate-area-hm.png?w=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1664875085&s=3d7e0ce8728f377cd37450bb7acae920", alt: "certificate area hm" },

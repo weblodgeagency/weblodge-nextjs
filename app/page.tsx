@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import GooeyButton from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
-import CtaBand from "./components/CtaBand";
 import PhotoStrip from "./components/PhotoStrip";
 import VimeoModal from "./components/VimeoModal";
 import AiSocialLinks from "./components/AiSocialLinks";
 import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
+import { blogImageAlt, blogAvatarAlt } from "./data/blog-post-meta";
 
 const SHOWREEL_DESKTOP =
   "https://servd-made-byshape.b-cdn.net/production/uploads/videos/shape-showreel-2024_looping-v3.mp4";
@@ -34,6 +34,18 @@ export default function Home() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [heroPlaying, setHeroPlaying] = useState(true);
   const [heroMuted, setHeroMuted] = useState(true);
+  // First-frame gate (round 10): the showreel's own first ~1s of frames
+  // are blank beige (verified: the desktop file's t=0 frame is a plain
+  // beige field; the FORMA "BRINGING IDEAS TO LIFE" shot starts at ~0.9s),
+  // and the poster attribute is dropped the moment autoplay starts — so
+  // the container backgroundImage alone only covers the hero until the
+  // video's first frame arrives, after which the beige frames show through
+  // for as long as the 24 MB file takes to buffer. The video therefore
+  // stays transparent (opacity 0, poster frame showing through from the
+  // container background) until its currentTime has passed the beige
+  // intro, then fades in. Once set it never resets, so looping keeps the
+  // video visible exactly as live (live shows the beige frames each loop).
+  const [heroFrameReady, setHeroFrameReady] = useState(false);
 
   // Live hero video controls: the live showreel modal's round Play/Pause
   // and Mute/Unmute buttons (bottom-6, w-10 h-10, dark translucent circle,
@@ -110,7 +122,10 @@ export default function Home() {
                   stuck on its first frame). The poster is frame ~1s of the
                   desktop showreel itself, so the hero shows content
                   immediately while the 24 MB video buffers instead of a
-                  blank beige box. */}
+                  blank beige box. The <video> starts at opacity 0 (see
+                  heroFrameReady above): its own first frames are blank
+                  beige, so it stays hidden behind the container's poster
+                  background until playback has passed the beige intro. */}
               <video
                 ref={heroVideoRef}
                 autoPlay
@@ -119,8 +134,17 @@ export default function Home() {
                 playsInline
                 preload="auto"
                 poster="/showreel-poster.jpg"
+                style={{
+                  opacity: heroFrameReady ? 1 : 0,
+                  transition: "opacity 0.4s ease",
+                }}
                 onPlay={() => setHeroPlaying(true)}
                 onPause={() => setHeroPlaying(false)}
+                onTimeUpdate={(e) => {
+                  if (!heroFrameReady && e.currentTarget.currentTime > 0.9) {
+                    setHeroFrameReady(true);
+                  }
+                }}
               >
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
@@ -177,7 +201,22 @@ export default function Home() {
                 <span className="dot" />
                 Hiya, we&apos;re Shape <span className="wave">👋</span>
               </div>
-              <h1>
+              {/* h1 size (round 10): the live h1 scale is 40/36/48/60/72/96px
+                  (text-2-5xl/sm:text-4xl/md:text-5xl/xl:text-6xl/
+                  2xl:text-7xl/4xl:text-8xl in Oldschool Grotesk Bold,
+                  measured from their CSS + font metrics), but the replica's
+                  .hero h1 in globals.css runs one step larger at xl/2xl
+                  (72px at 1440 vs live 60px), which makes the white intro
+                  box ~117px too wide — its right edge lands at 637px of the
+                  1312px panel while the FORMA frame's "BRINGING" starts at
+                  537px, so the box covers "BRI"/"IDE". This inline clamp
+                  reproduces live's scale at the widths that matter
+                  (57.6px @1440, 72px @1920) and keeps the box narrow
+                  enough for the full "BRINGING IDEAS TO LIFE" text to
+                  clear it at every desktop width (verified in the local
+                  render). The proper fix is the .hero h1 scale in
+                  globals.css — see the round-10 report. */}
+              <h1 style={{ fontSize: "clamp(36px, 3.9vw, 70px)" }}>
                 <span className="h1-line">A web design and</span>
                 <span className="h1-line">branding agency</span>
                 <span className="h1-line">in Manchester</span>
@@ -432,17 +471,19 @@ export default function Home() {
               >
                 <div className="blog-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
+                  <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
                   {post.authorImg && (
                     <span className="blog-card-avatar-notch">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="blog-card-avatar" src={post.authorImg} alt={post.author.endsWith("Made By Shape") ? post.author : `${post.author} Made By Shape`} loading="lazy" />
+                      <img className="blog-card-avatar" src={post.authorImg} alt={blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
                     </span>
                   )}
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
-                  <h2>{post.title}</h2>
+                  {/* Live card titles are plain text inside the link, not a
+                      heading — same 20px/700 styling as .blog-card h2. */}
+                  <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{post.title}</span>
                   <p>{post.excerpt}</p>
                 </div>
               </a>
@@ -478,7 +519,6 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand />
 
       {/* ---------- SHOWREEL MODAL ---------- */}
       {showreelOpen && (

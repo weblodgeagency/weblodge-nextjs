@@ -1,7 +1,7 @@
 import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
-import CtaBand from "../components/CtaBand";
 import VideoPlayer from "../components/VideoPlayer";
+import { SOCIAL_LINKS } from "../components/AiSocialLinks";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -91,14 +91,6 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     q: "Can we arrange a phone call to discuss?",
     a: "Yes of course, we can schedule a traditional phone call or zoom meeting into the diary that convenient for both parties. All of our staff work from home at the moment, and occasionally go into the studio. So it's quicker to email us and organise a time for a discussion, rather than just ringing the studio number.",
   },
-];
-
-const SOCIALS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/madebyshape/mycompany/" },
-  { label: "X", href: "https://twitter.com/madebyshape" },
-  { label: "GitHub", href: "https://github.com/madebyshape/" },
-  { label: "Instagram", href: "https://instagram.com/madebyshape" },
-  { label: "Behance", href: "https://www.behance.net/madebyshape" },
 ];
 
 export const metadata = {
@@ -197,10 +189,13 @@ export default function ContactPage() {
             <span className="dot" /> Our Manchester Studio
           </span>
           <h2 className="section-title">Our Manchester Studio</h2>
+          {/* Live contact page: the studio photo in this position is Shape
+              April 2022 HR 18 (the only studio photo on the live contact
+              page, verified from its HTML 2026-12-09) — not HR 219. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=94bdc666dd26f4e52f73acab1f096c71`}
-            alt="Shape April 2022 HR 219"
+            src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
+            alt="Shape April 2022 HR 18"
             loading="lazy"
             style={{ width: "100%", maxWidth: 900, borderRadius: 24, marginTop: 24 }}
           />
@@ -209,9 +204,11 @@ export default function ContactPage() {
             very convenient location, near two train stations, a motorway, and
             the east Lancashire road.
           </p>
-          <h3 style={{ marginTop: 24 }}>Studio Address</h3>
           <div style={{ display: "flex", gap: 48, flexWrap: "wrap" }}>
             <div>
+              {/* Live contact page renders "Studio Address" as a plain
+                  grey div label above the address, not a heading. */}
+              <div style={{ color: "var(--muted)", fontWeight: 300, marginBottom: 8 }}>Studio Address</div>
               <p>
                 MadeByShape
                 <br />
@@ -232,14 +229,34 @@ export default function ContactPage() {
               </p>
             </div>
             {/* "Follow us" lives in the Studio section on the live page,
-                not in the intro area. */}
+                not in the intro area. Live renders the five socials as
+                icon-only lime 32px circles (same as the AI section) — no
+                visible text, sr-only "MadeByShape" + brand SVG. */}
             <div>
               <h3 style={{ marginTop: 0 }}>Follow us</h3>
-              <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
-                {SOCIALS.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                      {s.label}
+              <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
+                {SOCIAL_LINKS.map((s) => (
+                  <li key={s.href}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="MadeByShape"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        background: "var(--lime)",
+                        color: "var(--text)",
+                        borderRadius: 999,
+                        width: 32,
+                        height: 32,
+                      }}
+                    >
+                      <span className="sr-only">MadeByShape</span>
+                      <svg width={14} height={14} viewBox={s.viewBox} fill="currentColor" aria-hidden="true">
+                        <path d={s.path} />
+                      </svg>
                     </a>
                   </li>
                 ))}
@@ -271,7 +288,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

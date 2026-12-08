@@ -5,7 +5,7 @@
 "use client";
 
 import { useRef } from "react";
-import { blogAuthorAlt } from "../data/site";
+import { blogImageAlt, blogAvatarAlt, BLOG_POST_META } from "../data/blog-post-meta";
 
 export type BlogCarouselPost = {
   slug: string;
@@ -46,7 +46,13 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
         className="blog-grid"
         style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
       >
-        {posts.map((post) => (
+        {posts.map((post) => {
+          // Same fallback as the blog index: the live card still shows the
+          // author's avatar even where the carousel data omits it.
+          const meta = BLOG_POST_META[post.slug];
+          const author = post.author || meta?.author || "";
+          const authorImg = post.authorImg || meta?.authorImg || "";
+          return (
           <a
             key={post.slug}
             href={`/web-design-blog/${post.slug}/`}
@@ -56,11 +62,11 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
             {post.image ? (
               <div className="blog-card-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="blog-card-photo" src={post.image} alt="" loading="eager" />
-                {post.authorImg && (
+                <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
+                {authorImg && (
                   <span className="blog-card-avatar-notch">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="blog-card-avatar" src={post.authorImg} alt={blogAuthorAlt(post.author)} loading="lazy" />
+                    <img className="blog-card-avatar" src={authorImg} alt={blogAvatarAlt(author, authorImg)} loading="lazy" />
                   </span>
                 )}
               </div>
@@ -74,11 +80,15 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
                   {post.readTime}
                 </div>
               )}
-              <h2>{post.title}</h2>
+              {/* Live card titles are plain text inside the link, not a
+                  heading — same 20px/700 styling as .blog-card h2, kept
+                  inline since globals.css must not change. */}
+              <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{post.title}</span>
               <p>{post.excerpt}</p>
             </div>
           </a>
-        ))}
+          );
+        })}
       </div>
     </>
   );

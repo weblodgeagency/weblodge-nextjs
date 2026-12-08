@@ -1,4 +1,3 @@
-import CtaBand from "../components/CtaBand";
 
 export const metadata = {
   title: "MadeByShape Reviews - Client Testimonials | MadeByShape",
@@ -51,7 +50,6 @@ export default function TestimonialsPage() {
       </section>
 
 
-      <CtaBand />
     </>
   );
 }
