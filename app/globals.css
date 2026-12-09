@@ -894,6 +894,16 @@ section {
   color: #ffffff;
 }
 
+/* Round 35 (adjacent to the check-34 stats AX fix): the case-page
+   stats sit on the light section background, and live's values inherit
+   the section text colour (dark in light mode, white in dark mode) —
+   but the bare .stat-value white rendered invisible in light mode
+   (computed rgb(255,255,255) on a white body). Scoped to .case-stat
+   only; .stat-value is used nowhere else. */
+.case-stat .stat-value {
+  color: var(--text);
+}
+
 .stat-delta {
   font-size: 13px;
   font-weight: 700;

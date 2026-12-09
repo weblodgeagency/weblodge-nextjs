@@ -206,6 +206,29 @@ function GaryCard({ project }: { project: WorkProject }) {
   return (
     <a href={`/work/${project.slug}/`} className="work-card">
       <div className="work-media">
+        {/* Round 35 (check 34 item 2): tags notch before the media,
+            pills as separate <div>s — same as WorkCard, exactly as
+            on live (see the note there). */}
+        {(tags.length > 0 || project.overflow || project.badge) && (
+          <div className="work-tags">
+            {tags.slice(0, 2).map((t) => (
+              <div key={t} className="work-tag">
+                {t}
+              </div>
+            ))}
+            {tags[2] && (
+              <div key={tags[2]} className="work-tag work-tag-desktop">
+                {tags[2]}
+              </div>
+            )}
+            {project.badge && (
+              <div className="work-tag work-tag-badge">{project.badge}</div>
+            )}
+            {project.overflow && (
+              <div className="work-tag-overflow">{project.overflow}</div>
+            )}
+          </div>
+        )}
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         <video
           className="work-video"
@@ -218,26 +241,6 @@ function GaryCard({ project }: { project: WorkProject }) {
         >
           <source src={project.media?.src} type="video/mp4" />
         </video>
-        {(tags.length > 0 || project.overflow || project.badge) && (
-          <div className="work-tags">
-            {tags.slice(0, 2).map((t) => (
-              <span key={t} className="work-tag">
-                {t}
-              </span>
-            ))}
-            {tags[2] && (
-              <span key={tags[2]} className="work-tag work-tag-desktop">
-                {tags[2]}
-              </span>
-            )}
-            {project.badge && (
-              <span className="work-tag work-tag-badge">{project.badge}</span>
-            )}
-            {project.overflow && (
-              <span className="work-tag-overflow">{project.overflow}</span>
-            )}
-          </div>
-        )}
       </div>
       {/* Round 30 (check 29): as in WorkCard — live's meta row separates
           year and client with whitespace; the {" "} nodes restore it

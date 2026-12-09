@@ -30,8 +30,38 @@ import type { WorkProject } from "../data/site";
 export default function WorkCard({ project }: { project: WorkProject }) {
   const tags = project.services;
 
+  // Round 35 (check 34 item 2): live's card link renders the tag
+  // notch BEFORE the media in DOM order (fresh live /work/ HTML
+  // 2026-12-09: notch div, then <picture>/<video>, then the meta row,
+  // then the h2 — on /work/, More good stuff AND the homepage). The
+  // replica had media-then-tags, so its AX link name put the image alt
+  // before the category words while live's puts the tags first; the
+  // adjacent <span> pills also joined ("BrandingWebsiteSEO+ 1"). The
+  // notch is position:absolute within .work-media, so moving it first
+  // among its siblings changes no layout; each pill is now its own
+  // <div> exactly as on live, so Chrome spaces them in the name.
   const media = (
     <div className="work-media">
+      {(tags.length > 0 || project.overflow || project.badge) && (
+        <div className="work-tags">
+          {tags.slice(0, 2).map((t) => (
+            <div key={t} className="work-tag">
+              {t}
+            </div>
+          ))}
+          {tags[2] && (
+            <div key={tags[2]} className="work-tag work-tag-desktop">
+              {tags[2]}
+            </div>
+          )}
+          {project.badge && (
+            <div className="work-tag work-tag-badge">{project.badge}</div>
+          )}
+          {project.overflow && (
+            <div className="work-tag-overflow">{project.overflow}</div>
+          )}
+        </div>
+      )}
       {project.media?.type === "video" ? (
         // Live card video markup: plain autoplay/muted/loop video with a
         // <source> child — no iframe, no controls, no poster. The live
@@ -63,26 +93,6 @@ export default function WorkCard({ project }: { project: WorkProject }) {
             <div className="mock-line short" />
             <div className="mock-line accent" />
           </div>
-        </div>
-      )}
-      {(tags.length > 0 || project.overflow || project.badge) && (
-        <div className="work-tags">
-          {tags.slice(0, 2).map((t) => (
-            <span key={t} className="work-tag">
-              {t}
-            </span>
-          ))}
-          {tags[2] && (
-            <span key={tags[2]} className="work-tag work-tag-desktop">
-              {tags[2]}
-            </span>
-          )}
-          {project.badge && (
-            <span className="work-tag work-tag-badge">{project.badge}</span>
-          )}
-          {project.overflow && (
-            <span className="work-tag-overflow">{project.overflow}</span>
-          )}
         </div>
       )}
     </div>

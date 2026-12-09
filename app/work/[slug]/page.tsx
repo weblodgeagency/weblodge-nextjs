@@ -381,16 +381,37 @@ export default async function CaseStudyPage({
           <div className="container">
             <div className="case-hero-top">
               <div className="case-hero-tags">
+                {/* Round 35: live renders each tag pill as its own <div>
+                    (fresh live Gary HTML 2026-12-09) — the replica's
+                    adjacent <span>s joined into one AX name
+                    ("BrandingWebsiteSEO"). Divs in this flex container
+                    render identically and give each pill its own node. */}
                 {tags.map((t) => (
-                  <span key={t} className="work-tag">{t}</span>
+                  <div key={t} className="work-tag">{t}</div>
                 ))}
               </div>
               <div className="case-hero-card">
                 {/* Live renders the year • client line as a <div>, not a
                     <p> (R24-C: the replica's <p> added one extra <p> per
                     work page in the refs count). */}
+                {/* Round 35 (check 34 item 1): live renders the year and
+                    the client in SEPARATE <div>s
+                    (`<div class="font-light">2023</div> … <div
+                    class="font-light">Gary Neville</div>`, fresh live
+                    Gary HTML 2026-12-09) — two AX nodes. The replica's
+                    bare text + literal spaces in one <div> rendered
+                    `2023<!-- --> <span/> <!-- -->Gary Neville` in the
+                    HTML, but Chrome's AX-name computation drops the
+                    whitespace-only text nodes, so the live browser read
+                    one joined node "2023Gary Neville". Separate elements
+                    (as on live, and as WorkCard's meta already does)
+                    give the two nodes; no {" "} here — live has no space
+                    text between its divs either, and this flex row's
+                    12px gap is the visual spacing. */}
                 <div className="case-hero-meta">
-                  {project.year} <span className="case-hero-meta-dot" aria-hidden="true" /> {project.client}
+                  <div>{project.year}</div>
+                  <span className="case-hero-meta-dot" aria-hidden="true" />
+                  <div>{project.client}</div>
                 </div>
                 <h1>{detail.title}</h1>
               </div>
@@ -402,10 +423,12 @@ export default async function CaseStudyPage({
                 {/* R24-C: live's notch holds ALL tag pills + the overflow
                     pill (the replica showed only the first 2); the notch
                     is display:none at >=1024px, so no 1920 effect. */}
+                {/* Round 35: live's notch pills are separate <div>s too —
+                    same joining fix as the hero tags above. */}
                 {tags.map((t) => (
-                  <span key={t} className="work-tag">{t}</span>
+                  <div key={t} className="work-tag">{t}</div>
                 ))}
-                {overflow && <span className="case-hero-overflow">{overflow}</span>}
+                {overflow && <div className="case-hero-overflow">{overflow}</div>}
               </div>
             </div>
           </div>
@@ -435,10 +458,17 @@ export default async function CaseStudyPage({
                 <CaseRichText text={detail.sections[0].text} />
               </p>
             )}
+            {/* Round 35 (check 34 item 1): live renders each stat's
+                label and value in SEPARATE <div>s (label above value,
+                fresh live Gary HTML 2026-12-09) — two AX nodes. The
+                replica's adjacent <span>s joined into one node
+                ("ClientGary Neville") and even rendered inline-adjacent
+                with no space. Divs stack label-above-value exactly as
+                on live; .stat-label's margin-bottom now applies. */}
             <div className="case-stats" style={{ display: "flex", gap: 48, flexWrap: "wrap", marginTop: 32 }}>
-              <div className="case-stat"><span className="stat-label">Client</span><span className="stat-value">{detail.client}</span></div>
-              <div className="case-stat"><span className="stat-label">Industry</span><span className="stat-value">{detail.industry}</span></div>
-              <div className="case-stat"><span className="stat-label">Duration</span><span className="stat-value">{detail.duration}</span></div>
+              <div className="case-stat"><div className="stat-label">Client</div><div className="stat-value">{detail.client}</div></div>
+              <div className="case-stat"><div className="stat-label">Industry</div><div className="stat-value">{detail.industry}</div></div>
+              <div className="case-stat"><div className="stat-label">Duration</div><div className="stat-value">{detail.duration}</div></div>
             </div>
             {/* Live order (verified on /work/rise-at-seven/ and
                 /work/gary-neville/): intro text + stats, then the case
@@ -543,7 +573,13 @@ export default async function CaseStudyPage({
         <div className="container">
           {project && (
             <p style={{ fontSize: 16, marginBottom: 12 }}>
-              {project.year} <span aria-hidden="true">•</span> {project.client}
+              {/* Round 35: same join fix as the featured hero meta —
+                  year and client in their own elements (spans here,
+                  since <div>s are invalid inside a <p>), with {" "}
+                  separators as WorkCard's meta already does. Currently
+                  unreachable (every WORK_PROJECTS slug has a FEATURED
+                  entry), but the pattern was present. */}
+              <span>{project.year}</span> {" "} <span aria-hidden="true">•</span> {" "} <span>{project.client}</span>
             </p>
           )}
           <h1>{title}</h1>

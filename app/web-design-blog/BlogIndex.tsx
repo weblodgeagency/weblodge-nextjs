@@ -52,7 +52,13 @@ export default function BlogIndex({
     const author = post.author || meta?.author || "";
     const authorImg = post.authorImg || meta?.authorImg || "";
     return (
-    <article key={post.slug} className="blog-card">
+    // Round 35: live's index cards are plain <div> wrappers
+    // (fresh live /web-design-blog/ HTML 2026-12-09 has zero
+    // <article> elements anywhere); the replica wrapped each card in
+    // <article>, adding role="article" nodes to the AX tree. AX-only
+    // change — no CSS targets `article` (all .blog-card rules are
+    // class selectors), so the visual layout is identical.
+    <div key={post.slug} className="blog-card">
       <a href={`/web-design-blog/${post.slug}/`} style={{ display: "block", textDecoration: "none", color: "inherit" }}>
         <div className="blog-card-media">
           {/* R32 (check 31, item 5): live DOM order is author avatar
@@ -86,7 +92,7 @@ export default function BlogIndex({
           <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{post.title}</span>
         </div>
       </a>
-    </article>
+    </div>
     );
   };
 
@@ -186,11 +192,15 @@ export default function BlogIndex({
         <p style={{ marginTop: 32 }}>No posts in this category yet.</p>
       )}
 
-      {/* Pagination — the live site's page-aware window: a 5-page window
-          centred on the current page, plus page 1 and page 27 when they sit
-          more than one page away from the window (with "…" separators),
-          "Previous page" when not on page 1, "Next page" when not on 27.
-          Verified against the live p1/p2/p3/p4/p14/p26/p27 pages. */}
+      {/* Pagination — the live site's page-aware window, verified against
+          FRESH live p1–p27 HTML (r35): a 5-page window centred on the
+          current page (current ±2, clamped to 1–27), plus "1" + "…" before
+          it ONLY when the window starts at 5 or later (p7+ — live omits
+          "1" on p4/p5/p6, where the window starts at 2/3/4), plus "…" +
+          "27" after it ONLY when the window ends at 24 or earlier (up to
+          p22 — live omits the trailing "…" + "27" on p23, where the window
+          ends at 25). "Previous page" when not on page 1, "Next page"
+          when not on 27. */}
       <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
         {page > 1 && (
           <a className="work-filter" href={pageHref(page - 1)} aria-label="Previous page">
@@ -202,9 +212,9 @@ export default function BlogIndex({
           const lo = Math.max(1, page - 2);
           const hi = Math.min(TOTAL_PAGES, page + 2);
           const items: (number | "…")[] = [];
-          if (lo > 2) items.push(1, "…");
+          if (lo > 4) items.push(1, "…");
           for (let n = lo; n <= hi; n++) items.push(n);
-          if (hi < TOTAL_PAGES - 1) items.push("…", TOTAL_PAGES);
+          if (hi < TOTAL_PAGES - 2) items.push("…", TOTAL_PAGES);
           return items.map((item, i) =>
             item === "…" ? (
               // Live pagination ellipsis: a small centred "…" div (w-6 h-8

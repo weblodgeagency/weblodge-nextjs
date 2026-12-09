@@ -52,25 +52,72 @@ export default function MoreGoodStuff({ projects }: { projects: WorkProject[] })
     if (el) el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
   };
 
+  // Live More Good Stuff header + controls (fresh live Rise HTML
+  // 2026-12-09, carousel 497762): the label + "What next?" H2 sit in
+  // the LEFT column of a justify-between items-end header row
+  // (mb-10), "Browse more Work" in the RIGHT column (w-full mt-3
+  // below lg, w-auto mt-0 at lg); the Prev/Next controls are NOT in
+  // this row — they sit CENTRED BELOW the track in
+  // <div class="w-full flex justify-center mt-10"><div
+  // class="flex items-center space-x-2">. Round 35 moved the controls
+  // out of the heading row (they sat at its right edge) to live's
+  // below-track position and the button into the heading row's right
+  // column (it was left-aligned under the H2). The greyed-at-start
+  // behaviour (round 34) is unchanged: Previous carries the inline
+  // opacity:0.3;pointer-events:none at start, no disabled attribute,
+  // and both controls stay <a href="#"> links so [clickable] survives.
   return (
     <section>
       <div className="container">
-        <span className="section-label">
-          <span className="dot" /> More good stuff
-        </span>
-        <h2 className="section-title">What next?</h2>
-        <div style={{ display: "flex", gap: 12, marginTop: 16, alignItems: "center", flexWrap: "wrap" }}>
-          {/* Live case pages: "Browse more Work" is a lime gooey pill with
-              the SVG arrow chip — no arrow character in the link text. */}
-          <GooeyButton href="/work/">Browse more Work</GooeyButton>
-          <span style={{ display: "flex", gap: 12, marginLeft: "auto" }}>
-            {/* Live MoreGoodStuff controls (R24-C, item 7 — verified from
-                fresh live HTML of natterjack/area/ymu/rise-at-seven): they
-                are <a href="#"> LINKS, not buttons — 40px light-grey
-                (bg-gray-100) circles with sr-only "Previous Slide" /
-                "Next Slide" and the long-arrow SVG, like the case
-                marquees' controls but light. The old "Prev"/"Next" dark
-                pill BUTTONS were wrong (wrong element, wrong text). */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              ".mgs-head-btn{width:100%;margin-top:12px}@media(min-width:1024px){.mgs-head-btn{width:auto;margin-top:0}}",
+          }}
+        />
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            marginBottom: 40,
+          }}
+        >
+          <div>
+            <span className="section-label">
+              <span className="dot" /> More good stuff
+            </span>
+            {/* .section-title carries margin-bottom:16px; live's H2 has
+                none inside the header row (the row's mb-10 is the gap). */}
+            <h2 className="section-title" style={{ marginBottom: 0 }}>
+              What next?
+            </h2>
+          </div>
+          <div className="mgs-head-btn">
+            {/* Live case pages: "Browse more Work" is a lime gooey pill with
+                the SVG arrow chip — no arrow character in the link text. */}
+            <GooeyButton href="/work/">Browse more Work</GooeyButton>
+          </div>
+        </div>
+        <div ref={trackRef} className="scroller">
+          {projects.map((n) => (
+            <div key={n.slug} style={{ minWidth: 300, flex: "0 0 auto" }}>
+              <WorkCard project={n} />
+            </div>
+          ))}
+        </div>
+        {/* Live MoreGoodStuff controls (R24-C, item 7 — verified from
+            fresh live HTML of natterjack/area/ymu/rise-at-seven): they
+            are <a href="#"> LINKS, not buttons — 40px light-grey
+            (bg-gray-100) circles with sr-only "Previous Slide" /
+            "Next Slide" and the long-arrow SVG, like the case
+            marquees' controls but light. The old "Prev"/"Next" dark
+            pill BUTTONS were wrong (wrong element, wrong text).
+            Position (round 35): centred below the track, mt-10
+            (40px), 8px gap — the same wrapper OutcomeCarousel uses. */}
+        <div style={{ display: "flex", justifyContent: "center", marginTop: 40 }}>
+          <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <a
               href="#"
               style={{ width: 40, height: 40, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#f3f4f6", color: "var(--text)", cursor: "pointer", textDecoration: "none", ...(atStart ? { opacity: 0.3, pointerEvents: "none" as const } : null) }}
@@ -94,13 +141,6 @@ export default function MoreGoodStuff({ projects }: { projects: WorkProject[] })
               </svg>
             </a>
           </span>
-        </div>
-        <div ref={trackRef} className="scroller" style={{ marginTop: 24 }}>
-          {projects.map((n) => (
-            <div key={n.slug} style={{ minWidth: 300, flex: "0 0 auto" }}>
-              <WorkCard project={n} />
-            </div>
-          ))}
         </div>
       </div>
     </section>

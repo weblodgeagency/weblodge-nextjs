@@ -42,14 +42,20 @@ export function LongArrowIcon({ flip, style }: { flip?: boolean; style?: CSSProp
 export default function GooeyButton({
   href,
   dark,
+  target,
+  rel,
   children,
 }: {
   href: string;
   dark?: boolean;
+  // Round 35: external gooey buttons (e.g. the /about/ "Follow Andy
+  // on" LinkedIn button) need target/rel like a plain <a>.
+  target?: string;
+  rel?: string;
   children: ReactNode;
 }) {
   return (
-    <a href={href} className={`gooey-btn${dark ? " dark" : ""}`}>
+    <a href={href} target={target} rel={rel} className={`gooey-btn${dark ? " dark" : ""}`}>
       <span className="gooey-pill">{children}</span>
       <span className="gooey-chip">
         <ArrowIcon />
