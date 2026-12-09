@@ -4,6 +4,10 @@ import PhotoStrip from "../../components/PhotoStrip";
 import WorkStrip from "../../components/WorkStrip";
 import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
+import CaseMarquee from "../CaseMarquee";
+import CaseMp4Video from "../CaseMp4Video";
+import CaseStats from "../CaseStats";
+import type { CaseMediaBlock } from "../../data/case-studies-featured";
 import CaseVideo, { CaseVisitButton } from "../CaseVideo";
 import MoreGoodStuff from "../MoreGoodStuff";
 import { WorkFilters, FightLabel, TestimonialTile } from "../WorkGrid";
@@ -30,6 +34,92 @@ function findProject(slug: string) {
   return (
     WORK_PROJECTS.find((p) => p.slug === slug) ??
     ARCHIVE_PROJECTS.find((p) => p.slug === slug)
+  );
+}
+
+// R24-C: live case copy contains inline links (e.g. Nufox -> nufox.com,
+// genesis-creative -> brand-brief templates) stored in the data as
+// [[label|href]] markers. Render them as real <a> nodes (live has them
+// in the AX tree); plain text passes through unchanged.
+function CaseRichText({ text }: { text: string }) {
+  const parts = text.split(/(\[\[[^\]]+\|[^\]]+\]\])/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[\[([^\]|]+)\|([^\]]+)\]\]$/.exec(part);
+        if (m) {
+          return (
+            <a key={i} href={m[2]}>
+              {m[1]}
+            </a>
+          );
+        }
+        return part;
+      })}
+    </>
+  );
+}
+
+// R24-C: render a section's ordered media blocks as on live — plain image
+// grids, Swiper carousels (marquee, x3 loop), section videos, and the
+// millennium-care statistics carousel.
+function SectionMedia({
+  media,
+  client,
+  marginTop = 24,
+}: {
+  media: CaseMediaBlock[];
+  client: string;
+  marginTop?: number;
+}) {
+  return (
+    <>
+      {media.map((block, i) => {
+        if (block.kind === "images") {
+          return (
+            <div
+              key={i}
+              className="case-gallery"
+              style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop }}
+            >
+              {block.images.map((src, j) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={src} src={src} alt={block.alts?.[j] ?? ""} loading="eager" style={{ width: "100%", borderRadius: 12 }} />
+              ))}
+            </div>
+          );
+        }
+        if (block.kind === "marquee") {
+          return <CaseMarquee key={i} images={block.images} alts={block.alts} controls={block.controls ?? true} />;
+        }
+        if (block.kind === "video") {
+          return <CaseVideo key={i} vimeo={block.vimeo} title={client} />;
+        }
+        if (block.kind === "videobg") {
+          // Live background-only Vimeo embed (ymu): portrait 3/4, no
+          // overlay, no pill, no modal — the iframe appears once.
+          return (
+            <div
+              key={i}
+              style={{ position: "relative", overflow: "hidden", borderRadius: 16, aspectRatio: "3 / 4", background: "var(--panel)", marginTop }}
+            >
+              <iframe
+                src={`https://player.vimeo.com/video/${block.vimeo}?background=1`}
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+                allow="autoplay; fullscreen; picture-in-picture"
+              />
+            </div>
+          );
+        }
+        if (block.kind === "mp4") {
+          return <CaseMp4Video key={i} mp4={block.mp4} />;
+        }
+        if (block.kind === "stats") {
+          return <CaseStats key={i} stats={block.stats} />;
+        }
+        return null;
+      })}
+    </>
   );
 }
 
@@ -250,7 +340,9 @@ export default async function CaseStudyPage({
     // Tag pills exactly as on the live case page: all tags on desktop,
     // first 2 + "+ N" overflow on mobile (only when there are more than 2).
     const tags = detail.caseTags ?? project.services;
-    const overflow = tags.length > 2 ? `+ ${tags.length - 2}` : null;
+    // R24-C: live's notch overflow is verbatim ("+ -1" / "+ -2" on
+    // single-tag pages); fall back to the computed value when absent.
+    const overflow = detail.overflow ?? (tags.length > 2 ? `+ ${tags.length - 2}` : null);
     const moreSlugs =
       MORE_GOOD_STUFF[slug] ??
       [1, 2, 3, 4, 5].map((n) => WORK_PROJECTS[(idx + n) % WORK_PROJECTS.length]?.slug).filter(Boolean);
@@ -272,9 +364,12 @@ export default async function CaseStudyPage({
                 ))}
               </div>
               <div className="case-hero-card">
-                <p className="case-hero-meta">
+                {/* Live renders the year • client line as a <div>, not a
+                    <p> (R24-C: the replica's <p> added one extra <p> per
+                    work page in the refs count). */}
+                <div className="case-hero-meta">
                   {project.year} <span className="case-hero-meta-dot" aria-hidden="true" /> {project.client}
-                </p>
+                </div>
                 <h1>{detail.title}</h1>
               </div>
             </div>
@@ -282,7 +377,10 @@ export default async function CaseStudyPage({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={detail.heroImage} alt={detail.heroAlt ?? project.client} />
               <div className="case-hero-notch">
-                {tags.slice(0, 2).map((t) => (
+                {/* R24-C: live's notch holds ALL tag pills + the overflow
+                    pill (the replica showed only the first 2); the notch
+                    is display:none at >=1024px, so no 1920 effect. */}
+                {tags.map((t) => (
                   <span key={t} className="work-tag">{t}</span>
                 ))}
                 {overflow && <span className="case-hero-overflow">{overflow}</span>}
@@ -310,7 +408,11 @@ export default async function CaseStudyPage({
                 </span>
               ))}
             </div>
-            {detail.sections[0] && <p>{detail.sections[0].text}</p>}
+            {detail.sections[0] && (
+              <p>
+                <CaseRichText text={detail.sections[0].text} />
+              </p>
+            )}
             <div className="case-stats" style={{ display: "flex", gap: 48, flexWrap: "wrap", marginTop: 32 }}>
               <div className="case-stat"><span className="stat-label">Client</span><span className="stat-value">{detail.client}</span></div>
               <div className="case-stat"><span className="stat-label">Industry</span><span className="stat-value">{detail.industry}</span></div>
@@ -324,13 +426,19 @@ export default async function CaseStudyPage({
                 then the labelled sections. The strip used to render
                 before the video. */}
             {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
-            {detail.sections[0]?.images && (
-              <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 32 }}>
-                {detail.sections[0].images.map((src, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt={detail.sections[0].imageAlts?.[i] ?? ""} loading="eager" style={{ width: "100%", borderRadius: 12 }} />
-                ))}
-              </div>
+            {/* R24-C: section 0's ordered media (images, marquees, stats
+                carousel) as on live — replaces the plain images grid. */}
+            {detail.sections[0]?.media ? (
+              <SectionMedia media={detail.sections[0].media} client={project.client} marginTop={32} />
+            ) : (
+              detail.sections[0]?.images && (
+                <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 32 }}>
+                  {detail.sections[0].images.map((src, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={src} src={src} alt={detail.sections[0].imageAlts?.[i] ?? ""} loading="eager" style={{ width: "100%", borderRadius: 12 }} />
+                  ))}
+                </div>
+              )
             )}
             {detail.sections.slice(1).map((s, i) => (
               <div key={i}>
@@ -340,10 +448,23 @@ export default async function CaseStudyPage({
                   </span>
                 )}
                 {s.heading && <h2 style={{ fontSize: 32, marginTop: s.label ? 12 : 48 }}>{s.heading}</h2>}
-                <p>{s.text}</p>
-                {s.text2 && <p>{s.text2}</p>}
+                <p>
+                  <CaseRichText text={s.text} />
+                </p>
+                {s.text2 && (
+                  <p>
+                    <CaseRichText text={s.text2} />
+                  </p>
+                )}
+                {s.extraTexts?.map((t, k) => (
+                  <p key={k}>
+                    <CaseRichText text={t} />
+                  </p>
+                ))}
                 {s.images && s.label === "Outcome" ? (
                   <OutcomeCarousel images={s.images} alts={s.imageAlts} />
+                ) : s.media ? (
+                  <SectionMedia media={s.media} client={project.client} />
                 ) : s.images ? (
                   <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
                     {s.images.map((src, j) => (

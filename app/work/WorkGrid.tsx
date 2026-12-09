@@ -172,23 +172,24 @@ export function WorkFilters({ active }: { active: string }) {
   return (
     <section>
       <div className="container">
-        <div className="work-filters" role="list">
+        <ul className="work-filters">
           {WORK_FILTERS.map((f) => {
             const href =
               f.label === "Explore all" ? "/work/" : `/work/${FILTER_SLUGS[f.label] ?? ""}/`;
             return (
-              <a
-                key={f.label}
-                href={href}
-                className={`work-filter${f.label === active ? " active" : ""}`}
-                aria-current={f.label === active ? "page" : undefined}
-              >
-                <span>{f.label}</span>
-                <span className="work-filter-count">{f.count}</span>
-              </a>
+              <li key={f.label}>
+                <a
+                  href={href}
+                  className={`work-filter${f.label === active ? " active" : ""}`}
+                  aria-current={f.label === active ? "page" : undefined}
+                >
+                  <span>{f.label}</span>
+                  <span className="work-filter-count">{f.count}</span>
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

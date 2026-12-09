@@ -2,6 +2,7 @@ import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
 import VideoPlayer from "../components/VideoPlayer";
 import { SOCIAL_LINKS } from "../components/AiSocialLinks";
+import { ArrowIcon } from "../components/GooeyButton";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -147,7 +148,35 @@ export default function ContactPage() {
                untouched): top padding 0, live's bottom padding scale, and
                the -16px row offset. Hero padding/geometry untouched
                (round 20 verified it exact). */
-            ".contact{padding:0 0 80px}@media(min-width:1024px){.contact{padding:0 0 96px}}@media(min-width:1450px){.contact{padding:0 0 128px}}@media(min-width:2100px){.contact{padding:0 0 160px}}.contact-wrap{margin-top:0}@media(min-width:1024px){.contact-wrap{margin-top:-16px}}",
+            ".contact{padding:0 0 80px}@media(min-width:1024px){.contact{padding:0 0 96px}}@media(min-width:1450px){.contact{padding:0 0 128px}}@media(min-width:2100px){.contact{padding:0 0 160px}}.contact-wrap{margin-top:0}@media(min-width:1024px){.contact-wrap{margin-top:-16px}}" +
+            /* Round 24 (item 11): live intro paragraph is near-black
+               (#010202, 18px, weight 300 — fresh live /contact/ HTML +
+               live-render measurement 2026-12-09); the replica's
+               .contact-info p rule colours it muted grey. Only the FIRST
+               <p> (the intro) changes — y stays 614. */
+            ".contact-info p:first-of-type{color:#010202}" +
+            /* Round 24 (item 15): live /contact/ FAQ is a two-column row
+               (fresh live /contact/ HTML 2026-12-09): left col lg:w-5/16
+               (sticky lg:top-32) with the eyebrow, the "The answers to
+               your questions." H2 and the lime gooey "View all FAQs"
+               button stacked (space-y-3 | lg:space-y-5); right col
+               lg:w-10/16 | xl:w-9/16 with the grey cards. The replica's
+               row sits in the .container content box (1568 wide at 1920,
+               starting x=176); live's row is 1600 wide starting x=160
+               with 16px column padding, so live's eyebrow sits at x=176
+               and its first card at x=876. The 5/16 + 9/16 fractions
+               with a 14px left padding on the right column reproduce
+               both x-positions exactly at 1920 (left content 176, first
+               card 176+1568-882+14=876, card width 868). */
+            ".contact-faq-row{display:flex;flex-wrap:wrap;justify-content:space-between}.contact-faq-left{flex:0 0 100%;box-sizing:border-box;margin-bottom:40px}.contact-faq-left-inner{position:static}.contact-faq-left-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.contact-faq-right{flex:0 0 100%;box-sizing:border-box}@media(min-width:1024px){.contact-faq-left{flex-basis:31.25%;margin-bottom:0}.contact-faq-left-inner{position:sticky;top:128px;left:0}.contact-faq-left-col{gap:20px}.contact-faq-right{flex-basis:62.5%}}@media(min-width:1280px){.contact-faq-right{flex-basis:56.25%;padding-left:14px}}" +
+            /* Round 24 (item 15): live FAQ H2 is text-2xl | md:text-3xl |
+               xl:text-4xl | 4xl:text-5xl (24/30/36/48px at breakpoints
+               768/1280/1800), tracking-tight, leading-none, weight 400,
+               #010202, max-w-lg | lg:max-w-none (live-render measurement
+               2026-12-09: 48px/400 at 1920, 2 lines, w=468). The
+               replica's .section-title (clamp 36–56px, 700) is wrong
+               here, so the H2 gets its own class. */
+            ".contact-faq-h2{font-size:24px;line-height:1;letter-spacing:-0.025em;font-weight:400;color:#010202;margin:0;max-width:512px;text-wrap:balance}@media(min-width:768px){.contact-faq-h2{font-size:30px}}@media(min-width:1280px){.contact-faq-h2{font-size:36px;max-width:none}}@media(min-width:1800px){.contact-faq-h2{font-size:48px}}",
         }}
       />
       <section className="page-hero contact-hero">
@@ -315,21 +344,37 @@ export default function ContactPage() {
               used to sit here was removed (round 11). The FAQ block below
               stays: the live page has "Anything else?" / "The answers to
               your questions." here. */}
-          {/* Live contact (r18/live-contact.html): "Anything else?" is a
-              HEADING — <h2 class="inline-flex items-center space-x-2">
-              with the dot + text — followed by the "The answers to your
-              questions." h2. The replica's plain-text span is an h2 in
-              round 18 (same .section-label styling). */}
-          <h2 className="section-label" style={{ marginTop: 32 }}>
-            <span className="dot" /> Anything else?
-          </h2>
-          <h2 className="section-title">The answers to your questions.</h2>
-          <div style={{ marginTop: 24, marginBottom: 32 }}>
-            <a href="/frequently-asked-questions/" className="btn btn-primary">
-              View all FAQs
-            </a>
+          {/* Round 24 (item 15): live's FAQ is a TWO-COLUMN row — left
+              sticky col (eyebrow + H2 + lime gooey "View all FAQs") and
+              right col of grey cards — not the replica's old full-width
+              list. The "View all FAQs" button is live's gooey pill +
+              arrow chip (16px text, 8px 20px pill, 36px chip; live
+              164.8x36 at 1920). The H2 break after "to" is forced with a
+              <br> — live's own source breaks there and its 468px column
+              wraps the same way; the replica's 490px column might not. */}
+          <div className="contact-faq-row">
+            <div className="contact-faq-left">
+              <div className="contact-faq-left-inner">
+                <div className="contact-faq-left-col">
+                  <h2 className="section-label" style={{ marginTop: 0, marginBottom: 0, fontSize: 16, fontWeight: 400 }}>
+                    <span className="dot" /> Anything else?
+                  </h2>
+                  <h2 className="contact-faq-h2">The answers to your questions.</h2>
+                  <a href="/frequently-asked-questions/" className="gooey-btn">
+                    <span className="gooey-pill" style={{ fontSize: 16, padding: "8px 20px" }}>
+                      View all FAQs
+                    </span>
+                    <span className="gooey-chip" style={{ width: 36, height: 36 }}>
+                      <ArrowIcon />
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div className="contact-faq-right">
+              <FaqAccordion faqs={FAQS} />
+            </div>
           </div>
-          <FaqAccordion faqs={FAQS} />
           {/* Live contact (r18/live-contact.html) has NO second social set
               after the FAQs: the five links after the FAQ answers in the
               live HTML (offset ~111648) are the FOOTER panel's left-edge

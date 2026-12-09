@@ -231,9 +231,12 @@ export default function CareersPage() {
             <GooeyPill href="#140156" chevronDown>View open positions</GooeyPill>
           </div>
           <div className="car-hero-collage">
-            {HERO_COLLAGE.map((im) => (
+            {/* R24-C, item 6a: live renders the collage marquee x3 (Swiper
+                loop clones — verified in the rendered live DOM 2026-12-09:
+                each collage image appears 3x). */}
+            {[...HERO_COLLAGE, ...HERO_COLLAGE, ...HERO_COLLAGE].map((im, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={im.src} src={im.src} alt={im.alt} loading="eager" />
+              <img key={`${im.src}-${i}`} src={im.src} alt={im.alt} loading="eager" />
             ))}
           </div>
         </div>
@@ -326,7 +329,10 @@ export default function CareersPage() {
                 We&rsquo;re not just the pixel pushers or tech wizards we look from the outside. We have talents, hobbies, aspirations, dreams - we&apos;re just a bunch of talented, creative people making great things together and having some fun along the way, and boy do we know how to have a laugh.
               </p>
               <div className="r17-track" id="car-gal-track">
-                {GALLERY.map((slide, i) => (
+                {/* R24-C, item 6: live renders the atmosphere gallery x2
+                    (verified in the rendered live DOM 2026-12-09: gallery
+                    images appear 2x). */}
+                {[...GALLERY, ...GALLERY].map((slide, i) => (
                   <div key={i} className="r17-gal-slide">
                     <div className="r17-gal-grid">
                       {slide.map((im) => (
@@ -448,8 +454,11 @@ export default function CareersPage() {
           </span>
           <h2 className="section-title">Meet your future<br />mates (colleagues)</h2>
           <div className="car-team-track" id="car-team-track">
-            {TEAM_CAROUSEL.map((m) => (
-              <TeamCard key={m.slug} member={m} />
+            {/* R24-C, item 6b: live renders the team carousel x2 (Swiper
+                loop clones — verified in the rendered live DOM 2026-12-09:
+                the 69 team hover images appear 2x). */}
+            {[...TEAM_CAROUSEL, ...TEAM_CAROUSEL].map((m, i) => (
+              <TeamCard key={`${m.slug}-${i}`} member={m} />
             ))}
           </div>
           <div style={{ marginTop: 32 }}>

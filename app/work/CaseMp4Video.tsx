@@ -1,0 +1,279 @@
+// Case-study MP4 video block, exactly as on the live case pages
+// (R24-C, item 7 — verified from the fresh live HTML of
+// /work/inside-out-contracts/ (modal 468366, "Real-Clients-Real-
+// Testimonials_-Inside-Out-Contracts-1.mp4") and /work/studio-25/
+// (modal 468178, "posters-16x9.mp4") 2026-12-09): these two pages carry
+// a SECOND video besides their Vimeo main video, and it is an MP4 file,
+// not a Vimeo embed. Inline it is an autoplay/muted/loop <video> with a
+// "Play video" overlay LINK (big lime play button bottom-left) plus a
+// "Play video" pill LINK below — both open the SAME video in a modal
+// whose player is a <video src> (loop, playsinline) with the round
+// Play/Pause + Mute/Unmute links, a lime progress bar, and the
+// xl:hidden close LINK (sr-only "Close modal") — no Close button, no
+// titled iframes. Mirrors CaseVideo's structure/state, but drives a
+// <video> element instead of the Vimeo player API.
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const ROUND_BTN: React.CSSProperties = {
+  position: "absolute",
+  bottom: 24,
+  zIndex: 20,
+  width: 40,
+  height: 40,
+  background: "rgba(75, 85, 99, 0.7)",
+  color: "#fff",
+  border: 0,
+  borderRadius: 999,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  cursor: "pointer",
+  textDecoration: "none",
+};
+
+const PLAY_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M384 256L0 32v448l384-224z" />
+  </svg>
+);
+const PAUSE_ICON = (
+  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+    <path d="M128 32h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32zm192 0h-64a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h64a32 32 0 0 0 32-32V64a32 32 0 0 0-32-32z" />
+  </svg>
+);
+const VOLUME_ON_ICON = (
+  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M336 0v512L96 320H0V192h96L336 0zM448 256l96-96v192l-96-96zm64-128l32-32v320l-32-32V128z" />
+  </svg>
+);
+const VOLUME_OFF_ICON = (
+  <svg width="14" height="14" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
+    <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
+  </svg>
+);
+
+export default function CaseMp4Video({ mp4 }: { mp4: string }) {
+  const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const close = () => {
+    videoRef.current?.pause();
+    setPlaying(false);
+    setOpen(false);
+  };
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (playing) v.pause();
+    else void v.play();
+    setPlaying(!playing);
+  };
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !muted;
+    setMuted(!muted);
+  };
+
+  // The live modal starts the video when it opens.
+  useEffect(() => {
+    if (!open) return;
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = muted;
+    const t = window.setTimeout(() => {
+      void v.play();
+      setPlaying(true);
+    }, 400);
+    const onTime = () => {
+      if (v.duration) setProgress(v.currentTime / v.duration);
+    };
+    const onPlay = () => setPlaying(true);
+    const onPause = () => setPlaying(false);
+    v.addEventListener("timeupdate", onTime);
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onPause);
+    return () => {
+      window.clearTimeout(t);
+      v.removeEventListener("timeupdate", onTime);
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onPause);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <>
+      <div className="hero-panel-video" style={{ marginTop: 32 }}>
+        <video
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+          playsInline
+          autoPlay
+          loop
+          muted
+        >
+          <source src={mp4} type="video/mp4" />
+        </video>
+        <a
+          href="#"
+          className="case-video-overlay"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
+        >
+          <span className="case-video-sr-only">Play video</span>
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: 24,
+              bottom: 24,
+              width: 56,
+              height: 56,
+              borderRadius: 999,
+              background: "var(--lime)",
+              color: "var(--text)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+              <path d="M384 256L0 32v448l384-224z" />
+            </svg>
+          </span>
+        </a>
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <a
+          href="#"
+          className="btn btn-secondary"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
+        >
+          Play video
+        </a>
+      </div>
+
+      {/* Modal stays mounted but hidden when closed (its <video> is always
+          in the DOM, as on live). Hidden with opacity-0 + pointer-events-
+          none — exactly as live — NOT display:none, so the "Play/Pause
+          video" / "Mute/Unmute video" text stays in the browser's
+          innerText dump when the modal is closed. */}
+      <div
+        className="showreel-modal"
+        onClick={close}
+        style={{ display: "flex", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity 0.3s ease" }}
+      >
+          {/* Live close link: <a href="#">, 40px dark-grey circle
+              top-right, sr-only "Close modal", xmark SVG, xl:hidden
+              (hidden at >=1280px, as on live — via the <style> rule, same
+              as VimeoModal's showreel modal). NOT a "Close ✕" button. */}
+          <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
+          <a
+            href="#"
+            className="vimeo-modal-close-link"
+            style={{
+              position: "fixed",
+              top: 16,
+              right: 16,
+              zIndex: 1002,
+              width: 40,
+              height: 40,
+              background: "rgba(75, 85, 99, 0.7)",
+              color: "#fff",
+              borderRadius: 999,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              textDecoration: "none",
+              pointerEvents: open ? "auto" : "none",
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              close();
+            }}
+          >
+            <span className="sr-only">Close modal</span>
+            <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+              <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
+            </svg>
+          </a>
+          <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
+            <video
+              ref={videoRef}
+              src={mp4}
+              playsInline
+              loop
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+            <a
+              href="#"
+              style={{ ...ROUND_BTN, left: 16 }}
+              onClick={(e) => {
+                e.preventDefault();
+                togglePlay();
+              }}
+            >
+              <span className="sr-only">Play/Pause video</span>
+              {playing ? PAUSE_ICON : PLAY_ICON}
+            </a>
+            <a
+              href="#"
+              style={{ ...ROUND_BTN, right: 16 }}
+              onClick={(e) => {
+                e.preventDefault();
+                toggleMute();
+              }}
+            >
+              <span className="sr-only">Mute/Unmute video</span>
+              {muted ? VOLUME_OFF_ICON : VOLUME_ON_ICON}
+            </a>
+            {/* Live modal progress bar: h-1.5 white/20 track, lime fill. */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                zIndex: 20,
+                height: 6,
+                width: "100%",
+                background: "rgba(255,255,255,0.2)",
+              }}
+            >
+              <div
+                style={{
+                  height: 6,
+                  background: "var(--lime)",
+                  width: `${Math.round(progress * 100)}%`,
+                  transition: "width 0.3s linear",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+    </>
+  );
+}

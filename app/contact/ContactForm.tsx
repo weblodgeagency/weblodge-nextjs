@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowIcon } from "../components/GooeyButton";
 
 // Live contact form (verified from the fresh live /contact/ HTML
 // 2026-12-09, form id form-421077, AND the live stylesheet
@@ -125,8 +126,21 @@ export default function ContactForm() {
         By submitting this form I accept the{" "}
         <a href="/privacy-policy/">Privacy Policy</a> of this site.
       </p>
-      <button type="submit" className="btn btn-primary">
-        Send Message
+      {/* Round 24 (item 10): live submit is a SMALL DARK pill + arrow
+          chip, left-aligned — outer 180x36: pill 148x36 (bg #010202,
+          white text, 16px, padding 8px 20px) + 36x36 chip overlapping
+          -4px (fresh live /contact/ HTML + live-render measurement
+          2026-12-09). The old full-width lime .btn is gone; the
+          .gooey-btn dark variant supplies the pill+chip shape, with
+          live's exact metrics as inline overrides. NOT .btn, so the
+          .contact-form .btn { width: 100% } rule cannot stretch it. */}
+      <button type="submit" className="gooey-btn dark">
+        <span className="gooey-pill" style={{ fontSize: 16, padding: "8px 20px" }}>
+          Send Message
+        </span>
+        <span className="gooey-chip" style={{ width: 36, height: 36 }}>
+          <ArrowIcon />
+        </span>
       </button>
     </form>
   );

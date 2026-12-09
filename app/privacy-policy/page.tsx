@@ -61,7 +61,12 @@ export default function PrivacyPolicyPage() {
               <h2 className="privacy-sub">Because your privacy is important to us.</h2>
               {CLAUSES.map((c, i) => (
                 <p key={i} style={{ marginBottom: 24 }}>
-                  {i + 1}. {c}
+                  {/* Round 24 (item 19a): render the number + clause as ONE
+                      string — `{i + 1}. {c}` emitted three text nodes
+                      ("1", ". ", "The…") with <!-- --> separators, which
+                      some text dumps joined as "1.The"; live renders one
+                      text node "1. The information…". */}
+                  {`${i + 1}. ${c}`}
                 </p>
               ))}
 

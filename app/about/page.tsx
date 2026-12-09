@@ -58,7 +58,7 @@ const ABOUT_STATS = [
 ];
 
 // Digit-roller number, replicating the live site's statistic markup
-// exactly (round 12): every character column holds the FULL 20-row strip
+// (round 12): every character column holds the FULL 20-row strip
 // ("-", 0–9, :, %, ., +, ,, £, M, B, K) — the strip is what the live page
 // shows rolling, and the live HTML contains the whole strip as text per
 // column. Each column carries data-character (its target) and
@@ -74,8 +74,37 @@ const ABOUT_STATS = [
 // expose every stat as an IMAGE named "250+" / "55%" / "56:44" / "189" —
 // the live stats are plain text digit strips with no role and no
 // aria-hidden, so both are removed; the numbers already rendered as text.
+// Round 24 (Worker A, item 1): the columns are DIVs, exactly like live's
+// (`inline-flex flex-col items-start relative overflow-hidden` divs with
+// a `-` placeholder div and a strip div of row divs). The replica used
+// SPANs here, and a headless-Chromium AX probe (2026-12-09) showed span
+// columns are pruned to `none [ignored]` while div columns stay `generic`
+// — live's columns are generic nodes in the AX tree, so the replica's
+// must be divs too. The placeholder is "-" like live's (the replica's
+// target-char placeholder was an invention); the column width does NOT
+// come from it — live's Alpine countUp sets an explicit inline width per
+// column equal to the target glyph's width (measured live 2026-12-09:
+// 2:50, 5:53, 0:57, +:55, %:79, ::22, 4:52, 1:33, 8:53, 9:54), and the
+// replica does the same via STAT_COL_WIDTH below. The row glyphs are
+// narrowed to live's widths with per-character scaleX rules in the page
+// <style> (R24-A): the replica keeps Inter (the standing rule is that
+// live's commercial Oldschool Grotesk font is NOT copied — Space Grotesk
+// + Inter instead), and Inter's glyphs are 0.85–0.97x live's widths, so
+// each strip row is scaled to its live width. Column pitch is then
+// live's pitch, and the settled ink matches live within ~1px per value
+// (250+ 215 vs 214.6, 55% 185 vs 184.6, 56:44 233 vs 232.6, 189 140 vs
+// 139.6, predicted from the measured widths).
 const ROLLER_SYMBOLS = [":", "%", ".", "+", ",", "£", "M", "B", "K"];
 const ROLLER_STRIP = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...ROLLER_SYMBOLS];
+// Live digit-column widths (px @96px, measured from the live page's
+// inline `width:` styles, 2026-12-09). Values never settled on this page
+// (3, 7, £, M, B, K, ., ,) use the same Inter-scale ratio as their
+// neighbours; they only show mid-roll.
+const STAT_COL_WIDTH: Record<string, number> = {
+  "0": 57, "1": 33, "2": 50, "3": 52, "4": 52, "5": 53, "6": 54, "7": 52,
+  "8": 53, "9": 54, ":": 22, "%": 79, ".": 22, "+": 55, ",": 22, "£": 52,
+  M: 85, B: 52, K: 52, "-": 40,
+};
 
 function StatNumber({ value }: { value: string }) {
   return (
@@ -89,25 +118,21 @@ function StatNumber({ value }: { value: string }) {
         const target = isDigit
           ? 1 + Number(ch)
           : 11 + ROLLER_SYMBOLS.indexOf(ch);
-        // Placeholder sizing: the strip is absolutely positioned, so the
-        // column's width comes from this invisible in-flow placeholder.
-        // It holds the TARGET character (like the live strip's final
-        // row), so the column fits its final glyph; the strip rows are
-        // left-aligned like the live `items-start` strip, so wide rows
-        // (%, M) only ever overflow to the right mid-roll and the final
-        // glyph starts flush at the column's left edge. (An earlier
-        // version used "-" here and centred rows: the strip is %-wide
-        // in this font, so centred rows clipped "0"/"8"/"9" to stumps.)
-        const placeholder = ch;
+        // The column's width is live's explicit inline width for this
+        // target glyph (see STAT_COL_WIDTH) — the "-" placeholder is
+        // invisible and only gives the column its 1em height, exactly
+        // as on live. The strip rows are left-aligned, so the settled
+        // glyph starts flush at the column's left edge.
         return (
-          <span
+          <div
             key={i}
             className="about-stat-digit"
             data-character={ch}
             data-delay="0"
+            style={{ width: STAT_COL_WIDTH[ch] ?? 52 }}
           >
-            <span className="about-stat-placeholder">{placeholder}</span>
-            <span
+            <div className="about-stat-placeholder">-</div>
+            <div
               className="about-stat-strip"
               style={
                 {
@@ -116,14 +141,14 @@ function StatNumber({ value }: { value: string }) {
                 } as CSSProperties
               }
             >
-              <span style={{ color: "transparent" }}>-</span>
+              <div style={{ color: "transparent" }}>-</div>
               {ROLLER_STRIP.map((c) => (
-                <span key={c} data-character={c}>
+                <div key={c} data-character={c}>
                   {c}
-                </span>
+                </div>
               ))}
-            </span>
-          </span>
+            </div>
+          </div>
         );
       })}
     </div>
@@ -249,10 +274,10 @@ export default function AboutPage() {
 .about-video-controls-inner{flex-shrink:0;width:112px;display:flex;justify-content:flex-end}
 .about-video-corner{position:absolute;width:40px;height:40px;color:#fff;fill:currentColor}
 @media(min-width:1024px){.about-video-corner{width:48px;height:48px}}
-.about-stat-digit{position:relative;padding-right:4px}
+.about-stat-digit{position:relative;padding-right:0}
 .about-stat-placeholder{opacity:0;position:relative;display:block;height:1em;line-height:1}
 .about-stat-strip{position:absolute;top:0;left:0}
-.about-stat-number .about-stat-strip > span{text-align:left}
+.about-stat-number .about-stat-strip > div{text-align:left}
 .about-stat-number{text-transform:lowercase}
 .about-stats .faq-item h3{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:20px}
 /* Round 20 (2026-12-09, fresh live /about/ HTML + live stylesheet
@@ -312,6 +337,166 @@ section.page-hero.about-hero{padding-top:80px}
    (26 images in 36s). */
 .logo-marquee-track{animation:r20-marquee 36s linear infinite}
 @keyframes r20-marquee{from{transform:translateX(var(--r20-from,0px))}to{transform:translateX(var(--r20-to,-50%))}}
+/* R24-A: about stats/carousel/shameful-plug (2026-12-09, fresh live
+   /about/ render @1920x1000) */
+/* Item 1 — digit widths: the replica keeps Inter at 96px (live's
+   commercial Oldschool Grotesk is NOT copied, per the standing rule)
+   with font-weight 400 like live (the globals rule sets 600 +
+   tabular-nums; this page <style> wins). The globals rule ALSO sets
+   font-feature-settings "tnum", which font-variant-numeric:normal does
+   NOT reset — without font-feature-settings:normal here every digit
+   renders at the tabular advance (~59.6px) and the scaleX factors
+   below measure wrong (found by rendered probe 2026-12-09). Each strip
+   row is narrowed to live's glyph width with a per-character scaleX
+   (live ink / rendered Inter 400 proportional ink, same Range method
+   as the live probe, re-measured 2026-12-09 — the first pass's factors
+   were ~0.7% high because their source widths were ~0.4px small):
+   0 .966, 1 .891, 2 .892, 3 .919, 4 .851, 5 .963, 6 .931, 7 .989,
+   8 .913, 9 .931, : .844, % .849, . .844, + .886, , .844, £ .429,
+   M 1.017, B .872, K .844, - .930. The column
+   widths are live's inline widths (STAT_COL_WIDTH in this file), so the
+   settled ink lands within ~1px of live per value. Rows are divs now
+   (see StatNumber); the globals .about-stat-strip > span rule no
+   longer matches, so the row geometry lives here. */
+.about-stat-number{font-weight:400;font-variant-numeric:normal;font-feature-settings:normal}
+.about-stat-number .about-stat-strip > div{display:block;height:1em;line-height:1;text-align:left}
+.about-stat-number .about-stat-strip > div[data-character="0"]{transform:scaleX(.966);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="1"]{transform:scaleX(.891);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="2"]{transform:scaleX(.892);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="3"]{transform:scaleX(.919);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="4"]{transform:scaleX(.851);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="5"]{transform:scaleX(.963);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="6"]{transform:scaleX(.931);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="7"]{transform:scaleX(.989);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="8"]{transform:scaleX(.913);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="9"]{transform:scaleX(.931);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character=":"]{transform:scaleX(.844);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="%"]{transform:scaleX(.849);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="."]{transform:scaleX(.844);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="+"]{transform:scaleX(.886);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character=","]{transform:scaleX(.844);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="£"]{transform:scaleX(.429);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="M"]{transform:scaleX(1.017);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="B"]{transform:scaleX(.872);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="K"]{transform:scaleX(.844);transform-origin:left center}
+.about-stat-number .about-stat-strip > div[data-character="-"]{transform:scaleX(.930);transform-origin:left center}
+/* Item 12 — team header: live's H2 is Oldschool Grotesk 48px/400/
+   leading-none (36px below its 4xl breakpoint), centred, on TWO lines
+   ("Multiple personalities,<br>No egos."), with the "Our Team" label
+   centred above it in the same flex-col items-center header. The
+   replica's .section-title is 56px/700/lh 1.08, so the size/weight/line
+   height are overridden here; the replica keeps its Space Grotesk
+   heading font (standing rule). The header wrapper is text-align:center
+   (inline style) so the label (inline-flex) and the H2 text centre. */
+.about-team-heading{font-size:24px;line-height:1;font-weight:400;letter-spacing:-0.025em;text-align:center}
+@media(min-width:768px){.about-team-heading{font-size:30px}}
+@media(min-width:1280px){.about-team-heading{font-size:36px}}
+@media(min-width:1800px){.about-team-heading{font-size:48px}}
+/* Item 12 — team carousel full-bleed: live's carousel is w-full (x=0,
+   w=1920) with 480px slides (25% @xl) and px-4 (16px) slide padding;
+   the replica's was inset in .container (x=176, 392px slides, 8px
+   padding). The carousel sits in its own full-width div (no container)
+   and the slide padding is overridden here — .r8-carousel-slide is a
+   shared rule, so this is scoped to the about carousel only. Live's
+   carousel also drifts left continuously (~24px/s, linear); the
+   .r8-auto-scroll animation reproduces it. NOTE: translateX % resolves
+   against the TRACK's own width (1920, the viewport — the flex track
+   fills its parent), NOT its content width, so -66.6667% was only
+   -1280px and the replica drifted at 4px/s (measured 2026-12-09).
+   -400% = -7680px = 16 slides = one full set, so the loop is seamless
+   against the 8 duplicate slides; 320s = 7680px @24px/s at 1920.
+   Scoped to >=1280px, where slides are 25% (below that the slide basis
+   is 33%/50%/100% and -400% is not one set, so no drift there). */
+.about-team-carousel .r8-carousel-slide{padding:0 16px}
+@media(min-width:1280px){.r8-auto-scroll{animation:r24-team-drift 320s linear infinite}}
+@keyframes r24-team-drift{from{transform:translateX(0)}to{transform:translateX(-400%)}}
+/* Item 2 — stats block: live's stats are a SEPARATE block after the
+   team block (x-data="statistics"), and the team block carries
+   pb-20|lg:pb-24|2xl:pb-32|4xl:pb-40 (128px @1920) between the "Meet
+   the whole Team" button and the stats, and the stats block the same
+   below them. The replica had the stats INSIDE the team <section> with
+   0 gap (and a 32px margin inside the swiper). The stats now sit in
+   their own div after the section; the replica's global section padding
+   (96px, 72px <900px) supplies most of the gap, so this div adds only
+   the remainder (margin-top above, padding-bottom below): 8px base
+   (72+8=80), 0 @1024 (96+0=96), 32px @1536 (96+32=128), 64px @2100
+   (96+64=160). The inner 32px marginTop on the stats wrapper is gone
+   (live's H3 sits at the swiper top). */
+.about-stats-block{margin-top:8px;padding-bottom:8px}
+@media(min-width:1024px){.about-stats-block{margin-top:0;padding-bottom:0}}
+@media(min-width:1536px){.about-stats-block{margin-top:32px;padding-bottom:32px}}
+@media(min-width:2100px){.about-stats-block{margin-top:64px;padding-bottom:64px}}
+/* Item 2 (continued) — stats document-Y: the replica's stats sat ~150px
+   too HIGH, then (after the team/stats separation) ~110px too LOW. The
+   remaining gap is above the stats: live's "Learn about us" button is
+   ABSOLUTE (overlapping the arch bottom, 20px above it), so the intro
+   section starts right after the arch; the replica had it in flow (32px
+   margin + 41px button = 73px of height). Live's intro block is
+   pt-32/pb-32 (128px @1920) and the team block has NO top padding (its
+   header starts at the block top). The replica's global section padding
+   is 96px both ends. So: the Learn button goes absolute (the hero is
+   position:relative), the intro section gets 128px top/bottom padding
+   (live's pt-32/pb-32 scale: 80 base, 96 @1024, 128 @1536, 160 @2100),
+   and the team section gets padding-top:0. Net shift vs the pre-fix
+   layout: -73 (button out of flow) +32 (intro pt) -64 (intro pb +32,
+   team pt -96) -4.8 (meet button 36px, live's pill height) = -109.6,
+   landing the stats H3 on live's 3805.6. The button sits bottom:68px:
+   that is 20px above the arch bottom, as on live — the hero section
+   carries 48px bottom padding, so 20px above the arch is 68px above
+   the section bottom. The team H2/carousel still sit
+   ~62px low because the replica's intro content is stacked full-width
+   (H2 + paragraphs + awards) while live's is two-column (H2 868px +
+   paragraphs 628px at the right) — that intro layout is a separate
+   item, flagged to the coordinator; the carousel height (-62.6, no slide
+   mt-16) compensates it at the button/stats. The "Learn about us"
+   button is deliberately left at the shared 40.8px GooeyButton height:
+   its 72.8px flow height is load-bearing for the -109.6 shift. */
+.about-hero{position:relative}
+.about-learn-btn{position:absolute;left:0;right:0;bottom:68px;display:flex;justify-content:center;z-index:5}
+.about-intro{padding-top:80px;padding-bottom:80px}
+@media(min-width:1024px){.about-intro{padding-top:96px;padding-bottom:96px}}
+@media(min-width:1536px){.about-intro{padding-top:128px;padding-bottom:128px}}
+@media(min-width:2100px){.about-intro{padding-top:160px;padding-bottom:160px}}
+.about-team{padding-top:0}
+.about-btn-36 .gooey-pill{height:36px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
+.about-btn-36 .gooey-chip{width:36px;height:36px}
+/* Item 13 — "Shameful Plug": live is a BLACK rounded panel
+   (bg #010202, rounded-tl-none + rounded-3xl = 0 24px 24px 24px @lg)
+   spanning x=176..1744 @1920 (outer px-4=16 + inner px-40=160), with
+   py-32 (128px) and px-40 (160px) padding, a white corner tab at the
+   top-left, and the label/H2/button right-anchored (lg:justify-end) in
+   a max-w-3xl column, white text, left-aligned inside the column. The
+   replica was a plain white section, black left-aligned text. The panel
+   is 456px tall without live's in-panel client-logos double carousel
+   (js-carousel-127732, live panel is 868px tall) — that carousel is a
+   separate build, NOT part of item 13; flagged to the coordinator. */
+.about-sp-outer{padding:0 8px}
+@media(min-width:1024px){.about-sp-outer{padding:0 12px}}
+@media(min-width:1280px){.about-sp-outer{padding:0 16px}}
+.about-sp-panel{position:relative;overflow:hidden;background:#010202;border-radius:0 16px 16px 16px;padding:80px 8px}
+@media(min-width:640px){.about-sp-panel{padding:80px 24px}}
+@media(min-width:1024px){.about-sp-panel{padding:96px 24px;border-radius:0 24px 24px 24px}}
+@media(min-width:1280px){.about-sp-panel{padding:96px 48px}}
+@media(min-width:1536px){.about-sp-panel{padding:128px 80px}}
+@media(min-width:1800px){.about-sp-panel{padding:128px 160px}}
+@media(min-width:2100px){.about-sp-panel{padding:160px 240px}}
+.about-sp-tab{position:absolute;top:0;left:0;background:#fff;border-bottom-right-radius:16px;width:31.25%;height:48px}
+@media(min-width:1024px){.about-sp-tab{border-bottom-right-radius:24px;width:18.75%;height:80px}}
+.about-sp-tab-corner{position:absolute;width:40px;height:40px;color:#fff;fill:currentColor}
+@media(min-width:1024px){.about-sp-tab-corner{width:48px;height:48px}}
+.about-sp-inner{display:flex;flex-wrap:wrap}
+@media(min-width:1024px){.about-sp-inner{justify-content:flex-end}}
+.about-sp-col{padding:0 8px;width:auto;display:flex;flex-direction:column;align-items:flex-start}
+@media(min-width:1024px){.about-sp-col{padding:0 12px}}
+@media(min-width:1280px){.about-sp-col{padding:0 16px}}
+.about-sp-panel .section-label{color:#fff;font-size:14px}
+@media(min-width:1024px){.about-sp-panel .section-label{font-size:16px}}
+.about-sp-panel .section-label .dot{background:#fff}
+.about-sp-heading{font-size:24px;line-height:1;font-weight:400;letter-spacing:-0.025em;color:#fff;max-width:768px;margin-bottom:0;text-align:left}
+@media(min-width:768px){.about-sp-heading{font-size:30px}}
+@media(min-width:1280px){.about-sp-heading{font-size:36px}}
+@media(min-width:1800px){.about-sp-heading{font-size:48px}}
+.about-sp-btn{margin-top:20px}
 `,
         }}
       />
@@ -347,16 +532,16 @@ section.page-hero.about-hero{padding-top:80px}
             alt: HERO_PHOTO_ALTS[i] ?? "",
           }))}
         />
-        <div className="container" style={{ textAlign: "center" }}>
-          {/* Live /about/: lime gooey "Learn about us" button below the
-              hero photo strip, linking to the #178 anchor at the start of
-              the intro section (live: <a href="#178"
-              class="...bg-primary-600...">Learn about us</a> with the
-              buttonFilter gooey SVG filter — GooeyButton is the replica's
-              lime pill + arrow chip). */}
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
-            <GooeyButton href="#178">Learn about us</GooeyButton>
-          </div>
+        {/* Round 24 (Worker A, item 2): live's "Learn about us" button is
+            ABSOLUTE at the bottom of the hero (w-full absolute left-0
+            -bottom-0 | lg:bottom-20), overlapping the arch's bottom edge
+            20px above it — NOT in flow below the photo strip. The replica
+            had it in flow (32px margin + 41px button), which pushed the
+            intro section (and the stats) 73px too low. The hero section is
+            position:relative (see R24-A rules); the button sits 20px above
+            the arch bottom, as on live. */}
+        <div className="about-learn-btn">
+          <GooeyButton href="#178">Learn about us</GooeyButton>
         </div>
       </section>
 
@@ -365,7 +550,9 @@ section.page-hero.about-hero{padding-top:80px}
           before the intro section. */}
       <div id="178" />
 
-      <section>
+      {/* Round 24 (Worker A, item 2): the intro section carries live's
+          pt-32/pb-32 (128px @1920) via .about-intro (R24-A rules). */}
+      <section className="about-intro">
         <div className="container">
           <span className="section-label">
             <span className="dot" /> About us
@@ -595,32 +782,47 @@ section.page-hero.about-hero{padding-top:80px}
         </div>
       </section>
 
-      <section>
-        <div className="container">
+      {/* Round 24 (Worker A, item 2): live's team block has NO top padding
+          — .about-team sets padding-top:0 (R24-A rules). */}
+      <section className="about-team">
+        <div className="container" style={{ textAlign: "center" }}>
           <span className="section-label">
             <span className="dot" /> Our Team
           </span>
-          <h2 className="section-title">Multiple personalities, No egos.</h2>
-          {/* Team-profiles carousel, live /about/ order: the live card
-              (fun photos under the portrait, portrait fades on hover,
-              white chip with first name + role and LinkedIn control).
-              The member list is rotated to start on Nick and the "You"
-              card sits 4th, so the first visible set is Nick / Roxie /
-              Kerry / "You", as on the live page — in the server HTML,
-              not just after hydration. Round 18: the live team
-              carousel has NO Previous/Next Slide links (removed from
-              TeamCarousel), and the "Meet the whole Team" button sits
-              AFTER the carousel on live (centred, mt-10) — not before
-              it — so it moves below. Tom's pinned fun photo on /about
-              is pool index 1 (9EFE5673...), live's recorded /about
-              snapshot; everywhere else it is index 2. */}
-          <div style={{ marginTop: 32 }}>
-            <TeamCarousel members={ABOUT_TEAM} showYouCard youCardIndex={3} duplicateFirst={8} />
-          </div>
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 40 }}>
+          {/* Round 24 (Worker A, item 12): live's H2 is CENTRED, on two
+              lines ("Multiple personalities,<br>No egos.", 48px/400/
+              leading-none @1920) inside a flex-col items-center header
+              — the replica was left-aligned on one line. The label is
+              centred with it (same live header unit). */}
+          <h2 className="section-title about-team-heading">Multiple personalities,<br />No egos.</h2>
+        </div>
+        {/* Round 24 (Worker A, item 12): live's team carousel is
+            FULL-BLEED (w-full, x=0, w=1920; the header sits in px-0,
+            not in the padded container) with 480px slides and 16px
+            slide padding — the replica was inset in .container
+            (x=176, 392px slides). The wrapper carries the live header
+            mb-10 (40px) below the H2; the carousel auto-scrolls like
+            live's (autoScroll prop on TeamCarousel). */}
+        <div className="about-team-carousel" style={{ marginTop: 40 }}>
+          <TeamCarousel members={ABOUT_TEAM} showYouCard youCardIndex={3} duplicateFirst={8} autoScroll />
+        </div>
+        <div className="container">
+          {/* Round 24 (Worker A, item 2): live's pill is 36px tall —
+              .about-btn-36 (R24-A rules) sets the GooeyButton to 36px. */}
+          <div className="about-btn-36" style={{ display: "flex", justifyContent: "center", marginTop: 64 }}>
             <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
           </div>
         </div>
+      </section>
+
+      {/* Round 24 (Worker A, items 1–2): the stats are a SEPARATE block
+          after the team section, as on live (x-data="statistics" follows
+          the team block) — NOT inside the team section. The gap above
+          and below the stats is live's pb-32 (128px @1920), supplied by
+          the sections' 96px padding plus .about-stats-block's 32px (see
+          the R24-A rules in the page <style>). The old wrapper
+          marginTop:32 is gone: live's H3 sits at the swiper top. */}
+      <div className="about-stats-block">
         {/* Live /about/ stats: ONE carousel container holding 4
             slides, each an H3 label + a big animated digit-roller
             number + a description paragraph (see ABOUT_STATS /
@@ -662,11 +864,23 @@ section.page-hero.about-hero{padding-top:80px}
             Swiper's position:relative CSS (see the
             .about-stats-carousel rules in the page <style> above),
             and the group roles were exactly what split the replica
-            into four separate "1/4"–"4/4" groups. No visual change. */}
+            into four separate "1/4"–"4/4" groups. No visual change.
+            Round 24 (Worker A, item 1): the AX-tree evidence was
+            re-checked with a CDP getFullAXTree dump (2026-12-09):
+            the replica's wrapper ALREADY holds all four stats in
+            one shared generic container (same shape as live — the
+            round-23 fix worked; check 23's "four separate headings"
+            reading did not reproduce). The remaining AX difference
+            was the digit COLUMNS: live's are generic nodes, the
+            replica's were `none [ignored]` — because live's columns
+            are DIVs and the replica's were SPANs (verified with an
+            isolated AX probe: div column = generic, span column =
+            ignored, in the same context). StatNumber now uses divs
+            throughout, exactly like live's markup. */}
         <div className="container-outer">
           <div className="about-stats-carousel">
             <div className="swiper js-carousel-308025">
-              <div className="faq-list about-stats swiper-wrapper" style={{ marginTop: 32 }}>
+              <div className="faq-list about-stats swiper-wrapper">
                 {ABOUT_STATS.map((s) => (
                   <div key={s.label} className="faq-item swiper-slide">
                     <h3>{s.label}</h3>
@@ -683,25 +897,60 @@ section.page-hero.about-hero{padding-top:80px}
             }}
           />
         </div>
-      </section>
+      </div>
 
+      {/* Round 24 (Worker A, item 13): live's "Shameful Plug" is a BLACK
+          rounded panel (#010202, top-left corner square, other corners
+          24px @lg) with a white corner tab, white centred-header text
+          right-anchored in a max-w-3xl column, and the lime "Get in
+          touch today" button — the replica was a plain white section
+          with black left-aligned text. See the R24-A rules in the page
+          <style>. NOTE: live's panel also holds a client-logos double
+          carousel below the button (panel 868px tall vs 456px here) —
+          that carousel is a separate build, not part of item 13. */}
       <section>
-        <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Shameful Plug
-          </span>
-          <h2 className="section-title">
-            We work with start-up businesses through to global organisations.
-          </h2>
-          <div style={{ marginTop: 24 }}>
-            <GooeyButton href="/contact/">Get in touch today</GooeyButton>
+        <div className="about-sp-outer">
+          <div className="container-outer">
+            <div className="about-sp-panel">
+              <div className="about-sp-tab">
+                <svg
+                  className="about-sp-tab-corner"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  style={{ top: -1, right: 1, transform: "translateX(100%)" }}
+                >
+                  <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+                </svg>
+                <svg
+                  className="about-sp-tab-corner"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  style={{ bottom: 1, left: -1, transform: "translateY(100%)" }}
+                >
+                  <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+                </svg>
+              </div>
+              <div className="about-sp-inner">
+                <div className="about-sp-col">
+                  <span className="section-label">
+                    <span className="dot" /> Shameful Plug
+                  </span>
+                  <h2 className="section-title about-sp-heading">
+                    We work with start-up businesses through to global organisations.
+                  </h2>
+                  <div className="about-sp-btn about-btn-36">
+                    <GooeyButton href="/contact/">Get in touch today</GooeyButton>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          {/* Live /about "Shameful Plug" section has NO video here — just
-              the H2 and the "Get in touch today" button (verified from the
-              live HTML 2026-12-09). The inline showreel player that used
-              to sit here added two "Toggle play/pause" links the live
-              page does not have, so it was removed (round 11). */}
         </div>
+        {/* Live /about "Shameful Plug" section has NO video here — just
+            the H2 and the "Get in touch today" button (verified from the
+            live HTML 2026-12-09). The inline showreel player that used
+            to sit here added two "Toggle play/pause" links the live
+            page does not have, so it was removed (round 11). */}
       </section>
 
       {/* Behind the scenes — our team workation */}

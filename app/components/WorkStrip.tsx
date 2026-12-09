@@ -63,8 +63,11 @@ const IMAGES: {
 ];
 
 export default function WorkStrip() {
+  // R24-C, item 17: live wraps these images in plain <div>s — there is
+  // NO <section aria-label="Work images"> region on live, so the
+  // replica's section wrapper is gone (images + layout unchanged).
   return (
-    <section aria-label="Work images">
+    <div>
       <div className="container">
         <div
           style={{
@@ -111,6 +114,6 @@ export default function WorkStrip() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

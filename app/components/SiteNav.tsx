@@ -263,6 +263,34 @@ export default function SiteNav() {
             onMouseEnter={() => setOpenMenu("services")}
             onMouseLeave={() => setOpenMenu(null)}
           >
+            {/* Round 24 (item 9): live shows a lime "13" badge above the
+                Services link on every page (fresh live HTML 2026-12-09:
+                <div class="absolute -top-3 -right-4 pointer-events-none
+                rounded-full z-20 bg-primary-600 text-gray-600 text-xs
+                pt-px px-1.5 leading-tighter tracking-tight"> 13</div>
+                inside the relative <li>). Round 23 wrongly removed it;
+                restored here as a sibling before the link, exactly as
+                live has it (no aria-hidden — live's "13" is a text node
+                in the AX tree). .nav-item is position:relative, so the
+                badge hangs -12px above / -16px right of the link box. */}
+            <div
+              style={{
+                position: "absolute",
+                top: -12,
+                right: -16,
+                pointerEvents: "none",
+                borderRadius: 9999,
+                zIndex: 20,
+                background: "#d0ff71",
+                color: "#010202",
+                fontSize: 12,
+                padding: "1px 6px 0",
+                lineHeight: 1.15,
+                letterSpacing: "-0.025em",
+              }}
+            >
+              13
+            </div>
             <a href="/services/">Services</a>
             <div
               className={`nav-dropdown${openMenu === "services" ? " open" : ""}`}
@@ -495,7 +523,31 @@ export default function SiteNav() {
         // live has exactly one <nav> on the page. A second <nav> here
         // exposed a second navigation landmark live does not have.
         <div className="mobile-menu">
-          <a href="/services/">Services</a>
+          {/* Round 24 (item 9): live mobile menu carries the same "13"
+              badge on Services (px-2, leading-tight variant). The wrapper
+              is relative + shrink-wrapped so the badge hangs off the link,
+              not the full menu width. */}
+          <span style={{ position: "relative", display: "inline-block", alignSelf: "flex-start" }}>
+            <a href="/services/">Services</a>
+            <div
+              style={{
+                position: "absolute",
+                top: -12,
+                right: -16,
+                pointerEvents: "none",
+                borderRadius: 9999,
+                zIndex: 20,
+                background: "#d0ff71",
+                color: "#010202",
+                fontSize: 12,
+                padding: "1px 8px 0",
+                lineHeight: 1.15,
+                letterSpacing: "-0.025em",
+              }}
+            >
+              13
+            </div>
+          </span>
           <a href="/work/">Work</a>
           <a href="/about/">About</a>
           <a href="/web-design-blog/">Blog</a>

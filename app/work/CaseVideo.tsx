@@ -1,10 +1,11 @@
 // Case-study video block, exactly as on the live case pages (verified from
 // the fresh live HTML of /work/rise-at-seven/ and /work/gary-neville/
 // 2026-12-09): ONE video, rendered as an inline background Vimeo iframe
-// (autoplay=1&background=1) with a "Play video" overlay covering it (big
-// lime play button bottom-left) plus a "Play video" pill button below —
+// (autoplay=1&background=1) with a "Play video" overlay LINK covering it
+// (big lime play button bottom-left) plus a "Play video" pill LINK below —
 // both open the SAME video in a modal (autoplay=0) whose player carries
-// the round Play/Pause + Mute/Unmute buttons and a lime progress bar.
+// the round Play/Pause + Mute/Unmute buttons and a lime progress bar, and
+// which has NO Close button and NO titled iframes (R24-C, item 18).
 // The inline video has NO Play/Pause or Mute controls on the live site:
 // the live Rise page carries "Play/Pause video" x2 and "Mute/Unmute video"
 // x2 in total — one set in the case modal, one in the site-wide showreel
@@ -151,15 +152,21 @@ export default function CaseVideo({
           src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
           allow="autoplay; fullscreen"
-          title={`${title} video`}
         />
-        {/* Live: the whole video is a "Play video" overlay that opens the
-            modal, with the big lime play button bottom-left. No Play/Pause
-            or Mute buttons on the inline video itself (live has none). */}
-        <button
-          type="button"
+        {/* Live (R24-C, item 18): the whole video is a "Play video" LINK
+            covering it (big lime play button bottom-left), and the pill
+            below is a LINK too — live uses <a href="#"> for both, no
+            <button>, and the modal has NO Close button and its iframes
+            carry NO title attribute. href="#" + preventDefault keeps the
+            page in place; the modal still closes via backdrop click /
+            Escape, as on live. */}
+        <a
+          href="#"
           className="case-video-overlay"
-          onClick={() => setOpen(true)}
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
         >
           {overlaySrOnly && <span className="case-video-sr-only">Play video</span>}
           <span
@@ -182,12 +189,19 @@ export default function CaseVideo({
               <path d="M384 256L0 32v448l384-224z" />
             </svg>
           </span>
-        </button>
+        </a>
       </div>
       <div style={{ marginTop: 16 }}>
-        <button type="button" className="btn btn-secondary" onClick={() => setOpen(true)}>
+        <a
+          href="#"
+          className="btn btn-secondary"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
+        >
           Play video
-        </button>
+        </a>
       </div>
 
       {/* Live case pages carry TWO iframes for the case video in the DOM at
@@ -209,24 +223,48 @@ export default function CaseVideo({
         onClick={close}
         style={{ display: "flex", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity 0.3s ease" }}
       >
-          <button
-            type="button"
-            className="showreel-modal-close"
-            style={{ position: "fixed", top: 16, right: 16, zIndex: 1002, background: "rgba(0,0,0,0.6)", borderRadius: 999, padding: "10px 18px", cursor: "pointer" }}
+          {/* Live close link (R24-C, item 18): <a href="#">, 40px dark-grey
+              circle top-right, sr-only "Close modal", xmark SVG, xl:hidden
+              (hidden at >=1280px, as on live — via the <style> rule, same
+              as VimeoModal's showreel modal). NOT a "Close ✕" button. */}
+          <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
+          <a
+            href="#"
+            className="vimeo-modal-close-link"
+            style={{
+              position: "fixed",
+              top: 16,
+              right: 16,
+              zIndex: 1002,
+              width: 40,
+              height: 40,
+              background: "rgba(75, 85, 99, 0.7)",
+              color: "#fff",
+              borderRadius: 999,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              textDecoration: "none",
+              pointerEvents: open ? "auto" : "none",
+            }}
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               close();
             }}
           >
-            Close ✕
-          </button>
+            <span className="sr-only">Close modal</span>
+            <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+              <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
+            </svg>
+          </a>
           <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
             <iframe
               ref={iframeRef}
               src={`https://player.vimeo.com/video/${vimeo}?autoplay=0&loop=1&autopause=0&mute=1&controls=0`}
               style={{ width: "100%", height: "100%", border: 0 }}
               allow="autoplay; fullscreen"
-              title={`${title} video`}
             />
             <a
               href="#"

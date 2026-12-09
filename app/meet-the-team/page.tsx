@@ -371,12 +371,19 @@ export function TeamCarousel({
   initialIndex = 0,
   youCardIndex,
   duplicateFirst,
+  autoScroll = false,
 }: {
   members: TeamMember[];
   showYouCard?: boolean;
   initialIndex?: number;
   youCardIndex?: number;
   duplicateFirst?: number;
+  // Round 24 (Worker A): opt-in continuous drift for /about only.
+  // Live's team carousel (js-carousel-189) auto-scrolls left at
+  // ~24px/s (linear, measured 2026-12-09: track -2140 -> -2284 over
+  // 6s), so its first card is always cut at the left edge. Off by
+  // default: /meet-the-team/ keeps its static track.
+  autoScroll?: boolean;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
@@ -445,7 +452,7 @@ export function TeamCarousel({
       <div className="r8-carousel">
         <div
           ref={trackRef}
-          className="r8-carousel-track"
+          className={`r8-carousel-track${autoScroll && mounted ? " r8-auto-scroll" : ""}`}
           style={{
             transform: `translateX(${-index * slideW}px)`,
             transition: "transform 0.5s ease",

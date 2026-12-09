@@ -100,7 +100,24 @@ export default function BlogIndex({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".blog-category-count{margin-bottom:2px}@media(min-width:1024px){.blog-category-count{margin-bottom:8px}}",
+            ".blog-category-count{margin-bottom:2px}@media(min-width:1024px){.blog-category-count{margin-bottom:8px}}" +
+            /* Round 24 (item 16): live category row (fresh live
+               /web-design-blog/ HTML + live-render measurement
+               2026-12-09, 1920x1000) — LEFT-aligned, not centred: the
+               <ul> starts x=176 and the FIRST word carries
+               lg:indent-32 | xl:indent-48 (128px at 1024–1279, 192px at
+               >=1280), so its TEXT starts x=368 while the link box still
+               starts at 176. Items are spaced by mr-4 | lg:mr-10 (16px,
+               40px at >=1024) with NO vertical gap (rows sit exactly one
+               line-height apart); the font is text-1xl | md:text-4vw |
+               xl:text-3vw (27.6px base, 4vw at >=768, 3vw at >=1280 =
+               57.6px at 1920) with line-height 1.15 (66.24px rows); row 1
+               y=144. The replica had 32px gaps, 56px max font, 1.05
+               line-height and row y=119.5, which put FOUR items on row 1.
+               The first-link padding reproduces live's indent (it also
+               widens the link box to ~470px, as live's). The 24px extra
+               top margin moves the row from 119.5 to ~144. */
+            ".blog-categories{gap:0 16px;margin-top:56px}.blog-category{line-height:1.15}.blog-categories a:first-child{padding-left:0}@media(min-width:768px){.blog-category{font-size:4vw}}@media(min-width:1024px){.blog-categories{gap:0 40px}.blog-categories a:first-child{padding-left:128px}}@media(min-width:1280px){.blog-category{font-size:3vw}.blog-categories a:first-child{padding-left:192px}}",
         }}
       />
       <div className="blog-categories" role="list">
