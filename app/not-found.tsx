@@ -1,6 +1,5 @@
 import GooeyButton from "./components/GooeyButton";
 import ArchedHero from "./components/ArchedHero";
-import AiSocialLinks from "./components/AiSocialLinks";
 import PhotoStrip from "./components/PhotoStrip";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -139,7 +138,6 @@ export default function NotFound() {
               </a>
             ))}
           </div>
-          <AiSocialLinks />
         </div>
       </section>
 

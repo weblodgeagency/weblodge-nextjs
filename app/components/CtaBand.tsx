@@ -12,12 +12,13 @@ const BADGE =
 export default function CtaBand() {
   return (
     <section className="like">
-      <div className="container">
+      <div className="like-col">
         <h2>
           Do you like
           <br />
           what you see?
         </h2>
+        <div className="like-actions">
         <GooeyButton href="/project-planner/">Start a project</GooeyButton>
         <a
           href={MAPS_URL}
@@ -46,6 +47,7 @@ export default function CtaBand() {
             />
           </span>
         </a>
+        </div>
       </div>
     </section>
   );

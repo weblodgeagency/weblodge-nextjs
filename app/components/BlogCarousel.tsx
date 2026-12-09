@@ -5,6 +5,7 @@
 "use client";
 
 import { useRef } from "react";
+import GooeyButton from "./GooeyButton";
 import { blogImageAlt, blogAvatarAlt, BLOG_POST_META } from "../data/blog-post-meta";
 
 export type BlogCarouselPost = {
@@ -17,7 +18,7 @@ export type BlogCarouselPost = {
   image: string;
 };
 
-export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
+export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }: { posts: BlogCarouselPost[]; viewBlogLabel?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scroll = (dir: number) => {
@@ -27,6 +28,22 @@ export default function BlogCarousel({ posts }: { posts: BlogCarouselPost[] }) {
 
   return (
     <>
+      {/* Round 19: live order (fresh r19 /about + /meet-the-team HTML):
+          "View the Blog" FIRST, then Previous/Next, then the cards —
+          /about: View @747434, Prev @748957, Next @749582, first card
+          @755150; /meet-the-team: View @230811, Prev @232337, Next
+          @232965, first card @238536. Same order as the homepage,
+          which was already correct. The button used to be rendered
+          AFTER the carousel by the calling page. NOTE: the task brief
+          for this round said "View the Blog first, then the cards, then
+          Previous/Next" — that last pair is swapped vs the live HTML
+          above, so the live DOM order (View → controls → cards) is
+          what is implemented here. Label varies by page (live /about:
+          "View the Blog"; live /meet-the-team: "View the blog"), so
+          callers pass viewBlogLabel; the default matches /about. */}
+      <div style={{ marginBottom: 24 }}>
+        <GooeyButton href="/web-design-blog/">{viewBlogLabel}</GooeyButton>
+      </div>
       <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
         {/* Round 17 (item 11c): live carousel controls are LINKS — <a
             href="#"> with sr-only "Previous Slide" / "Next Slide" (fresh

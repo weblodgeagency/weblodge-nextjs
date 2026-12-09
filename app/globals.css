@@ -1099,17 +1099,107 @@ section {
 }
 
 /* ---------- "Like what you see?" ---------- */
+/* Round 19: live left-aligns the CTA band inside the footer panel
+   (heading column lg:w-7/16 | xl:w-6/16, button + badge stacked in the
+   same column, band offset ml-20 | md:ml-28 | xl:ml-40 from the panel
+   edge — same left-offset scale as .footer-cols-wrap, since this section
+   is a direct child of the same inner container). */
 .like {
-  padding: 64px 0 96px;
-  text-align: center;
+  padding: 16px 0 0;
+  margin-bottom: 40px;
+  margin-left: 56px;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .like {
+    margin-left: 60px;
+  }
+}
+@media (min-width: 640px) {
+  .like {
+    margin-left: 48px;
+  }
+}
+@media (min-width: 768px) {
+  .like {
+    padding-top: 32px;
+    margin-bottom: 64px;
+    margin-left: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  .like {
+    padding-top: 0;
+    margin-bottom: 80px;
+    margin-left: 56px;
+  }
+}
+@media (min-width: 1280px) {
+  .like {
+    margin-left: 96px;
+  }
+}
+@media (min-width: 1536px) {
+  .like {
+    margin-left: 64px;
+  }
+}
+@media (min-width: 1920px) {
+  .like {
+    margin-left: 0;
+  }
+}
+
+.like-col {
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .like-col {
+    width: 43.75%;
+  }
+}
+@media (min-width: 1280px) {
+  .like-col {
+    width: 37.5%;
+  }
+}
+
+/* Button + badge row inside the heading column (live: column at lg,
+   row at md and xl). */
+.like-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .like-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (min-width: 1024px) {
+  .like-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (min-width: 1280px) {
+  .like-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+  }
 }
 
 /* Google Review badge inside the CTA band (live site: maps link wrapping
    the badge, light + dark variants — only one visible per theme). */
 .cta-badge-link {
   display: block;
+  flex-shrink: 0;
   width: 96px;
-  margin: 28px auto 0;
+  margin: 0;
 }
 
 .cta-badge-link img {
@@ -1148,11 +1238,32 @@ section {
 
 
 .like h2 {
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1.05;
+  /* Live: text-xl (20px) | md:text-2-5xl (36px) | xl:text-3xl (40px),
+     leading-tighter, text-balance, max-w-1xs mb-5 pr-10 | lg:max-w-xs. */
+  font-size: 20px;
+  line-height: 1.25;
   letter-spacing: -0.025em;
   font-weight: 700;
-  margin-bottom: 32px;
+  color: #fff;
+  text-wrap: balance;
+  max-width: 16rem;
+  margin-bottom: 20px;
+  padding-right: 40px;
+}
+@media (min-width: 768px) {
+  .like h2 {
+    font-size: 36px;
+  }
+}
+@media (min-width: 1024px) {
+  .like h2 {
+    max-width: 20rem;
+  }
+}
+@media (min-width: 1280px) {
+  .like h2 {
+    font-size: 40px;
+  }
 }
 
 /* ---------- Black expertise section ---------- */

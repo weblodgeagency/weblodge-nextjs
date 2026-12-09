@@ -54,17 +54,6 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
-// The five further "MadeByShape" links that follow the AI buttons on the
-// live homepage (the live site's social links, in live order): LinkedIn,
-// X/Twitter, GitHub, Instagram, Behance.
-const AI_MADEBYSHAPE_LINKS = [
-  { name: "MadeByShape", href: "https://www.linkedin.com/company/madebyshape/mycompany/" },
-  { name: "MadeByShape", href: "https://twitter.com/madebyshape" },
-  { name: "MadeByShape", href: "https://github.com/madebyshape/" },
-  { name: "MadeByShape", href: "https://instagram.com/madebyshape" },
-  { name: "MadeByShape", href: "https://www.behance.net/madebyshape" },
-];
-
 // Live team-page blog carousel, in live order (from the live
 // /meet-the-team/ page and the live blog index).
 const TEAM_BLOG_SLUGS = [
@@ -90,7 +79,7 @@ const TEAM_BLOG_EXCERPTS: Record<string, string> = {
   "our-workation-to-whalley-via-airbnb":
     "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blo…",
   "why-i-chose-to-work-for-a-small-design-agency":
-    "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...",
+    "The size of the business you work for should be well-considered when looking for a job in design.\u00a0Here's why I chose to work for a small design agency...",
   "why-our-studio-just-outside-of-manchester-works-for-us":
     "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I pr...",
   "joe-buckley-why-i-chose-shape":
@@ -215,7 +204,6 @@ export function TeamCard({ member, fixedFunIndex }: { member: TeamMember; fixedF
             target="_blank"
             rel="noreferrer"
             className="r8-team-linkedin"
-            aria-label={`${member.name} on LinkedIn`}
           >
             <span className="sr-only">MadeByShape</span>
             <svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
@@ -526,15 +514,17 @@ export default function TeamPage() {
 
       {/* Blog carousel */}
       <section>
-        <div className="container">
+        <div className="container" style={{ paddingBottom: 96 }}>
           <span className="section-label">
             <span className="dot" /> Blog
           </span>
           <h2 className="section-title">Articles from inside the studio</h2>
-          <BlogCarousel posts={studioPosts} />
-          <div style={{ marginTop: 40, paddingBottom: 96 }}>
-            <GooeyButton href="/web-design-blog/">View the blog</GooeyButton>
-          </div>
+          {/* Round 19: "View the blog" now renders FIRST inside
+              BlogCarousel (live order: View → Previous/Next → cards);
+              the trailing button below is removed. Label is live's
+              lowercase "View the blog" (r19/meet-the-team.html @230811),
+              unlike /about's "View the Blog". */}
+          <BlogCarousel posts={studioPosts} viewBlogLabel="View the blog" />
         </div>
       </section>
 
@@ -552,13 +542,15 @@ export default function TeamPage() {
               </a>
             ))}
           </div>
-          <div className="ai-buttons" style={{ marginTop: 16 }}>
-            {AI_MADEBYSHAPE_LINKS.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.name}
-              </a>
-            ))}
-          </div>
+          {/* Round 19: NO inline "MadeByShape" social row here. Live
+              (r19/meet-the-team.html) puts the five social links in the
+              FOOTER (<footer> opens at 287215, first social link at
+              293671) — the AI section carries only the four AI pills.
+              The inline 5 text links duplicated the footer's 5 icon
+              links (SiteFooter via SOCIAL_LINKS), giving 16
+              "MadeByShape"-named links vs live's 11 (6 team LinkedIn +
+              5 footer). With the inline set removed the page has 11,
+              exactly as live. */}
         </div>
       </section>
 

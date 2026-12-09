@@ -1,7 +1,6 @@
 import WorkGrid from "./WorkGrid";
 import WorkStrip from "../components/WorkStrip";
 import WorkTogetherMarquee from "../components/WorkTogetherMarquee";
-import AiSocialLinks from "../components/AiSocialLinks";
 import { WORK_PROJECTS } from "../data/site";
 
 // Round 17: the Gary Neville card is the first card on /work/ — its video
@@ -62,13 +61,6 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
-
-      {/* Live: five "MadeByShape" social links follow the page content
-          (LinkedIn, X, GitHub, Instagram, Behance). The live /work page
-          has no AI section, so they sit here above the CTA band. */}
-      <div className="container">
-        <AiSocialLinks />
-      </div>
 
     </>
   );

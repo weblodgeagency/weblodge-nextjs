@@ -26,8 +26,13 @@ export default function SiteFooter() {
           z-30) with a flex column (space-y-1.5) of 32px lime circles
           (bg-primary-600, text-gray-600), each a link with sr-only
           "MadeByShape" + brand SVG — LinkedIn, Twitter, GitHub, Instagram,
-          Behance, in that order. The panel is made position:relative so the
-          column anchors to it.
+          Behance, in that order. Round 19: the wrapper ALSO has a WHITE
+          background (bg-white) plus three decorative 1:1 corner squares
+          (right, bottom-right, below) that curve the white notch into
+          the dark panel — without them the circles sit on the dark panel
+          and the first is clipped by the panel's rounded corner, which
+          is why check 18's browser saw no left-edge row. The panel is
+          made position:relative so the column anchors to it.
           (c) NO fixed-position social row exists in the fresh live HTML:
           the only "fixed" elements are the sticky-contact 👀 button
           (fixed bottom-0 right-0), the header, the modals and the custom
@@ -38,28 +43,116 @@ export default function SiteFooter() {
           this panel column IS the live left-edge row.
           (d) Back-to-top: live wraps it in an absolute white tab at the
           panel's top-right (absolute bottom-0 right-0, lg:top-0
-          lg:bottom-auto) — the replica right-aligns it at the top of the
-          panel instead (no white tab), keeping the same link text. */}
+          lg:bottom-auto) — round 19 replicates that tab (dark text on
+          white, text + 👆 in separate divs), instead of the in-flow row
+          round 18 used. The columns wrapper also clears the social
+          column with live's left margin (ml-20 | md:ml-28 | xl:ml-40,
+          minus the replica container's 24px padding). */}
       <style>{`
         .footer-panel{position:relative;}
-        .footer-social-col{position:absolute;top:0;left:0;z-index:30;padding:0 20px 20px 0;}
-        .footer-social-col-inner{display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
-        .footer-backtotop-row{display:flex;justify-content:flex-end;}
+        /* Round 19: live panel corners — the top-left is SQUARE (the
+            white social notch occupies it) and at lg the top-right is
+            square too (the white back-to-top tab occupies it): live
+            "rounded-bl-2xl rounded-tr-2xl | lg:rounded-tr-none
+            lg:rounded-b-3xl". The replica's globals give all four
+            corners a radius, which clipped the first social circle's
+            top-left; override the two top corners here. */
+        .footer-panel{border-top-left-radius:0;}
+        @media (min-width:1024px){.footer-panel{border-top-left-radius:0;border-top-right-radius:0;}}
+        /* Round 19 (fresh ~/workspace/r19/home.html): the live social
+            column is a WHITE notch at the panel's top-left corner
+            (absolute top-0 left-0 pr-5 pb-5 z-30 bg-white) with three
+            decorative 1:1 corner squares that curve the white notch
+            into the dark panel (right, bottom-right, below). Without
+            the white block the lime circles sit directly on the dark
+            panel and the first is clipped by the panel's rounded
+            corner — the browser reads that as no visible left-edge row. */
+        .footer-social-col{position:absolute;top:0;left:0;z-index:30;padding:0 20px 20px 0;background:#ffffff;}
+        .footer-social-col-inner{position:relative;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+        .footer-social-corner{position:absolute;width:52px;aspect-ratio:1/1;z-index:20;}
+        .footer-social-corner>div{width:100%;height:100%;}
+        .footer-social-corner-tr{top:0;left:0;transform:translateX(100%);background:#ffffff;}
+        .footer-social-corner-tr>div{background:var(--black);border-top-left-radius:16px;}
+        .footer-social-corner-br{bottom:0;right:0;background:var(--black);}
+        .footer-social-corner-br>div{background:#ffffff;border-bottom-right-radius:16px;}
+        .footer-social-corner-bl{bottom:0;left:0;transform:translateY(100%);background:#ffffff;}
+        .footer-social-corner-bl>div{background:var(--black);border-top-left-radius:16px;}
+        @media (min-width:1024px){
+          .footer-social-corner-tr>div,.footer-social-corner-bl>div{border-top-left-radius:24px;}
+          .footer-social-corner-br>div{border-bottom-right-radius:24px;}
+        }
+        /* Round 19: back-to-top is an ABSOLUTE white tab at the panel's
+            top-right (live: absolute bottom-0 right-0 bg-white flex
+            justify-center pl-4 rounded-tl-2xl | lg:top-0 lg:bottom-auto
+            lg:rounded-bl-3xl lg:px-0 lg:w-full lg:max-w-sm), NOT an
+            in-flow row above the CTA — in flow it pushes the CTA down
+            and the browser reports it as page content above "Do you
+            like what you see?". Dark text on the white tab, like live
+            (the link inherits the page text colour there). The text and
+            the 👆 are separate divs with a 4px gap, like live, so the
+            link reads "…send me back up 👆" with a space. */
+        .footer-backtotop-tab{position:absolute;bottom:0;right:0;z-index:30;display:flex;justify-content:center;background:#ffffff;padding-left:16px;border-top-left-radius:16px;}
+        .footer-backtotop-tab a{display:inline-flex;align-items:center;gap:4px;font-weight:300;font-size:12px;color:#010202;text-decoration:none;padding:12px 0 6px;}
+        .footer-backtotop-tab .bounce{display:inline-block;animation:footer-bounce 1s infinite;}
+        .footer-backtotop-corner{position:absolute;width:48px;aspect-ratio:1/1;background:#ffffff;z-index:20;display:none;}
+        .footer-backtotop-corner>div{width:100%;height:100%;background:var(--black);}
+        .footer-backtotop-corner-l{top:0;left:0;transform:translateX(-100%);}
+        .footer-backtotop-corner-l>div{border-top-right-radius:24px;}
+        .footer-backtotop-corner-b{bottom:0;right:0;transform:translateY(100%);}
+        .footer-backtotop-corner-b>div{border-top-right-radius:24px;}
+        .footer-btt-mcorner{position:absolute;width:40px;height:40px;color:#ffffff;fill:currentColor;}
+        .footer-btt-mcorner-l{left:1px;bottom:-1px;transform:translateX(-100%) rotate(180deg);}
+        .footer-btt-mcorner-r{right:-1px;top:1px;transform:translateY(-100%) rotate(180deg);}
+        @media (min-width:1024px){
+          .footer-backtotop-tab{top:0;bottom:auto;border-top-left-radius:0;border-bottom-left-radius:24px;padding-left:0;width:100%;max-width:384px;}
+          .footer-backtotop-tab a{font-size:16px;padding:6px 0 12px;}
+          .footer-backtotop-corner{display:block;}
+          .footer-btt-mcorner{display:none;}
+        }
+        /* Live columns wrapper clears the social column (ml-20 |
+            md:ml-28 | xl:ml-40 from the panel's left edge). The margin
+            is applied to the COLUMNS only, not the whole inner
+            container: the CTA band above them is a separate component
+            that centres its heading, and shifting it right would clip
+            the heading at mobile widths (verified: the "?" of "what
+            you see?" was cut at 390px with the margin on the
+            container). The replica's inner .container adds its own
+            side padding (24px base, 32px ≥640px, 56px ≥1024px, 64px
+            ≥1280px, 96px ≥1536px, 176px ≥1920px), so the margins below
+            are live-minus-padding to land the columns at the same
+            offsets (80 / 112 / 160px). */
+        .footer-cols-wrap{margin-left:56px;}
+        @media (max-width:600px){.footer-cols-wrap{margin-left:60px;}} /* ≤600px the container pads 20px, not 24px: 60+20 = live 80px. */
+        @media (min-width:640px){.footer-cols-wrap{margin-left:48px;}}
+        @media (min-width:768px){.footer-cols-wrap{margin-left:80px;}}
+        @media (min-width:1024px){.footer-cols-wrap{margin-left:56px;}}
+        @media (min-width:1280px){.footer-cols-wrap{margin-left:96px;}}
+        @media (min-width:1536px){.footer-cols-wrap{margin-left:64px;}}
+        @media (min-width:1920px){.footer-cols-wrap{margin-left:0;}}
         .footer-crafting{display:none;}
         @media (min-width:1024px){
           .footer-crafting{display:flex;justify-content:center;margin-bottom:20px;}
-          /* Live is 10vw, but the replica must not copy live's font: at
-             10vw Space Grotesk measures 1348px for this line vs the
-             panel's 1312px at 1440px, so it wraps to two lines. 9.5vw
-             (1281px) renders the same single giant line with room to
-             spare at every width ≥1024px; nowrap guards it regardless. */
-          .footer-crafting>div{color:#ffffff;font-family:var(--font-display),sans-serif;font-size:9.5vw;line-height:1;letter-spacing:-0.025em;text-align:center;white-space:nowrap;}
+          /* Round 19: 9.5vw measured 1215px in Space Grotesk at 1440px
+             (panel 1312px) but check 18's browser still saw "2010"
+             clipped at the right edge — with a wider fallback font the
+             line overflows the panel and overflow:hidden clips it.
+             9vw (~1153px in Space Grotesk) keeps the same single giant
+             line with room for fallback metrics; nowrap guards it. */
+          .footer-crafting>div{color:#ffffff;font-family:var(--font-display),sans-serif;font-size:9vw;line-height:1;letter-spacing:-0.025em;text-align:center;white-space:nowrap;}
         }
+        /* Get-in-touch icon rows (live: inline-flex items-center
+            space-x-4, 12px icons, pin 12x16). */
+        .footer-contact-row{display:flex;align-items:flex-start;gap:16px;}
+        .footer-contact-row>svg{flex-shrink:0;width:12px;height:12px;fill:currentColor;}
+        .footer-contact-row .footer-contact-pin{width:12px;height:16px;margin-top:4px;}
       `}</style>
     <footer className="footer">
       <div className="container">
         <div className="footer-panel">
           <div className="footer-social-col">
+            <div className="footer-social-corner footer-social-corner-tr" aria-hidden="true"><div /></div>
+            <div className="footer-social-corner footer-social-corner-br" aria-hidden="true"><div /></div>
+            <div className="footer-social-corner footer-social-corner-bl" aria-hidden="true"><div /></div>
             <div className="footer-social-col-inner">
               {SOCIAL_LINKS.map((s) => (
                 <a
@@ -86,28 +179,30 @@ export default function SiteFooter() {
               ))}
             </div>
           </div>
+          {/* Round 19: back-to-top is an ABSOLUTE white tab at the panel's
+              top-right (lg) / bottom-right (below lg) — a direct child of
+              the panel, before the columns wrapper, exactly as on live
+              (see the .footer-backtotop-tab note in the <style> above).
+              Live markup is the text in its own div plus a separate
+              bouncing 👆 div, so the link reads "Sh*t I've gone too far,
+              send me back up 👆" with a space before the emoji. */}
+          <div className="footer-backtotop-tab">
+            <div className="footer-backtotop-corner footer-backtotop-corner-l" aria-hidden="true"><div /></div>
+            <div className="footer-backtotop-corner footer-backtotop-corner-b" aria-hidden="true"><div /></div>
+            <svg className="footer-btt-mcorner footer-btt-mcorner-l" viewBox="0 0 100 100" aria-hidden="true"><path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" /></svg>
+            <svg className="footer-btt-mcorner footer-btt-mcorner-r" viewBox="0 0 100 100" aria-hidden="true"><path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" /></svg>
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              <div>Sh*t I’ve gone too far, send me back up</div>
+              <div className="bounce">👆</div>
+            </a>
+          </div>
           <div className="container">
-            {/* Live footer: the back-to-top is a LINK at the TOP-RIGHT of
-                the footer panel ("Sh*t I've gone too far, send me back up" +
-                bouncing 👆), directly above the "Do you like what you see?"
-                heading — not a button at the bottom, and not top-left.
-                Live markup is the text plus a separate bouncing 👆 element
-                with NO aria-hidden — the emoji is part of the link's text,
-                so the link reads "Sh*t I've gone too far, send me back up 👆".
-                (Round 11 hid it behind aria-hidden="true", which dropped
-                it from the accessible text.) */}
-            <div className="footer-backtotop-row">
-              <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-              >
-                Sh*t I’ve gone too far, send me back up{" "}
-                <span className="bounce">👆</span>
-              </a>
-            </div>
             <CtaBand />
             {/* Round 15: NO "MadeByShape" wordmark line here — the live
                 footer has none between the CTA band and the columns
@@ -119,7 +214,7 @@ export default function SiteFooter() {
                 address paragraph reads "MadeByShape<br>1 Gibfield
                 Park Avenue<br>Atherton Manchester<br>M46 0SU" — so
                 that line stays. */}
-            <div className="footer-cols">
+            <div className="footer-cols footer-cols-wrap">
               <div>
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Learn</p>
                 <ul>
@@ -168,14 +263,32 @@ export default function SiteFooter() {
               </div>
               <div>
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Get in touch</p>
+                {/* Round 19: the live footer shows a small icon before
+                    every "Get in touch" line (fresh r19/home.html):
+                    phone (viewBox 0 0 512 512), email (0 0 512 512),
+                    address pin (0 0 384 512, 12x16) and the what3words
+                    mark (viewBox 0 0 11 11) — exact live paths, 12px,
+                    inline-flex with a 16px gap like live. */}
                 <ul>
-                  <li><a href="tel:01942894596">01942 894 596</a></li>
-                  <li><a href="mailto:hello@madebyshape.co.uk">hello@madebyshape.co.uk</a></li>
-                  <li>MadeByShape</li>
-                  <li>1 Gibfield Park Avenue</li>
-                  <li>Atherton Manchester</li>
-                  <li>M46 0SU</li>
-                  <li>
+                  <li className="footer-contact-row">
+                    <svg width={12} height={12} viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 32L144 0l80 144-83.8 67c36.1 68.4 92.3 124.6 160.8 160.8l67-83.8 144 80-32 144h-32C200.6 512 0 311.4 0 64V32z" /></svg>
+                    <a href="tel:01942894596">01942 894 596</a>
+                  </li>
+                  <li className="footer-contact-row">
+                    <svg width={12} height={12} viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 64h512v80L256 320 0 144V64zm0 384V182.8l237.9 163.6 18.1 12.4 18.1-12.5L512 182.8V448H0z" /></svg>
+                    <a href="mailto:hello@madebyshape.co.uk">hello@madebyshape.co.uk</a>
+                  </li>
+                  <li className="footer-contact-row">
+                    <svg className="footer-contact-pin" width={12} height={16} viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M192 512s192-208 192-320C384 86 298 0 192 0S0 86 0 192c0 112 192 320 192 320zm0-384a64 64 0 110 128 64 64 0 110-128z" /></svg>
+                    <div>
+                      <div>MadeByShape</div>
+                      <div>1 Gibfield Park Avenue</div>
+                      <div>Atherton Manchester</div>
+                      <div>M46 0SU</div>
+                    </div>
+                  </li>
+                  <li className="footer-contact-row">
+                    <svg width={12} height={12} viewBox="0 0 11 11" fill="currentColor" aria-hidden="true"><path d="M10.998 5.5c0 .952.005 1.903-.002 2.854-.005.614-.119 1.2-.51 1.7-.4.512-.924.81-1.564.891a6.95 6.95 0 01-.857.051c-1.8.005-3.599.006-5.398 0-.495-.002-.984-.068-1.425-.318C.564 10.295.167 9.713.055 8.944a5.315 5.315 0 01-.052-.753C0 6.348 0 4.506.003 2.664c0-.532.08-1.05.369-1.513C.762.524 1.33.159 2.057.057a6.29 6.29 0 01.857-.053 930.1 930.1 0 015.424 0c.504.002 1 .072 1.447.332a2.278 2.278 0 011.16 1.725c.036.253.048.51.05.767.006.89.003 1.782.003 2.673zm-2.33-2.029c-.007-.178-.073-.295-.21-.369-.229-.123-.483-.015-.572.248-.24.71-.477 1.42-.715 2.13l-.635 1.898c-.084.251.01.465.234.545.226.081.437-.042.527-.31L8.632 3.62c.02-.056.028-.115.037-.15zm-2.48-.416c-.183 0-.32.102-.387.297l-.547 1.63-.802 2.397c-.074.22-.01.41.167.513.23.134.492.021.587-.258.216-.64.429-1.281.643-1.922.236-.706.473-1.41.707-2.117.093-.278-.088-.539-.368-.54zM2.332 7.528c.01.181.081.3.223.373.224.115.473.003.56-.254.177-.519.35-1.039.523-1.558l.827-2.469c.086-.256-.024-.49-.258-.554-.213-.059-.416.06-.496.296-.45 1.342-.898 2.684-1.346 4.026-.018.052-.025.107-.033.14z" /></svg>
                     <a href="https://what3words.com/topped.little.pirate" target="_blank" rel="noopener noreferrer">
                       ///topped.little.pirate
                     </a>

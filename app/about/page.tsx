@@ -22,16 +22,12 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
 ];
 
-// The five further "MadeByShape" links that follow the AI buttons on the
-// live homepage (the live site's social links, in live order): LinkedIn,
-// X/Twitter, GitHub, Instagram, Behance.
-const AI_MADEBYSHAPE_LINKS = [
-  { name: "MadeByShape", href: "https://www.linkedin.com/company/madebyshape/mycompany/" },
-  { name: "MadeByShape", href: "https://twitter.com/madebyshape" },
-  { name: "MadeByShape", href: "https://github.com/madebyshape/" },
-  { name: "MadeByShape", href: "https://instagram.com/madebyshape" },
-  { name: "MadeByShape", href: "https://www.behance.net/madebyshape" },
-];
+// Round 19: live /about/ AI section has NO "MadeByShape" links after the
+// four AI buttons — the only five "MadeByShape" links on the live page
+// are the footer social column (fresh ~/workspace/r19/about.html: the
+// Grok button closes the section and <footer> follows). The inline
+// five-link set below used to duplicate them here (10 on the page);
+// deleted, not moved.
 
 // About stats (live /about/: Swiper carousel of 4 slides, each an H3
 // label + a big animated digit-roller number + a description paragraph).
@@ -70,10 +66,14 @@ const ABOUT_STATS = [
 // inline script flips data-inview when the stats scroll into view, which
 // translates each strip to its target row (digit d -> row 1+d, symbol s ->
 // row 11+index in ROLLER_SYMBOLS). The strip renders lowercase like the
-// live `lowercase` class, so M/B/K roll through as m/b/k. data-value /
-// aria-label carry the final number as plain text (the live HTML never
-// contains "56:44" contiguously either — the digits are separate
-// elements there).
+// live `lowercase` class, so M/B/K roll through as m/b/k. data-value
+// carries the final number (the live HTML never contains "56:44"
+// contiguously either — the digits are separate elements there).
+// Round 19: the container used to carry role="img" + aria-label and each
+// digit column aria-hidden, which made the browser's accessibility tree
+// expose every stat as an IMAGE named "250+" / "55%" / "56:44" / "189" —
+// the live stats are plain text digit strips with no role and no
+// aria-hidden, so both are removed; the numbers already rendered as text.
 const ROLLER_SYMBOLS = [":", "%", ".", "+", ",", "£", "M", "B", "K"];
 const ROLLER_STRIP = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...ROLLER_SYMBOLS];
 
@@ -83,8 +83,6 @@ function StatNumber({ value }: { value: string }) {
       className="about-stat-number"
       data-value={value}
       data-inview="false"
-      role="img"
-      aria-label={value}
     >
       {value.split("").map((ch, i) => {
         const isDigit = /[0-9]/.test(ch);
@@ -107,7 +105,6 @@ function StatNumber({ value }: { value: string }) {
             className="about-stat-digit"
             data-character={ch}
             data-delay="0"
-            aria-hidden="true"
           >
             <span className="about-stat-placeholder">{placeholder}</span>
             <span
@@ -200,7 +197,7 @@ const TEAM_VIDEOS = TEAM_QA_VIDEOS;
 const ABOUT_BLOG = [
   { slug: "our-culture-our-value-our-studio", title: "Our Culture, Our Value & Our Studio", excerpt: "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape", author: "Natasia", authorImg: NATASIA_SQUARE, readTime: "6 min read", image: HOME_BLOG_POSTS[1].image },
   { slug: "why-havent-we-upscaled-our-web-design-business", title: "Why haven’t we upscaled our web design business?", excerpt: "Co-Founder of MadeByShape, Andy Golpys, explains why we haven't turned our digital agency of 10 staff into 30.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "10 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=aebfb985f5cdf11a3507bf900a56376d" },
-  { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, readTime: "3 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=9156e9d6dfa47dfa7725b32e830e6017" },
+  { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, readTime: "3 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=9156e9d6dfa47dfa7725b32e830e6017" },
   { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-21.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416875&s=f0ddced4223436b85bc6fad2056f7dd3" },
   { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I’m the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a" },
   { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I'll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=7c5082a4258c86a5b06d2e46bd739387" },
@@ -347,8 +344,7 @@ export default function AboutPage() {
                       viewBox={b.viewBox}
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
-                      role="img"
-                      aria-label={b.label}
+                      aria-hidden="true"
                     >
                       <path
                         fillRule="evenodd"
@@ -776,10 +772,11 @@ export default function AboutPage() {
             <span className="dot" /> Blog
           </span>
           <h2 className="section-title">Latest from our studio</h2>
+          {/* Round 19: BlogCarousel renders "View the Blog" itself (first,
+              then Previous/Next, then the cards — the live DOM order), so
+              the trailing button that used to sit here was removed; it
+              would have shown twice. */}
           <BlogCarousel posts={ABOUT_BLOG} />
-          <div style={{ marginTop: 40 }}>
-            <GooeyButton href="/web-design-blog/">View the Blog</GooeyButton>
-          </div>
         </div>
       </section>
 
@@ -796,13 +793,8 @@ export default function AboutPage() {
               </a>
             ))}
           </div>
-          <div className="ai-buttons" style={{ marginTop: 16 }}>
-            {AI_MADEBYSHAPE_LINKS.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.name}
-              </a>
-            ))}
-          </div>
+          {/* Round 19: NO second row of "MadeByShape" links here — see the
+              note above AI_LINKS. */}
         </div>
       </section>
 

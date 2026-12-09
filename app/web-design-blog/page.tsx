@@ -1,5 +1,4 @@
 import PhotoStrip from "../components/PhotoStrip";
-import AiSocialLinks from "../components/AiSocialLinks";
 import BlogIndex from "./BlogIndex";
 import { BLOG_INDEX_POSTS } from "../data/site";
 
@@ -60,7 +59,6 @@ export default function BlogIndexPage() {
               </a>
             ))}
           </div>
-          <AiSocialLinks />
         </div>
       </section>
 

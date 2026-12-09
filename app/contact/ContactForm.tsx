@@ -80,7 +80,6 @@ export default function ContactForm() {
           <select
             id="how"
             name="how"
-            required
             value={how}
             onChange={(e) => setHow(e.target.value)}
             aria-label="How did you hear about Shape?"

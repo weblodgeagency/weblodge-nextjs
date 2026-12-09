@@ -607,6 +607,13 @@ export default function Home() {
             support you with your branding or website design,{" "}
             <a href="/contact/">get in touch</a> with us today.
           </p>
+          {/* Live (r19/home.html): a second "About Shape" gooey pill
+              follows the "Sharing the love" paragraphs ("...with us today."
+              → "About Shape", href https://madebyshape.co.uk/about/) —
+              the replica had only the statement section's pill. */}
+          <div style={{ marginTop: 32 }}>
+            <GooeyButton href="/about/">About Shape</GooeyButton>
+          </div>
         </div>
       </section>
 

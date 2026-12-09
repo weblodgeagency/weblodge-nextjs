@@ -94,9 +94,15 @@ export default function ServicesPage() {
 .r17-blog-title{display:block;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
 
 @media(min-width:1024px){.r18-svc-h1{font-size:5vw;text-indent:8rem}}
-.r18-svc-strap{display:flex;justify-content:flex-end;margin-top:32px}
-.r18-svc-strap h2{flex:0 1 672px;max-width:672px;margin:0;font-size:clamp(20px,2.4vw,32px);line-height:1.25;letter-spacing:-.02em;font-weight:400}
-@media(min-width:1024px){.r18-svc-strap h2{padding-left:40px}}
+.r18-svc-h1{margin-bottom:12px}
+@media(min-width:768px){.r18-svc-h1{margin-bottom:20px}}
+@media(min-width:1024px){.r18-svc-h1{margin-bottom:0}}
+.r18-svc-strap{display:flex;justify-content:flex-start}
+@media(min-width:768px){.r18-svc-strap{justify-content:flex-end}}
+.r18-svc-strap h2{flex:0 1 576px;max-width:576px;margin:0;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:400;padding-right:40px}
+@media(min-width:768px){.r18-svc-strap h2{font-size:36px}}
+@media(min-width:1024px){.r18-svc-strap h2{flex-basis:672px;max-width:672px;padding-left:40px;padding-right:0}}
+@media(min-width:1280px){.r18-svc-strap h2{font-size:40px}}
 .r17-pillar{border-top:1px solid var(--border);padding:56px 0 64px}
 .r17-pillar-title{font-size:clamp(72px,19vw,260px);line-height:.9;letter-spacing:-.03em;font-weight:700;margin:0 0 32px}
 .r17-pillar-desc{font-size:clamp(20px,2vw,30px);line-height:1.3;letter-spacing:-.02em;font-weight:700;margin:0 0 24px}
@@ -113,7 +119,7 @@ export default function ServicesPage() {
           <span className="section-label">
             <span className="dot" /> Services
           </span>
-          <h1 className="r18-svc-h1">We&rsquo;re a digital marketing agency with expertise</h1>
+          <h1 className="r18-svc-h1">We&rsquo;re a digital <br /> marketing agency <br /> with expertise</h1>
           <div className="r18-svc-strap">
             <h2>
               We bring our passion for good design to brave brands and deliver
@@ -129,7 +135,7 @@ export default function ServicesPage() {
             <div key={p.title} className="r17-pillar">
               <h2 className="r17-pillar-title">{p.title}</h2>
               <div className="r17-pillar-grid">
-                <p className="r17-pillar-desc">{p.desc}</p>
+                <h2 className="r17-pillar-desc">{p.desc}</h2>
                 <div className="r17-pillar-list">
                   {p.links.map(([num, name, href]) => (
                     <a key={num + name} className="r17-sub" href={href}>

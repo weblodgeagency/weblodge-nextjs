@@ -88,12 +88,10 @@ function TestimonialCell({ t, i }: { t: Testimonial; i: number }) {
               allow="autoplay; fullscreen"
               allowFullScreen
             />
-            <a href="#" className="r18-modal-close" data-close-modal={modalId}>
-              <span className="r18-sr-only">Close modal</span>
-              <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
-                <path d="M1 1l12 12M13 1L1 13" />
-              </svg>
-            </a>
+            {/* Round 19: NO close link. Live's modal close links are
+                `xl:hidden` (display:none at desktop, so the live browser
+                reports no "Close modal" link); the modal closes via the
+                backdrop. */}
             <a href="#" className="r18-modal-ctl r18-modal-play" data-vplay={modalId} data-playing="0">
               <span className="r18-sr-only">Play/Pause video</span>
               <svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -126,10 +124,12 @@ function TestimonialCell({ t, i }: { t: Testimonial; i: number }) {
           </div>
         ) : (
           <div className="r18-t-tile-logo">
+            {/* Live order: the person chip (photo + name + role) comes
+                BEFORE the company logo in DOM order. */}
+            <Chip t={t} insideTile={true} />
             <div className="r18-t-logo-centre">
               {t.logo ? <img src={t.logo.src} alt={t.logo.alt} loading="lazy" /> : null}
             </div>
-            <Chip t={t} insideTile={true} />
           </div>
         )}
         <div className="r18-t-quote-wrap">
@@ -183,7 +183,7 @@ export default function TestimonialsP2Page() {
 .r18-t-playcircle{width:56px;height:56px;border-radius:50%;background:var(--lime);color:#010202;display:flex;align-items:center;justify-content:center;transition:transform .3s}
 @media(min-width:768px){.r18-t-playcircle{width:64px;height:64px}}
 .r18-t-tile:hover .r18-t-playcircle{transform:scale(1.1)}
-.r18-t-tile-logo{position:relative;aspect-ratio:4/3;background:#4b5563;border-radius:16px;border-bottom-left-radius:0;overflow:hidden}
+.r18-t-tile-logo{position:relative;aspect-ratio:4/3;background:#010202;border-radius:16px;border-bottom-left-radius:0;overflow:hidden}
 @media(min-width:1024px){.r18-t-tile-logo{aspect-ratio:1/1;border-radius:24px;border-bottom-left-radius:0}}
 .r18-t-logo-centre{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .r18-t-logo-centre img{width:224px;height:112px;object-fit:contain}
@@ -215,8 +215,7 @@ export default function TestimonialsP2Page() {
 .r18-modal-panel{position:relative;width:min(1152px,93.75vw);aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
 @media(min-width:1024px){.r18-modal-panel{border-radius:24px}}
 .r18-modal-panel iframe{width:100%;height:100%;border:0;display:block}
-.r18-modal-close{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(75,85,99,.7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none}
-.r18-modal-ctl{position:absolute;bottom:24px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(75,85,99,.7);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.r18-modal-ctl{position:absolute;bottom:24px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(1,2,2,.7);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .r18-modal-play{left:16px}
 .r18-modal-mute{right:16px}
 .r17-pager{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:48px}

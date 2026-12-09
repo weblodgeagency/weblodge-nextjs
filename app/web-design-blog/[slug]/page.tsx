@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import AiSocialLinks from "../../components/AiSocialLinks";
 import PhotoStrip from "../../components/PhotoStrip";
 import BlogIndex from "../BlogIndex";
 import CaseVideo from "../../work/CaseVideo";
@@ -156,22 +155,39 @@ const HAS_CONTENTS = new Set([
 // top-panel / below-panel layout was built on the misobservation and is
 // reverted here: the panel is centred, the buttons are absolute inside
 // the panel's bottom corners (left:16px / right:16px, bottom:24px).
-// DELIBERATE DEVIATIONS KEPT: the controls stay VISIBLE immediately
+// DELIBERATE DEVIATION KEPT: the controls stay VISIBLE immediately
 // (live hides them at xl until panel hover — `xl:opacity-0
 // xl:group-hover:opacity-100` — but in a real browser the mouse rests
 // over the panel after clicking the pill, so live shows them immediately
 // in practice, and "controls visible immediately" is a protected
-// verified behaviour) and the close stays a GREEN 40px circle, visible
-// at all widths (parent decision — live renders its green close via the
-// custom cursor's 96px lime circle; live HTML's own close link is the
-// grey 40px circle, xl:hidden). The green close moves back to live's
-// position: top-4 right-4 (top:16px; right:16px).
+// verified behaviour).
+// ROUND 19 — re-rendered the FRESH live post locally (live HTML + live
+// CSS/JS + local copies of the three MP4s, Alpine fully initialised,
+// 1440x900, pill clicked): the round-18 measurements REPRODUCE exactly —
+// panel 1080x608 centred (x=180 y=146), 40px controls at (196,690) and
+// (1204,690) with bg rgba(1,2,2,0.7), close display:none, backdrop
+// rgba(245,245,245,0) + blur(10px), progress bar y=748 h=6. Check 18's
+// three claims resolve as: (1) the ~1196px panel is the 3xl viewport —
+// live's 3xl:max-w-7xl (1280px container at >=1800px) gives a 1200px
+// panel; at 1440 it is 1080, so the replica now also grows the stack to
+// 1280px at >=1800px; (2) the "large lime circle" is the custom cursor
+// (.js-cursor-drag, 96x96 lime circle, rgb(208,255,113)) showing the
+// xmark icon at the mouse position — NOT a close button, and the replica
+// has no custom cursor to fake; (3) the "bare icons, no visible circles"
+// is the same 40px circles blending into the black video (their bg is
+// near-black rgba(1,2,2,0.7) — the replica previously used the default
+// Tailwind grey rgba(75,85,99,0.7), now fixed); (4) the "black block
+// above the panel" is the in-page preview video showing through the
+// transparent backdrop — live's setupModal NEVER hides or pauses the
+// preview on open, so the replica no longer does either (round 16's
+// preview-hiding is reverted). Per round 19 item 1(a) the green close
+// links are REMOVED entirely (live reports no "Close" link at desktop).
 const ROUND_BTN: React.CSSProperties = {
   position: "static",
   zIndex: 20,
   width: 40,
   height: 40,
-  background: "rgba(75, 85, 99, 0.7)",
+  background: "rgba(1, 2, 2, 0.7)",
   color: "#fff",
   border: 0,
   borderRadius: 999,
@@ -204,12 +220,6 @@ const VOLUME_ON_ICON = (
 const VOLUME_OFF_ICON = (
   <svg width="12" height="12" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true">
     <path d="M48.4 14.8L29.4.1 0 38l19 14.7 572.5 444.5 19 14.7 29.4-37.9-19-14.7-95.1-73.8C557 351.3 576 305.9 576 256c0-62.8-30.2-118.6-76.8-153.6l-28.8 38.4c35 26.3 57.6 68.1 57.6 115.2 0 38.8-15.3 74-40.3 99.9l-38.2-29.7c18.8-17.5 30.5-42.5 30.5-70.2 0-31.4-15.1-59.3-38.4-76.8l-28.8 38.4c11.7 8.8 19.2 22.7 19.2 38.4s-7.5 29.6-19.2 38.4l5.9 7.9-66.7-51.8V32h-48l-108.8 96.7L48.4 14.8zM352 373.3L81.2 160H32v192h128l144 128h48V373.3z" />
-  </svg>
-);
-// Live modal close icon (same modals): X, viewBox 0 0 384 512, 12x12.
-const CLOSE_X_ICON = (
-  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-    <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
   </svg>
 );
 // Live "Play video" pill icon (wrapped.html): the play triangle, 12x16.
@@ -245,10 +255,24 @@ const SHARE_CIRCLE: React.CSSProperties = {
 const LINK_ICON_PATH =
   "M580.2 267.3c56.2-56.2 56.2-147.4 0-203.6s-147.4-56.3-203.6 0L365.3 75l45.3 45.3 11.3-11.3c31.2-31.2 81.9-31.2 113.1 0s31.2 81.9 0 113.1L421.8 335.2c-31.2 31.2-81.9 31.2-113.1 0-25.6-25.6-30.3-64.3-13.8-94.6 1.8-3.4 3.9-6.7 6.3-9.8L250 192.4c-4.3 5.7-8.1 11.6-11.4 17.8-29.5 54.6-21.3 124.2 24.9 170.3 56.2 56.2 147.4 56.2 203.6 0l113.1-113.2zM59.8 244.7c-56.2 56.2-56.2 147.4 0 203.6s147.4 56.2 203.6 0l11.3-11.3-45.3-45.3-11.3 11.3c-31.2-31.2-81.9-31.2-113.1 0s-31.2-81.9 0-113.1l113.2-113.1c31.2-31.2-81.9-31.2 113.1 0 25.6 25.6 30.3 64.3 13.8 94.6-1.8 3.4-3.9 6.7-6.3 9.8l51.2 38.4c4.3-5.7 8.1-11.6 11.4-17.8 29.5-54.6-21.3-124.2-24.9-170.3-56.2-56.2-147.4-56.2-203.6 0L59.8 244.7z";
 
+// Live "You might also like" card excerpts are the posts' meta descriptions
+// (verified 2026-12-09 from fresh live HTML: the related cards on the live
+// Bonifacio post show each post's <meta name="description"> verbatim, e.g.
+// the Shape Wrapped + career cards match RELATED_EXCERPTS exactly). These
+// two posts have no entry in RELATED_EXCERPTS or HOME_BLOG_POSTS, so the
+// first-paragraph fallback produced the wrong text — override locally.
+const LOCAL_RELATED_EXCERPTS: Record<string, string> = {
+  "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio":
+    "Discover how luxury travel websites use stunning imagery, clever design and storytelling to showcase small destinations like Bonifacio in Corsica.",
+  "selling-off-plan-online-is-a-branding-job-not-a-listings-job":
+    "Discover why selling off-plan property online takes more than listings, and how strong branding, clear design and trust help developers attract buyers.",
+};
+
 // Excerpt for a related card: the live excerpt override where we have one,
 // then the live homepage excerpt, otherwise the post's own first paragraph,
 // trimmed.
 function relatedExcerpt(slug: string): string {
+  if (LOCAL_RELATED_EXCERPTS[slug]) return LOCAL_RELATED_EXCERPTS[slug];
   if (RELATED_EXCERPTS[slug]) return RELATED_EXCERPTS[slug];
   if (HOME_EXCERPTS[slug]) return HOME_EXCERPTS[slug];
   const blocks = BLOG_POST_BODIES[slug];
@@ -362,9 +386,7 @@ function renderBlock(b: BlogPostBlock, i: number) {
       // rgba(245,245,245,0.9) with NO blur at 768–1279px, transparent +
       // blur(10px) below 768px — the video panel is VERTICALLY CENTRED
       // (flex items-center on the fixed h-screen wrapper), 1080x608 at
-      // desktop (w-15/16 of the max-w-6xl 1152px container), the green
-      // 40px circular close sits at the panel's TOP-right corner
-      // (top:16px; right:16px, live's position), and the round
+      // desktop (w-15/16 of the max-w-6xl 1152px container), and the round
       // Play/Pause + Mute/Unmute <a> LINKS sit absolute INSIDE the
       // panel's bottom corners (bottom:24px, left/right:16px), visible
       // immediately on open (no opacity-0-until-hover). The modal is a
@@ -372,17 +394,19 @@ function renderBlock(b: BlogPostBlock, i: number) {
       // carry no role/aria-label) and it comes FIRST in the data-bv block,
       // before the preview and the "Play video" pill, exactly as
       // live: the Play/Pause + Mute links are plain sibling links
-      // that precede the pill in DOM order. There is NO "Close modal"
-      // link anywhere in the post: live's three "Close modal" sr-only
-      // texts sit inside xl:hidden links (display:none at desktop, so
-      // the live browser reports none) — the green close here is
-      // named "Close" instead, so the replica also reports none.
-      // While a modal is open the in-page preview is paused + hidden,
-      // so the modal opens as a single video panel with no duplicate
-      // panel ghosting around it through the backdrop. On open live
-      // rewinds to 0 and plays WITH SOUND (video.currentTime = 0;
-      // video.play()); on close it pauses and resets the progress bar
-      // to 0%. Exactly ONE modal per video is mounted (verified in
+      // that precede the pill in DOM order. There is NO close link in
+      // the replica: live's three "Close modal" sr-only texts sit inside
+      // xl:hidden links (display:none at desktop, so the live browser
+      // reports none) — round 19 removed the replica's green "Close"
+      // links entirely; the modal closes via video click, backdrop, or
+      // Escape. The in-page preview is NOT paused or hidden while a
+      // modal is open (live's setupModal never touches it — the preview
+      // keeps playing behind the modal and shows through the transparent
+      // backdrop, which is the "black block above the panel" a browser
+      // sees on live; round 16's preview-hiding is reverted in round 19).
+      // On open live rewinds to 0 and plays WITH SOUND (video.currentTime
+      // = 0; video.play()); on close it pauses and resets the progress
+      // bar to 0%. Exactly ONE modal per video is mounted (verified in
       // the round-13 built HTML: one data-bv-modal per data-bv block,
       // no duplicate mount). The modal is wired by the single
       // blog-video script at the end of the article (same pattern as
@@ -450,15 +474,14 @@ function renderBlock(b: BlogPostBlock, i: number) {
                     />
                   </div>
                 </div>
-                {/* Green circular close at the panel's TOP-right corner
-                    (top:16px; right:16px — live's position: the live
-                    close link is `absolute top-4 right-4`). Named
-                    "Close", NOT "Close modal" — live reports no
-                    "Close modal" links at desktop (its three are inside
-                    xl:hidden links). */}
-                <a href="#" data-bv-close={vid} className="bv-modal-close" aria-label="Close">
-                  {CLOSE_X_ICON}
-                </a>
+                {/* Round 19: NO close link here. Live's three video-modal
+                    close links are `xl:hidden` (display:none at desktop, so
+                    the live browser reports no "Close" link) and the lime
+                    circle a browser sees on live is the custom cursor
+                    (js-cursor-drag, 96px lime circle with an xmark icon),
+                    not a link — verified 2026-12-09 by rendering the fresh
+                    live page in headless Chromium. The modal still closes
+                    via the video click, the backdrop, or Escape. */}
                 {/* Play/Pause + Mute/Unmute absolute INSIDE the panel's
                     bottom corners (bottom:24px, left/right:16px — live's
                     `absolute bottom-6 left-4` / `bottom-6 right-4`),
@@ -487,7 +510,6 @@ function renderBlock(b: BlogPostBlock, i: number) {
             </div>
           </div>
           <div
-            data-bv-preview-wrap={vid}
             style={{
               position: "relative",
               borderRadius: 16,
@@ -498,7 +520,6 @@ function renderBlock(b: BlogPostBlock, i: number) {
           >
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video
-              data-bv-preview={vid}
               src={b.src}
               poster={b.poster}
               autoPlay
@@ -531,7 +552,7 @@ function renderBlock(b: BlogPostBlock, i: number) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 12,
-                background: "#4b5563",
+                background: "#010202",
                 color: "#fff",
                 borderRadius: 999,
                 padding: "8px 8px 8px 20px",
@@ -681,10 +702,8 @@ export default async function BlogPostPage({
                 </a>
               ))}
             </div>
-            <AiSocialLinks />
           </div>
         </section>
-
       </>
     );
   }
@@ -895,7 +914,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-close{position:absolute;top:16px;right:16px;z-index:30;width:40px;height:40px;background:var(--lime);color:var(--text);border-radius:999px;display:flex;align-items:center;justify-content:center;text-decoration:none}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}@media(min-width:1800px){.bv-modal-stack{max-width:1280px}}.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}",
         }}
       />
       <section className="sharing">
@@ -1059,21 +1078,23 @@ export default async function BlogPostPage({
         {/* Wires every in-post video block (data-bv): overlay + "Play video"
             pill open the modal, modal Play/Pause + Mute/Unmute drive the
             modal video, the lime bar tracks progress, Escape/backdrop/
-            close-link/video-click closes. One script for all blocks on
-            the page. Open/close behaviour is live's (wrapped.html
-            setupModal): on open the video rewinds to 0 and plays WITH
-            SOUND (muted retry if the browser blocks sound) and the page
-            scroll locks; on close it pauses and the progress bar resets
-            to 0%. The modal stays mounted with opacity-0 (see the video
-            case) so its sr-only control labels stay in innerText. While
-            a modal is open its in-page preview is paused + hidden (the
-            modal opens as a single centred video panel) and the open
-            modal is raised above the other closed modals so its own
-            Play/Pause + Mute links stay the topmost, clickable ones;
-            on close the preview is shown again and resumes playing. */}
+            video-click closes (there is no close link — see the video
+            case). One script for all blocks on the page. Open/close
+            behaviour is live's (wrapped.html setupModal): on open the
+            video rewinds to 0 and plays WITH SOUND (muted retry if the
+            browser blocks sound) and the page scroll locks; on close it
+            pauses and the progress bar resets to 0%. The modal stays
+            mounted with opacity-0 (see the video case) so its sr-only
+            control labels stay in innerText. The in-page preview is
+            NEVER paused or hidden while a modal is open (live's
+            setupModal never touches it — round 19): it keeps playing
+            behind the modal and shows through the transparent backdrop,
+            exactly as on live. The open modal is raised above the other
+            closed modals so its own Play/Pause + Mute links stay the
+            topmost, clickable ones. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');var preview=q('[data-bv-preview="'+id+'"]');var previewWrap=q('[data-bv-preview-wrap="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';modal.style.zIndex='101';if(playBtn)playBtn.style.pointerEvents='auto';if(muteBtn)muteBtn.style.pointerEvents='auto';if(preview)preview.pause();if(previewWrap)previewWrap.style.visibility='hidden';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();}function close(){player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';modal.style.zIndex='';if(playBtn)playBtn.style.pointerEvents='none';if(muteBtn)muteBtn.style.pointerEvents='none';if(previewWrap)previewWrap.style.visibility='';if(preview){var pp=preview.play();if(pp&&pp.catch)pp.catch(function(){});}}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
+            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';modal.style.zIndex='101';if(playBtn)playBtn.style.pointerEvents='auto';if(muteBtn)muteBtn.style.pointerEvents='auto';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();}function close(){player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';modal.style.zIndex='';if(playBtn)playBtn.style.pointerEvents='none';if(muteBtn)muteBtn.style.pointerEvents='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
           }}
         />
       </section>
@@ -1158,6 +1179,10 @@ export default async function BlogPostPage({
 
       <PhotoStrip />
 
+      {/* Live: the AI section carries only the four AI buttons — the five
+          "MadeByShape" social links live in the footer only (verified
+          2026-12-09 from fresh live post + index HTML). Do NOT render
+          AiSocialLinks here. */}
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don't believe the hype?</span>
@@ -1169,7 +1194,6 @@ export default async function BlogPostPage({
               </a>
             ))}
           </div>
-          <AiSocialLinks />
         </div>
       </section>
 

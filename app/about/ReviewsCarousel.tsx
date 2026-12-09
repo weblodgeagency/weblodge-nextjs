@@ -32,8 +32,20 @@ const REVIEW_NAV_CSS =
 // 48px, rounded-lg at lg) next to the name + company in plain divs —
 // the name is NOT a heading. The replica rendered the name as an <h3>
 // with no avatar; fixed here to the live structure.
+// Round 19: the avatar div carried aria-hidden="true", which hides the
+// letter from the accessibility tree — the browser therefore reported
+// NO initial-letter avatars ("D", "G", "O", …) even though the lime
+// squares rendered visibly. Live has no aria-hidden on the avatar, so
+// it is removed. The live card ALSO opens with a row of five dark star
+// SVGs above the quote (viewBox 0 0 576 512, path M288.1 0l86.5…), which
+// the replica was missing; added here verbatim.
 const REVIEW_AVATAR_CSS =
   ".r18-review-avatar{width:36px;height:36px;border-radius:8px;overflow:hidden;position:relative;background:var(--lime);display:flex;align-items:center;justify-content:center;flex-shrink:0}.r18-review-avatar>span{font-size:20px;line-height:1;margin-top:1px}@media(min-width:1024px){.r18-review-avatar{width:48px;height:48px;border-radius:12px}}";
+
+// Live review-card star (~/workspace/r19/about.html): five of these sit
+// in a flex row above the quote.
+const REVIEW_STAR =
+  "M288.1 0l86.5 164 182.7 31.6L428 328.5 454.4 512l-166.3-81.8L121.7 512l26.4-183.5L18.9 195.6 201.5 164 288.1 0z";
 
 export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -83,12 +95,20 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       >
         {reviews.map((r, i) => (
           <div key={i} data-review-card className="faq-item" style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}>
+            <div style={{ display: "flex", gap: 4, color: "#010202", marginBottom: 20 }}>
+              {[0, 1, 2, 3, 4].map((s) => (
+                <svg key={s} width={16} height={16} viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
+                  <path d={REVIEW_STAR} />
+                </svg>
+              ))}
+            </div>
             <p>&ldquo;{r.quote}&rdquo;</p>
             {/* Live: lime initial-letter avatar + name/company in plain
-                divs (no heading) — see the note above. */}
+                divs (no heading) — see the note above. No aria-hidden:
+                the letter is visible text, like on live. */}
             {r.name && (
               <div style={{ display: "flex", alignItems: "flex-end", gap: 8, marginTop: 16 }}>
-                <div className="r18-review-avatar" aria-hidden="true">
+                <div className="r18-review-avatar">
                   <span>{r.name.charAt(0)}</span>
                 </div>
                 <div style={{ lineHeight: 1.25, letterSpacing: "-0.025em" }}>

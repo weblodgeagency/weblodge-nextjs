@@ -1,5 +1,4 @@
 import PhotoStrip from "../components/PhotoStrip";
-import AiSocialLinks from "../components/AiSocialLinks";
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -100,7 +99,6 @@ export default function PrivacyPolicyPage() {
               </a>
             ))}
           </div>
-          <AiSocialLinks />
         </div>
       </section>
 

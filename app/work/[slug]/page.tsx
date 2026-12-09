@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import WorkCard from "../../components/WorkCard";
 import PhotoStrip from "../../components/PhotoStrip";
 import WorkStrip from "../../components/WorkStrip";
-import AiSocialLinks from "../../components/AiSocialLinks";
 import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
 import CaseVideo, { CaseVisitButton } from "../CaseVideo";
@@ -144,9 +143,6 @@ function CaseFooter() {
               </a>
             ))}
           </div>
-          {/* Live: five "MadeByShape" social links follow the four AI
-              buttons (LinkedIn, X, GitHub, Instagram, Behance). */}
-          <AiSocialLinks />
         </div>
       </section>
     </>
@@ -288,9 +284,6 @@ export default async function CaseStudyPage({
                 </a>
               ))}
             </div>
-            {/* Live: five "MadeByShape" social links follow the four AI
-                buttons (LinkedIn, X, GitHub, Instagram, Behance). */}
-            <AiSocialLinks />
           </div>
         </section>
 
