@@ -3096,12 +3096,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2019-09-22T16:26:00+01:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/old-imac.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751367&s=ddb6ad77b3ab57e0cc8bee2e04a348ce",
-    "related": [
-      "website-trends-for-2019",
-      "cool-websites-redesign",
-      "new-google-fonts-website",
-      "typography-in-webdesign"
-    ],
+    "related": ["website-trends-for-2019", "cool-web-design-references", "cool-websites-redesign", "new-shape-website", "new-google-fonts-website", "typography-in-webdesign"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Evolution-of-Web-pages/First-Ever-Website.png?w=3390&h=1828&q=100&auto=format&fit=crop&dm=1604417090&s=3b3b31aa391e2a0f8926c4bb89e1cd09",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Evolution-of-Web-pages/Apple%E2%80%99s-site-from-1998.png?w=1238&h=1696&q=100&auto=format&fit=crop&dm=1604398751&s=d0996d0651ca7d8db3c52fdb3f596162",
@@ -3121,12 +3116,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2019-11-22T13:31:00+00:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/blog-thumbs/healthy-eating-at-work-thumb.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751488&s=7feecf45fb47cd5a784b16ce57e83b2a",
-    "related": [
-      "a-day-in-the-life-of-a-digital-designer",
-      "tom-pickering-why-i-love-working-at-madebyshape",
-      "library-hours-and-early-finishes-at-work",
-      "why-i-asked-for-work-experience-after-5-years-in-the-industry"
-    ],
+    "related": ["my-first-day-as-a-web-developer-at-madebyshape", "a-day-in-the-life-of-a-digital-designer", "tom-pickering-why-i-love-working-at-madebyshape", "library-hours-and-early-finishes-at-work", "why-i-asked-for-work-experience-after-5-years-in-the-industry"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/The-Importance-of-Healthy-Eating-at-Work-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=017a0c3ec7d71e99d52b2ffc8664bd45"
     ]
@@ -3138,11 +3128,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2020-01-19T17:53:00+00:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/blog-thumbs/Tom-working-at-shape.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751488&s=4043f3af53f85ca9eaf13f7783acb80d",
-    "related": [
-      "the-psychology-behind-content",
-      "20-content-marketing-strategies-for-better-results-in-2023",
-      "the-importance-of-healthy-eating-at-work"
-    ],
+    "related": ["the-psychology-behind-content", "benefits-of-having-an-office-dog", "20-content-marketing-strategies-for-better-results-in-2023", "my-first-day-as-a-web-developer-at-madebyshape", "the-importance-of-healthy-eating-at-work"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=3000&h=2000&q=100&auto=format&fit=crop&dm=1604312935&s=1b12af7dbd5bc2e55e30b3e65622ca61",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/imgonline-com-ua-twotoone-0rauJezYhTu2dRPj.jpg?w=2376&h=1600&q=100&auto=format&fit=crop&dm=1604318817&s=9b06b32ae512211069c6c584a6165d1c"
@@ -3172,6 +3158,108 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2015-09-03T10:29:00+01:00",
     "bannerYears": 11,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/what-cms.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751865&s=0b5a8f4960f2447c4429c5611b8c5591",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "benefits-of-having-an-office-dog": {
+    "author": "Jo Edwards",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887836&s=54f4f10120b232fed00a48967b08131f",
+    "datePublished": "2019-12-17T14:12:00+00:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=2b475e166f6c56728641912e399dacec",
+    "related": [
+      "the-differences-between-university-and-a-studio-environment",
+      "why-i-asked-for-work-experience-after-5-years-in-the-industry",
+      "library-hours-and-early-finishes-at-work",
+      "benefits-of-working-in-the-design-industry"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=d56ccc9275dff65f1859a31851a0d1f8",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=687c5d5f375f4a67c257a05e680634b4"
+    ]
+  },
+  "cool-web-design-references": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2016-10-18T07:00:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Cool-Web-Design-References-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652711264&s=c55a54dd45b9af10abf96435f0f63646",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-01.jpg",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Flutter.jpg?w=2000&h=1128&q=100&auto=format&fit=crop&dm=1652773090&s=d5dda72b13afb39c4fce19c78d922ec5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Webflow-Redis-Agency.jpg?w=2000&h=1128&q=100&auto=format&fit=crop&dm=1652773403&s=cd64ed99201cc48a5058c460f138dd72",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Halo.jpg?w=2000&h=1140&q=100&auto=format&fit=crop&dm=1652773731&s=f4eaf3eb68e45039a9a17d516b79571e",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-02.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-03.png",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-03.1.png",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-04.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-05.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Nav-06.png",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/hero-01.png",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Dr.-Dabber-Experience.jpg?w=2000&h=1111&q=100&auto=format&fit=crop&dm=1652774381&s=d016d9159759b0f759c030e9277f18ee",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/New-York-City-Times.jpg?w=2000&h=1140&q=100&auto=format&fit=crop&dm=1652773890&s=457c9f7c49890d4d22ba062d2c8e555a",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/hero-02.png",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Retro-devices-3d-illustrations.jpg?w=2000&h=1121&q=100&auto=format&fit=crop&dm=1652774080&s=06da2d5c564f35b4ec2e3b9e47875f83",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/hero-03.png",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Hero-04.png",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Screen_Shot_2016-10-18_at_07.35.03.png",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Hero-05.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/01-Coolors.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/02-Adobe_Color_CC.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/03-Colour_Lovers.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/04-Color_Hunt.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/05-Color_by_Hailpixel.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-01.png",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Dr.-Dabber-Experience-Footer.jpg?w=2000&h=1137&q=100&auto=format&fit=crop&dm=1652774577&s=3b3b01bbd3ab2379836bacf9348e383d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Chef-Antoine-Lours.jpg?w=2000&h=1137&q=100&auto=format&fit=crop&dm=1652776079&s=a08e7df0f4dd2ceff458a942f4002560",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-02.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-03.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-04.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-05.jpg"
+    ]
+  },
+  "my-first-day-as-a-web-developer-at-madebyshape": {
+    "author": "Jo Edwards",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887836&s=54f4f10120b232fed00a48967b08131f",
+    "datePublished": "2019-12-03T00:00:00+00:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=ee5a02a162cd94ba59c4ceae9426e0a5",
+    "related": [
+      "why-i-asked-for-work-experience-after-5-years-in-the-industry",
+      "tom-pickering-why-i-love-working-at-madebyshape",
+      "why-i-enjoy-working-at-madebyshape",
+      "benefits-of-working-in-the-design-industry",
+      "alex-smith-my-time-working-on-placement-at-shape"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=d7c3849d963d67dcfd7ec43e1cfdf7ca"
+    ]
+  },
+  "new-shape-website": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2012-06-21T08:23:00+01:00",
+    "bannerYears": 14,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog_Archive/shapenew-website-5.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751818&s=632371082ea904b247b7a16552f61b86",
     "related": [
       "shape-wrapped-2026-a-year-at-madebyshape",
       "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",

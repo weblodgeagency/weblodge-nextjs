@@ -30582,5 +30582,668 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "I hope this article has helped you understand what the constantly mentioned three letter acronym “CMS” is and what it does."
     }
+  ],
+  "benefits-of-having-an-office-dog": [
+    {
+      "tag": "p",
+      "html": "Not only are dogs great companions at home but more people are bringing their dogs to work and this creates great benefits to the workplace. Office dogs help reduce employee stress, boost office morale, promote productivity, help improve communication, encourage a healthier lifestyle, improve employee retention and&nbsp;workplace can appear more attractive to prospective employees."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=d56ccc9275dff65f1859a31851a0d1f8",
+      "alt": "Pebble shape2",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=7fac34383c7d4c7e7ef7708cf36c0db7 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=0ff4135da2804eae4d60ed3aef030a46 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=5a48012354b44ae8455124ac5cc2f021 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=c8cb2afbaf5a5cdf6439b43241d1f7af 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=4078a7f8c4294d7982c8007653ceef31 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=ad478a963eea1e774ff897cc3973386a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=8c1dba31cade6cc7d2c1b6cc1e5ab6ff 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Dogs help reduce stress and boost office morale"
+    },
+    {
+      "tag": "p",
+      "html": "According to research from <a href=\"https://vethelpdirect.com/vetblog/2019/11/15/why-are-pets-good-for-your-health/\">VetHelpDirect</a>, 90% of UK pet owners say owning a pet makes them happy and 88% feel pet ownership improves their overall quality of life.&nbsp;As we all know work can be stressful at times, especially when you have a tight deadline. Having a dog in the office creates a calmer and friendlier atmosphere. <a href=\"https://www.health.com/condition/depression/boost-your-mood-naturally?slide=0b832ea5-61d3-4cbe-ab90-a85905346fff#0b832ea5-61d3-4cbe-ab90-a85905346fff\">Health Magazine</a> reveals the science behind our stress-busting friends: ‘Petting a dog for just 15 minutes releases the feel-good hormones serotonin, prolactin, and oxytocin, and lowers the stress hormone cortisol’.&nbsp;Dogs also create a comfortable work environment that helps to counterbalance any employee retention.&nbsp;They also give unconditional love and affection&nbsp;and this can boost office morale.&nbsp;So if you're feeling stressed or sad, just a quick pat or cuddle with the office dog can ease these burdens.<br>"
+    },
+    {
+      "tag": "h3",
+      "html": "Do dogs promote workplace productivity?"
+    },
+    {
+      "tag": "p",
+      "html": "Having an office dog can be distracting and time consuming. A lot of the time they want lots of attention and cuddles, need walks for potty breaks and&nbsp;they may get up to mischief by going in bins or chewing furniture, but if you have a good puppy that sleeps and behaves then the benefits outweigh the negatives.&nbsp;Shockingly, only 62% of workers are engaged at work but&nbsp;<a href=\"https://www.entrepreneur.com/article/292143\">Entrepreneur Magazine</a>&nbsp;says you can help&nbsp;increase productivity by going pet-friendly! It allows employees to take small breaks which helps recharge and refresh their mind. A&nbsp;happier less stressed workplace, is a productive workplace.<br>"
+    },
+    {
+      "tag": "h3",
+      "html": "Dogs improve office&nbsp;lifestyle and communication"
+    },
+    {
+      "tag": "p",
+      "html": "Dogs need to be taken outside regularly which can be annoying at times but&nbsp;it can make you more energised and healthier. An office dog can also improve communication within the workplace and our visiting&nbsp;clients. They can help people relax, feel more upbeat and they create an easy way to initially interact with someone if they find it difficult to introduce themselves. Some&nbsp;clients though are&nbsp;scared of dogs. In this scenario&nbsp;we would keep the dog separate and only introduce the dog if the client is comfortable.&nbsp;Overall, here at&nbsp;MadeByShape we are a dog friendly office and we welcome and encourage&nbsp;our&nbsp;clients to bring in&nbsp;their&nbsp;dogs. So don’t be shy and bring yours along too!"
+    },
+    {
+      "tag": "h3",
+      "html": "5 of our clients&nbsp;Dog-friendly workplaces"
+    },
+    {
+      "tag": "ol",
+      "items": [
+        "<a href=\"https://insideoutcontracts.com/\">Inside Out Contracts</a> team have a dog called Stanley.&nbsp;",
+        "Jordan Stachini, Head of Marketing at&nbsp;<a href=\"https://alliance-investments.com/\">Alliance Investments</a>, has a sausage dog called Coco.",
+        "<a href=\"https://lemonyellow.com/\">Lemon Yellow</a> team have a little dog called Annie.&nbsp;",
+        "Elspeth Biltoft from <a href=\"https://rosebudpreserves.co.uk/\">Rosebud Preserves</a>&nbsp;works from the farm with her three lovely dogs.<br>",
+        "<a href=\"https://theploughatlupton.co.uk/\">The Plough</a>&nbsp;may not have a dog of their own&nbsp;but&nbsp;they cater and accommodate dogs at their bed and breakfast."
+      ]
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=687c5d5f375f4a67c257a05e680634b4",
+      "alt": "Client dogs",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=56301d417a325e2dde75e75df3733a8e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=65812db8bd72533b2a358fc5596eb2a0 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=78e415cba567550563b0195153c76b32 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=8f3f8fa51cbb8aefd383cb07bcba1969 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=65be1bdab903e808ace1d2d47248d19c 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=9723a84a3e9dda03a5d0df0adc5cc3da 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=6a87df6ff4ffc37d853e42ba9a1b7b72 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Bring your dog to work"
+    },
+    {
+      "tag": "p",
+      "html": "Research commissioned by <a href=\"https://www.nestle.co.uk/en-gb/media/pressreleases/purina-launches-pets-at-work-alliance\">Nestlé Purina</a> shows that 42% of those aged 18-34 across the UK would like a dog-friendly workplace; 11% more than the national average. Two-fifths (39%) feel it would boost workplace morale while 15% say dogs in the office would make them feel that their company cares about their happiness."
+    },
+    {
+      "tag": "p",
+      "html": "I bring my dog Pebble into work time to time.&nbsp;She can be very hyper first thing coming into the office but once she says hi to everyone then she settles on the sofa or my lap and sleeps all day. I enjoy her company and it's better than her staying home alone or paying for her to stay at a doggy daycare. Overall I am happy and lucky to work in a dog-friendly office."
+    },
+    {
+      "tag": "p",
+      "html": "Bring your dog into work! <a href=\"https://twitter.com/search?q=%23bringyourdogtoworkday&ref_src=twsrc%5Etfw&ref_url=https%3A%2F%2Fwww.bringyourdogtoworkday.co.uk%2F\">#BringYourDogToWorkDay</a>"
+    }
+  ],
+  "cool-web-design-references": [
+    {
+      "tag": "p",
+      "html": "Whenever I start a new project, or have spare time between projects, I like to search for some cool references to give me inspiration for whatever my next project will be. From searching for cool button styles, and font pairings to Looking for basic colour combinations.. I love to spend some time searching some of the popular showcase and work sites.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The main ones are <a href=\"http://www.awwwards.com/\">Awwwards</a>, <a href=\"https://www.siteinspire.com/\">SiteInspire</a>, <a href=\"http://www.webcreme.com/\">Web Creme</a> and <a href=\"https://www.behance.net/\">Behance</a>.. These sites showcase fully build websites and designs, I also like to search for smaller details on websites like <a href=\"https://dribbble.com/\">Dribbble</a>, PatternTap from Zurb and <a href=\"http://httpster.net/\">httpster</a> (athough some of these are getting a little dated now)&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Here are some of the newest and coolest references and design ideas I have found over the last few weeks..&nbsp;"
+    },
+    {
+      "tag": "h2",
+      "html": "Navigation"
+    },
+    {
+      "tag": "p",
+      "html": "The Navigation is one of the most important UI elements in any website design, it can help with SEO, userbility and functionality.. There is a fine balance between a nicely designed, functional nav and an over crowded, busy, over the top design."
+    },
+    {
+      "tag": "h3",
+      "html": "Pen and Quill"
+    },
+    {
+      "tag": "p",
+      "html": "I love the whole in your face navigation on this website.. I don’t quite understand why but it’s a pretty gutsy move, one which I don’t think our clients at Shape would sign off.. Although saying that, I do think it looks sweet!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://penandquill.net/\">http://penandquill.net/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-01.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Flutter"
+    },
+    {
+      "tag": "p",
+      "html": "This one is a very unique, brave navigation choice. Which has been designed to look like bookmarks in a filing system.. I&nbsp;like the bright colours and how it's been built as a kind of 1 page design as each navigation tab appears above the other when clicked."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://flutter.productions/\">https://flutter.productions/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Flutter.jpg?w=2000&h=1128&q=100&auto=format&fit=crop&dm=1652773090&s=d5dda72b13afb39c4fce19c78d922ec5",
+      "alt": "Flutter"
+    },
+    {
+      "tag": "h3",
+      "html": "Webflow Redis Agency"
+    },
+    {
+      "tag": "p",
+      "html": "A nice minimal hamburger navigation, which pops down from the top once clicked. Sometimes it's the simple solutions which work the best."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://webflow.redis.agency/\">https://webflow.redis.agency/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Webflow-Redis-Agency.jpg?w=2000&h=1128&q=100&auto=format&fit=crop&dm=1652773403&s=cd64ed99201cc48a5058c460f138dd72",
+      "alt": "Webflow Redis Agency"
+    },
+    {
+      "tag": "h3",
+      "html": "Halo"
+    },
+    {
+      "tag": "p",
+      "html": "This one is another quite minimal navigation, but again it works. This one has been designed so that all the elements are equally spaced using the full width of the canvas."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://halo.shakuro.com/\">https://halo.shakuro.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Halo.jpg?w=2000&h=1140&q=100&auto=format&fit=crop&dm=1652773731&s=f4eaf3eb68e45039a9a17d516b79571e",
+      "alt": "Halo"
+    },
+    {
+      "tag": "h3",
+      "html": "Triplagent"
+    },
+    {
+      "tag": "p",
+      "html": "I do love a good side navigation (Although unfortunatelyy the design has changed recently) I used a side navigation for Bloomsbury Music late last year and the client loved it."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.triplagent.com/\">http://www.triplagent.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-02.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Surf House Barcelona"
+    },
+    {
+      "tag": "p",
+      "html": "This website doesn't seem to need an obvious navigation.. they have gone away with the hamburger, The homepage does not have any scroll and all of the useful links are there. This works well, and would be great for SEO!&nbsp;I do like the over sized menu when clicked also!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.surfhousebarcelona.com/\">http://www.surfhousebarcelona.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-03.png",
+      "alt": ""
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-03.1.png",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "La Morada"
+    },
+    {
+      "tag": "p",
+      "html": "I like how the hero image of this site is stripped back with the logo in the centre.. the navigation can be seen once the user scrolls. Who says the menu needs to be in the top?"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.lamoradadelosandes.com/\">http://www.lamoradadelosandes.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-04.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Flipp"
+    },
+    {
+      "tag": "p",
+      "html": "It seems I don’t come across nice side navigations when searching for references then two come at once.. another example of a clean fixed side navigation. I do love the scroll reveal on the slideshow also."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://flipp.ca/\">http://flipp.ca/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/nav-05.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Design Embraced"
+    },
+    {
+      "tag": "p",
+      "html": "I come across this design a while back when Tom featured t in his Sites of the month.. The navigation could be a little more obvious but I like how its unique. The slideshow glitch is pretty awesome too!<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Nav-06.png",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Hero header"
+    },
+    {
+      "tag": "p",
+      "html": "Alongside the navigation, The Hero header (or slideshow) has got to go in as one of the most important elements in any homepage website design. You want the user to know exactly what you do as soon as they land on your website.. Not only that, the Hero Header can hold offers, news and other things to help encourage the user to click through from the homepage.&nbsp;"
+    },
+    {
+      "tag": "h3",
+      "html": "Cold Pressed Juice"
+    },
+    {
+      "tag": "p",
+      "html": "This website has some pretty cool product photography, with the bottles cut out and the text behind it.. Check out the slideshow animation, although it’s nothing out of this world something about it just works and it gives this site class.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/hero-01.png",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Dr. Dabber Experience"
+    },
+    {
+      "tag": "p",
+      "html": "With the use of an aniimated background and large 3d products which animate based on the mouse location, this one is next level when it comes to impact and user experience."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://experience.drdabber.com/\">https://experience.drdabber.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Dr.-Dabber-Experience.jpg?w=2000&h=1111&q=100&auto=format&fit=crop&dm=1652774381&s=d016d9159759b0f759c030e9277f18ee",
+      "alt": "Dr. Dabber Experience"
+    },
+    {
+      "tag": "h3",
+      "html": "New York City Times"
+    },
+    {
+      "tag": "p",
+      "html": "A purely typography based hero header, with a strong colour palette with some of the lines having an image masked inside them. Absolutely love it"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://nyctim.es/#masthead\">https://nyctim.es/#masthead</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/New-York-City-Times.jpg?w=2000&h=1140&q=100&auto=format&fit=crop&dm=1652773890&s=457c9f7c49890d4d22ba062d2c8e555a",
+      "alt": "New York City Times"
+    },
+    {
+      "tag": "h3",
+      "html": "AgXXI"
+    },
+    {
+      "tag": "p",
+      "html": "I like the variety of photography, colours and styles used in this simple slideshow.. The nav combines links with the hamburger menu which allows it to stay simple, There is nothing worse than a navigation with a million links all crammed together. (Rant Over)"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.behance.net/gallery/41752347/AgXXI-Website\">https://www.behance.net/gallery/41752347/AgXXI-Website</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/hero-02.png",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Retro devices 3d illustrations"
+    },
+    {
+      "tag": "p",
+      "html": "A product based website, which is selling some retro 3d device illustrations to be used on Figma and Blender. The hero header features 2 oversized products from their collection with some retro type behind them."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://retro.wannathis.one/\">https://retro.wannathis.one/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Retro-devices-3d-illustrations.jpg?w=2000&h=1121&q=100&auto=format&fit=crop&dm=1652774080&s=06da2d5c564f35b4ec2e3b9e47875f83",
+      "alt": "Retro devices 3d illustrations"
+    },
+    {
+      "tag": "h3",
+      "html": "Clearly"
+    },
+    {
+      "tag": "p",
+      "html": "Yet again, another example of simple, clean navigation.. Paired with some quality photography I think it works really well."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.behance.net/gallery/42153005/Clearly\">https://www.behance.net/gallery/42153005/Clearly</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/hero-03.png",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Nike 440"
+    },
+    {
+      "tag": "p",
+      "html": "I must admit, I do have a tendency to have an addiction for large slideshows with huge lifestyle photography… if anything can sum up the last few years in web design it would be that very feature. Although I have started to look for different ways of portraying the clients message via alternative methods I can’t help but love this one!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.behance.net/gallery/41393165/NIKE-440\">https://www.behance.net/gallery/41393165/NIKE-440</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Hero-04.png",
+      "alt": ""
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Screen_Shot_2016-10-18_at_07.35.03.png",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Grain and Mortar"
+    },
+    {
+      "tag": "p",
+      "html": "This is a design I have had a font liking of for some time now, I used it for the font references for Caring Alternatives which turned out sweet.. The main hook for me is the italic font, it just works.. We have done it for a while now on Shape’s website in our tweets and testimonials..&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://grainandmortar.com/\">http://grainandmortar.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/Hero-05.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Colours"
+    },
+    {
+      "tag": "p",
+      "html": "One of the most important things in a website design is the colour scheme, you could have the best design in the world and ruin it with a poor choice of colours and tones.. here are a few of the websites I tend to use to find good colour pallettes."
+    },
+    {
+      "tag": "h3",
+      "html": "&nbsp;Coolors"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://coolors.co/\">https://coolors.co/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/01-Coolors.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Adobe Color CC"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://color.adobe.com/\">https://color.adobe.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/02-Adobe_Color_CC.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Colour Lovers"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.colourlovers.com/\">http://www.colourlovers.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/03-Colour_Lovers.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Color Hunt"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.colorhunt.co/\">http://www.colorhunt.co/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/04-Color_Hunt.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Color by Hailpixel"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://color.hailpixel.com/\">https://color.hailpixel.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/05-Color_by_Hailpixel.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Footer Designs"
+    },
+    {
+      "tag": "p",
+      "html": "For me one of the most satisfying parts to a design is the footer.. its sort of like the cherry on top of the cake, it can give your design that finishing touch and its good to utilise the footer for useful links you don’t require in the navigation.&nbsp;"
+    },
+    {
+      "tag": "h3",
+      "html": "Tens Life"
+    },
+    {
+      "tag": "p",
+      "html": "This footer from Tens Sunglasses is simple, but very nice. its clean, simple but holds lots of information.. I love the black."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.tenslife.com/\">https://www.tenslife.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-01.png",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Dr. Dabber Experience"
+    },
+    {
+      "tag": "p",
+      "html": "Love the oversized links and the strong use of their brand colour for the background of this footer."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://experience.drdabber.com/product/boost-evo\">https://experience.drdabber.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Dr.-Dabber-Experience-Footer.jpg?w=2000&h=1137&q=100&auto=format&fit=crop&dm=1652774577&s=3b3b01bbd3ab2379836bacf9348e383d",
+      "alt": "Dr. Dabber Experience"
+    },
+    {
+      "tag": "h3",
+      "html": "Chef Antoine Lours"
+    },
+    {
+      "tag": "p",
+      "html": "I&nbsp;like the use of a map in this footer, it's both visually pleasing whilst being useful for the user who would like to visit the store."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://antoinelours.com/\">https://antoinelours.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Chef-Antoine-Lours.jpg?w=2000&h=1137&q=100&auto=format&fit=crop&dm=1652776079&s=a08e7df0f4dd2ceff458a942f4002560",
+      "alt": "Chef Antoine Lours"
+    },
+    {
+      "tag": "h3",
+      "html": "HTO"
+    },
+    {
+      "tag": "p",
+      "html": "There are a few different directions I like to take the footer design and information in my designs.. for ecommerce designs it is usually good practice to put all of the shop pages, text pages, links, sitemaps and social / mailing information in, but another way is to utilise the space by having the company logo, description and only the links not featured in the nav, this gives a much cleaner, simple outcome.. which is good for SEO, I love how the smaller font size allows for both of those ideas to be put together in such a clean way.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-02.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Kitties Cakes"
+    },
+    {
+      "tag": "p",
+      "html": "This footer works due to its simplicity, the business is food related and they sell fresh cakes daily, so it is much more important to have contact details, social and location in this footer.. I like how it sort of merges with the rest of the design, its sort of part of the main page."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.kittiescakes.com/\">http://www.kittiescakes.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-03.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Designer Trek"
+    },
+    {
+      "tag": "p",
+      "html": "Those of you who know me, know I am partial to a good radient.. it’s my weak point when it comes to designing for newer companies.. I try to put gradients in most of my sites. It’s unfortunate that this website has changed it’s design since I took the screenshot."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://designertrek.com/\">http://designertrek.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-04.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h3",
+      "html": "Skargaarden"
+    },
+    {
+      "tag": "p",
+      "html": "I like the use of photography in this design..&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://skargaarden.com/\">http://skargaarden.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/October_references/footer-05.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Conclusion"
+    },
+    {
+      "tag": "p",
+      "html": "I hope you liked these designs as much as I did.. I think it is always important to continually look at what is out there to keep up to date with popular trends.. I love looking for references before starting a big project, it helps to get my creative juices going and helps turn on my creative side. I am continually looking for different ways of showcasing a clients website, be it commerce or just a simple blog, a somewhat boring topic can always be turned into some pretty sweet designs."
+    }
+  ],
+  "my-first-day-as-a-web-developer-at-madebyshape": [
+    {
+      "tag": "p",
+      "html": "My first day at MadeByShape was amazing and so different from anywhere else. Being new I expected to do small development work like amending existing websites, or being given tasks like making drinks or going out doing errands. But at MadeByShape my very first day I was given a brand new site to develop by myself. This may have seemed a bit daunting but I was able to learn so much and both <a href=\"https://madebyshape.co.uk/about/jason-mayo/\">Jay</a> and <a href=\"https://madebyshape.co.uk/about/tom-pickering/\">Tom</a> were there to help me if I ever got stuck."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=d7c3849d963d67dcfd7ec43e1cfdf7ca",
+      "alt": "Jo first day",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=ce9ee80673f0fe2e2f5df20b73cd3f22 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=d1909707956486de055b6fdbeb4f5718 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=d7629466d242e107cacaadaaf6606617 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=e614fe6e22f283cbfbc93c2b88bfe860 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=468c7e079e58e2b87b8d539dc2a8d2d7 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=75b9aac0b46def8f8b18d44c7a182404 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jo-first-day.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751438&s=6429794fc0229b599e2f5d502f3951e9 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "What the work involved"
+    },
+    {
+      "tag": "p",
+      "html": "When developing any site, MadeByShape use a content management system&nbsp;called <a href=\"https://madebyshape.co.uk/craft-cms\">Craft CMS</a> which allows you to upload content easily and effectively with built-in features. At my previous job I only had access to their self built management system which always needed updating and was never easy to use. Using Craft CMS was so much easier and was quick to learn. I used it to create sections also known as 'fields' to upload content like images and text easily. Then I'd style the content using <a href=\"https://twig.symfony.com/\">twig templates</a> and <a href=\"https://tailwindcss.com/\">tailwind CSS</a> with its own custom styles. I picked these up really quickly and it made developing the site quicker and more consistent."
+    },
+    {
+      "tag": "h3",
+      "html": "What I have learnt since my first day"
+    },
+    {
+      "tag": "p",
+      "html": "I have now been working at MadeByShape for 3 months and have developed 4 websites during that time. They've ranged from simple service sites to more complicated event sites.&nbsp;I've also been shown how to setup new sites and how to make them live which I've never done before. I'm now very comfortable and familiar with the Craft CMS framework and Tailwind. I have also dabbled with jQuery which has been a new learning curve for me, something I definitely want to get better at."
+    },
+    {
+      "tag": "h3",
+      "html": "What it means to be part of MadeByShape"
+    },
+    {
+      "tag": "p",
+      "html": "In my previous job I found it hard being a young female developer, being given tasks that didn't stretch my ability or not being taken seriously. It is the complete opposite at MadeByShape. Not once have I felt unwanted and the work given is always challenging but fun. My next challenge for the future is to create an eCommerce site.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "I couldn't be happier working here. I have great teammates/teachers who have helped me with any challenges and have been very patient with me.&nbsp;I've never had a bad day here and I look forward to seeing what I do in the next 3 months."
+    }
+  ],
+  "new-shape-website": [
+    {
+      "tag": "p",
+      "html": "New Shape Website"
+    },
+    {
+      "tag": "p",
+      "html": "We are proud to present to you our brand spanking new website. Over the past few months we have been working hard on developing Shape, taking the company to another level with a new business model, plan and image. We have many competitors in this industry, so our main goal of the new site was to set us apart from everybody else - by showcasing not only our expertise but to display our love for design, and the personalities in the studio. We are generally known for the work we do online, specifically websites - but we wanted to make it clear on our new site that we also offer graphic design and photography services."
+    },
+    {
+      "tag": "p",
+      "html": "The new site hosts lots of new features including the project planner - so that clients can easily receive an accurate quote within 24 hours for new projects."
+    },
+    {
+      "tag": "p",
+      "html": "Popular areas of our old site have also been re-vamped, for example; Our new method page has been built using parallax javascript and the backstage area has been updated so that users can view daily actiivity within the studio."
+    },
+    {
+      "tag": "p",
+      "html": "The new site has been built in HTML5 and CSS3 using Media Queries to make it responsive for mobiles such as iPhone and Android."
+    },
+    {
+      "tag": "p",
+      "html": "From research and feedback, our new site now gives the end user a connection to our designers through the bespoke character illustrations, web statistics, results and updated testimonials. We hope you enjoy our new website, the work we produce and if so - get in touch, we'd love to hear from you."
+    }
   ]
 };

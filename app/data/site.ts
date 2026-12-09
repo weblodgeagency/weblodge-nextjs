@@ -403,6 +403,16 @@ export const RELATED_EXCERPTS: Record<string, string> = {
     "For those of you who don't know who we are, or what we do. Hopefully this little blog post will introduce our agency, and outline our most popular...",
   "what-is-a-cms-content-management-system":
     "“Content Management System” or “CMS” is one of those unfortunate phrases that has a slightly different definition depending on which industry you’...",
+  "benefits-of-having-an-office-dog":
+    "Not only are dogs great companions at home but more people are bringing their dogs to work and this creates great benefits to the workplace. Offic...",
+  "cool-web-design-references":
+    "Whenever I start a new project I like to search for references to give me inspiration to get me started. Here are some of my favourites sites recently...",
+  "my-first-day-as-a-web-developer-at-madebyshape":
+    "My first day at MadeByShape was amazing and so different from anywhere else. Being new I expected to do small development work like amending exist...",
+  "new-shape-website":
+    "New Shape Website We are proud to present to you our brand spanking new website. Over the past few months we have been working hard on developing ...",
+  "why-i-asked-for-work-experience-after-5-years-in-the-industry":
+    "...",
 };
 
 // Blog index page 1 (18 posts, live order, from the live blog index).

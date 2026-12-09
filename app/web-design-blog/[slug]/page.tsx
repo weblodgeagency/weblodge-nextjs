@@ -11,6 +11,7 @@ import { BLOG_NEWER_4 } from "../../data/blog-newer-4";
 import { BLOG_NEWER_5 } from "../../data/blog-newer-5";
 import { BLOG_NEWER_6 } from "../../data/blog-newer-6";
 import { BLOG_NEWER_7 } from "../../data/blog-newer-7";
+import { BLOG_NEWER_8 } from "../../data/blog-newer-8";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogHeroAlt, blogAvatarAlt, RELATED_HEADINGS } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
@@ -79,6 +80,7 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_NEWER_5,
   ...BLOG_NEWER_6,
   ...BLOG_NEWER_7,
+  ...BLOG_NEWER_8,
 };
 
 // R41-A: per-article hero-H1 overrides, keyed by slug. The data files are
@@ -209,6 +211,7 @@ const HAS_CONTENTS = new Set([
   "my-top-5-free-icon-websites",
   "shopify-developers",
   "the-best-shopify-plugins",
+  "cool-web-design-references",
 ]);
 
 // Round 39 (check 38, item 2): the sticky left sidebar carries a lime
@@ -377,18 +380,60 @@ const LOCAL_RELATED_EXCERPTS: Record<string, string> = {
     "Discover why selling off-plan property online takes more than listings, and how strong branding, clear design and trust help developers attract buyers.",
 };
 
+// Live's card-excerpt rule (round 42, verified exact against fresh live
+// HTML on the round-41/42 parents' carousels): the space-joined plain
+// text of the WHOLE article body, truncated to 146 characters + "...".
+// The old fallback used only the first paragraph at 157 chars + "…" —
+// wrong on both counts: e.g. new-shape-website's first paragraph is just
+// its title ("New Shape Website"), while live's card is the joined body
+// text ("New Shape Website We are proud to present to you our brand
+// spanking new website. Over the past few months we have been working
+// hard on developing ...").
+function decodeEntities(s: string): string {
+  return s
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'");
+}
+
+// Plain text of a post's whole body, blocks joined with single spaces —
+// the input to live's excerpt rule. Bodies store &nbsp; for NBSP (live
+// convention) and &amp;/&lt;/&gt; escapes, so decode after stripping tags.
+function bodyPlainText(slug: string): string {
+  const blocks = BLOG_POST_BODIES[slug];
+  if (!blocks) return "";
+  const parts: string[] = [];
+  for (const b of blocks) {
+    if (b.tag === "img") {
+      if (b.alt) parts.push(b.alt);
+    } else if (b.tag === "ul" || b.tag === "ol") {
+      for (const it of b.items) parts.push(decodeEntities(stripTags(it)));
+    } else if (b.tag === "video" || b.tag === "iframe") {
+      // no text
+    } else if ("html" in b) {
+      // Fold fix (round 42): TS does not narrow the {tag:"ul"|"ol"} member
+      // out of the else branch above, so guard on "html" — members without
+      // html (e.g. table) are excluded, matching the round-41 rule.
+      parts.push(decodeEntities(stripTags(b.html.replace(/<br\s*\/?>/gi, " "))));
+    }
+  }
+  return parts
+    .map((t) => t.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join(" ");
+}
+
 // Excerpt for a related card: the live excerpt override where we have one,
-// then the live homepage excerpt, otherwise the post's own first paragraph,
-// trimmed.
+// then the live homepage excerpt, otherwise live's rule on the post body.
 function relatedExcerpt(slug: string): string {
   if (LOCAL_RELATED_EXCERPTS[slug]) return LOCAL_RELATED_EXCERPTS[slug];
   if (RELATED_EXCERPTS[slug]) return RELATED_EXCERPTS[slug];
   if (HOME_EXCERPTS[slug]) return HOME_EXCERPTS[slug];
-  const blocks = BLOG_POST_BODIES[slug];
-  const firstP = blocks?.find((b) => b.tag === "p");
-  if (!firstP || firstP.tag !== "p") return "";
-  const text = stripTags(firstP.html);
-  return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
+  const text = bodyPlainText(slug);
+  return text.length > 146 ? `${text.slice(0, 146)}...` : text;
 }
 
 function renderBlock(b: BlogPostBlock, i: number) {
@@ -1041,7 +1086,7 @@ export default async function BlogPostPage({
         <style
           dangerouslySetInnerHTML={{
             __html:
-              ".post-table table{width:100%;border-collapse:collapse}.post-table th,.post-table td{border:1px solid var(--border);padding:10px 14px;text-align:left;font-size:15px;vertical-align:top}.post-table th{background:var(--panel);font-weight:700}",
+              ".post-table table{width:100%;border-collapse:separate;border-spacing:0}.post-table>div>table{border:1px solid #f5f5f5;border-radius:24px;overflow:hidden}.post-table>div>table:has(>tbody>tr>td>table){border:0;border-radius:0;overflow:visible}.post-table table table{border:1px solid #f5f5f5;border-radius:24px;overflow:hidden}.post-table th,.post-table td{padding:20px;text-align:left;font-size:16px;line-height:28px;vertical-align:top;font-weight:300}.post-table>div>table:not(:has(table))>tbody>tr:first-child>td,.post-table table table>tbody>tr:first-child>td,.post-table thead th,.post-table thead td{background:#f5f5f5}.post-table>div>table:not(:has(table))>tbody>tr:first-child>td strong,.post-table table table>tbody>tr:first-child>td strong,.post-table thead th,.post-table thead td{font-weight:500}.post-table table:not(:has(thead))>tbody>tr:not(:first-child):not(:last-child)>td,.post-table table:has(thead)>tbody>tr:not(:last-child)>td{border-bottom:1px solid #f5f5f5}",
           }}
         />
       )}
@@ -1412,7 +1457,7 @@ export default async function BlogPostPage({
                   key={p.slug}
                   href={`/web-design-blog/${p.slug}/`}
                   className="blog-card"
-                  style={{ minWidth: 320, flex: "0 0 auto", textDecoration: "none", color: "inherit" }}
+                  style={{ minWidth: 320, textDecoration: "none", color: "inherit" }}
                 >
                   {p.image ? (
                     <div className="blog-card-media">
@@ -1444,7 +1489,12 @@ export default async function BlogPostPage({
                         a heading — same 20px/700 styling as .blog-card h2,
                         kept inline since globals.css must not change. */}
                     <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{p.title}</span>
-                    {p.excerpt && <p>{p.excerpt}</p>}
+                    {/* Round 42: live's related-card excerpts are CSS-clamped to 2 lines
+                        (live wraps the <p> in a .line-clamp-2 div); the replica showed the
+                        full text. Inline clamp here — globals.css is not touched. */}
+                    {p.excerpt && (
+                      <p style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.excerpt}</p>
+                    )}
                   </div>
                 </a>
               ))}

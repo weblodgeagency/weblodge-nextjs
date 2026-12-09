@@ -1753,6 +1753,38 @@ section {
   scroll-snap-align: start;
 }
 
+/* R42-B (item 3): related-carousel card width. Live's related carousel
+   is a Swiper with slidesPerView 1.2 / 1.7 @640 / 2.2 @1024 inside a
+   12/16-wide track (fresh live HTML 2026-12-10, benefits article) — the
+   cards render ~565px at 1920. The replica gave these cards no width
+   (inline flex:0 0 auto), so each sized to its max-content — the
+   unwrapped excerpt line — 859–1154px on the benefits article (local
+   1920x1000 render of the current build: 1121/1084/859/1110/320/1063/
+   1130/1154/1036; the 320px card is the one with a 3-char excerpt, the
+   widths track excerpt length exactly). The 84%/60%/36.5% bases mirror
+   live's slides-per-view against the replica's full-width scroller
+   (live 302px @390, ~422px @768, ~317px @1024, ~388px @1280, ~568px
+   @1920 → this rule gives ~301/422/339/412/564px). Scoped to
+   #related-scroller so the blog grid and the work-case scrollers
+   (OutcomeCarousel, CaseMarquee, MoreGoodStuff, CaseStats) are untouched;
+   the inline `flex:0 0 auto` on the card is removed in [slug]/page.tsx
+   so this rule is not overridden by the inline style. */
+#related-scroller .blog-card {
+  flex: 0 0 84%;
+}
+
+@media (min-width: 640px) {
+  #related-scroller .blog-card {
+    flex: 0 0 60%;
+  }
+}
+
+@media (min-width: 1024px) {
+  #related-scroller .blog-card {
+    flex: 0 0 calc(36.5% - 8px);
+  }
+}
+
 /* Case marquee panel (Round 33, Worker C, item 2): live's imageSlideshow
    wraps the Swiper in a grey rounded panel — `bg-gray-50 rounded-2xl |
    lg:rounded-3xl` with `py-10 | lg:py-16 | 2xl:py-24` (fresh live
@@ -3368,15 +3400,20 @@ section {
    on all five: `text-2-5xl | md:text-7vw | lg:text-5vw ... leading-0.9`,
    rendered 96px / 86.4px line-height at 1920 in live's own render).
    Was clamp(32px, 4vw, 56px) / line-height 1.05 (56px at 1920).
-   Weight stays 700 (replica headings) — live's is 400, but size is the
-   assigned fix; the <br> after "has" (R40-B) keeps the break
-   "See what AI has / to say about us" on every page. */
+   R42-B: weight 400, not 700 — live's H1 carries no font-weight class,
+   so it renders at the body default 400 (Oldschool Grotesk Regular is
+   the loaded face; fresh live HTML 2026-12-10, shopify + flashmasters).
+   The replica loads Space Grotesk 500/700 only, so layout.tsx now also
+   loads 400 — without it a 400 request would render the 500 face.
+   Every .ai-section heading in the replica is this same H1 (21 uses, no
+   h2 anywhere), so the shared rule changes nothing else. The <br> after
+   "has" (R40-B) keeps the break "See what AI has / to say about us". */
 .ai-section h1,
 .ai-section h2 {
   font-size: 36px;
   line-height: 0.9;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 400;
   margin: 0 0 32px;
 }
 
