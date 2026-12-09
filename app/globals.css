@@ -4378,7 +4378,19 @@ section {
 .case-hero-card h1 {
   font-size: clamp(28px, 6.5vw, 64px);
   line-height: 1;
-  letter-spacing: -0.02em;
+  /* R40-B: live tracking-tight is -0.025em (live body rule + the H1's own
+     class) and the H1 carries text-balance — the replica's -0.02em and
+     missing balance let "Refreshing Gary Neville's" fill line 1 at 1920
+     while live balances to "Refreshing Gary / Neville's digital presence".
+     NOTE: a max-width was tried and REVERTED — at 76.8px in Space Grotesk
+     the live Gary split needs 877px for line 2 while the wrong split's
+     line 1 needs only 871px, so no width window selects it (865px forced
+     3 lines and regressed releve-clothing + painters-world). The two
+     remaining mismatches (gary, natterjack) are fixed per-slug with an
+     explicit <br> (titleBreakAfter in case-studies-featured.ts) — the
+     font-metric cause leaves no container-width window. */
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   font-weight: 700;
   margin: 0;
 }
@@ -4389,7 +4401,11 @@ section {
   }
 }
 
-@media (min-width: 1920px) {
+/* R40-B: live's 4xl breakpoint is 2100px (verified in live's own CSS:
+   3xl=1800, 4xl=2100), so lg:text-4vw holds until 2100 and 3.5vw only
+   applies at >=2100. The old 1920px step made the H1 67.2px at 1920
+   while live renders 76.8px there. */
+@media (min-width: 2100px) {
   .case-hero-card h1 {
     font-size: 3.5vw;
   }

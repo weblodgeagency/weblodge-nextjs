@@ -52,6 +52,15 @@ export type CaseStudySection = {
 };
 export type CaseStudyDetail = {
   title: string;
+  // R40-B: explicit hero-H1 break matching live's RENDERED break, for
+  // titles where Space Grotesk's metrics pick a different balanced split
+  // than live's Oldschool Grotesk (live has no <br>; its break comes from
+  // text-balance + its own font). Value = the token the break follows
+  // (inclusive): "Gary" -> "Refreshing Gary<br> Neville's digital
+  // presence"; "people-" -> "Overhauling a people-<br>first marketing
+  // agency". AX text is unchanged (a <br> is not text). Only the two
+  // check-39 headings carry this; every other case H1 balances correctly.
+  titleBreakAfter?: string;
   intro: string;
   visitLabel?: string;
   visitUrl?: string;
@@ -85,6 +94,7 @@ export type CaseStudyDetail = {
 export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   "gary-neville": {
     title: "Refreshing Gary Neville's digital presence",
+    titleBreakAfter: "Gary",
     intro: "A new personal brand identity, bespoke site and build",
     visitLabel: "Visit Website",
     visitUrl: "https://garyneville.com/",
@@ -576,6 +586,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "natterjack": {
     title: "Overhauling a people-first marketing agency",
+    titleBreakAfter: "people-",
     intro: "Adding personality into a brand to represent their values",
     visitLabel: "View Live Site",
     visitUrl: "https://natterjackmarketing.co.uk/",

@@ -46,12 +46,12 @@ import { PROFILE_BLOG_PAGE1, TEAM_PROFILES, type RichSeg, type TeamProfile } fro
 // live extraction in team-profiles.ts, NOT from team.ts.
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
 const AI_LINKS = [
-  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
 ];
 
 const LINKEDIN_SVG_PATH =
@@ -740,7 +740,7 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-          <h1>See what AI has to say about us</h1>
+          <h1>See what AI has<br /> to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">

@@ -338,6 +338,38 @@ export const RELATED_EXCERPTS: Record<string, string> = {
     "...",
   "web-development-trends-of-2023":
     "As we begin to close out the year, it's a good time to review changes and trends that have come about throughout the year within web development. ...",
+  "20-content-marketing-strategies-for-better-results-in-2023":
+    "Marketing mastermind Seth Godin calls content marketing ‘the only marketing left’ and he’s totally right, it’s unique, useful and an ideal techniq...",
+  "8-tips-for-boosting-your-websites-performance":
+    "In the modern era, websites can make or break the success of any venture or organization. Making a success of a website is potentially difficult, ...",
+  "a-look-at-shopify":
+    "Over the past month, I have been working on a project that required the conversion of&nbsp;a site over to Shopify. As the majority of our sites ar...",
+  "how-important-is-content-strategy-in-business":
+    "*Disclaimer- We promise not to preach the internet wide cliché ‘content is king’ at any point during this article, so enjoy! ...",
+  "how-to-write-content-for-a-specific-target-audience":
+    "Maybe you’re a start-up or possibly even an established business undergoing a rebrand, or perhaps you’ve just realised you need to up your marketi...",
+  "library-hours-and-early-finishes-at-work":
+    "I’ve been reading up on productivity, and how we can get the most out of our team members whilst keeping their morale high. Various techniques are...",
+  "madebyshape-in-2019":
+    "2018 was fantastic, the business keeps moving forward and we continue to improve as a team, grow as people and have the passion (and ability) to b...",
+  "my-favourite-projects-of-2019":
+    "2019 is sailing by, I honestly can’t believe we are half way though the year already… here are some of my favourite projects from the year so far.",
+  "my-top-5-free-icon-websites":
+    "We take a look at some of our favourite free icon websites which are used in the MadeByShape studio almost on a daily basis.",
+  "shopify-developers":
+    "Shopify is the most popular eCommerce platform. But your brand can get so much more out of it when hiring a Shopify developer. Click to find out more.",
+  "sparitual-relationship":
+    "SpaRitual Relationship SpaRitual and Shape have been working together for a short while now, and the relationship continues to go from strength to...",
+  "starting-a-shopify-website-with-us-a-step-by-step-guide":
+    "A step by step guide to setting up a shopify website with a web design agency - what you need to do before the agency can start the work.",
+  "the-best-shopify-plugins":
+    "We’ve covered Figma plugins and Craft CMS plugins before, but today I’m looking at our favourite Shopify plugins.",
+  "the-psychology-behind-content":
+    "Whatever marketing you’re creating, a tweet, blog or brochure, psychology plays a HUGE part in whether the audience read it, share it or act upon ...",
+  "top-8-amazing-apps-for-college-students":
+    "Every student in our time admittedly uses an innovative gadget in some way or the other. It could be for pure entertainment whereas others have de...",
+  "web-design-trends-2017":
+    "A grid, but not a gridNow we saw this towards the end of 2016 with more and more websites breaking the conventional grid system, abandoning the gr...",
 };
 
 // Blog index page 1 (18 posts, live order, from the live blog index).

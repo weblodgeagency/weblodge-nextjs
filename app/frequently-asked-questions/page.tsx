@@ -23,7 +23,7 @@ function AiSection({ collage }: { collage: { src: string; alt: string }[] }) {
           ))}
         </div>
         <span className="ai-eyebrow">Don&apos;t believe the hype?</span>
-        <h1>See what AI has to say about us</h1>
+        <h1>See what AI has<br /> to say about us</h1>
         <div className="ai-buttons">
           {AI_LINKS.map((l) => (
             <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">

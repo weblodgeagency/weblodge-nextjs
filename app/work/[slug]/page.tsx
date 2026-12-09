@@ -18,12 +18,12 @@ import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
 const AI_LINKS = [
-  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
 ];
 
 const ARCHIVE_SLUGS = Object.keys(CASE_STUDIES).filter(
@@ -413,7 +413,26 @@ export default async function CaseStudyPage({
                   <span className="case-hero-meta-dot" aria-hidden="true" />
                   <div>{project.client}</div>
                 </div>
-                <h1>{detail.title}</h1>
+                {/* R40-B: titleBreakAfter inserts live's rendered break
+                    (see CaseStudyDetail) — Space Grotesk balances these
+                    two titles onto the wrong word; the <br> reproduces
+                    live's break with identical AX text. */}
+                <h1>
+                  {detail.titleBreakAfter
+                    ? (() => {
+                        const i = detail.title.indexOf(detail.titleBreakAfter);
+                        const before = detail.title.slice(0, i + detail.titleBreakAfter.length);
+                        const after = detail.title.slice(i + detail.titleBreakAfter.length);
+                        return (
+                          <>
+                            {before}
+                            <br />
+                            {after.trimStart()}
+                          </>
+                        );
+                      })()
+                    : detail.title}
+                </h1>
               </div>
             </div>
             <div className="case-hero-media">

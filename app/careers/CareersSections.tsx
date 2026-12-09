@@ -66,8 +66,18 @@ export function CareersStyles() {
       .r8-team-hover-stack{display:none}@media(min-width:1280px){.r8-team-hover-stack{display:flex}}.r8-team-card:hover .r8-team-hover-stack img{animation:none!important;opacity:1!important}
       .car-hero{text-align:center}
       .car-hero h1{justify-content:center}
-      .car-hero-h2{font-size:36px;line-height:1;letter-spacing:-.02em;font-weight:700;margin:0 auto;max-width:900px}
-      @media(min-width:1536px){.car-hero-h2{font-size:60px}}
+      /* R40-B: live's scale for this H2 (fresh live /careers/ HTML +
+         live CSS: text-2-5xl | md:text-3xl | lg:text-4xl | 2xl:text-6xl |
+         4xl:text-7xl, max-w-xl | md:max-w-md | xl:max-w-3xl, tracking-tight,
+         text-balance; live breakpoints 2xl=1450, 4xl=2100). The old
+         60px/900px at >=1536px rendered one line at 1920; live renders
+         72px in 768px, balanced to "Embrace life at / MadeByShape.". */
+      .car-hero-h2{font-size:36px;line-height:1;letter-spacing:-.025em;font-weight:700;margin:0 auto;max-width:576px;text-wrap:balance}
+      @media(min-width:768px){.car-hero-h2{font-size:30px;max-width:448px}}
+      @media(min-width:1024px){.car-hero-h2{font-size:36px}}
+      @media(min-width:1280px){.car-hero-h2{max-width:768px}}
+      @media(min-width:1450px){.car-hero-h2{font-size:72px}}
+      @media(min-width:2100px){.car-hero-h2{font-size:80px}}
       .car-hero-collage{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:48px;padding-bottom:8px}
       .car-hero-collage::-webkit-scrollbar{display:none}
       .car-hero-collage img{flex:0 0 auto;width:320px;height:240px;object-fit:cover;border-radius:16px;scroll-snap-align:start}
@@ -518,6 +528,11 @@ export function TeamCarouselSection() {
 // follow bottom-aligned with the image, heading vertically centred).
 // The "Andy / Co-Founder" text has no live counterpart in this card;
 // it stays with the Follow pill, as before.
+// Round 40 (check 39, item a): the replica also rendered a
+// "Meet the Boss" section-label eyebrow above the h2 — fresh live
+// /careers/content-strategist/ HTML (2026-12-10) has exactly ONE
+// "Meet the Boss" node, the <h2> (offset 385344), and zero
+// "section-label" occurrences, so the eyebrow span was removed.
 export function MeetTheBoss() {
   return (
     <section>
@@ -528,9 +543,6 @@ export function MeetTheBoss() {
             <img src={ANDY_IMG} alt="Andy Close up Square" loading="lazy" />
           </div>
           <div style={{ maxWidth: 560, gridArea: "heading", justifySelf: "center" }}>
-            <span className="section-label">
-              <span className="dot" /> Meet the Boss
-            </span>
             <h2 className="section-title" style={{ margin: 0 }}>Meet the Boss</h2>
           </div>
           <div style={{ gridArea: "follow", alignSelf: "end" }}>

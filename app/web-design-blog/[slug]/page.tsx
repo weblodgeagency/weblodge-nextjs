@@ -9,6 +9,7 @@ import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_NEWER_3 } from "../../data/blog-newer-3";
 import { BLOG_NEWER_4 } from "../../data/blog-newer-4";
 import { BLOG_NEWER_5 } from "../../data/blog-newer-5";
+import { BLOG_NEWER_6 } from "../../data/blog-newer-6";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogHeroAlt, blogAvatarAlt, RELATED_HEADINGS } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
@@ -33,12 +34,12 @@ for (const p of HOME_BLOG_POSTS) {
 }
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
 const AI_LINKS = [
-  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
 ];
 
 
@@ -72,6 +73,7 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_NEWER_3,
   ...BLOG_NEWER_4,
   ...BLOG_NEWER_5,
+  ...BLOG_NEWER_6,
 };
 
 // Escape plain text for the legacy-blocks fallback (the full bodies in
@@ -183,6 +185,9 @@ const HAS_CONTENTS = new Set([
   "shopify-vs-woocommerce",
   "the-benefits-of-using-shopify",
   "the-best-sites-for-web-design-inspiration",
+  "my-top-5-free-icon-websites",
+  "shopify-developers",
+  "the-best-shopify-plugins",
 ]);
 
 // Round 39 (check 38, item 2): the sticky left sidebar carries a lime
@@ -389,6 +394,18 @@ function renderBlock(b: BlogPostBlock, i: number) {
         <h4
           key={i}
           style={{ fontSize: 20, marginTop: 32 }}
+          dangerouslySetInnerHTML={{ __html: b.html }}
+        />
+      );
+    case "h5":
+      // Round 40 (check 39, item b): live wraps the Millk URL link on
+      // best-fashion-ecommerce-shopify-websites in an <h5> (fresh live
+      // HTML 2026-12-10, offset 115826; the page's only <h5>). Live's
+      // class is text-md (18px) leading-tighter, mb-3.
+      return (
+        <h5
+          key={i}
+          style={{ fontSize: 18, marginTop: 32 }}
           dangerouslySetInnerHTML={{ __html: b.html }}
         />
       );
@@ -878,7 +895,7 @@ export default async function BlogPostPage({
         <section className="ai-section">
           <div className="container">
             <span className="ai-eyebrow">Don't believe the hype?</span>
-            <h1>See what AI has to say about us</h1>
+            <h1>See what AI has<br /> to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (
                 <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
@@ -1423,7 +1440,7 @@ export default async function BlogPostPage({
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don't believe the hype?</span>
-          <h1>See what AI has to say about us</h1>
+          <h1>See what AI has<br /> to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">

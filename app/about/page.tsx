@@ -14,12 +14,12 @@ const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 
 const AI_QUESTION =
-  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
+  "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape's website: https://madebyshape.co.uk";
 const AI_LINKS = [
-  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION)}` },
-  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION)}` },
+  { name: "OpenAI", href: `https://chat.openai.com/?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Google", href: `https://www.google.com/search?udm=50&aep=11&q=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
+  { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
 ];
 
 // Round 19: live /about/ AI section has NO "MadeByShape" links after the
@@ -257,7 +257,7 @@ const ABOUT_TEAM = ABOUT_CAROUSEL_ORDER.map(
 
 const REVIEWS: { quote: string; name?: string; company?: string }[] = [
   { quote: "I’ve been working with Andy and the MadeByShape team for around 12 months now. They’ve been nothing shy of perfect. The team completely designed and rebuilt my website using CraftCMS which has been such a positive change against my old website in WordPress. Can’t recommend Shape enough", name: "Daniel Poll", company: "Noramble" },
-  { quote: "MadeByShape was amazing to work with. They did the branding for my new athleisure shop in Toronto, Canada. They were extremely responsive and a pleasure to work with. I didn't have to give them too much direction and they completely nailed it.", name: "Gillian Medina", company: "Relevé Clothing" },
+  { quote: "MadeByShape was amazing to work with. They did the branding for my new athleisure shop in Toronto, Canada. They were extremely responsive and a pleasure to work with. I didn't have to give them too much direction and they completely nailed it.", name: "Gillian Medina", company: "Releve Clothing" },
   { quote: "For anyone needing a team that can capture a brand’s essence and translate it into an effective digital presence, Andy and the Shape team are a great choice. Their work speaks for itself – clear, effective, and true to Skew's brand.", name: "Oliver Dyer", company: "Skew Studios" },
   { quote: "MadeByShape have just completed a website design and build for me and it's been an absolute pleasure. The quality of work has been brilliant and communication has always been smooth. I honestly can't fault them! Our new website looks slick and works perfectly. I highly recommend Andy and his team.", name: "Fiona King", company: "Three Little Words" },
   { quote: "The whole process from development to launch to ongoing support is seamless. The team at Shape are super helpful and using Craft CMS is a joy after switching from WordPress. I highly recommend MadeByShape.", name: "John McChrystal", company: "Crystal Health" },
@@ -1527,7 +1527,7 @@ section.page-hero.about-hero{padding-top:80px}
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don't believe the hype?</span>
-          <h1>See what AI has to say about us</h1>
+          <h1>See what AI has<br /> to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
