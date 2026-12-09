@@ -7,9 +7,10 @@ export default function SiteFooter() {
   // The "Let's work together." ticker is NOT in the footer on the live
   // site — it sits mid-page (before the photo strip / sneak strip) and is
   // rendered per page by WorkTogetherMarquee. The footer holds the
-  // back-to-top link, the "Do you like what you see?" CTA band, the
-  // wordmark, columns and copyright — in that order, exactly as on live
-  // (back-to-top directly ABOVE the CTA heading). CtaBand lives here now,
+  // back-to-top link, the "Do you like what you see?" CTA band and the
+  // Learn / Explore / Get-in-touch columns in one flex row, the wordmark,
+  // and copyright — in that order, exactly as on live (back-to-top
+  // directly ABOVE the CTA heading). CtaBand lives here now,
   // not in the pages (round 10).
   return (
     <>
@@ -45,9 +46,11 @@ export default function SiteFooter() {
           panel's top-right (absolute bottom-0 right-0, lg:top-0
           lg:bottom-auto) — round 19 replicates that tab (dark text on
           white, text + 👆 in separate divs), instead of the in-flow row
-          round 18 used. The columns wrapper also clears the social
+          round 18 used. The row wrapper also clears the social
           column with live's left margin (ml-20 | md:ml-28 | xl:ml-40,
-          minus the replica container's 24px padding). */}
+          minus the replica container's padding) — round 21 puts that
+          margin on the shared CTA + columns flex row (.footer-like-row
+          in globals.css). */}
       <style>{`
         .footer-panel{position:relative;}
         /* Round 19: live panel corners — the top-left is SQUARE (the
@@ -110,25 +113,11 @@ export default function SiteFooter() {
           .footer-btt-mcorner{display:none;}
         }
         /* Live columns wrapper clears the social column (ml-20 |
-            md:ml-28 | xl:ml-40 from the panel's left edge). The margin
-            is applied to the COLUMNS only, not the whole inner
-            container: the CTA band above them is a separate component
-            that centres its heading, and shifting it right would clip
-            the heading at mobile widths (verified: the "?" of "what
-            you see?" was cut at 390px with the margin on the
-            container). The replica's inner .container adds its own
-            side padding (24px base, 32px ≥640px, 56px ≥1024px, 64px
-            ≥1280px, 96px ≥1536px, 176px ≥1920px), so the margins below
-            are live-minus-padding to land the columns at the same
-            offsets (80 / 112 / 160px). */
-        .footer-cols-wrap{margin-left:56px;}
-        @media (max-width:600px){.footer-cols-wrap{margin-left:60px;}} /* ≤600px the container pads 20px, not 24px: 60+20 = live 80px. */
-        @media (min-width:640px){.footer-cols-wrap{margin-left:48px;}}
-        @media (min-width:768px){.footer-cols-wrap{margin-left:80px;}}
-        @media (min-width:1024px){.footer-cols-wrap{margin-left:56px;}}
-        @media (min-width:1280px){.footer-cols-wrap{margin-left:96px;}}
-        @media (min-width:1536px){.footer-cols-wrap{margin-left:64px;}}
-        @media (min-width:1920px){.footer-cols-wrap{margin-left:0;}}
+            md:ml-28 | xl:ml-40 from the panel's left edge). Round 21
+            (item 14): that left margin now lives on the SHARED flex row
+            (.footer-like-row in globals.css) holding the CTA band and
+            the three columns together, as on live — the scale below
+            moved there verbatim (live-minus-container-padding). */
         .footer-crafting{display:none;}
         @media (min-width:1024px){
           .footer-crafting{display:flex;justify-content:center;margin-bottom:20px;}
@@ -203,6 +192,12 @@ export default function SiteFooter() {
             </a>
           </div>
           <div className="container">
+            {/* Round 21 (item 14): live's footer row — the "Do you like
+                what you see?" heading column and the Learn / Explore /
+                Get-in-touch columns sit in the SAME flex row inside the
+                panel (.footer-like-row in globals.css), not the CTA
+                band stacked above a columns grid. */}
+            <div className="footer-like-row">
             <CtaBand />
             {/* Round 15: NO "MadeByShape" wordmark line here — the live
                 footer has none between the CTA band and the columns
@@ -214,8 +209,7 @@ export default function SiteFooter() {
                 address paragraph reads "MadeByShape<br>1 Gibfield
                 Park Avenue<br>Atherton Manchester<br>M46 0SU" — so
                 that line stays. */}
-            <div className="footer-cols footer-cols-wrap">
-              <div>
+              <div className="footer-col-learn">
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Learn</p>
                 <ul>
                   <li><a href="/about/">About</a></li>
@@ -227,7 +221,7 @@ export default function SiteFooter() {
                   <li><a href="/web-design-blog/">Blog</a></li>
                 </ul>
               </div>
-              <div>
+              <div className="footer-col-explore">
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Explore</p>
                 <ul>
                   <li><a href="/">Home</a></li>
@@ -261,7 +255,7 @@ export default function SiteFooter() {
                   <li><a href="/contact/">Contact</a></li>
                 </ul>
               </div>
-              <div>
+              <div className="footer-col-contact">
                 <p style={{ color: "#ffffff", fontSize: 14, letterSpacing: "0.1em", fontWeight: 700, marginBottom: 16 }}>Get in touch</p>
                 {/* Round 19: the live footer shows a small icon before
                     every "Get in touch" line (fresh r19/home.html):

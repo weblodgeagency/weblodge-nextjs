@@ -254,11 +254,34 @@ export default function CulturePage() {
           </span>
           <h1 className="r17-culture-h1">A talented bunch of <br /> humans that love <br /> what we do</h1>
           <div style={{ display: "flex", justifyContent: "center", marginTop: 20 }}>
-            {/* Round 20: live pill is a GooeyButton with a 36px icon circle
-                holding the small arrow SVG (path M328 96…, rotate-90) at its
-                right edge — the replica had no icon. Live pill is py-2 px-5
-                (~36px tall); the circle sits half outside its right edge. */}
-            <a className="btn btn-primary" href="#423758" style={{ position: "relative", padding: "8px 20px", marginRight: 32 }}>I&rsquo;m intrigued<span style={{ position: "absolute", right: -32, top: "50%", marginTop: -18, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, borderRadius: "50%", background: "rgba(1,2,2,0.12)", flexShrink: 0 }}><svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" style={{ transform: "rotate(90deg)" }}><path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" /></svg></span></a>
+            {/* Round 21 item 5: live pill is the GooeyButton — pill text div
+                (bg-primary-600, py-2 px-5, rounded-full) + a 36px icon
+                circle (same lime, -ml-1 overlap) merged into ONE continuous
+                shape by the SVG gooey filter (feGaussianBlur 5 + alpha
+                contrast 19/-9) on the anchor, with the rotate-90 chevron
+                (live's exact SVG path) in a 36px overlay at the pill's
+                right end, over the chip. The round-20 version put the
+                chevron in a separate light-grey circle detached to the
+                right (right:-32) — restyled here to live's structure. */}
+            <div style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
+              <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+                <defs>
+                  <filter id="culture-gooey-filter" colorInterpolationFilters="sRGB">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="buttonFilter" />
+                    <feComposite in="SourceGraphic" in2="buttonFilter" operator="atop" />
+                    <feBlend in="SourceGraphic" in2="buttonFilter" />
+                  </filter>
+                </defs>
+              </svg>
+              <a href="#423758" style={{ display: "inline-flex", position: "relative", filter: "url(#culture-gooey-filter)", textDecoration: "none" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--lime)", color: "var(--text)", fontSize: 16, fontWeight: 700, lineHeight: 1.25, padding: "8px 20px", borderRadius: 999, whiteSpace: "nowrap", overflow: "hidden" }}>I&rsquo;m intrigued</span>
+                <span aria-hidden="true" style={{ background: "var(--lime)", flexShrink: 0, overflow: "hidden", display: "inline-flex", alignItems: "center", justifyContent: "center", marginLeft: -4, borderRadius: 999, width: 36, height: 36 }} />
+              </a>
+              <span aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 36, height: 36, display: "inline-flex", alignItems: "center", justifyContent: "center", zIndex: 20 }}>
+                <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" style={{ transform: "rotate(90deg)" }}><path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" /></svg>
+              </span>
+            </div>
           </div>
         </div>
       </section>

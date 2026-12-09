@@ -182,13 +182,13 @@ export default function TestimonialsPage() {
 @media(max-width:640px){.r17-ai-img{width:56px;border-radius:10px}}
 .r18-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .page-hero h1.r18-t-eyebrow{font-size:15px;font-weight:500;line-height:1.4;letter-spacing:0;margin:0 0 20px}
-.r18-t-h2{font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:700;text-align:center;max-width:576px;margin:4px auto 0}
-@media(min-width:768px){.r18-t-h2{font-size:30px;max-width:448px}}
-@media(min-width:1024px){.r18-t-h2{font-size:36px}}
+.r18-t-h2{font-size:36px;line-height:1;letter-spacing:-.03em;font-weight:700;text-align:center;max-width:576px;margin:4px auto 0;text-wrap:balance}
+@media(min-width:768px){.r18-t-h2{font-size:40px;max-width:448px}}
+@media(min-width:1024px){.r18-t-h2{font-size:48px}}
 @media(min-width:1280px){.r18-t-h2{max-width:768px}}
-@media(min-width:1536px){.r18-t-h2{font-size:60px}}
-@media(min-width:2560px){.r18-t-h2{font-size:72px}}
-.r18-t-grid{display:grid;gap:24px;row-gap:40px}
+@media(min-width:1450px){.r18-t-h2{font-size:72px}}
+@media(min-width:2100px){.r18-t-h2{font-size:80px}}
+.r18-t-grid{display:grid;gap:32px;row-gap:40px}
 @media(min-width:768px){.r18-t-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1024px){.r18-t-grid{row-gap:80px}}
 @media(min-width:1280px){.r18-t-grid{grid-template-columns:1fr 1fr 1fr}}
@@ -227,8 +227,8 @@ export default function TestimonialsPage() {
 @media(min-width:1024px){.r18-t-role{font-size:14px}}
 .r18-t-quote-wrap{position:relative;margin-top:32px}
 .r18-t-quote-mark{position:absolute;top:0;left:0;width:16px;height:11px;color:var(--text)}
-.r18-t-quote{font-size:18px;line-height:1.35;letter-spacing:-.02em;font-weight:400;text-indent:56px;margin:0}
-@media(min-width:2560px){.r18-t-quote{font-size:20px}}
+.r18-t-quote{font-size:20px;line-height:1.15;letter-spacing:-.025em;font-weight:400;text-indent:56px;margin:0;text-wrap:balance}
+@media(min-width:2100px){.r18-t-quote{font-size:24px}}
 .r18-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
 .r18-modal.r18-open{opacity:1;pointer-events:auto}
 .r18-modal-backdrop{position:absolute;inset:0;background:rgba(1,2,2,.8)}

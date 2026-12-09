@@ -57,6 +57,55 @@ export default function SiteNav() {
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
+  // Round 21 (item 13): live header behaviour (fresh
+  // ~/workspace/r20/a-home-live.html): fixed overlay; scrolled
+  // (scrollY > 10) shrinks the pill to 60rem / 16rem and adds
+  // .header-background; scrolling down past 400px slides it away (live:
+  // -translate-y-16 | lg:-translate-y-28, 1s) and the wrapper goes
+  // pointer-events-none; scrolling up / back above 400px brings it back.
+  // The showreel modal hides it too (live's hideHeader event); the
+  // mobile menu forces it visible (the menu lives inside the header, so
+  // hiding would take the menu with it).
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollHidden, setScrollHidden] = useState(false);
+
+  useEffect(() => {
+    let prevY = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        setScrolled(y > 10);
+        const next = y > prevY && y > 400;
+        setScrollHidden((prev) => (next === prev ? prev : next));
+        prevY = y;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const headerHidden = (scrollHidden || showreelOpen) && !mobileOpen;
+
+  // Live mobileMenu(): opening the mobile menu locks body scroll and
+  // adds .header-background to the header (the menu panel itself has no
+  // background — it reads off the header's blurred fill); closing
+  // restores both.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
   // Round 17 (item 13b): the live /contact page has NO sticky "👀" badge
   // anywhere in its HTML (0 occurrences in fresh ~/workspace/r17/
   // contact.html — no "sticky-contact", no "LET'S TALK"), while every other
@@ -180,7 +229,16 @@ export default function SiteNav() {
           site) and only made visible when opened; the modal carries the
           live site's own Play/Pause + Mute links. */}
       <VimeoModal videoId="922839949" onClose={() => setShowreelOpen(false)} visible={showreelOpen} />
-      <header className="nav">
+      {/* Round 21 (item 13): live's fixed header wrapper — `fixed top-0
+          left-0 w-full flex justify-center z-header` (z 102) around the
+          py-2 | lg:py-3 container and the hide-on-scroll translate div;
+          the <header> itself is the 99vw pill. This takes the header out
+          of flow (removing exactly the 77px the sticky bar occupied) so
+          every section sits at live's absolute page Y. */}
+      <div className={`site-nav-fixed${headerHidden ? " site-nav-fixed-hidden" : ""}`}>
+      <div className="site-nav-container">
+      <div className={`site-nav-hide${headerHidden ? " site-nav-hide-hidden" : ""}`}>
+      <header className={`nav${scrolled || mobileOpen ? " header-background" : ""}${scrolled ? " nav-scrolled" : ""}${mobileOpen ? " nav-menu-open" : ""}`}>
       <div className="container nav-inner">
         {/* Round 17 (item 11b): live logo link's accessible name is
             "Shape Logo link to home page" (fresh r17/home.html: the link
@@ -524,7 +582,10 @@ export default function SiteNav() {
         </nav>
       )}
 
-    </header>
+      </header>
+      </div>
+      </div>
+      </div>
     </>
   );
 }

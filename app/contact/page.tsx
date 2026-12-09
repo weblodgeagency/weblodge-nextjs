@@ -125,7 +125,19 @@ export default function ContactPage() {
                lg:top-4 lg:left-0 of the text column on live (it shares
                the H2's top row; the H2's indent clears it), not in flow
                above the H2. */
-            ".contact-hero{padding:80px 0 40px}@media(min-width:1024px){.contact-hero{padding:128px 0 64px}}@media(min-width:1280px){.contact-hero{padding:160px 0 64px}}.contact-hero-wrap{padding:0 8px}@media(min-width:640px){.contact-hero-wrap{padding:0 24px}}@media(min-width:1280px){.contact-hero-wrap{padding:0 48px}}@media(min-width:1450px){.contact-hero-wrap{padding:0 80px}}@media(min-width:1800px){.contact-hero-wrap{padding:0 160px}}@media(min-width:2100px){.contact-hero-wrap{padding:0 240px}}.contact-hero-row{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid #f3f4f6;padding-bottom:40px}.contact-hero-textcol{position:relative;padding:0 8px;width:68.75%;margin-bottom:40px}@media(min-width:1024px){.contact-hero-textcol{width:75%;margin-bottom:0;padding:0 12px}}@media(min-width:1280px){.contact-hero-textcol{padding:0 16px}}@media(min-width:1450px){.contact-hero-textcol{width:81.25%}}.contact-hero-videocol{padding:0 8px;width:50%}@media(min-width:640px){.contact-hero-videocol{width:33.333%}}@media(min-width:768px){.contact-hero-videocol{width:25%}}@media(min-width:1024px){.contact-hero-videocol{width:16.667%;padding:0 12px}}@media(min-width:1280px){.contact-hero-videocol{padding:0 16px}}.contact-hero-eyebrow{margin-bottom:12px}@media(min-width:1024px){.contact-hero-eyebrow{position:absolute;top:16px;left:0;margin-bottom:0}}",
+            ".contact-hero{padding:80px 0 40px}@media(min-width:1024px){.contact-hero{padding:128px 0 64px}}@media(min-width:1280px){.contact-hero{padding:160px 0 64px}}.contact-hero-wrap{padding:0 8px}@media(min-width:640px){.contact-hero-wrap{padding:0 24px}}@media(min-width:1280px){.contact-hero-wrap{padding:0 48px}}@media(min-width:1450px){.contact-hero-wrap{padding:0 80px}}@media(min-width:1800px){.contact-hero-wrap{padding:0 160px}}@media(min-width:2100px){.contact-hero-wrap{padding:0 240px}}.contact-hero-row{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid #f3f4f6;padding-bottom:40px}.contact-hero-textcol{position:relative;padding:0 8px;width:68.75%;margin-bottom:40px}@media(min-width:1024px){.contact-hero-textcol{width:75%;margin-bottom:0;padding:0 12px}}@media(min-width:1280px){.contact-hero-textcol{padding:0 16px}}@media(min-width:1450px){.contact-hero-textcol{width:81.25%}}.contact-hero-videocol{padding:0 8px;width:50%}@media(min-width:640px){.contact-hero-videocol{width:33.333%}}@media(min-width:768px){.contact-hero-videocol{width:25%}}@media(min-width:1024px){.contact-hero-videocol{width:16.667%;padding:0 12px}}@media(min-width:1280px){.contact-hero-videocol{padding:0 16px}}.contact-hero-eyebrow{margin-bottom:12px}@media(min-width:1024px){.contact-hero-eyebrow{position:absolute;top:16px;left:0;margin-bottom:0}}" +
+            /* Round 21 (2026-12-09, fresh live /contact/ HTML + live
+               stylesheet app-1ce29d0770.css): live's form section has NO
+               top padding — its wrapper is `pb-20 | lg:pb-24 | 2xl:pb-32
+               | 4xl:pb-40` (bottom only: 80/96/128/160px) — and the inner
+               flex row carries `lg:-mt-4` (-16px at >=1024). The replica
+               instead got globals `section{padding:96px 0}` (+96px) plus
+               `.contact-wrap{margin-top:48px}` (+48px), pushing the form
+               intro ~160px below live. Page-scoped overrides (globals.css
+               untouched): top padding 0, live's bottom padding scale, and
+               the -16px row offset. Hero padding/geometry untouched
+               (round 20 verified it exact). */
+            ".contact{padding:0 0 80px}@media(min-width:1024px){.contact{padding:0 0 96px}}@media(min-width:1450px){.contact{padding:0 0 128px}}@media(min-width:2100px){.contact{padding:0 0 160px}}.contact-wrap{margin-top:0}@media(min-width:1024px){.contact-wrap{margin-top:-16px}}",
         }}
       />
       <section className="page-hero contact-hero">

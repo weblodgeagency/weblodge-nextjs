@@ -195,12 +195,21 @@ const REVIEWS: { quote: string; name?: string; company?: string }[] = [
 const TEAM_VIDEOS = TEAM_QA_VIDEOS;
 
 const ABOUT_BLOG = [
+  // Round 21 (2026-12-09, fresh live /about/ HTML): the Andy, Joe and
+  // workation excerpts carry the LITERAL 6 characters "&nbsp;" as
+  // visible text on live (live source: "MadeByShape.&amp;nbsp;I
+  // started…", "here at Shape,&amp;nbsp;if you want…", "In this blog
+  // post&amp;nbsp;I'll explain…") — a double-escaped entity, NO
+  // U+00A0. The strings below hold those 6 characters; React escapes
+  // them to &amp;nbsp; in HTML, so the render shows "&nbsp;" exactly
+  // as live. The Ella excerpt is different: live holds a REAL U+00A0
+  // there ("design.\u00a0Here's why…"), so it keeps \u00a0.
   { slug: "our-culture-our-value-our-studio", title: "Our Culture, Our Value & Our Studio", excerpt: "In our own words, how important culture, values and studio environment is to us as a web design agency at MadeByShape", author: "Natasia", authorImg: NATASIA_SQUARE, readTime: "6 min read", image: HOME_BLOG_POSTS[1].image },
   { slug: "why-havent-we-upscaled-our-web-design-business", title: "Why haven’t we upscaled our web design business?", excerpt: "Co-Founder of MadeByShape, Andy Golpys, explains why we haven't turned our digital agency of 10 staff into 30.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "10 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=aebfb985f5cdf11a3507bf900a56376d" },
   { slug: "why-i-chose-to-work-for-a-small-design-agency", title: "Why I chose to work for a small design agency", excerpt: "The size of the business you work for should be well-considered when looking for a job in design. Here's why I chose to work for a small design agency...", author: "Ella", authorImg: ELLA_PHOTO, readTime: "3 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Small-Agency.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652349998&s=9156e9d6dfa47dfa7725b32e830e6017" },
-  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape.\u00a0I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-21.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416875&s=f0ddced4223436b85bc6fad2056f7dd3" },
-  { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I’m the newest addition to the team here at Shape,\u00a0if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a" },
-  { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post I'll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=7c5082a4258c86a5b06d2e46bd739387" },
+  { slug: "why-our-studio-just-outside-of-manchester-works-for-us", title: "Why our studio just outside of Manchester works for us", excerpt: "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape.&nbsp;I started my web career 18 years ago as a freelancer, whilst at University. I produced w...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-21.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416875&s=f0ddced4223436b85bc6fad2056f7dd3" },
+  { slug: "joe-buckley-why-i-chose-shape", title: "Joe Buckley, why I chose Shape", excerpt: "I’m the newest addition to the team here at Shape,&nbsp;if you want to get to know me better, go and take a read of my profile. ...", author: "Joe", authorImg: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`, readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=4e8597f5a100fd70b02e27b8e9106f9a" },
+  { slug: "our-workation-to-whalley-via-airbnb", title: "Our workation to Whalley via Airbnb", excerpt: "We hired an Airbnb in Whalley for the whole team to work together, and it was fantastic. In this blog post&nbsp;I'll explain why we did it, how it...", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=7c5082a4258c86a5b06d2e46bd739387" },
   { slug: "celebrating-13-years-the-agency", title: "Celebrating 13 years: The Agency", excerpt: "We started MadeByShape in 2010. In this article we look back at how the Agency was created.", author: "Andy", authorImg: ANDY_SQUARE, readTime: "8 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Celebrating-10-years-poem/celebrating-13-years-the-agency-thumb.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1684484293&s=16b00c41f1cfd01a217b5639e92f6b11" },
 ];
 
@@ -259,6 +268,13 @@ export default function AboutPage() {
 @media(min-width:768px){.page-hero h1.about-hero-heading{font-size:72px}}
 @media(min-width:1280px){.page-hero h1.about-hero-heading{font-size:96px}}
 @media(min-width:2100px){.page-hero h1.about-hero-heading{font-size:112px}}
+/* Round 21 (coordinator fold; Worker E's header-fix follow-up): live /about/ hero is
+   pt-20 | lg:pt-32 | xl:pt-40 + xl:-mt-10 (r19 live about HTML). After the fixed-header
+   change the replica H1 sat at y=64 vs live y=120 at 1440px. These overrides restore
+   live's hero top spacing (net 120px at xl). */
+section.page-hero.about-hero{padding-top:80px}
+@media(min-width:1024px){section.page-hero.about-hero{padding-top:128px}}
+@media(min-width:1280px){section.page-hero.about-hero{padding-top:160px;margin-top:-40px}}
 /* Round 20: live /about/ stats are a Swiper with slidesPerView 1 /
    2 @768 / 3 @1024 / 4 @1280 — a 4-column horizontal row at desktop.
    The replica stacked them in full-width .faq-list rows. Same
@@ -271,15 +287,17 @@ export default function AboutPage() {
 .about-stats .faq-item{border-bottom:0;padding:0 8px}
 @media(min-width:1024px){.about-stats .faq-item{padding:0 12px}}
 @media(min-width:1280px){.about-stats .faq-item{padding:0 16px}}
-/* Round 20: the awards marquee track is 16 duplicates + the full 26
-   (42 images), not two identical 26-image halves, so the globals.css
-   marquee (-50% loop point) is not seamless here. The track translates
-   by the first set's measured width (--r20-shift, set by the inline
-   script next to the marquee once its images load; the -50% fallback
-   applies until then). 22s keeps the old linear speed (26 images in
-   36s -> 16 images in ~22s). */
-.logo-marquee-track{animation:r20-marquee 22s linear infinite}
-@keyframes r20-marquee{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--r20-shift,50%)))}}
+/* Round 21: the awards marquee track is [last 8] + [26] + [first 8]
+   (42 images), live's rendered DOM order — not two identical
+   26-image halves, so the globals.css marquee (-50% loop point) is
+   not seamless here. The track must START translated by the [last 8]
+   prefix's width (--r20-from) so the first visible set is the 26,
+   and loop by the 26-set's width (--r20-to), both measured by the
+   inline script next to the marquee once its images load (the 0 /
+   -50% fallbacks apply until then). 36s keeps the old linear speed
+   (26 images in 36s). */
+.logo-marquee-track{animation:r20-marquee 36s linear infinite}
+@keyframes r20-marquee{from{transform:translateX(var(--r20-from,0px))}to{transform:translateX(var(--r20-to,-50%))}}
 `,
         }}
       />
@@ -588,25 +606,43 @@ export default function AboutPage() {
           <div style={{ display: "flex", justifyContent: "center", marginTop: 40 }}>
             <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
           </div>
-          {/* Live /about/ stats: a carousel of 4 slides, each an H3 label
-              + a big animated digit-roller number + a description
-              paragraph (see ABOUT_STATS / StatNumber above). A small
-              inline script observes the stat numbers and flips
-              data-inview when they scroll into view; CSS then rolls each
-              digit strip to its target. Like the video script it polls
-              and re-observes fresh nodes, because the site-wide React
+          {/* Live /about/ stats: ONE carousel container holding 4
+              slides, each an H3 label + a big animated digit-roller
+              number + a description paragraph (see ABOUT_STATS /
+              StatNumber above). Fresh live /about/ HTML (2026-12-09,
+              js-carousel-308025): the container is a plain <div>
+              (x-data="statistics", NO href, NO role, NO enclosing
+              link — 0 <a> tags inside the stats block) holding
+              <div class="swiper"> > <div class="swiper-wrapper"> >
+              4 <div class="swiper-slide">, with Previous/Next Slide
+              buttons after the slides (xl:hidden on live). Round 21
+              replicates that one container (outer div > .swiper >
+              .swiper-wrapper > 4 .swiper-slide); the
+              .faq-list.about-stats grid classes stay on the wrapper
+              so the verified 4-column row layout is unchanged, and
+              StatNumber is untouched. (The xl:hidden prev/next
+              buttons are not added: they need track-scroll logic the
+              grid layout does not have.) A small inline script
+              observes the stat numbers and flips data-inview when
+              they scroll into view; CSS then rolls each digit strip
+              to its target. Like the video script it polls and
+              re-observes fresh nodes, because the site-wide React
               #418 hydration error replaces the server-rendered nodes.
               Round 13: the roll is 1.5s (was 0.9s) and the observer
               fires at 50% visible (was 25%), so the roll is actually
               seen happening instead of finishing mid-scroll. */}
-          <div className="faq-list about-stats" style={{ marginTop: 32 }}>
-            {ABOUT_STATS.map((s) => (
-              <div key={s.label} className="faq-item">
-                <h3>{s.label}</h3>
-                <StatNumber value={s.value} />
-                <p>{s.desc}</p>
+          <div className="about-stats-carousel">
+            <div className="swiper js-carousel-308025">
+              <div className="faq-list about-stats swiper-wrapper" style={{ marginTop: 32 }}>
+                {ABOUT_STATS.map((s) => (
+                  <div key={s.label} className="faq-item swiper-slide">
+                    <h3>{s.label}</h3>
+                    <StatNumber value={s.value} />
+                    <p>{s.desc}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
           <script
             dangerouslySetInnerHTML={{
@@ -775,29 +811,42 @@ export default function AboutPage() {
           </div>
           <div className="logo-marquee">
             <div className="logo-marquee-track">
-              {/* Live /about/ awards marquee (round 20, fresh live /about/
-                  HTML ~/workspace/r20/c-about.html, js-carousel-260625):
-                  the live Swiper (headingImageCarousel, loop mode) renders
-                  42 <img> in the DOM: its 16 loop duplicates — the LAST 8
-                  certificates then the FIRST 8 — followed by the full 26
-                  in live order. The replica duplicated all 26 exactly
-                  twice (52). First set = AWARD_IMAGES[18..25] +
-                  AWARD_IMAGES[0..7]; then the full 26. */}
-              {[...AWARD_IMAGES.slice(18), ...AWARD_IMAGES.slice(0, 8), ...AWARD_IMAGES].map((a, i) => (
+              {/* Live /about/ awards marquee (round 21, fresh live /about/
+                  HTML 2026-12-09, js-carousel-260625): the live SERVER
+                  HTML holds exactly the 26 unique certificates in live
+                  order, no duplicates — the duplicates are Swiper loop
+                  clones added client-side. Live's rendered DOM order is
+                  [last 8] + [26] + [first 8] (42 <img>), i.e. the
+                  visible stream is the full 26 in order first, then
+                  the first 16 (first-8 clones, then the real first 8
+                  again after the seamless jump) — which reconciles the
+                  earlier rendered-DOM note ([last 8] + [26] +
+                  [first 8]) with check 20's visible reading ([26] +
+                  [first 16]). The replica renders the same 42 in the
+                  same DOM order; the track starts translated by the
+                  first set's width so the first visible set is the
+                  26, and the loop shift is the 26-set's width (see
+                  --r20-from / --r20-to in the page <style> above).
+                  Round 20's order ([last 8] + [first 8] + [26]) was
+                  wrong: it showed the last 8 first. */}
+              {[...AWARD_IMAGES.slice(18), ...AWARD_IMAGES, ...AWARD_IMAGES.slice(0, 8)].map((a, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={i} src={a.src} alt={a.alt} loading="lazy" style={{ height: 120, width: "auto" }} />
               ))}
             </div>
           </div>
-          {/* Round 20: the track is 16 duplicates + the full 26 (42
-              images), not two identical 26-image halves, so the
-              globals.css -50% loop point is not seamless. The script
-              measures the first set's width (16 images + gaps) once
-              the images have loaded and the track translates by exactly
-              that (see --r20-shift in the page <style> above). */}
+          {/* Round 21: the track is [last 8] + [26] + [first 8] (42
+              images), live's rendered DOM order — not two identical
+              26-image halves, so the globals.css -50% loop point is
+              not seamless. The script measures the [last 8] prefix's
+              width (imgs[8] - imgs[0]) and the 26-set's width
+              (imgs[34] - imgs[8]) once the images have loaded and
+              sets --r20-from / --r20-to, so the track starts on the
+              26 and loops by exactly the 26-set's width (see the page
+              <style> above). */}
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){function set(){var t=document.querySelector('.logo-marquee-track');if(!t)return;var imgs=t.querySelectorAll('img');if(imgs.length<17)return;var shift=(imgs[16].offsetLeft-imgs[0].offsetLeft);if(!shift)return;t.style.setProperty('--r20-shift',shift+'px');}/* offsetLeft is layout, not image-load, so measure on parse + rAF + load + resize + a 1s retry. The images are lazy remote (svdcdn) and widen the track when they load, so also re-measure on every image load and via ResizeObserver on the track — otherwise the shift stays at the unloaded value (16 x 64px gap = 1024px) and the loop jumps mid-image. */var t=document.querySelector('.logo-marquee-track');if(t){var imgs=t.querySelectorAll('img');for(var i=0;i<imgs.length;i++){if(!imgs[i].complete)imgs[i].addEventListener('load',set);}if(window.ResizeObserver){new ResizeObserver(set).observe(t);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',set);}set();requestAnimationFrame(set);window.addEventListener('load',set);window.addEventListener('resize',set);setTimeout(set,1000);})();`,
+              __html: `(function(){function set(){var t=document.querySelector('.logo-marquee-track');if(!t)return;var imgs=t.querySelectorAll('img');if(imgs.length<35)return;var from=(imgs[8].offsetLeft-imgs[0].offsetLeft);var shift=(imgs[34].offsetLeft-imgs[8].offsetLeft);if(!shift)return;t.style.setProperty('--r20-from',(-from)+'px');t.style.setProperty('--r20-to',(-(from+shift))+'px');}/* offsetLeft is layout, not image-load, so measure on parse + rAF + load + resize + a 1s retry. The images are lazy remote (svdcdn) and widen the track when they load, so also re-measure on every image load and via ResizeObserver on the track — otherwise the shift stays at the unloaded value and the loop jumps mid-image. */var t=document.querySelector('.logo-marquee-track');if(t){var imgs=t.querySelectorAll('img');for(var i=0;i<imgs.length;i++){if(!imgs[i].complete)imgs[i].addEventListener('load',set);}if(window.ResizeObserver){new ResizeObserver(set).observe(t);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',set);}set();requestAnimationFrame(set);window.addEventListener('load',set);window.addEventListener('resize',set);setTimeout(set,1000);})();`,
             }}
           />
         </div>

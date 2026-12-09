@@ -105,9 +105,9 @@ const TEAM_BLOG_EXCERPTS: Record<string, string> = {
   "why-i-chose-to-work-for-a-small-design-agency":
     "The size of the business you work for should be well-considered when looking for a job in design.\u00a0Here's why I chose to work for a small design agency...",
   "why-our-studio-just-outside-of-manchester-works-for-us":
-    "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape. I started my web career 18 years ago as a freelancer, whilst at University. I pr...",
+    "Hi, I'm Andy Golpys, Co-Founder here at MadeByShape.&nbsp;I started my web career 18 years ago as a freelancer, whilst at University. I pr...",
   "joe-buckley-why-i-chose-shape":
-    "I’m the newest addition to the team here at Shape, if you want to get to know me better, go and take a read of my profile. ...",
+    "I’m the newest addition to the team here at Shape,&nbsp;if you want to get to know me better, go and take a read of my profile. ...",
 };
 
 function findBlogPost(slug: string) {
@@ -349,15 +349,22 @@ function MeetYouCell() {
 // first 8 team members twice — 24 cards total, 14 "MadeByShape" links
 // (the live Swiper's loop mode clones slides client-side; its clones
 // are NOT aria-hidden, so they count in the accessibility tree).
-// duplicateFirst duplicates that many LEADING members after the full
+// duplicateFirst duplicates that many LEADING items after the full
 // set, rendered only after mount like live's client-side clones and
 // NOT aria-hidden, so the /about carousel has 24 cards and 14
 // "MadeByShape" links in the accessibility tree, as on live. The
 // About page passes duplicateFirst={8}: the first 8 of its rotated
-// order (Nick, Roxie, Kerry, Andy, Jason, Tom, Jo, Mike — LinkedIn
-// among them: Kerry, Andy, Tom = 3 extra links, 11 + 3 = 14). The old
-// round-16 full-set duplication (all 16 slides again, aria-hidden)
-// is gone: live clones 8 slides, not the whole set.
+// order INCLUDING the "You" card (Nick, Roxie, Kerry, You, Andy,
+// Jason, Tom, Jo — LinkedIn among them: Kerry, Andy, Tom = 3 extra
+// links, 11 + 3 = 14). Round 21 (2026-12-09, check 20): the old code
+// filtered to MEMBERS only, so it cloned Mike instead of the "You"
+// card and "You" appeared once, not twice as on live. Fresh live
+// /about/ HTML (2026-12-09, js-carousel-189): live DOM order is
+// Andy, Jason, Tom, Jo, Mike, Ella, Mark, Natasia, Joe, Chris, Ruby,
+// Dipper, Nick, Roxie, Kerry, You — rotated, the first 8 are Nick,
+// Roxie, Kerry, You, Andy, Jason, Tom, Jo. The old round-16
+// full-set duplication (all 16 slides again, aria-hidden) is gone:
+// live clones 8 slides, not the whole set.
 export function TeamCarousel({
   members,
   showYouCard = false,
@@ -403,18 +410,14 @@ export function TeamCarousel({
         : Math.max(0, Math.min(youCardIndex, items.length));
     items.splice(at, 0, { kind: "you" });
   }
-  // The live Swiper loop clones: the first `duplicateFirst` MEMBERS
-  // (the "You" card is not a member and is never cloned), appended
-  // after the full set in render order.
-  const duplicateMembers =
+  // The live Swiper loop clones: the first `duplicateFirst` ITEMS
+  // of the rendered order, INCLUDING the "You" card when it falls
+  // inside them (live /about/ second set: Nick, Roxie, Kerry, You,
+  // Andy, Jason, Tom, Jo — round 21, fresh live /about/ HTML).
+  const duplicateItems =
     duplicateFirst === undefined
       ? []
-      : items
-          .filter(
-            (item): item is { kind: "member"; member: TeamMember } =>
-              item.kind === "member"
-          )
-          .slice(0, Math.max(0, duplicateFirst));
+      : items.slice(0, Math.max(0, duplicateFirst));
 
   const slides = (keyPrefix: string) => (
     <>
@@ -449,16 +452,25 @@ export function TeamCarousel({
           }}
         >
           {slides("a")}
-          {/* Round 20: live's Swiper loop clones (first 8 members),
-              rendered only after mount like live's client-side clones
-              and NOT aria-hidden — live's clones count in the
-              accessibility tree (24 cards, 14 "MadeByShape" links). */}
+          {/* Round 20: live's Swiper loop clones (first 8 items,
+              "You" card included), rendered only after mount like
+              live's client-side clones and NOT aria-hidden — live's
+              clones count in the accessibility tree (24 cards, 14
+              "MadeByShape" links). Round 21: the duplicate set is
+              Nick, Roxie, Kerry, You, Andy, Jason, Tom, Jo — the
+              "You" card appears twice, as on live. */}
           {mounted &&
-            duplicateMembers.map((item) => (
-              <div key={`b-${item.member.slug}`} className="r8-carousel-slide">
-                <TeamCard member={item.member} />
-              </div>
-            ))}
+            duplicateItems.map((item) =>
+              item.kind === "you" ? (
+                <div key="b-you" className="r8-carousel-slide">
+                  <YouCard />
+                </div>
+              ) : (
+                <div key={`b-${item.member.slug}`} className="r8-carousel-slide">
+                  <TeamCard member={item.member} />
+                </div>
+              )
+            )}
         </div>
       </div>
       {/* Round 18: no Previous/Next Slide links — the live team

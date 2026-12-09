@@ -5,7 +5,6 @@ import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
 import VimeoModal from "./components/VimeoModal";
-import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 import { blogImageAlt, blogAvatarAlt } from "./data/blog-post-meta";
 
@@ -77,16 +76,36 @@ export default function Home() {
 
   return (
     <>
-      {/* Round 20 (live-measured 2026-12-09, 1440x900): the live hero
-          video sits 19px lower (y=160 vs 141) because the live header is
-          a floating pill (bottom y=92) while the replica header bar ends
-          at y=77 — the hero's own top padding is the same. Push the hero
-          down 19px at desktop widths. The live testimonial image is
-          60vh tall (540px at a 900px viewport; 40vh at md), not 16:9. */}
+      {/* Round 21 (item 13 changed the header to a FIXED overlay, so
+          round 20's +19px patch no longer applies): the live hero
+          wrapper is `pt-20 | lg:pt-32 | xl:pt-40` (80/128/160px) with
+          `pb-10 | lg:pb-16` (40/64px) below the video, and with the
+          header out of flow the replica hero needs the same padding —
+          80px base, 128px at >=1024px, 160px at >=1280px — so the hero
+          video sits at y=160 at 1440x900 as on live (live-measured
+          2026-12-09, 1920x1000: video y=160, h=882, bottom=1042;
+          hero pb=64px, section bottom=1106). The "Hear from Andy"
+          pill is NOT fixed by the padding alone: live's pill is a
+          `sticky bottom-6 self-end` item in an absolute h-full
+          container beside the video, so at scroll 0 it sticks 24px
+          above the viewport bottom (live y=908 at 1920x1000) while
+          the replica's absolute pill sat at y=950 — 42px lower.
+          The .hero-pill-wrap rules below reproduce live's mechanism
+          (see the hero markup). One trap: globals.css sets
+          `html, body { overflow-x: hidden }`, and `overflow-x:hidden`
+          on BODY traps `position:sticky` in Chrome — the pill stayed
+          at its natural y=950 instead of sticking to y=908 (verified
+          live in the local render: toggling either html or body to
+          overflow-x:visible moves the pill to y=908). So this page
+          also overrides `body{overflow-x:visible}`; `html` keeps
+          overflow-x:hidden, so the viewport still clips horizontal
+          overflow exactly as before (no horizontal scrollbar).
+          The live testimonial image is 60vh tall (540px at a 900px
+          viewport; 40vh at md), not 16:9. */}
       <style
         dangerouslySetInnerHTML={{
           __html:
-            "@media (min-width:1024px){section.hero#showreel{padding-top:83px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}",
+            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}",
         }}
       />
       {/* ---------- HERO ---------- */}
@@ -147,27 +166,27 @@ export default function Home() {
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
               </video>
-              {/* Live hero pill: "Hear from Andy / Co-Founder of Shape"
-                  (Andy photo in a circle). On live it dispatches modal
-                  430895, whose Vimeo iframe is 822986690 — Vimeo's own
-                  title for that video is "MadeByShape Airbnb Workation"
-                  (aerial shot of the Whalley Airbnb house). The
-                  Stoneletters testimonial video is 743096229 and opens
-                  from the testimonial feature block, NOT from this pill
-                  (round 13: verified against fresh live HTML + Vimeo
-                  oEmbed titles + both thumbnails). */}
-              {/* Live hero pill: an <a href="#"> LINK (r16/home.html,
-                  modal 430895), not a button — same for the expertise
-                  pill below (modal 430950). Click opens the Andy modal. */}
-              {/* Live hero pill (round 20, measured 2026-12-09, 1440x900):
-                  255.5x68, two lines — "Hear from Andy" / "Co-Founder of
-                  Shape" (16px, second line font-light grey) — white
-                  rounded-full pill, 56px photo circle with the white play
-                  triangle overlaid, padding 6px 32px 6px 6px, sitting
-                  24px from the video panel's right/bottom edges
-                  (bottom:24px; right:24px). The replica's old pill was a
-                  single 395px-wide line ("Hear from Andy — Co-Founder of
-                  Shape", 15px, 36px photo, bottom/right 20px). */}
+            </div>
+            {/* Live hero pill (round 21, live-measured 2026-12-09,
+                1920x1000): the pill is NOT inside the video panel on
+                live — it is a `sticky bottom-6 self-end` item in an
+                absolute h-full container beside the video, so at
+                scroll 0 it sticks 24px above the viewport bottom
+                (live pill y=908, bottom=976) and settles 24px above
+                the video bottom once scrolled (y=950, bottom=1018).
+                The replica's old absolute pill inside the panel sat
+                at y=950 at scroll 0 — 42px lower than live. This
+                wrapper (.hero-pill-wrap, see the page <style>) is
+                the same mechanism: absolute, h-full of the panel
+                wrap, pill sticky bottom:24px, self-end. Visuals
+                unchanged: 256x68, two lines — "Hear from Andy" /
+                "Co-Founder of Shape" (16px, second line font-light
+                grey) — white rounded-full pill, 56px photo circle
+                with the white play triangle overlaid, padding
+                6px 32px 6px 6px. On live it dispatches modal 430895
+                (Vimeo 822986690, "MadeByShape Airbnb Workation");
+                an <a href="#"> LINK (r16/home.html), not a button. */}
+            <div className="hero-pill-wrap">
               <a
                 href="#"
                 className="hero-showreel-btn"
@@ -176,9 +195,10 @@ export default function Home() {
                   setAndyOpen(true);
                 }}
                 style={{
-                  position: "absolute",
+                  position: "sticky",
                   bottom: 24,
-                  right: 24,
+                  alignSelf: "flex-end",
+                  pointerEvents: "auto",
                   display: "inline-flex",
                   alignItems: "center",
                   borderRadius: 999,
@@ -588,7 +608,7 @@ export default function Home() {
                 {/* Author chip, attached under the quote. */}
                 <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", padding: 16, marginTop: -1, pointerEvents: "none" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={HANNAH_PHOTO} alt="Hannah Wessel" loading="lazy" style={{ width: 48, height: 48, borderRadius: 8, objectFit: "cover" }} />
+                  <img src={HANNAH_PHOTO} alt="Hannah Wessel Profile image" loading="lazy" style={{ width: 48, height: 48, borderRadius: 8, objectFit: "cover" }} />
                   <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
                     <span style={{ fontSize: 16 }}>Hannah Wessel</span>
                     <span style={{ fontWeight: 300, fontSize: 14, color: "#9ca3af" }}>Co-Founder, Stoneletters</span>
@@ -772,8 +792,29 @@ export default function Home() {
       </section>
 
       {/* ---------- "LET'S WORK TOGETHER" TICKER + PHOTO STRIP ---------- */}
-      {/* Live homepage order: blog → ticker → photo strip → AI → footer. */}
-      <WorkTogetherMarquee />
+      {/* Live homepage order: blog → ticker → photo strip → AI → footer.
+          Round 21: the live homepage ticker is plain <div>s (a ticker
+          with x-data="ticker", no <section>, no aria-label) — it exposes
+          NO "Let's work together" region/landmark (the real blog page
+          does expose that region). The shared WorkTogetherMarquee
+          renders a <section aria-label="Let's work together">, which is
+          correct for the blog page but wrong here, so the homepage
+          inlines the same six links as a plain div. Do not reintroduce
+          the component here. */}
+      <div className="work-together">
+        <div className="work-together-track">
+          {[0, 1, 2, 0, 1, 2].map((n, i) => (
+            <a key={i} href="/contact/" className="work-together-item">
+              <span className="work-together-text">Let&apos;s work together.</span>
+              <span className="work-together-arrow" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                  <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
 
       <PhotoStrip />
 

@@ -270,12 +270,146 @@ section {
 }
 
 /* ---------- Nav ---------- */
-.nav {
-  position: sticky;
+/* Round 21 (item 13): the live header is a FIXED overlay, not sticky
+   (fresh ~/workspace/r20/a-home-live.html + ~/workspace/r19/live-app.css):
+   the fixed wrapper is `fixed top-0 left-0 w-full flex justify-center
+   z-header` (z-header = 102) around a `py-2 | lg:py-3` container; the
+   <header> itself is a 99vw pill (`relative z-30 rounded-3xl |
+   lg:rounded-full`), transparent at the top, shrinking to 60rem (>=1024px)
+   / 16rem (<1024px) with a blurred #f5f5f5 background once scrolled past
+   10px (GSAP 0.6s power4.out + .header-background), and sliding up out
+   of view (-4rem | lg:-7rem, 1s) when scrolling down past 400px; the
+   wrapper also goes pointer-events-none while hidden, and the header
+   hides while a modal is open (live's hideHeader event). The replica's
+   sticky in-flow bar (76px + 1px border = 77px) pushed every section
+   77px below live; fixed removes exactly that 77px — no compensating
+   padding is added anywhere. */
+.site-nav-fixed {
+  position: fixed;
   top: 0;
-  z-index: 50;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 102;
+}
+
+.site-nav-fixed-hidden {
+  pointer-events: none;
+}
+
+.site-nav-container {
+  display: inline-flex;
+  justify-content: center;
+  position: relative;
+  z-index: 20;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+@media (min-width: 1024px) {
+  .site-nav-container {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+.site-nav-hide {
+  width: 100%;
+  transition: transform 1s ease;
+}
+
+.site-nav-hide-hidden {
+  transform: translateY(-64px);
+}
+
+@media (min-width: 1024px) {
+  .site-nav-hide-hidden {
+    transform: translateY(-112px);
+  }
+}
+
+.nav {
+  position: relative;
+  z-index: 30;
+  width: 99vw;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  border-radius: 24px;
+  transition:
+    width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    border-radius: 999px;
+  }
+}
+
+/* Live widths once scrolled past 10px: 60rem at lg+, 16rem below. */
+.nav-scrolled {
+  width: 16rem;
+}
+
+@media (min-width: 1024px) {
+  .nav-scrolled {
+    width: 60rem;
+  }
+}
+
+/* Live mobileMenu(): 94vw while the mobile menu is open (below lg only;
+   the toggle is hidden at lg+). Must come after .nav-scrolled. */
+@media (max-width: 1023px) {
+  .nav-menu-open {
+    width: 94vw;
+  }
+}
+
+/* Live .header-background (fresh ~/workspace/r19/live-app.css):
+   blurred rgba(245,245,245,.9); md blur(0) opacity 1; xl blur(10px)
+   opacity .8; dark rgba(38,40,44,.9/.8). */
+.header-background {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background-color: rgba(245, 245, 245, 0.9);
+}
+
+@media (min-width: 768px) {
+  .header-background {
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    background-color: rgba(245, 245, 245, 1);
+  }
+}
+
+@media (min-width: 1280px) {
+  .header-background {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background-color: rgba(245, 245, 245, 0.8);
+  }
+}
+
+.dark .header-background,
+[data-theme="dark"] .header-background {
+  background-color: rgba(38, 40, 44, 0.9);
+}
+
+@media (min-width: 768px) {
+  .dark .header-background,
+  [data-theme="dark"] .header-background {
+    background-color: rgba(38, 40, 44, 1);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dark .header-background,
+  [data-theme="dark"] .header-background {
+    background-color: rgba(38, 40, 44, 0.8);
+  }
 }
 
 .nav-inner {
@@ -286,9 +420,21 @@ section {
   gap: 24px;
 }
 
+/* Round 21: live's mobile header is ~48px tall (logo h-8 / toggle h-12),
+   so its overlay is 48 + wrapper py-2 (16) = 64px — the replica's 76px
+   bar would cover 12px of the hero below it at 390px (live hero content
+   starts at pt-20 = 80px). 48px here + line-height:1 on the wordmark and
+   burger keeps every mobile header control inside the bar. */
+@media (max-width: 1023px) {
+  .nav-inner {
+    height: 48px;
+  }
+}
+
 .wordmark {
   font-size: 30px;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.03em;
   color: var(--text);
   flex-shrink: 0;
@@ -1099,69 +1245,190 @@ section {
 }
 
 /* ---------- "Like what you see?" ---------- */
-/* Round 19: live left-aligns the CTA band inside the footer panel
-   (heading column lg:w-7/16 | xl:w-6/16, button + badge stacked in the
-   same column, band offset ml-20 | md:ml-28 | xl:ml-40 from the panel
-   edge — same left-offset scale as .footer-cols-wrap, since this section
-   is a direct child of the same inner container). */
-.like {
-  padding: 16px 0 0;
+/* Round 21 (item 14): on live the "Do you like what you see?" heading
+   column and the Learn / Explore / Get-in-touch columns sit in ONE flex
+   row inside the footer panel (fresh ~/workspace/r20/a-home-live.html):
+   `<div class="w-full flex flex-wrap justify-between mb-10 ml-20 pt-4
+   relative z-30 | md:mb-16 md:ml-28 md:pt-8 | lg:pt-0 lg:mb-20
+   lg:flex-nowrap lg:ml-28 xl:ml-40">` — the CTA column is its first
+   child (`w-full mb-10 ... | lg:mb-0 lg:w-7/16 | xl:w-6/16`), the three
+   link columns are its other children. The replica stacked the CTA band
+   ABOVE the columns grid. The row wrapper below carries live's row
+   padding/margin/left-offset; the <section class="like"> is now the CTA
+   flex child, so its widths live here (43.75% lg / 37.5% xl — the same
+   rendered widths .like-col used to carry) and .like-col is 100% of it.
+   The row's margin-left scale is live's ml (80 / 112 md / 112 lg /
+   160 xl) minus the replica inner .container's side padding
+   (24 / 20 ≤600px / 32 ≥640 / 56 ≥1024 / 64 ≥1280 / 96 ≥1536 /
+   176 ≥1920 — the ≥1920 step clamps at 0, as before). */
+.footer-like-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  position: relative;
+  z-index: 30;
+  padding-top: 16px;
   margin-bottom: 40px;
   margin-left: 56px;
-  text-align: left;
 }
+
 @media (max-width: 600px) {
-  .like {
+  .footer-like-row {
     margin-left: 60px;
   }
 }
+
 @media (min-width: 640px) {
-  .like {
+  .footer-like-row {
     margin-left: 48px;
   }
 }
+
 @media (min-width: 768px) {
-  .like {
+  .footer-like-row {
     padding-top: 32px;
     margin-bottom: 64px;
     margin-left: 80px;
   }
 }
+
 @media (min-width: 1024px) {
-  .like {
+  .footer-like-row {
+    flex-wrap: nowrap;
     padding-top: 0;
     margin-bottom: 80px;
     margin-left: 56px;
   }
 }
+
 @media (min-width: 1280px) {
-  .like {
+  .footer-like-row {
     margin-left: 96px;
   }
 }
+
 @media (min-width: 1536px) {
-  .like {
+  .footer-like-row {
     margin-left: 64px;
   }
 }
+
 @media (min-width: 1920px) {
-  .like {
+  .footer-like-row {
     margin-left: 0;
+  }
+}
+
+/* Live link-column widths (same row): Learn / Explore `w-8/16 |
+   md:w-4/16 | lg:w-4/16 | xl:w-3/16`; Get in touch `w-full mt-5
+   max-w-xs transform -translate-x-12 | md:mt-0 | lg:mt-20 |
+   xl:max-w-sm | 2xl:max-w-md | 3xl:max-w-lg`. All three carry live's
+   -translate-x-12 (-48px). */
+.footer-col-learn,
+.footer-col-explore {
+  position: relative;
+  z-index: 20;
+  width: 50%;
+  transform: translateX(-48px);
+}
+
+@media (min-width: 768px) {
+  .footer-col-learn,
+  .footer-col-explore {
+    width: 25%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .footer-col-learn,
+  .footer-col-explore {
+    width: 18.75%;
+  }
+}
+
+.footer-col-contact {
+  width: 100%;
+  max-width: 320px;
+  /* Live's Get-in-touch column is w-full + max-w-*: its flex base is
+     the max-width, so it shares the row's shrink like the other
+     columns (a bare width:100% left its shrink factor at 0 and pushed
+     all the shrink onto Learn / Explore). */
+  flex: 0 1 320px;
+  margin-top: 20px;
+  transform: translateX(-48px);
+}
+
+@media (min-width: 768px) {
+  .footer-col-contact {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-col-contact {
+    margin-top: 80px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .footer-col-contact {
+    max-width: 384px;
+    flex-basis: 384px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .footer-col-contact {
+    max-width: 448px;
+    flex-basis: 448px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .footer-col-contact {
+    max-width: 512px;
+    flex-basis: 512px;
+  }
+}
+
+/* The CTA band is the row's first flex child: full width when wrapped
+   (below lg), 43.75% at lg / 37.5% at xl in the shared row. Its own
+   bottom margin is live's column margin (mb-10 | md:mb-24 | lg:mb-0);
+   the row's margin-bottom above is the gap to "Crafting since 2010". */
+.like {
+  padding: 0;
+  margin-bottom: 40px;
+  text-align: left;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .like {
+    margin-bottom: 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .like {
+    /* Live's CTA column is a plain width class (flex-shrink: 1), so it
+       shares the row's shrink with the link columns instead of forcing
+       all of it onto Learn / Explore (which left them ~148px wide
+       against live's ~210px). */
+    flex: 0 1 43.75%;
+    width: 43.75%;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .like {
+    flex: 0 1 37.5%;
+    width: 37.5%;
   }
 }
 
 .like-col {
   width: 100%;
-}
-@media (min-width: 1024px) {
-  .like-col {
-    width: 43.75%;
-  }
-}
-@media (min-width: 1280px) {
-  .like-col {
-    width: 37.5%;
-  }
 }
 
 /* Button + badge row inside the heading column (live: column at lg,
@@ -1802,40 +2069,23 @@ section {
   }
 }
 
-.footer-cols {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 48px;
-}
-
-.footer-cols p {
-  font-size: 15px;
-  color: #cccccc;
-  max-width: 340px;
-}
-
-.footer-cols h4 {
-  color: #ffffff;
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  margin-bottom: 16px;
-}
-
-.footer-cols ul {
+/* Round 21 (item 14): the old .footer-cols grid is gone — the three link
+   columns are direct children of .footer-like-row now (see the "Like
+   what you see?" section above). These rules style their shared content. */
+.footer-like-row ul {
   list-style: none;
 }
 
-.footer-cols li {
+.footer-like-row li {
   margin-bottom: 10px;
 }
 
-.footer-cols li a {
+.footer-like-row li a {
   font-size: 15px;
   color: #cccccc;
 }
 
-.footer-cols li a:hover {
+.footer-like-row li a:hover {
   color: #ffffff;
 }
 
@@ -1901,11 +2151,6 @@ section {
   .pill-ai {
     right: 0;
     bottom: -14px;
-  }
-
-  .footer-cols {
-    grid-template-columns: 1fr;
-    gap: 32px;
   }
 }
 
@@ -2041,6 +2286,7 @@ section {
   cursor: pointer;
   color: var(--text);
   font-size: 24px;
+  line-height: 1;
   padding: 6px;
 }
 
