@@ -48,7 +48,7 @@ export default function WorkCard({ project }: { project: WorkProject }) {
         </video>
       ) : project.media?.type === "image" ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="work-img" src={project.media.src} alt={project.client} loading="lazy" />
+        <img className="work-img" src={project.media.src} alt={project.media.alt ?? project.client} loading="lazy" />
       ) : (
         <div className="work-mock">
           <div className="case-mock">

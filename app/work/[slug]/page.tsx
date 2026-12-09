@@ -135,7 +135,9 @@ function CaseFooter() {
       <section className="ai-section">
         <div className="container">
           <span className="ai-eyebrow">Don't believe the hype?</span>
-          <h1>See what AI has to say about us</h1>
+          {/* Live H1 breaks after "has" (fresh live HTML 2026-12-09):
+              "See what AI has<br /> to say about us". */}
+          <h1>See what AI has<br /> to say about us</h1>
           <div className="ai-buttons">
             {AI_LINKS.map((l) => (
               <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
@@ -276,7 +278,7 @@ export default async function CaseStudyPage({
         <section className="ai-section">
           <div className="container">
             <span className="ai-eyebrow">Don't believe the hype?</span>
-            <h1>See what AI has to say about us</h1>
+            <h1>See what AI has<br /> to say about us</h1>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (
                 <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
@@ -332,7 +334,7 @@ export default async function CaseStudyPage({
             </div>
             <div className="case-hero-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={detail.heroImage} alt={project.client} />
+              <img src={detail.heroImage} alt={detail.heroAlt ?? project.client} />
               <div className="case-hero-notch">
                 {tags.slice(0, 2).map((t) => (
                   <span key={t} className="work-tag">{t}</span>
@@ -354,7 +356,7 @@ export default async function CaseStudyPage({
               {detail.team.map((m) => (
                 <span key={m.name} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.img} alt={m.name} width={48} height={48} style={{ borderRadius: "50%", objectFit: "cover" }} loading="lazy" />
+                  <img src={m.img} alt={m.alt ?? m.name} width={48} height={48} style={{ borderRadius: "50%", objectFit: "cover" }} loading="lazy" />
                   <span>{m.name}</span>
                 </span>
               ))}
@@ -375,9 +377,9 @@ export default async function CaseStudyPage({
             {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
             {detail.sections[0]?.images && (
               <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 32 }}>
-                {detail.sections[0].images.map((src) => (
+                {detail.sections[0].images.map((src, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt="" loading="eager" style={{ width: "100%", borderRadius: 12 }} />
+                  <img key={src} src={src} alt={detail.sections[0].imageAlts?.[i] ?? ""} loading="eager" style={{ width: "100%", borderRadius: 12 }} />
                 ))}
               </div>
             )}
@@ -390,13 +392,14 @@ export default async function CaseStudyPage({
                 )}
                 {s.heading && <h2 style={{ fontSize: 32, marginTop: s.label ? 12 : 48 }}>{s.heading}</h2>}
                 <p>{s.text}</p>
+                {s.text2 && <p>{s.text2}</p>}
                 {s.images && s.label === "Outcome" ? (
-                  <OutcomeCarousel images={s.images} />
+                  <OutcomeCarousel images={s.images} alts={s.imageAlts} />
                 ) : s.images ? (
                   <div className="case-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
-                    {s.images.map((src) => (
+                    {s.images.map((src, j) => (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img key={src} src={src} alt="" loading="eager" style={{ width: "100%", borderRadius: 12 }} />
+                      <img key={src} src={src} alt={s.imageAlts?.[j] ?? ""} loading="eager" style={{ width: "100%", borderRadius: 12 }} />
                     ))}
                   </div>
                 ) : null}

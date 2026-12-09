@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
@@ -8,10 +8,19 @@ import VimeoModal from "./components/VimeoModal";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 import { blogImageAlt, blogAvatarAlt } from "./data/blog-post-meta";
 
-const SHOWREEL_DESKTOP =
-  "https://servd-made-byshape.b-cdn.net/production/uploads/videos/shape-showreel-2024_looping-v3.mp4";
-const SHOWREEL_MOBILE =
-  "https://servd-made-byshape.b-cdn.net/production/uploads/videos/showreel-2024-portrait_cropped.mp4";
+// Round 22 (Worker E — hero cycling): the showreel files are SELF-HOSTED
+// faststart copies of live's exact files (same bytes of picture/sound,
+// stream-copied with `ffmpeg -c copy -movflags +faststart`, so every frame
+// is identical). Live serves them from BunnyCDN with the moov atom at the
+// END of the file (desktop moov at byte 23,937,320 of 24,003,795), so a
+// browser cannot play a single frame until it has fetched the file tail —
+// on a slow/flaky session the hero never starts and sits on the static
+// beige poster forever (check 21: "stayed on the beige showreel frame in
+// every capture and never advanced", while live's cached/warm video
+// cycled). The faststart copies put moov first, so playback starts as
+// soon as the first bytes arrive, from the same origin as the page.
+const SHOWREEL_DESKTOP = "/showreel-2024-looping.mp4";
+const SHOWREEL_MOBILE = "/showreel-2024-portrait.mp4";
 
 const CLIENT_LOGOS = Array.from({ length: 15 }, (_, i) => `/logos/client-${i}.svg`);
 
@@ -60,6 +69,40 @@ export default function Home() {
   // intro, then fades in. Once set it never resets, so looping keeps the
   // video visible exactly as live (live shows the beige frames each loop).
   const [heroFrameReady, setHeroFrameReady] = useState(false);
+
+  // Round 22 (Worker E — hero cycling): programmatic playback kick. The
+  // <video> has muted+autoplay attributes and React does set the muted
+  // property (verified in the render: muted=true, defaultMuted=true), so
+  // autoplay itself is allowed — but the browser's own autoplay attempt
+  // happens at parse time, before hydration, and if that attempt raced
+  // the slow moov-at-end fetch it could be left paused at t=0 with
+  // nothing retrying it. Belt and braces: force muted on the element and
+  // call play() on mount, again when the video can play, and once more
+  // after 2s if it is still paused. All attempts are no-ops once the
+  // video is playing; a rejected promise is swallowed. The hero has no
+  // pause control, so nothing here can fight the user. The 0.9s fade-in
+  // gate above is unchanged — the video still stays transparent until
+  // currentTime passes the beige intro.
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = heroVideoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    const kick = () => {
+      if (v.paused) {
+        const p = v.play();
+        if (p) p.catch(() => {});
+      }
+    };
+    kick();
+    v.addEventListener("canplay", kick);
+    const t = setTimeout(kick, 2000);
+    return () => {
+      v.removeEventListener("canplay", kick);
+      clearTimeout(t);
+    };
+  }, []);
 
   // (The #showreel hash + "Watch our Showreel" open behaviour lives in
   // SiteNav, which owns the single always-mounted showreel modal.)
@@ -147,6 +190,7 @@ export default function Home() {
                   beige, so it stays hidden behind the container's poster
                   background until playback has passed the beige intro. */}
               <video
+                ref={heroVideoRef}
                 autoPlay
                 muted
                 loop

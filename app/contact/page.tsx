@@ -122,10 +122,20 @@ export default function ContactPage() {
                inside the symmetric .container, which put the heading
                and the thumbnail at different widths/offsets from live.
                The "Contact" eyebrow is absolutely positioned at
-               lg:top-4 lg:left-0 of the text column on live (it shares
-               the H2's top row; the H2's indent clears it), not in flow
-               above the H2. */
-            ".contact-hero{padding:80px 0 40px}@media(min-width:1024px){.contact-hero{padding:128px 0 64px}}@media(min-width:1280px){.contact-hero{padding:160px 0 64px}}.contact-hero-wrap{padding:0 8px}@media(min-width:640px){.contact-hero-wrap{padding:0 24px}}@media(min-width:1280px){.contact-hero-wrap{padding:0 48px}}@media(min-width:1450px){.contact-hero-wrap{padding:0 80px}}@media(min-width:1800px){.contact-hero-wrap{padding:0 160px}}@media(min-width:2100px){.contact-hero-wrap{padding:0 240px}}.contact-hero-row{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid #f3f4f6;padding-bottom:40px}.contact-hero-textcol{position:relative;padding:0 8px;width:68.75%;margin-bottom:40px}@media(min-width:1024px){.contact-hero-textcol{width:75%;margin-bottom:0;padding:0 12px}}@media(min-width:1280px){.contact-hero-textcol{padding:0 16px}}@media(min-width:1450px){.contact-hero-textcol{width:81.25%}}.contact-hero-videocol{padding:0 8px;width:50%}@media(min-width:640px){.contact-hero-videocol{width:33.333%}}@media(min-width:768px){.contact-hero-videocol{width:25%}}@media(min-width:1024px){.contact-hero-videocol{width:16.667%;padding:0 12px}}@media(min-width:1280px){.contact-hero-videocol{padding:0 16px}}.contact-hero-eyebrow{margin-bottom:12px}@media(min-width:1024px){.contact-hero-eyebrow{position:absolute;top:16px;left:0;margin-bottom:0}}" +
+               lg:top-4 lg:left-0 of the inner relative div on live (it
+               shares the H2's top row; the H2's indent clears it), not
+               in flow above the H2 — i.e. at the H2's content-box left
+               edge, so the replica tracks the text column's padding
+               (round 22) rather than left:0. */
+            ".contact-hero{padding:80px 0 40px}@media(min-width:1024px){.contact-hero{padding:128px 0 64px}}@media(min-width:1280px){.contact-hero{padding:160px 0 64px}}.contact-hero-wrap{padding:0 8px}@media(min-width:640px){.contact-hero-wrap{padding:0 24px}}@media(min-width:1280px){.contact-hero-wrap{padding:0 48px}}@media(min-width:1450px){.contact-hero-wrap{padding:0 80px}}@media(min-width:1800px){.contact-hero-wrap{padding:0 160px}}@media(min-width:2100px){.contact-hero-wrap{padding:0 240px}}.contact-hero-row{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid #f3f4f6;padding-bottom:40px}.contact-hero-textcol{position:relative;padding:0 8px;width:68.75%;margin-bottom:40px}@media(min-width:1024px){.contact-hero-textcol{width:75%;margin-bottom:0;padding:0 12px}}@media(min-width:1280px){.contact-hero-textcol{padding:0 16px}}@media(min-width:1450px){.contact-hero-textcol{width:81.25%}}.contact-hero-videocol{padding:0 8px;width:50%}@media(min-width:640px){.contact-hero-videocol{width:33.333%}}@media(min-width:768px){.contact-hero-videocol{width:25%}}@media(min-width:1024px){.contact-hero-videocol{width:16.667%;padding:0 12px}}@media(min-width:1280px){.contact-hero-videocol{padding:0 16px}}" +
+            /* Round 22: live /contact/ eyebrow (fresh live HTML) is lg:absolute
+               lg:top-4 lg:left-0 of the inner relative div, so its left
+               edge sits at the H2's content-box left edge — 64px @1440,
+               176px @1920 — not at the text column's border-box edge.
+               The replica had left:0 (x=48 @1440, x=160 @1920). Track the
+               text column's own padding-left instead (12px @1024,
+               16px @1280+). Top stays 16px = live's lg:top-4. */
+            ".contact-hero-eyebrow{margin-bottom:12px}@media(min-width:1024px){.contact-hero-eyebrow{position:absolute;top:16px;left:12px;margin-bottom:0}}@media(min-width:1280px){.contact-hero-eyebrow{left:16px}}" +
             /* Round 21 (2026-12-09, fresh live /contact/ HTML + live
                stylesheet app-1ce29d0770.css): live's form section has NO
                top padding — its wrapper is `pb-20 | lg:pb-24 | 2xl:pb-32

@@ -79,23 +79,39 @@ export default function ArchedHero({
   // photo to the end with index = last index + 1. Its rotation jumps
   // from the far left (out of view) to the far right edge — the wrap-
   // around is invisible because both spots sit outside the window.
+  //
+  // Round 22 (2026-12-09): the first step happens IMMEDIATELY at init,
+  // not after a full repeatDelay. Live's re-index is a TimelineMax
+  // ({ repeat: -1, repeatDelay }) with a .call() — verified against
+  // GSAP 3.12.5 in headless Chromium running live's exact snippet
+  // (~/workspace/r22/gsap-test/): the first call fires ~0.5s after
+  // load, then every repeatDelay (10s desktop / 9.5s tablet / 8s
+  // mobile). So live's rendered DOM order starts on the SECOND photo
+  // (HR-200 on /about) from the first second, then HR-163, HR-198…
+  // — check 21's live browser saw HR-200 first, and r21's live DOM
+  // capture (about-dom.html) starts HR-198 (three steps in). The
+  // replica used to wait a full repeatDelay before its first step, so
+  // it still showed HR-201 first while live already showed HR-200.
+  // The server HTML still starts HR-201, exactly like live's raw HTML.
   useEffect(() => {
     if (typeof window === "undefined") return;
     let timer: number | undefined;
+    const step = () => {
+      setItems((prev) => {
+        if (prev.length < 2) return prev;
+        const [first, ...rest] = prev;
+        const last = prev[prev.length - 1];
+        return [...rest, { photo: first.photo, index: last.index + 1 }];
+      });
+    };
     const arm = () => {
       window.clearInterval(timer);
       timer = window.setInterval(
-        () => {
-          setItems((prev) => {
-            if (prev.length < 2) return prev;
-            const [first, ...rest] = prev;
-            const last = prev[prev.length - 1];
-            return [...rest, { photo: first.photo, index: last.index + 1 }];
-          });
-        },
+        step,
         repeatDelayForWidth(window.innerWidth) * 1000
       );
     };
+    step();
     arm();
     const onResize = () => arm();
     window.addEventListener("resize", onResize);

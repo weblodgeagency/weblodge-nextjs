@@ -15,7 +15,19 @@ const AV = {
   jason: `${CDN}/images/Jay-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=479b46a6bc4929c3529500ff225a65e0`,
 };
 
-export type CaseStudySection = { label: string; heading: string; text: string; images?: string[] };
+export type CaseStudySection = {
+  label: string;
+  heading: string;
+  text: string;
+  // Live case pages split some section copy across two <p> elements
+  // (Rise: Brand Identity + Website). text2 renders as the second <p>.
+  text2?: string;
+  images?: string[];
+  // Live alt text per image, in the same order as images (fresh live
+  // HTML 2026-12-09). Empty alt hides an image from the AX tree, which
+  // is why the replica was short on refs on /work/rise-at-seven/.
+  imageAlts?: string[];
+};
 export type CaseStudyDetail = {
   title: string;
   intro: string;
@@ -24,9 +36,12 @@ export type CaseStudyDetail = {
   client: string;
   industry: string;
   duration: string;
-  team: { name: string; img: string }[];
+  team: { name: string; img: string; alt?: string }[];
   vimeo?: string;
   heroImage: string;
+  // Live hero alt (filename-derived), e.g. Rise: "Category leaders rise
+  // madebyshape". Defaults to the client name when absent.
+  heroAlt?: string;
   sections: CaseStudySection[];
   gallery?: string[];
   // Tag pills shown on the live case page (may add a tag vs the work card,
@@ -98,30 +113,31 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Agency",
     duration: "16 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Andy", img: AV.andy },
-      { name: "Tom", img: AV.tom },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Andy", img: AV.andy, alt: "Andy Made By Shape" },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
     ],
     vimeo: "1108090149",
     caseTags: ["Branding", "Website", "SEO", "Repositioning"],
     heroImage: `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/category-leaders-rise-madebyshape.jpg?w=1200&h=675&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754573324&s=47b4d7b1f9ec6e27f585f6e455c2c79b`,
+    heroAlt: "Category leaders rise madebyshape",
     sections: [
       { label: "", heading: "", text: "Rise at Seven have never been shy. They’ve built their reputation on being bold, noisy, and unapologetically different in the SEO world. But as the agency grew, its old branding and website started to feel stuck in the past. The challenge was to take that raw energy and shape it into something more mature. They wanted to mature, but still keep the spark, bite, and personality that makes Rise at Seven who they are.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/stage-v3.2-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686849&s=d402adb40f20fc17ec3c04d15e97a0b1`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Beanie-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686808&s=3390462bcc37ca71c751eea77d4968bb`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Coffee-Sup-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686827&s=59628f6e19623b647a263f1f82dc1711`,
-      ] },
-      { label: "Brand Identity", heading: "Playful in the right places, serious when it needs to be", text: "We reimagined the brand identity to feel more refined, but never boring. Clean, confident typography and a tighter colour palette bring clarity and polish, while playful graphic devices and bold layouts make sure the personality doesn’t get lost. The result is an identity that looks sharper and more considered, but still has that rebellious streak. It’s mature, but Rise at Seven didn't tone it down - they just levelled it up, big time.", images: [
+      ], imageAlts: ["Stage v3 2 min", "Beanie min", "Coffee Sup min"] },
+      { label: "Brand Identity", heading: "Playful in the right places, serious when it needs to be", text: "We reimagined the brand identity to feel more refined, but never boring. Clean, confident typography and a tighter colour palette bring clarity and polish, while playful graphic devices and bold layouts make sure the personality doesn’t get lost.", text2: "The result is an identity that looks sharper and more considered, but still has that rebellious streak. It’s mature, but Rise at Seven didn't tone it down - they just levelled it up, big time.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Box-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686820&s=4624857119d8182cf653e6238e14dbd9`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Socks-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686841&s=aea2f28485e917c1e33063f85beec2e7`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/linkedin-min.jpg?w=800&h=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686834&s=49a390d52b58a8bc2f4e36d197e5a37b`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/billboard-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686813&s=67eba3424fa9ce4f830413c327c5482f`,
-      ] },
-      { label: "Website", heading: "Not just a portfolio, but a statement", text: "Rise at Seven's old site was rigid, dated, and didn’t give the team any room to show off their personality or the scale of their work. We designed and built the new site to be flexible, dynamic, and responsive, with layouts and micro-interactions that let the content breathe, acting as a hub for anyone interacting with the brand. We wanted the site to feel alive, but not overwhelming. It’s fast, responsive, and built around storytelling, turning the Rise at Seven brand into an experience that works just as well for a new client as it does for a potential hire.", images: [
+      ], imageAlts: ["Box min", "Socks min", "Linkedin min", "Billboard min"] },
+      { label: "Website", heading: "Not just a portfolio, but a statement", text: "Rise at Seven's old site was rigid, dated, and didn’t give the team any room to show off their personality or the scale of their work. We designed and built the new site to be flexible, dynamic, and responsive, with layouts and micro-interactions that let the content breathe, acting as a hub for anyone interacting with the brand.", text2: "We wanted the site to feel alive, but not overwhelming. It’s fast, responsive, and built around storytelling, turning the Rise at Seven brand into an experience that works just as well for a new client as it does for a potential hire.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755685783&s=70cdf8c22e7b4c67ad3d0e759c603fc5`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/rise_at_seven_madebyshape_desktop.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755688805&s=fc057083b11b5887e388652a14111e96`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/687f4b20c7b74740770044.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754572312&s=6528babf062e262548d5b9375fdc7ece`,
-      ] },
+      ], imageAlts: ["Rise at seven madebyshape", "Rise at seven madebyshape desktop", "687f4b20c7b74740770044"] },
       { label: "Outcome", heading: "Moving with the business", text: "Put simply, Rise at Seven now has a brand and digital presence that matches their energy, expertise, and fearless ambition, ready for the next chapter. Cheers to Rise at Seven for partnering with us on this relaunch and trusting us to bring their vision to life.", images: [
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/Tram-min.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686853&s=8799ca38acda0284ada78d1bbdd6c4dd`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7381.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686196&s=734e341682c35232f19ea78e9ee39e08`,
@@ -129,7 +145,7 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7284.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686176&s=c36fda7d44a8b15f44c36d955b91ad13`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A7192.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686157&s=ac0754a337cf6f541b0236a7fe856387`,
         `https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Rise-At-Seven/0B5A6501.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755686142&s=5dc311034bdf3dd314adc23fbfb09535`,
-      ] },
+      ], imageAlts: ["Tram min", "0 B5 A7381", "0 B5 A7337", "0 B5 A7284", "0 B5 A7192", "0 B5 A6501"] },
     ],
   },
   "enabl": {

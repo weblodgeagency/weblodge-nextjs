@@ -108,8 +108,27 @@ export default function ServicesPage() {
 @media(min-width:1024px){.page-hero h1.r18-svc-h1{font-size:5vw;text-indent:8rem;margin-bottom:0}}
 .page-hero.r18-svc-hero{padding:80px 0 40px}
 .r18-svc-hero .section-label{margin-bottom:12px}
-@media(min-width:1024px){.page-hero.r18-svc-hero{padding:128px 0 64px}.r18-svc-hero .container{position:relative}.r18-svc-hero .section-label{position:absolute;top:12px;left:24px;margin-bottom:0}}
-@media(min-width:1280px){.page-hero.r18-svc-hero{padding:160px 0 64px}}
+@media(min-width:1024px){.page-hero.r18-svc-hero{padding:128px 0 64px}.r18-svc-hero .container{position:relative}.r18-svc-hero .section-label{position:absolute;top:12px;left:56px;margin-bottom:0}}
+/* Round 22: live /services eyebrow (fresh live HTML) is lg:absolute
+   lg:top-3 lg:left-4 inside the padded inner column, so its left edge
+   sits at the H1's content-box left edge — 64px @1440, 176px @1920 —
+   not at the container edge. The replica had a fixed left:24px, putting
+   it at x=24 at every desktop width. Track the .container padding
+   (the H1's content-box edge) per breakpoint instead. */
+@media(min-width:1280px){.r18-svc-hero .section-label{left:64px}}
+@media(min-width:1536px){.r18-svc-hero .section-label{left:96px}}
+@media(min-width:1920px){.r18-svc-hero .section-label{left:176px}}
+@media(min-width:1280px){.page-hero.r18-svc-hero{padding:152px 0 64px}}
+/* Round 22 (Worker F): live's xl:pt-40 is 160px and the replica H1
+   element top already matches it exactly (160px both, fixed header).
+   Check 21 still read the replica H1 4-10px low (187-192 vs 180-183
+   @1920x1000) because the gap is in the GLYPHS, not the box: with
+   identical 96px/0.9 layout, Space Grotesk 700's cap/x-height sits
+   ~12px lower in the line box than live's Oldschool Grotesk 400
+   (first ink 167 vs 155, first bulk row 187 vs 175, same element
+   top). -8px (midpoint of check 21's 4-10px range) centres the
+   reading on live; padding-bottom stays 64px so the 141px gap to
+   the Design pillar is unchanged. */
 .r18-svc-strap{display:flex;justify-content:flex-start}
 @media(min-width:768px){.r18-svc-strap{justify-content:flex-end}}
 .r18-svc-strap h2{flex:0 1 576px;max-width:576px;margin:0;font-size:20px;line-height:1.25;letter-spacing:-.025em;font-weight:400;padding-right:40px}

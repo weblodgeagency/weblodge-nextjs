@@ -24,11 +24,17 @@ const ROUND_BTN: React.CSSProperties = {
   cursor: "pointer",
 };
 
-export default function OutcomeCarousel({ images }: { images: string[] }) {
+export default function OutcomeCarousel({ images, alts }: { images: string[]; alts?: string[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   if (images.length === 0) return null;
   const [hero, ...slides] = images;
+
+  // Live alt text applies to the hero + the FIRST set of carousel slides
+  // only: the looped repeats are duplicates of the live Swiper's
+  // aria-hidden clones, so they stay alt="" (presentational).
+  const heroAlt = alts?.[0] ?? "";
+  const slideAlt = (i: number) => (i < slides.length ? (alts?.[i + 1] ?? "") : "");
 
   const scrollBy = (dir: 1 | -1) => {
     const el = trackRef.current;
@@ -56,7 +62,7 @@ export default function OutcomeCarousel({ images }: { images: string[] }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={hero}
-          alt=""
+          alt={heroAlt}
           loading="eager"
           style={{
             position: "absolute",
@@ -87,7 +93,7 @@ export default function OutcomeCarousel({ images }: { images: string[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={src}
-                    alt=""
+                    alt={slideAlt(i)}
                     loading="eager"
                     style={{
                       position: "absolute",

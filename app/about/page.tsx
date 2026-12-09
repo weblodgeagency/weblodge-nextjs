@@ -630,12 +630,21 @@ section.page-hero.about-hero{padding-top:80px}
               #418 hydration error replaces the server-rendered nodes.
               Round 13: the roll is 1.5s (was 0.9s) and the observer
               fires at 50% visible (was 25%), so the roll is actually
-              seen happening instead of finishing mid-scroll. */}
+              seen happening instead of finishing mid-scroll.
+              Round 22 (Worker A): the wrapper and slides above carry the
+              attributes Swiper 11's a11y module adds at runtime on live
+              (aria-live="polite" on .swiper-wrapper; role="group" +
+              aria-label="N / 4" on each slide). Chromium prunes plain
+              <div>s with no name/role/live-region from the AX tree, so
+              without them the four H3s' lowest common ancestor was an
+              ignored node and no shared container showed; a live region
+              is exposed as one generic container holding the four
+              groups, exactly as on live. No visual change. */}
           <div className="about-stats-carousel">
             <div className="swiper js-carousel-308025">
-              <div className="faq-list about-stats swiper-wrapper" style={{ marginTop: 32 }}>
-                {ABOUT_STATS.map((s) => (
-                  <div key={s.label} className="faq-item swiper-slide">
+              <div className="faq-list about-stats swiper-wrapper" style={{ marginTop: 32 }} aria-live="polite">
+                {ABOUT_STATS.map((s, i) => (
+                  <div key={s.label} className="faq-item swiper-slide" role="group" aria-label={`${i + 1} / ${ABOUT_STATS.length}`}>
                     <h3>{s.label}</h3>
                     <StatNumber value={s.value} />
                     <p>{s.desc}</p>
