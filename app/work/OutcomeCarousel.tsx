@@ -7,9 +7,18 @@
 // 15 slides on Rise), with the live round Previous / Next slide LINKS
 // (w-10 h-10, dark circle, sr-only "Previous Slide" / "Next Slide")
 // centred below.
+// Round 34 (Worker B, check 33 item 3): live's carousel controls carry
+// an Alpine isStart/isEnd binding (fresh live Rise/Gary/Natterjack HTML
+// 2026-12-09) — Previous gets 'opacity-30 pointer-events-none' at the
+// start, Next gets the same at the end — so the Previous control renders
+// greyed/disabled at the start position instead of full-strength black.
+// No `disabled` attribute on live (they are <a href="#"> links, like
+// here); the click listener stays attached, so the link keeps its
+// [clickable] AX flag and a click at the start is a no-op on both sites,
+// exactly as on live.
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ROUND_BTN: React.CSSProperties = {
   width: 40,
@@ -26,6 +35,32 @@ const ROUND_BTN: React.CSSProperties = {
 
 export default function OutcomeCarousel({ images, alts }: { images: string[]; alts?: string[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  // Start/end position of the track (live's isStart/isEnd). Initial
+  // state is at-start: the track renders at scrollLeft 0, so the
+  // Previous control is greyed in the static HTML too, as on live.
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const updateEnds = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setAtStart(el.scrollLeft <= 4);
+    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateEnds();
+    const el = trackRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", updateEnds, { passive: true });
+    window.addEventListener("resize", updateEnds);
+    return () => {
+      el.removeEventListener("scroll", updateEnds);
+      window.removeEventListener("resize", updateEnds);
+    };
+    // Track element only; the looped slides never change identity.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (images.length === 0) return null;
   const [hero, ...slides] = images;
@@ -147,7 +182,7 @@ export default function OutcomeCarousel({ images, alts }: { images: string[]; al
           >
             <a
               href="#"
-              style={ROUND_BTN}
+              style={{ ...ROUND_BTN, ...(atStart ? { opacity: 0.3, pointerEvents: "none" as const } : null) }}
               onClick={(e) => { e.preventDefault(); scrollBy(-1); }}
               aria-label="Previous Slide"
             >
@@ -158,7 +193,7 @@ export default function OutcomeCarousel({ images, alts }: { images: string[]; al
             </a>
             <a
               href="#"
-              style={ROUND_BTN}
+              style={{ ...ROUND_BTN, ...(atEnd ? { opacity: 0.3, pointerEvents: "none" as const } : null) }}
               onClick={(e) => { e.preventDefault(); scrollBy(1); }}
               aria-label="Next Slide"
             >

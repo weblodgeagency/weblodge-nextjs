@@ -520,7 +520,7 @@ export default function CulturePage() {
                 </defs>
               </svg>
               <a href="#423758" style={{ display: "inline-flex", position: "relative", filter: "url(#culture-gooey-filter)", textDecoration: "none" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--lime)", color: "var(--text)", fontSize: 16, fontWeight: 700, lineHeight: 1.25, padding: "8px 20px", borderRadius: 999, whiteSpace: "nowrap", overflow: "hidden" }}>I&rsquo;m intrigued</span>
+                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--lime)", color: "var(--text)", fontSize: 16, fontWeight: 700, lineHeight: 1.25, padding: "8px 20px", borderRadius: 999, whiteSpace: "nowrap", overflow: "hidden" }}>I&apos;m intrigued</span>
                 <span aria-hidden="true" style={{ background: "var(--lime)", flexShrink: 0, overflow: "hidden", display: "inline-flex", alignItems: "center", justifyContent: "center", marginLeft: -4, borderRadius: 999, width: 36, height: 36 }} />
               </a>
               <span aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 36, height: 36, display: "inline-flex", alignItems: "center", justifyContent: "center", zIndex: 20 }}>

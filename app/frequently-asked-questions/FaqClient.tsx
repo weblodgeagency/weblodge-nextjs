@@ -16,14 +16,24 @@
 // Live Tailwind scale (custom): text-lg=20px, text-2xl=32px,
 // text-4xl=48px, text-md=18px, bg-gray-50=#f5f5f5, bg-gray-600=#010202,
 // rounded-3xl=24px.
+// Round 34 (Worker C): this component is shared with /branding-faqs/
+// (same live layout, different eyebrow + question set — props below,
+// defaults keep /frequently-asked-questions/ unchanged). Two
+// corrections from fresh live HTML of BOTH faq pages (2026-12-09):
+// (1) live omits mb-4 ONLY on the last card of each Alpine scope
+// (items 9 and 11 on both pages), NOT on the last card of each group
+// — so section 1's groups share ONE wrapper div and :last-child only
+// zeroes the section's final card; (2) a later group's H2 is
+// "mb-3 | lg:mb-5mt-10 | lg:mt-16" on live — mt-0 below lg, mt-64 at
+// lg (the old mt-40 base was a replica invention).
 "use client";
 
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import type { ReactNode } from "react";
 import GooeyButton from "../components/GooeyButton";
 
-type FaqItem = { id: string; q: string; a: ReactNode[] };
-type FaqGroup = { title: string; items: FaqItem[] };
+export type FaqItem = { id: string; q: string; a: ReactNode[] };
+export type FaqGroup = { title: string; items: FaqItem[] };
 
 // Live Q&A verbatim from fresh live HTML (2026-12-09). Answer links
 // use the replica's relative slugs (live's absolute madebyshape.co.uk
@@ -181,8 +191,14 @@ function FaqCard({
   );
 }
 
-export default function FaqClient() {
-  // Live scopes: General + Working with Shape share one active id;
+export default function FaqClient({
+  eyebrow = "Frequently Asked Questions",
+  groups = GROUPS,
+}: {
+  eyebrow?: string;
+  groups?: FaqGroup[];
+} = {}) {
+  // Live scopes: the first two groups share one active id;
   // Other Questions has its own. All load collapsed.
   const [openA, setOpenA] = useState<string | null>(null);
   const [openB, setOpenB] = useState<string | null>(null);
@@ -235,7 +251,7 @@ export default function FaqClient() {
 @media(min-width:1024px){.r24-faq-group{margin-bottom:20px}}
 @media(min-width:1280px){.r24-faq-group{font-size:32px}}
 @media(min-width:2100px){.r24-faq-group{font-size:40px}}
-.r24-faq-group-later{margin-top:40px}
+.r24-faq-group-later{margin-top:0}
 @media(min-width:1024px){.r24-faq-group-later{margin-top:64px}}
 /* Live's "Working with Shape" H2 keeps mb-3 (12px): its live class
    string is garbled ("lg:mb-5mt-10"), so lg:mb-5 never applies. */
@@ -248,9 +264,11 @@ export default function FaqClient() {
 @media(min-width:1450px){.r24-faq-sec2{padding-bottom:128px}}
 @media(min-width:2100px){.r24-faq-sec2{padding-bottom:160px}}
 .r24-faq-item{width:100%;background:#f5f5f5;border-radius:16px;margin-bottom:16px}
-/* Live omits mb-4 on the last card of each group (its class string has
-   no mb-4 on items 5, 9 and 11) — that is what puts section 1's bottom
-   at 1322 and "Other Questions" at y=1322 @1920. */
+/* Round 34: live omits mb-4 only on the last card of each Alpine scope
+   (items 9 and 11 on both faq pages) — section 1's groups share one
+   wrapper below, so :last-child zeroes only the section's final card,
+   not the last card of each group (the old per-group wrapper wrongly
+   zeroed General's last card too). */
 .r24-faq-item:last-child{margin-bottom:0}
 @media(min-width:1024px){.r24-faq-item{border-radius:24px}}
 .r24-faq-btn{display:flex;justify-content:space-between;align-items:center;text-align:left;cursor:pointer;width:100%;padding:24px;background:none;border:0;font-family:inherit;color:inherit}
@@ -275,7 +293,7 @@ export default function FaqClient() {
               <div className="r24-faq-sticky">
                 <div className="r24-faq-left">
                   <h1 className="section-label">
-                    <span className="dot" /> Frequently Asked Questions
+                    <span className="dot" /> {eyebrow}
                   </h1>
                   <h2 className="r24-faq-h2">The answers to your questions.</h2>
                   <GooeyButton href="/contact/">Get in touch now</GooeyButton>
@@ -283,29 +301,34 @@ export default function FaqClient() {
               </div>
             </div>
             <div className="r24-faq-col-r">
-              {/* Live: General + Working with Shape share one scope in
-                  the first section; "Other Questions" lives in a second
-                  section below (see below). */}
-              {GROUPS.slice(0, 2).map((g, gi) => (
-                <div key={g.title}>
-                  <h2
-                    className={
-                      "r24-faq-group" +
-                      (gi > 0 ? " r24-faq-group-later r24-faq-group-tight" : "")
-                    }
-                  >
-                    {g.title}
-                  </h2>
-                  {g.items.map((item) => (
-                    <FaqCard
-                      key={item.id}
-                      item={item}
-                      open={openA === item.id}
-                      onToggle={() => toggleA(item.id)}
-                    />
-                  ))}
-                </div>
-              ))}
+              {/* Live: the first two groups share one scope in the
+                  first section; "Other Questions" lives in a second
+                  section below (see below). Round 34: the two groups
+                  share ONE wrapper (no per-group div) so the
+                  :last-child mb-0 rule hits only the section's final
+                  card, as on live. */}
+              <div>
+                {groups.slice(0, 2).map((g, gi) => (
+                  <Fragment key={g.title}>
+                    <h2
+                      className={
+                        "r24-faq-group" +
+                        (gi > 0 ? " r24-faq-group-later r24-faq-group-tight" : "")
+                      }
+                    >
+                      {g.title}
+                    </h2>
+                    {g.items.map((item) => (
+                      <FaqCard
+                        key={item.id}
+                        item={item}
+                        open={openA === item.id}
+                        onToggle={() => toggleA(item.id)}
+                      />
+                    ))}
+                  </Fragment>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -322,8 +345,8 @@ export default function FaqClient() {
             </div>
             <div className="r24-faq-col-r">
               <div>
-                <h2 className="r24-faq-group">{GROUPS[2].title}</h2>
-                {GROUPS[2].items.map((item) => (
+                <h2 className="r24-faq-group">{groups[2].title}</h2>
+                {groups[2].items.map((item) => (
                   <FaqCard
                     key={item.id}
                     item={item}

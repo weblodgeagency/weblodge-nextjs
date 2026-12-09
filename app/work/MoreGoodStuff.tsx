@@ -1,15 +1,51 @@
 // "What next?" / "More good stuff" carousel: a horizontal scroller of work
 // cards with Previous/Next Slide controls, like the live case pages and the
 // homepage blog carousel.
+//
+// Round 34 (Worker B, check 33 item 3): live's carousel controls carry an
+// Alpine isStart/isEnd binding (fresh live Rise/Gary/Natterjack HTML
+// 2026-12-09) — Previous gets 'opacity-30 pointer-events-none' at the
+// start, Next gets the same at the end. This is the light (bg-gray-100)
+// Previous on case pages like Rise: at the start position it renders
+// greyed/disabled on live, not full-strength. No `disabled` attribute
+// on live (they are <a href="#"> links, like here); the click listener
+// stays attached, so the link keeps its [clickable] AX flag and a click
+// at the start is a no-op on both sites, exactly as on live.
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import WorkCard from "../components/WorkCard";
 import GooeyButton from "../components/GooeyButton";
 import type { WorkProject } from "../data/site";
 
 export default function MoreGoodStuff({ projects }: { projects: WorkProject[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  // Start/end position of the track (live's isStart/isEnd). Initial
+  // state is at-start: the track renders at scrollLeft 0, so the
+  // Previous control is greyed in the static HTML too, as on live.
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const updateEnds = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setAtStart(el.scrollLeft <= 4);
+    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateEnds();
+    const el = trackRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", updateEnds, { passive: true });
+    window.addEventListener("resize", updateEnds);
+    return () => {
+      el.removeEventListener("scroll", updateEnds);
+      window.removeEventListener("resize", updateEnds);
+    };
+    // Track element only; the projects never change identity.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const scroll = (dir: number) => {
     const el = trackRef.current;
@@ -37,7 +73,7 @@ export default function MoreGoodStuff({ projects }: { projects: WorkProject[] })
                 pill BUTTONS were wrong (wrong element, wrong text). */}
             <a
               href="#"
-              style={{ width: 40, height: 40, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#f3f4f6", color: "var(--text)", cursor: "pointer", textDecoration: "none" }}
+              style={{ width: 40, height: 40, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#f3f4f6", color: "var(--text)", cursor: "pointer", textDecoration: "none", ...(atStart ? { opacity: 0.3, pointerEvents: "none" as const } : null) }}
               onClick={(e) => { e.preventDefault(); scroll(-1); }}
               aria-label="Previous Slide"
             >
@@ -48,7 +84,7 @@ export default function MoreGoodStuff({ projects }: { projects: WorkProject[] })
             </a>
             <a
               href="#"
-              style={{ width: 40, height: 40, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#f3f4f6", color: "var(--text)", cursor: "pointer", textDecoration: "none" }}
+              style={{ width: 40, height: 40, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#f3f4f6", color: "var(--text)", cursor: "pointer", textDecoration: "none", ...(atEnd ? { opacity: 0.3, pointerEvents: "none" as const } : null) }}
               onClick={(e) => { e.preventDefault(); scroll(1); }}
               aria-label="Next Slide"
             >
