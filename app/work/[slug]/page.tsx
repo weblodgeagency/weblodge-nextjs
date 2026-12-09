@@ -6,7 +6,7 @@ import WorkTogetherMarquee from "../../components/WorkTogetherMarquee";
 import OutcomeCarousel from "../OutcomeCarousel";
 import CaseVideo, { CaseVisitButton } from "../CaseVideo";
 import MoreGoodStuff from "../MoreGoodStuff";
-import { WorkFilters, FightLabel } from "../WorkGrid";
+import { WorkFilters, FightLabel, TestimonialTile } from "../WorkGrid";
 import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
@@ -30,63 +30,6 @@ function findProject(slug: string) {
   return (
     WORK_PROJECTS.find((p) => p.slug === slug) ??
     ARCHIVE_PROJECTS.find((p) => p.slug === slug)
-  );
-}
-
-// Testimonial interstitials with an initial-letter avatar (no photo), as
-// on the live filter pages: Daniel Morrison / Apple, Olivia Dowie / Riley
-// Studio, Adam Sage / MiChild Nurseries. (The Sophie Whittam / Fight Label
-// interstitial, with her photo, is FightLabel in WorkGrid.)
-function TestimonialTile({
-  quote,
-  name,
-  company,
-  initial,
-}: {
-  quote: string;
-  name: string;
-  company: string;
-  initial: string;
-}) {
-  return (
-    <div className="fight-label work-grid-item">
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 17 11"
-        fill="currentColor"
-        aria-hidden="true"
-        style={{ color: "var(--muted)", marginBottom: 12 }}
-      >
-        <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
-      </svg>
-      <h2 style={{ fontSize: 28, lineHeight: 1.2, fontWeight: 700, marginBottom: 20, maxWidth: 480 }}>
-        {quote}
-      </h2>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <span
-          aria-hidden="true"
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: 8,
-            background: "var(--lime)",
-            color: "var(--text)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 20,
-            fontWeight: 700,
-          }}
-        >
-          {initial}
-        </span>
-        <div style={{ lineHeight: 1.3 }}>
-          <div style={{ fontWeight: 600 }}>{name}</div>
-          <div style={{ fontSize: 14, color: "var(--muted)" }}>{company}</div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -123,6 +66,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = WORK_PROJECTS.find((p) => p.slug === slug);
   const detail = CASE_STUDIES_FEATURED[slug];
   const study = CASE_STUDIES[slug];
+  // Live title (fresh live HTML 2026-12-09): "Natterjack Marketing |
+  // MadeByShape" — the client name alone would give "Natterjack".
+  if (slug === "natterjack") return { title: "Natterjack Marketing | MadeByShape" };
   const title = detail?.title ?? study?.blocks?.[0]?.text ?? project?.tagline ?? "Work";
   return { title: `${project?.client ?? title} | MadeByShape` };
 }
@@ -355,9 +301,12 @@ export default async function CaseStudyPage({
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "24px 0" }}>
               {detail.team.map((m) => (
                 <span key={m.name} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  {/* Live: team avatars only — the names live in the img
+                      alt text ("Ellaprofikle", "Andy Made By Shape", …),
+                      NOT as visible text nodes (fresh live Rise HTML
+                      2026-12-09: ">Ella<" / ">Andy<" / ">Tom<" = 0). */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={m.img} alt={m.alt ?? m.name} width={48} height={48} style={{ borderRadius: "50%", objectFit: "cover" }} loading="lazy" />
-                  <span>{m.name}</span>
                 </span>
               ))}
             </div>

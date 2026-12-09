@@ -30,11 +30,14 @@ export default function OutcomeCarousel({ images, alts }: { images: string[]; al
   if (images.length === 0) return null;
   const [hero, ...slides] = images;
 
-  // Live alt text applies to the hero + the FIRST set of carousel slides
-  // only: the looped repeats are duplicates of the live Swiper's
-  // aria-hidden clones, so they stay alt="" (presentational).
+  // Live alt text applies to EVERY slide in the rendered gallery: the
+  // live Swiper (loop:true, fresh live Rise HTML 2026-12-09) clones the 5
+  // slides into 15 at runtime and the clones KEEP their alt text — check
+  // 22 counted 15 images on live vs 5 on the replica, because the
+  // replica's 2nd/3rd loop sets used alt="" and dropped out of the AX
+  // tree. So every looped slide carries its original's alt.
   const heroAlt = alts?.[0] ?? "";
-  const slideAlt = (i: number) => (i < slides.length ? (alts?.[i + 1] ?? "") : "");
+  const slideAlt = (i: number) => alts?.[(i % slides.length) + 1] ?? "";
 
   const scrollBy = (dir: 1 | -1) => {
     const el = trackRef.current;

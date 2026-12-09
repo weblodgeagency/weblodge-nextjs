@@ -136,8 +136,12 @@ export default function SiteFooter() {
         .footer-contact-row .footer-contact-pin{width:12px;height:16px;margin-top:4px;}
       `}</style>
     <footer className="footer">
-      <div className="container">
-        <div className="footer-panel">
+      {/* Round 23 (item 1): live's footer is `w-full p-4 -mt-4 |
+          lg:p-6 lg:-mt-6 | xl:p-10 xl:-mt-10` and the dark panel is its
+          DIRECT child — the old .container wrapper inset the whole
+          footer to ~1547px at 1920px while live spans ~1844px. The
+          .footer rules in globals.css now carry live's padding/margin. */}
+      <div className="footer-panel">
           <div className="footer-social-col">
             <div className="footer-social-corner footer-social-corner-tr" aria-hidden="true"><div /></div>
             <div className="footer-social-corner footer-social-corner-br" aria-hidden="true"><div /></div>
@@ -191,13 +195,16 @@ export default function SiteFooter() {
               <div className="bounce">👆</div>
             </a>
           </div>
-          <div className="container">
-            {/* Round 21 (item 14): live's footer row — the "Do you like
-                what you see?" heading column and the Learn / Explore /
-                Get-in-touch columns sit in the SAME flex row inside the
-                panel (.footer-like-row in globals.css), not the CTA
-                band stacked above a columns grid. */}
-            <div className="footer-like-row">
+          {/* Round 21 (item 14): live's footer row — the "Do you like
+              what you see?" heading column and the Learn / Explore /
+              Get-in-touch columns sit in the SAME flex row inside the
+              panel (.footer-like-row in globals.css), not the CTA
+              band stacked above a columns grid. Round 23 (item 1):
+              the row is a DIRECT child of the dark panel on live
+              (no .container wrapper — the panel is full-width inside
+              the footer's own padding), so the .footer-like-row
+              margin-left in globals.css is live's verbatim ml scale. */}
+          <div className="footer-like-row">
             <CtaBand />
             {/* Round 15: NO "MadeByShape" wordmark line here — the live
                 footer has none between the CTA band and the columns
@@ -296,13 +303,13 @@ export default function SiteFooter() {
                 the dark panel (<div class="w-full justify-center ...">),
                 NOT inside the padded content container (at 10vw it wraps
                 inside the container's narrower width). The bottom row below
-                keeps its own container so its padding is unchanged. */}
-          </div>
+                is likewise a direct child of the panel (round 23, item 1)
+                and carries its own px-6 | lg:px-20 | xl:px-24 padding
+                (.footer-bottom in globals.css). */}
           <div className="footer-crafting">
             <div>Crafting since 2010</div>
           </div>
-          <div className="container">
-            <div className="footer-bottom">
+          <div className="footer-bottom">
               {/* Live footer bottom (round 13): two groups with standalone
                   "|" separators, exactly as on live — "© MadeByShape Ltd
                   2026 | Company Reg Number 10529058" and "Web Design
@@ -331,9 +338,7 @@ export default function SiteFooter() {
                 </a>
               </span>
             </div>
-          </div>
         </div>
-      </div>
     </footer>
     </>
   );

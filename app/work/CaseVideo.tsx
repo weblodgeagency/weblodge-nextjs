@@ -199,13 +199,14 @@ export default function CaseVideo({
           always in the DOM, as on the live site). Hidden with opacity-0 +
           pointer-events-none — exactly as live — NOT display:none, so the
           "Play/Pause video" / "Mute/Unmute video" text stays in the
-          browser's innerText dump when the modal is closed. */}
+          browser's innerText dump when the modal is closed. Live's modal
+          (x-data="modal497746" on /work/rise-at-seven/) is a plain fixed
+          div — NO role="dialog", NO aria-modal, NO aria-label — so this
+          one carries none either: the replica used to expose a
+          "Rise At Seven video" dialog that live does not have. */}
       <div
         className="showreel-modal"
         onClick={close}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${title} video`}
         style={{ display: "flex", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity 0.3s ease" }}
       >
           <button

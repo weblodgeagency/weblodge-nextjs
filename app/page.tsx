@@ -289,22 +289,24 @@ export default function Home() {
                 <span className="dot" />
                 Hiya, we’re Shape <span className="wave">👋</span>
               </div>
-              {/* h1 size (round 10): the live h1 scale is 40/36/48/60/72/96px
-                  (text-2-5xl/sm:text-4xl/md:text-5xl/xl:text-6xl/
-                  2xl:text-7xl/4xl:text-8xl in Oldschool Grotesk Bold,
-                  measured from their CSS + font metrics), but the replica's
-                  .hero h1 in globals.css runs one step larger at xl/2xl
-                  (72px at 1440 vs live 60px), which makes the white intro
-                  box ~117px too wide — its right edge lands at 637px of the
-                  1312px panel while the FORMA frame's "BRINGING" starts at
-                  537px, so the box covers "BRI"/"IDE". This inline clamp
-                  reproduces live's scale at the widths that matter
-                  (57.6px @1440, 72px @1920) and keeps the box narrow
-                  enough for the full "BRINGING IDEAS TO LIFE" text to
-                  clear it at every desktop width (verified in the local
-                  render). The proper fix is the .hero h1 scale in
-                  globals.css — see the round-10 report. */}
-              <h1 style={{ fontSize: "clamp(36px, 3.9vw, 70px)" }}>
+              {/* h1 size (round 23, Worker A): the round-10 comment below
+                  was WRONG about live's scale — fresh measurement from
+                  live's own stylesheet (2026-12-09, app-1ce29d0770.css:
+                  text-2-5xl/sm:text-4xl/md:text-5xl/xl:text-6xl/
+                  2xl:text-7xl/4xl:text-8xl = 36/48/60/72/80/96px at
+                  breakpoints 640/768/1280/1450/2100) shows live is 72px
+                  at 1440px and 80px at 1920px, NOT 60px/72px. The inline
+                  clamp (57.6px @1440, 70px @1920) that "reproduced live's
+                  scale" was therefore 15px too small at 1440px and 10px
+                  too small at 1920px, and it made the white intro card
+                  597px wide at 1920px vs live's 668px. The clamp is
+                  REMOVED: the H1 now uses the .hero h1 scale in
+                  globals.css, whose breakpoints were corrected to live's
+                  (1450px for 80px, 2100px for 96px) in the same round.
+                  The card's white box then matches live's geometry
+                  (same x, same font size); its exact width follows the
+                  replica's own font metrics, as before. */}
+              <h1>
                 <span className="h1-line">A web design and</span>
                 <span className="h1-line">branding agency</span>
                 <span className="h1-line">in Manchester</span>

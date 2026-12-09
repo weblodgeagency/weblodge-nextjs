@@ -848,21 +848,27 @@ export default async function BlogPostPage({
       )}
 
       {/* Hero: the live post page's split layout — on desktop the photo is
-          absolute on the right, full height, starting ~5/16 from the left,
-          and the white title card on the left (7/16 wide) overlaps the
-          photo's left edge; the byline sits below the card in the same
-          left column. On mobile the photo is on top and the title card
-          sits below it. */}
+          absolute on the right, full height, starting ~5/16 from the left
+          (31.25% padding-left below 1800px, 25% at >=1800px — live
+          md:pl-5/16 | 3xl:pl-4/16), and the white title card on the left
+          (7/16 wide) overlaps the photo's left edge; the byline sits
+          below the card in the same left column. On mobile the photo is
+          on top and the title card sits below it. Round 23 (item 4):
+          the outer wrapper is .container-pl (LEFT padding only) — live's
+          hero image is full-bleed to the viewport's right edge, and the
+          old .container's right padding left a 176px white margin there
+          at 1920px (photo right edge 1728 vs live 1904). */}
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}/* Round 21 item 4: live hero (fresh live HTML + local render, 2026-12-09, 1920x1000) — outer wrapper pt-20 (80px) | lg:pt-32 (128px) | xl:pt-40 (160px); flex container md:min-h-140 (560px) | xl:min-h-160 (640px) | 4xl:min-h-200 (800px); photo absolute top:0 h-full. Live photo: y=160, 1320x640. Replica .page-hero gave 64px top padding + 560px min-height, so the photo sat at y=141 local (64 with the header overlaid) / 560 tall. These overrides put it at y=237 local (160 final) and 640 tall at >=1280px. */section.page-hero.post-hero{padding-top:80px}@media (min-width:1024px){section.page-hero.post-hero{padding-top:128px}}@media (min-width:1280px){section.page-hero.post-hero{padding-top:160px}.post-hero-inner{min-height:640px}}@media (min-width:2100px){.post-hero-inner{min-height:800px}}",
+            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0 8px}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}@media (min-width:1800px){.post-hero-photo{padding-left:25%}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}/* Round 21 item 4: live hero (fresh live HTML + local render, 2026-12-09, 1920x1000) — outer wrapper pt-20 (80px) | lg:pt-32 (128px) | xl:pt-40 (160px); flex container md:min-h-140 (560px) | xl:min-h-160 (640px) | 4xl:min-h-200 (800px); photo absolute top:0 h-full. Live photo: y=160, 1320x640. Replica .page-hero gave 64px top padding + 560px min-height, so the photo sat at y=141 local (64 with the header overlaid) / 560 tall. These overrides put it at y=237 local (160 final) and 640 tall at >=1280px. */section.page-hero.post-hero{padding-top:80px}@media (min-width:1024px){section.page-hero.post-hero{padding-top:128px}}@media (min-width:1280px){section.page-hero.post-hero{padding-top:160px}.post-hero-inner{min-height:640px}}@media (min-width:2100px){.post-hero-inner{min-height:800px}}/* Round 23 fold: live hero geometry (fresh live HTML + renders 2026-12-09) — copy wrapper mt-5/mb-5 | md:mt-28 (112px), card mt-2 (8px) | md:-mt-7 (-28px), eyebrow lg:absolute lg:left-3 lg:top-10, inner space-y-3 (12px) | lg:space-y-5 (20px) on the H1, H1 72px at >=1450px (live 48px @1440, 72px @1500-1920). The wrap is display:flex so the card's negative margin cannot collapse with the wrap's margin. */.post-hero-card-wrap{position:relative;display:flex;flex-direction:column;margin-top:20px;margin-bottom:20px}.post-hero-card{margin-top:8px}.post-hero-card h1{margin:12px 0 0;font-size:clamp(32px,3.4vw,60px)}@media (min-width:768px){.post-hero-card-wrap{margin-top:112px}.post-hero-card{margin-top:-28px}}@media (min-width:1024px){.post-hero-card .section-label{position:absolute;top:40px;left:12px;margin-bottom:0}.post-hero-card h1{margin-top:20px}}@media (min-width:1450px){.post-hero-card h1{font-size:72px}}",
         }}
       />
       <section className="page-hero post-hero">
-        <div className="container">
+        <div className="container-pl">
           <div className="post-hero-inner">
             <div className="post-hero-copy">
+              <div className="post-hero-card-wrap">
               <div className="post-hero-card">
                 {readTime && (
                   <span className="section-label" style={{ color: "#1a1b1e", marginBottom: 16 }}>
@@ -872,15 +878,14 @@ export default async function BlogPostPage({
                 <h1
                   style={{
                     color: "#1a1b1e",
-                    fontSize: "clamp(32px, 3.4vw, 60px)",
                     lineHeight: 1,
                     letterSpacing: "-0.025em",
                     fontWeight: 700,
-                    margin: 0,
                   }}
                 >
                   {post.title}
                 </h1>
+              </div>
               </div>
               {meta?.author && (
                 <a

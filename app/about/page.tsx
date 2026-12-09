@@ -287,6 +287,20 @@ section.page-hero.about-hero{padding-top:80px}
 .about-stats .faq-item{border-bottom:0;padding:0 8px}
 @media(min-width:1024px){.about-stats .faq-item{padding:0 12px}}
 @media(min-width:1280px){.about-stats .faq-item{padding:0 16px}}
+/* Round 23 (Worker A, item 2): live's stats Swiper exposes .swiper,
+   .swiper-wrapper and .swiper-slide as plain generic AX containers
+   (fresh live /about/ AX tree, 2026-12-09: generic DIV.swiper >
+   generic DIV.swiper-wrapper > generic DIV.swiper-slide > H3, NO
+   aria-live on the wrapper, NO role/label on the slides). The replica's
+   round-22 role="group" + aria-label per slide made FOUR separate
+   groups instead of one container. Swiper 11's own CSS gives all three
+   position:relative, which is what keeps the plain divs in the AX tree
+   (verified in a headless-Chromium AX probe: a plain div is pruned,
+   position:relative keeps it generic). position:relative with no offsets
+   is visually inert. Scoped to the stats carousel only. */
+.about-stats-carousel .swiper{position:relative;overflow:hidden}
+.about-stats-carousel .swiper-wrapper{position:relative}
+.about-stats-carousel .swiper-slide{position:relative}
 /* Round 21: the awards marquee track is [last 8] + [26] + [first 8]
    (42 images), live's rendered DOM order — not two identical
    26-image halves, so the globals.css marquee (-50% loop point) is
@@ -606,45 +620,55 @@ section.page-hero.about-hero{padding-top:80px}
           <div style={{ display: "flex", justifyContent: "center", marginTop: 40 }}>
             <GooeyButton href="/meet-the-team/">Meet the whole Team</GooeyButton>
           </div>
-          {/* Live /about/ stats: ONE carousel container holding 4
-              slides, each an H3 label + a big animated digit-roller
-              number + a description paragraph (see ABOUT_STATS /
-              StatNumber above). Fresh live /about/ HTML (2026-12-09,
-              js-carousel-308025): the container is a plain <div>
-              (x-data="statistics", NO href, NO role, NO enclosing
-              link — 0 <a> tags inside the stats block) holding
-              <div class="swiper"> > <div class="swiper-wrapper"> >
-              4 <div class="swiper-slide">, with Previous/Next Slide
-              buttons after the slides (xl:hidden on live). Round 21
-              replicates that one container (outer div > .swiper >
-              .swiper-wrapper > 4 .swiper-slide); the
-              .faq-list.about-stats grid classes stay on the wrapper
-              so the verified 4-column row layout is unchanged, and
-              StatNumber is untouched. (The xl:hidden prev/next
-              buttons are not added: they need track-scroll logic the
-              grid layout does not have.) A small inline script
-              observes the stat numbers and flips data-inview when
-              they scroll into view; CSS then rolls each digit strip
-              to its target. Like the video script it polls and
-              re-observes fresh nodes, because the site-wide React
-              #418 hydration error replaces the server-rendered nodes.
-              Round 13: the roll is 1.5s (was 0.9s) and the observer
-              fires at 50% visible (was 25%), so the roll is actually
-              seen happening instead of finishing mid-scroll.
-              Round 22 (Worker A): the wrapper and slides above carry the
-              attributes Swiper 11's a11y module adds at runtime on live
-              (aria-live="polite" on .swiper-wrapper; role="group" +
-              aria-label="N / 4" on each slide). Chromium prunes plain
-              <div>s with no name/role/live-region from the AX tree, so
-              without them the four H3s' lowest common ancestor was an
-              ignored node and no shared container showed; a live region
-              is exposed as one generic container holding the four
-              groups, exactly as on live. No visual change. */}
+        </div>
+        {/* Live /about/ stats: ONE carousel container holding 4
+            slides, each an H3 label + a big animated digit-roller
+            number + a description paragraph (see ABOUT_STATS /
+            StatNumber above). Fresh live /about/ HTML (2026-12-09,
+            js-carousel-308025): the container is a plain <div>
+            (x-data="statistics", NO href, NO role, NO enclosing
+            link — 0 <a> tags inside the stats block) holding
+            <div class="swiper"> > <div class="swiper-wrapper"> >
+            4 <div class="swiper-slide">, with Previous/Next Slide
+            buttons after the slides (xl:hidden on live). Round 21
+            replicates that one container (outer div > .swiper >
+            .swiper-wrapper > 4 .swiper-slide); the
+            .faq-list.about-stats grid classes stay on the wrapper
+            so the verified 4-column row layout is unchanged, and
+            StatNumber is untouched. (The xl:hidden prev/next
+            buttons are not added: they need track-scroll logic the
+            grid layout does not have.) A small inline script
+            observes the stat numbers and flips data-inview when
+            they scroll into view; CSS then rolls each digit strip
+            to its target. Like the video script it polls and
+            re-observes fresh nodes, because the site-wide React
+            #418 hydration error replaces the server-rendered nodes.
+            Round 13: the roll is 1.5s (was 0.9s) and the observer
+            fires at 50% visible (was 25%), so the roll is actually
+            seen happening instead of finishing mid-scroll.
+            Round 23 (Worker A, items 1–2): (a) the stats block sits
+            in its own .container-outer (live's outer px scale),
+            NOT in the section's .container — live's stats swiper
+            starts at the outer edge (x=160 at 1920px, 48px at
+            1440px) while the slides carry their own inner 16px, so
+            the H3s land at 176px/64px; inside .container the swiper
+            started 16px too far right (176px/64px, H3s at 192px/
+            80px). (b) The round-22 aria-live="polite" on the wrapper
+            and role="group" + aria-label="N / 4" on the slides are
+            REMOVED: fresh live AX-tree evidence (2026-12-09) shows
+            live's wrapper has NO aria-live and its slides have NO
+            role — the one generic container holding all four stats
+            is the plain .swiper-wrapper, kept in the AX tree by
+            Swiper's position:relative CSS (see the
+            .about-stats-carousel rules in the page <style> above),
+            and the group roles were exactly what split the replica
+            into four separate "1/4"–"4/4" groups. No visual change. */}
+        <div className="container-outer">
           <div className="about-stats-carousel">
             <div className="swiper js-carousel-308025">
-              <div className="faq-list about-stats swiper-wrapper" style={{ marginTop: 32 }} aria-live="polite">
-                {ABOUT_STATS.map((s, i) => (
-                  <div key={s.label} className="faq-item swiper-slide" role="group" aria-label={`${i + 1} / ${ABOUT_STATS.length}`}>
+              <div className="faq-list about-stats swiper-wrapper" style={{ marginTop: 32 }}>
+                {ABOUT_STATS.map((s) => (
+                  <div key={s.label} className="faq-item swiper-slide">
                     <h3>{s.label}</h3>
                     <StatNumber value={s.value} />
                     <p>{s.desc}</p>

@@ -21,20 +21,75 @@ export const metadata = {
 export default function SectorsPage() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero sectors-hero">
+        {/* Live /sectors/ hero (fresh live HTML + local render, 2026-12-09,
+            1920x1000 and 1440x900): the H1 is "We work across a <br/>
+            range of sectors..." — an EXPLICIT break, 2 lines at both
+            viewports — in Oldschool Grotesk 400, text-2-5xl (36px) base,
+            md:text-7vw, lg:text-5vw (96px @1920, 72px @1440),
+            leading-0.9, tracking-tight (-0.025em), lg:indent-32 (128px
+            first-line indent at >=1024px). The hero padding is pt-20
+            (80px) | lg:pt-32 (128px) | xl:pt-40 (160px) with pb-10 (40px)
+            | lg:pb-16 (64px), and the eyebrow is ABSOLUTE at >=1024px
+            (lg:top-3 lg:left-4 — 12px from the top of the hero content,
+            aligned with the content's left edge), in flow below that
+            (mb-3 = 12px). The replica's generic .page-hero h1
+            (clamp 40px/6vw/88px, lh 1, weight 700, no indent, no break)
+            rendered ONE line at 88px at 1920 with the H1 49px too high
+            (y=111 vs live 160) — check 22 item 7. The scoped rules below
+            reproduce live's scale, break, indent and hero spacing; the
+            eyebrow goes absolute at >=1024px exactly as live (the
+            .sectors-hero-inner wrapper is the positioning context, so
+            its left edge follows the container's content edge even if
+            the container padding changes). Weight stays 700: live's 400
+            is in Oldschool Grotesk (a heavy grotesque the project does
+            not copy); 700 in the replica's Space Grotesk display face
+            is the established visual match used by every other passing
+            hero. */}
+        <style>{`
+          section.page-hero.sectors-hero { padding: 80px 0 40px; }
+          section.page-hero.sectors-hero h1 { font-size: 36px; line-height: 0.9; font-weight: 700; letter-spacing: -0.025em; text-indent: 0; margin: 0; }
+          .sectors-hero-inner { position: relative; }
+          .sectors-hero .section-label { margin-bottom: 12px; }
+          @media (min-width: 768px) { section.page-hero.sectors-hero h1 { font-size: 7vw; } }
+          @media (min-width: 1024px) {
+            section.page-hero.sectors-hero { padding: 128px 0 64px; }
+            section.page-hero.sectors-hero h1 { font-size: 5vw; text-indent: 128px; }
+            .sectors-hero .section-label { position: absolute; top: 12px; left: 0; margin-bottom: 0; }
+            /* Live cards geometry (fresh live render, 2026-12-09): the
+               cards sit directly below the hero — H1 bottom + 64px (the
+               hero's own pb-16), i.e. cards top y=397 @1920 and y=354
+               @1440 — and the gap below the cards to the PhotoStrip is
+               160px @1920 / 128px @1440 (live column mb-16 64px + outer
+               pb-16 64px @<1450 / pb-24 96px @>=1450). The replica's
+               generic section padding (96px top) put the cards 96px too
+               low and the strip gap 64/32px short. Scoped to >=1024px
+               (the measured range); mobile keeps the prior spacing. */
+            section.sectors-cards { padding-top: 0; padding-bottom: 128px; }
+          }
+          @media (min-width: 1280px) { section.page-hero.sectors-hero { padding-top: 160px; } }
+          @media (min-width: 1450px) { section.sectors-cards { padding-bottom: 160px; } }
+        `}</style>
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Sectors
-          </span>
-          <h1>We work across a range of sectors…</h1>
+          <div className="sectors-hero-inner">
+            <span className="section-label">
+              <span className="dot" /> Sectors
+            </span>
+            <h1>
+              We work across a <br />
+              range of sectors…
+            </h1>
+          </div>
         </div>
       </section>
 
-      <section>
+      <section className="sectors-cards">
         <div className="container">
           {/* Live sector cards: the H2 sits in a tab at the TOP-LEFT of the
               image; the description and the green arrow button are overlaid
-              on the BOTTOM of the (darkened) image. */}
+              on the BOTTOM of the (darkened) image. Live grid (fresh live
+              render, 2026-12-09): two 50% columns with a 32px gutter —
+              cards 768x432 @1920 and 640x360 @1440 (16:9). */}
           <style>{`
             .sector-card-live { display: block; text-decoration: none; color: #fff; }
             .sector-card-live-media { position: relative; background: #000; border-radius: 24px; border-top-left-radius: 0; overflow: hidden; aspect-ratio: 16 / 9; min-height: 320px; }
@@ -55,7 +110,7 @@ export default function SectorsPage() {
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: 24,
+              gap: 32,
             }}
           >
             <a href="/branding/" className="sector-card-live">

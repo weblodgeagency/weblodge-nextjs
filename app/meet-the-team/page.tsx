@@ -208,8 +208,8 @@ export function TeamCard({ member }: { member: TeamMember }) {
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
   return (
     <div className="r8-team-card" onMouseEnter={startCycle} onMouseLeave={stopCycle}>
-      <a href={member.profile} className="r8-team-card-link" aria-label={`${member.short}’s profile`}>
-        <span className="sr-only">{member.short}’s profile</span>
+      <a href={member.profile} className="r8-team-card-link">
+        <span className="sr-only">{member.short}'s profile</span>
       </a>
       <div className="r8-team-card-controls">
         {member.linkedin && (
@@ -225,8 +225,8 @@ export function TeamCard({ member }: { member: TeamMember }) {
             </svg>
           </a>
         )}
-        <a href={member.profile} className="r8-team-plus" aria-label={`${member.short}’s profile`}>
-          <span className="sr-only">{member.short}’s profile</span>
+        <a href={member.profile} className="r8-team-plus">
+          <span className="sr-only">{member.short}'s profile</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
             <path d="M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z" />
           </svg>
@@ -273,11 +273,11 @@ const YOU_PLACEHOLDER =
 function YouCard() {
   return (
     <div className="r8-team-card">
-      <a href="/about/want-to-work-at-madebyshape/" className="r8-team-card-link" aria-label="You's profile">
+      <a href="/about/want-to-work-at-madebyshape/" className="r8-team-card-link">
         <span className="sr-only">You's profile</span>
       </a>
       <div className="r8-team-card-controls">
-        <a href="/about/want-to-work-at-madebyshape/" className="r8-team-plus" aria-label="You's profile">
+        <a href="/about/want-to-work-at-madebyshape/" className="r8-team-plus">
           <span className="sr-only">You's profile</span>
           <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
             <path d="M240 64V48h-32v192H16v32h192v192h32V272h192v-32H240V64z" />

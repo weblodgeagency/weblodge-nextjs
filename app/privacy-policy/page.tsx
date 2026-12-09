@@ -73,11 +73,7 @@ export default function PrivacyPolicyPage() {
                 decide you wish to do this simply use the help function in your
                 browser. If you do decide to restrict or block cookies this may
                 impact the functionality of our website. For a more comprehensive
-                guide visit{" "}
-                <a href="https://www.aboutcookies.org" target="_blank" rel="noopener noreferrer">
-                  www.aboutcookies.org
-                </a>
-                . If you want to delete cookies on a mobile phone refer to your
+                guide visit www.aboutcookies.org. If you want to delete cookies on a mobile phone refer to your
                 handset manual.
               </p>
             </div>

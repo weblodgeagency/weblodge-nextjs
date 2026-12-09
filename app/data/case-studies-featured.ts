@@ -13,6 +13,7 @@ const AV = {
   natasia: `${CDN}/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=f35bf13bbc7bb682624324009583ed8e`,
   joe: `${CDN}/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=ad103af45b338c8452657f4d1feccd0b`,
   jason: `${CDN}/images/Jay-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=479b46a6bc4929c3529500ff225a65e0`,
+  kerry: `${CDN}/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=8456fbded9219b404e611e5075415a0f`,
 };
 
 export type CaseStudySection = {
@@ -63,6 +64,10 @@ export const MORE_GOOD_STUFF: Record<string, string[]> = {
   "ymu": ["enabl", "area", "forma", "gary-neville", "natterjack"],
   "nth-degree": ["unpolished", "charlie-horner", "idyll-home", "releve-clothing", "missie-swimwear"],
   "sketch-studios": ["area", "forma", "gary-neville", "natterjack", "sacha-lord"],
+  // Live /work/natterjack/ "More good stuff" (fresh live HTML 2026-12-09):
+  // Monday Clicks, Gary Neville, Area, Olgam Life, iET, Inside Out
+  // Contracts, co&co — in that order.
+  "natterjack": ["monday-clicks", "gary-neville", "area", "olgam-life", "iet", "inside-out-contracts", "coandco"],
 };
 
 export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
@@ -75,14 +80,15 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Personal Branding",
     duration: "12 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Mike", img: AV.mike },
-      { name: "Jo", img: AV.jo },
-      { name: "Nick", img: AV.nick },
-      { name: "Andy", img: AV.andy },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Mike", img: AV.mike, alt: "Mike Made By Shape" },
+      { name: "Jo", img: AV.jo, alt: "Jo Made By Shape" },
+      { name: "Nick", img: AV.nick, alt: "Nick Made By Shape" },
+      { name: "Andy", img: AV.andy, alt: "Andy Made By Shape" },
     ],
     vimeo: "937676679",
     heroImage: `${CDN}/images/Projects/Gary-Neville/GN-Loader.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673882266&s=739658a8d63593d44b9225984d45ef60`,
+    heroAlt: "GN Loader",
     sections: [
       { label: "", heading: "", text: "We were tasked to reimagine all aspects of the Gary Neville brand, from his personal brand identity through to carefully architectured site structure, design, and build. The website acts as an overview of all things Gary Neville, from business to broadcasting, to charity and public speaking.", images: [
         `${CDN}/images/Projects/Gary-Neville/gary-Neville-iphone.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673877123&s=efd0f6cc48c27593e52e257066faaf1c`,
@@ -157,13 +163,14 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Property",
     duration: "12 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Jo", img: AV.jo },
-      { name: "Mike", img: AV.mike },
-      { name: "Natasia", img: AV.natasia },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Jo", img: AV.jo, alt: "Jo Made By Shape" },
+      { name: "Mike", img: AV.mike, alt: "Mike Made By Shape" },
+      { name: "Natasia", img: AV.natasia, alt: "Natasia Made By Shape" },
     ],
     vimeo: "937657723",
     heroImage: `${CDN}/images/workImages/Enabl/Flyer.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707131053&s=526a69f7fbc5400df80cfa74dc841b15`,
+    heroAlt: "Flyer",
     sections: [
       { label: "", heading: "", text: "Enabl, founded in 2020, identified the need to strengthen its brand identity and website to reflect its core values of collaborative thinking and environmental responsibility. We teamed up with Enabl to support them on a full brand overhaul, website design & build, and content writing across the board.", images: [
         `${CDN}/images/workImages/Enabl/sketch-bag.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707134085&s=183b7a5020f79052845e3deb2a7c8f5e`,
@@ -194,12 +201,13 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Property",
     duration: "12 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Tom", img: AV.tom },
-      { name: "Jason", img: AV.jason },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
+      { name: "Jason", img: AV.jason, alt: "Jason" },
     ],
     vimeo: "1026923596",
     heroImage: `${CDN}/images/workImages/Found/billboard-2-min.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730906150&s=bb5dd0fccc0b50b3899ae346472c124c`,
+    heroAlt: "Billboard 2 min",
     sections: [
       { label: "", heading: "", text: "Found is the only 360-degree lifestyle operator across the residential and commercial market, bringing spaces to life where you can truly live, work, and play. With no prior branding or digital presence, Found presented us with a blank canvas, allowing for a completely fresh and tailored approach to building its identity and online presence.", images: [
         `${CDN}/images/workImages/Found/mag-2-min.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730906195&s=67b2315b20a7d9a86010c4eb48f2aced`,
@@ -229,11 +237,12 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "eCommerce",
     duration: "4 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Tom", img: AV.tom },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
     ],
     vimeo: "1111630892",
     heroImage: `${CDN}/images/workImages/A-Game/520836122_17913931782176367_7256826433665235821_n.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755694759&s=e5bfc38d4991e7560cd306db8720a570`,
+    heroAlt: "520836122 17913931782176367 7256826433665235821 n",
     sections: [
       { label: "", heading: "", text: "A-Game came to us wanting more than your average Shopify store. They needed a site that didn’t just sell products, but told their story and showed the personality behind the brand. Templates weren’t going to cut it, this was about a proper custom build, designed from the ground up with brand storytelling at its heart.", images: [
         `${CDN}/images/workImages/A-Game/a-game_mobile_madebyshape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755696006&s=d29e3fe66d02ff2d75cdb838a8c6e9dd`,
@@ -263,12 +272,13 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Design",
     duration: "12 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Jo", img: AV.jo },
-      { name: "Mike", img: AV.mike },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Jo", img: AV.jo, alt: "Jo Made By Shape" },
+      { name: "Mike", img: AV.mike, alt: "Mike Made By Shape" },
     ],
     vimeo: "937668899",
     heroImage: `${CDN}/images/workImages/Forma/23011_TheOneAtelier_TOA_EyeLevel01_StreetCorner.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706702591&s=4fdefdcfc18976e6acc3585963dfbf90`,
+    heroAlt: "23011 The One Atelier TOA Eye Level01 Street Corner",
     sections: [
       { label: "", heading: "", text: "Forma Studio is a cutting-edge architectural visualisation studio that has successfully carved a niche in the industry by transforming architectural concepts into compelling visual narratives. We were tasked to completely overhaul the brand, as well as designing and building a new website in Craft CMS.", images: [
         `${CDN}/images/workImages/Forma/billboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706695536&s=7c72983567f786de44cc5062d9fa0c55`,
@@ -294,12 +304,13 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Fashion",
     duration: "6 Weeks",
     team: [
-      { name: "Andy", img: AV.andy },
-      { name: "Ella", img: AV.ella },
-      { name: "Joe", img: AV.joe },
+      { name: "Andy", img: AV.andy, alt: "Andy Made By Shape" },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Joe", img: AV.joe, alt: "Joe Made By Shape" },
     ],
     vimeo: "937720189",
     heroImage: `${CDN}/images/Projects/Releve/releve-yoga2.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605696258&s=5ddb1446d37cefc5537cff0b460212fd`,
+    heroAlt: "Releve yoga2",
     sections: [
       { label: "", heading: "", text: "To create an engaging brand identity for a luxury women’s active and loungewear store in the heart of Toronto. With a blend of minimalism and luxe, Relevé is a physical store carrying high-end athletic and loungewear labels, based on the premise of placing women at the centre stage. We were approached to create a new vision and brand identity which would stand for elegance and sophistication.", images: [
         `${CDN}/images/Projects/Releve/Shop-Facade.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605697704&s=083e4c49ded7391348a0b2bbe39f5db1`,
@@ -327,13 +338,14 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Photography",
     duration: "16 Weeks",
     team: [
-      { name: "Tom", img: AV.tom },
-      { name: "Mike", img: AV.mike },
-      { name: "Ella", img: AV.ella },
-      { name: "Joe", img: AV.joe },
-      { name: "Jason", img: AV.jason },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
+      { name: "Mike", img: AV.mike, alt: "Mike Made By Shape" },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Joe", img: AV.joe, alt: "Joe Made By Shape" },
+      { name: "Jason", img: AV.jason, alt: "Jason" },
     ],
     heroImage: `${CDN}/images/workImages/Flashmasters/flashmasters-header.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1731341858&s=de85de9c5c5da5d8181da86bea39c241`,
+    heroAlt: "Flashmasters header",
     sections: [
       { label: "", heading: "", text: "Flash Masters is a welcoming, supportive, and inclusive community, working together to educate, inspire, and celebrate the best flash photography in the world through tutorials, classes, live streams, awards, and community events. Flashmasters approached us after a recent website transition which didn’t perform well or confidently position them as the leaders in the flash photography community.", images: [
         `${CDN}/images/workImages/Flashmasters/iPhone-portrait.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1731334741&s=523cc1c9bbb96b0fa77d341f023af982`,
@@ -359,11 +371,12 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Talent",
     duration: "8 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Tom", img: AV.tom },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
     ],
     vimeo: "1062369080",
     heroImage: `${CDN}/images/workImages/YMU/AlexAdlerPhotography-40.webp?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1733922216&s=529c70ee152a66aeee48b75d9bf27733`,
+    heroAlt: "Alex Adler Photography 40",
     sections: [
       { label: "", heading: "", text: "YMU came to us to transform their underperforming site. The existing website did not capture the essence of YMU’s innovative and future-facing approach to global talent. Elevating the tone, look and feel, and content of the site, we crafted a brand new and bespoke Craft CMS site that prioritised user experience, with intuitive navigation and a new site structure, allowing YMU to showcase their impressive global roster of talent to its full potential.", images: [
         `${CDN}/images/workImages/YMU/ymu-phone.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730989240&s=ed060afa666585219aa31ba2765872b1`,
@@ -402,11 +415,12 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "eCommerce",
     duration: "4 Weeks",
     team: [
-      { name: "Ella", img: AV.ella },
-      { name: "Tom", img: AV.tom },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
     ],
     vimeo: "1060115892",
     heroImage: `${CDN}/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=75f7763febdc0f2696bf6c6e505a3992`,
+    heroAlt: "Camera 6 Sun loungers Dining set Final 300dpi",
     sections: [
       { label: "", heading: "", text: "Nth Degree needed a digital storefront that reflected the brand’s exclusivity and premium quality, differentiating them from mainstream competitors which confidently highlighted the craftsmanship, design philosophy, and sustainability practices behind the products.", images: [
         `${CDN}/images/workImages/Nth-Degree/nth-phone.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730995553&s=c39c0faf54dd0cda6ee0e3fea967779c`,
@@ -432,14 +446,15 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     industry: "Workplace",
     duration: "14 Weeks",
     team: [
-      { name: "Natasia", img: AV.natasia },
-      { name: "Joe", img: AV.joe },
-      { name: "Ella", img: AV.ella },
-      { name: "Mike", img: AV.mike },
+      { name: "Natasia", img: AV.natasia, alt: "Natasia Made By Shape" },
+      { name: "Joe", img: AV.joe, alt: "Joe Made By Shape" },
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Mike", img: AV.mike, alt: "Mike Made By Shape" },
     ],
     vimeo: "937665760",
     caseTags: ["Website", "SEO", "Brand Repositioning", "Content Writing"],
     heroImage: `${CDN}/images/workImages/Sketch/Sketch-Madebyshape.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707127178&s=dada1d9f065e9fe47bac75b93389c1f6`,
+    heroAlt: "Sketch Madebyshape",
     sections: [
       { label: "", heading: "", text: "Partnering with us on Brand Strategy, Content Writing, Web Design, and Development, the transformation aimed to reflect Sketch Studios’ innovative approach, enhance brand visibility, and create an interactive digital platform that showcases their expertise in crafting modern workspaces.", images: [
         `${CDN}/images/workImages/Sketch/sketch-bag.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129267&s=6e878dfc64c88bb5b964cc4dc20ee9e9`,
@@ -456,6 +471,49 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
         `${CDN}/images/workImages/Sketch/sketch-flyer.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129275&s=e2a34e65ba48e57a8412485176e6a03b`,
         `${CDN}/images/workImages/Sketch/sketch-van.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707129284&s=83393e2b8a8fbae4e81eed91bb5f5344`,
       ] },
+    ],
+  },
+  // Live /work/natterjack/ (fresh live HTML 2026-12-09). No case video —
+  // the only Vimeo iframe on the page is the header showreel modal.
+  "natterjack": {
+    title: "Overhauling a people-first marketing agency",
+    intro: "Adding personality into a brand to represent their values",
+    visitLabel: "View Live Site",
+    visitUrl: "https://natterjackmarketing.co.uk/",
+    client: "Natterjack",
+    industry: "Marketing",
+    duration: "10 Weeks",
+    team: [
+      { name: "Ella", img: AV.ella, alt: "Ellaprofikle" },
+      { name: "Joe", img: AV.joe, alt: "Joe Made By Shape" },
+      { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" },
+      { name: "Nick", img: AV.nick, alt: "Nick Made By Shape" },
+      { name: "Andy", img: AV.andy, alt: "Andy Made By Shape" },
+      { name: "Kerry", img: AV.kerry, alt: "Kerry Made By Shape" },
+    ],
+    heroImage: `${CDN}/images/Projects/Natterjack/Natterjack-Poster.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674047613&s=e5416d1794a3fba2d116691555eba319`,
+    heroAlt: "Natterjack Poster",
+    sections: [
+      { label: "", heading: "", text: "Brand Identity, Strategy, Tone of Voice, Website Design and Build for a Bold Marketing Agency. We worked closely with the Natterjack team to overhaul their brand, developing a new brand positioning and identity system, including a logo, typography, bold colour palette, supporting brand assets, robust brand guidelines, and a new website.", images: [
+        `https://made-byshape.files.svdcdn.com/production/uploads/images/Projects/Natterjack/natterjack.gif?dm=1674049109`,
+        `${CDN}/images/Projects/Natterjack/natterjack-iphone-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674049070&s=df67bee5692dc00e5cc5e71de1fffc96`,
+        `${CDN}/images/Projects/Natterjack/natterjack-bag.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674047608&s=8dc2d77ffc57f84f9b49bce82ab751da`,
+      ], imageAlts: ["Natterjack", "Natterjack iphone 1", "Natterjack bag"] },
+      { label: "What we did", heading: "Creating a brand evolution", text: "Evolving as a company, we aimed to match Natterjack's strategic ambition and personality-driven team, which gave us a strong starting point for a bold visual and verbal identity. Built on a robust wordmark, we wanted the typography to lead the brand, hinting at the playful side of Natterjack, paired with a strong colour palette working in harmony together.", images: [
+        `${CDN}/images/Projects/Natterjack/Homepage-new.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674052760&s=45f58fd74b21090dd4b5127ed86dd21a`,
+        `${CDN}/images/Projects/Natterjack/natterjack-ipad-5.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674052664&s=1f834d06b1fbbf5d6a9b87c9a307e669`,
+        `${CDN}/images/Projects/Natterjack/natterjack-ipad-4.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674052660&s=c1c215df30941c1349701cd755fba8e7`,
+        `${CDN}/images/Projects/Natterjack/natterjack-ipad-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674052659&s=3fec3841018f1577b94c4ba824f90a12`,
+        `${CDN}/images/Projects/Natterjack/natterjack-ipad-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674052657&s=8e8dca6d97fc0286291804b382ef650c`,
+        `${CDN}/images/Projects/Natterjack/natterjack-ipad-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674052655&s=f8c44f71df61039a5213983e0d556e98`,
+      ], imageAlts: ["Homepage new", "Natterjack ipad 5", "Natterjack ipad 4", "Natterjack ipad 3", "Natterjack ipad 2", "Natterjack ipad 1"] },
+      { label: "Bespoke design", heading: "With hand-drawn elements", text: "A key part of the visual identity includes hand-drawn elements including squiggles, wording, and underlines. We wanted to capture human nature and personality to add emphasis and expression to copy. Mimicking short notes and scribbling down on paper, this is where the best ideas come from after all - over a brew of course.", images: [
+        `${CDN}/images/Projects/Natterjack/Natterjack-Poster.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674047613&s=2b4669d1e1459a72cce121f0baf52889`,
+        `${CDN}/images/Projects/Natterjack/natterjack-iphone-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674049823&s=8aad818d4bd70b060a0bb12c961b3cb5`,
+        `${CDN}/images/Projects/Natterjack/natterjack-iphone-4.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674049825&s=aa56288e78afa830b37b84d6fce7229d`,
+        `${CDN}/images/Projects/Natterjack/natterjack-iphone-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674049824&s=8db22586d1f4cd9d6f2f4f0bcf14641d1e9`,
+        `${CDN}/images/Projects/Natterjack/natterjack-business-cards.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1674047612&s=d6a99b156887b7e56d172e5ece2d45d8`,
+      ], imageAlts: ["Natterjack Poster", "Natterjack iphone 2", "Natterjack iphone 4", "Natterjack iphone 3", "Natterjack business cards"] },
     ],
   },
 };

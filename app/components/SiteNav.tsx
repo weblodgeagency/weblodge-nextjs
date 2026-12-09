@@ -239,7 +239,11 @@ export default function SiteNav() {
       <div className="site-nav-container">
       <div className={`site-nav-hide${headerHidden ? " site-nav-hide-hidden" : ""}`}>
       <header className={`nav${scrolled || mobileOpen ? " header-background" : ""}${scrolled ? " nav-scrolled" : ""}${mobileOpen ? " nav-menu-open" : ""}`}>
-      <div className="container nav-inner">
+      {/* Round 23 (item 1): the header is NOT in the page container on
+          live — the 99vw pill carries its own pl-2 | lg:p-4 (see
+          .nav-inner in globals.css), so the logo sits at x=42 at
+          1920px, not at the container edge (186px). */}
+      <div className="nav-inner">
         {/* Round 17 (item 11b): live logo link's accessible name is
             "Shape Logo link to home page" (fresh r17/home.html: the link
             carries a sr-only div with exactly that text + the SVG wordmark).
@@ -249,16 +253,17 @@ export default function SiteNav() {
           <span className="sr-only">Shape Logo link to home page</span>
           <span aria-hidden="true">Shape.</span>
         </a>
-        <nav className="nav-links" aria-label="Main">
+        {/* Live header nav is UNNAMED (fresh live /work/ HTML 2026-12-09:
+            a single <nav class="hidden | lg:inline-flex">, zero
+            aria-labels on the whole page) — the replica's aria-label="Main"
+            exposed a named "Main" navigation landmark live does not have. */}
+        <nav className="nav-links">
           <div
             className="nav-item"
             onMouseEnter={() => setOpenMenu("services")}
             onMouseLeave={() => setOpenMenu(null)}
           >
-            <a href="/services/">
-              Services
-              <span className="nav-count">13</span>
-            </a>
+            <a href="/services/">Services</a>
             <div
               className={`nav-dropdown${openMenu === "services" ? " open" : ""}`}
               style={{ minWidth: 704, maxWidth: "calc(100vw - 24px)" }}
@@ -486,7 +491,10 @@ export default function SiteNav() {
         </div>
       </div>
       {mobileOpen && (
-        <nav className="mobile-menu" aria-label="Mobile">
+        // Live mobile menu is a plain div (js-mobile-menu), NOT a <nav>:
+        // live has exactly one <nav> on the page. A second <nav> here
+        // exposed a second navigation landmark live does not have.
+        <div className="mobile-menu">
           <a href="/services/">Services</a>
           <a href="/work/">Work</a>
           <a href="/about/">About</a>
@@ -579,7 +587,7 @@ export default function SiteNav() {
               </span>
             </span>
           </a>
-        </nav>
+        </div>
       )}
 
       </header>

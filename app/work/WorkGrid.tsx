@@ -2,7 +2,11 @@
 //  - a flat flex-wrap grid in live DOM order (the live site uses a single
 //    flex-wrap flow; a two-column split breaks DOM order, which the
 //    browser check reads as the wrong sequence)
-//  - the Fight Label testimonial interstitial sits 2nd in the grid
+//  - the Daniel Morrison / Apple testimonial interstitial sits 2nd in the
+//    grid (fresh live /work/ HTML 2026-12-09, two byte-identical captures
+//    5 min apart: static, NOT rotating — the Sophie Whittam / Fight Label
+//    card the replica used to show here does not appear on live /work/ at
+//    all; it is the interstitial on some filter pages only)
 //  - the "You're still here?!" tile sits after YMU
 //  - filters are real links to /work/<filter>/ (the live site navigates;
 //    the JS filter state only highlights the active pill here)
@@ -61,6 +65,65 @@ export function FightLabel() {
   );
 }
 
+// Testimonial interstitials with an initial-letter avatar (no photo), as
+// on the live site: Daniel Morrison / Apple, Olivia Dowie / Riley Studio,
+// Adam Sage / MiChild Nurseries. (The Sophie Whittam / Fight Label
+// interstitial, with her photo, is FightLabel above.) Same component the
+// filter pages use in [slug]/page.tsx — kept here so the /work/ index can
+// share it. The .fight-label class hides it below lg, like live.
+export function TestimonialTile({
+  quote,
+  name,
+  company,
+  initial,
+}: {
+  quote: string;
+  name: string;
+  company: string;
+  initial: string;
+}) {
+  return (
+    <div className="fight-label work-grid-item">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 17 11"
+        fill="currentColor"
+        aria-hidden="true"
+        style={{ color: "var(--muted)", marginBottom: 12 }}
+      >
+        <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+      </svg>
+      <h2 style={{ fontSize: 28, lineHeight: 1.2, fontWeight: 700, marginBottom: 20, maxWidth: 480 }}>
+        {quote}
+      </h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span
+          aria-hidden="true"
+          style={{
+            width: 48,
+            height: 48,
+            borderRadius: 8,
+            background: "var(--lime)",
+            color: "var(--text)",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 20,
+            fontWeight: 700,
+          }}
+        >
+          {initial}
+        </span>
+        <div style={{ lineHeight: 1.3 }}>
+          <div style={{ fontWeight: 600 }}>{name}</div>
+          <div style={{ fontSize: 14, color: "var(--muted)" }}>{company}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function StillHereTile() {
   return (
     <div
@@ -87,12 +150,12 @@ export function StillHereTile() {
   );
 }
 
-// Live /work/ DOM order: Gary, Fight Label interstitial, Rise At Seven,
-// Enabl, Found, A-Game, Forma, Relevé, Flashmasters, YMU, "You're still
-// here?!" tile, then the remaining 36 projects in live order.
-const MAIN_ORDER: (WorkProject | "TESTIMONIAL" | "STILL_HERE")[] = [
+// Live /work/ DOM order: Gary, Apple testimonial interstitial, Rise At
+// Seven, Enabl, Found, A-Game, Forma, Relevé, Flashmasters, YMU, "You're
+// still here?!" tile, then the remaining 36 projects in live order.
+const MAIN_ORDER: (WorkProject | "TESTIMONIAL_APPLE" | "STILL_HERE")[] = [
   bySlug("gary-neville")!,
-  "TESTIMONIAL",
+  "TESTIMONIAL_APPLE",
   bySlug("rise-at-seven")!,
   bySlug("enabl")!,
   bySlug("found")!,
@@ -193,18 +256,28 @@ function GaryCard({ project }: { project: WorkProject }) {
 }
 
 // Flat grid in DOM order (no column split). `items` may contain the
-// "TESTIMONIAL" / "STILL_HERE" interstitial markers.
+// "TESTIMONIAL" / "TESTIMONIAL_APPLE" / "STILL_HERE" interstitial markers.
 export function FlatWorkGrid({
   items,
   firstItemOffset,
 }: {
-  items: (WorkProject | "TESTIMONIAL" | "STILL_HERE")[];
+  items: (WorkProject | "TESTIMONIAL" | "TESTIMONIAL_APPLE" | "STILL_HERE")[];
   firstItemOffset?: boolean;
 }) {
   return (
     <div className="work-grid">
       {items.map((item, i) => {
         if (item === "TESTIMONIAL") return <FightLabel key="testimonial" />;
+        if (item === "TESTIMONIAL_APPLE")
+          return (
+            <TestimonialTile
+              key="testimonial-apple"
+              quote="Your company shows great design which is important for us at Apple"
+              name="Daniel Morrison"
+              company="Apple"
+              initial="D"
+            />
+          );
         if (item === "STILL_HERE") return <StillHereTile key="still-here" />;
         return (
           <div
