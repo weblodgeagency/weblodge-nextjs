@@ -90,9 +90,18 @@ export default function WorkCard({ project }: { project: WorkProject }) {
 
   const meta = (
     <>
+      {/* Round 30 (check 29): live's meta row separates year and client
+          with whitespace (textContent "\n2025\nRise At Seven") — the
+          replica's JSX stripped inter-element whitespace, giving
+          "2025Rise At Seven". The {" "} nodes restore the separation
+          (whitespace-only flex items are not rendered, so the 12px gap
+          and dot visuals are unchanged); the case-study pages already
+          separate this way. */}
       <div className="work-meta">
         <span>{project.year}</span>
+        {" "}
         <span className="dot" />
+        {" "}
         <span>{project.client}</span>
       </div>
       <h2>{project.tagline}</h2>

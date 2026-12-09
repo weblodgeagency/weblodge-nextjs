@@ -447,7 +447,7 @@ export default async function CaseStudyPage({
                 Beanie 123001, Coffee 125362, "Brand Identity" 127971),
                 then the labelled sections. The strip used to render
                 before the video. */}
-            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
+            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} darkBackdrop={slug === "rise-at-seven"} />}
             {/* R24-C: section 0's ordered media (images, marquees, stats
                 carousel) as on live — replaces the plain images grid. */}
             {detail.sections[0]?.media ? (

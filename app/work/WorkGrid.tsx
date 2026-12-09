@@ -239,9 +239,15 @@ function GaryCard({ project }: { project: WorkProject }) {
           </div>
         )}
       </div>
+      {/* Round 30 (check 29): as in WorkCard — live's meta row separates
+          year and client with whitespace; the {" "} nodes restore it
+          (whitespace-only flex items are not rendered, so visuals are
+          unchanged). */}
       <div className="work-meta">
         <span>{project.year}</span>
+        {" "}
         <span className="dot" />
+        {" "}
         <span>{project.client}</span>
       </div>
       <h2>{project.tagline}</h2>

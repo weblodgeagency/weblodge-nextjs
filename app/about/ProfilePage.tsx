@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import GooeyButton from "../components/GooeyButton";
+import GooeyButton, { ArrowIcon } from "../components/GooeyButton";
 import BlogCarousel, { type BlogCarouselPost } from "../components/BlogCarousel";
 import PhotoStrip from "../components/PhotoStrip";
 import VideoPlayer from "../components/VideoPlayer";
@@ -9,13 +9,16 @@ import WorkCard from "../components/WorkCard";
 import { BLOG_PAGE_POSTS } from "../data/blog-pages";
 import { ARCHIVE_PROJECTS, WORK_PROJECTS, type WorkProject } from "../data/site";
 import { TEAM_QA_VIDEOS } from "../data/team";
-import { PROFILE_BLOG_PAGE1, type RichSeg, type TeamProfile } from "../data/team-profiles";
+import { PROFILE_BLOG_PAGE1, TEAM_PROFILES, type RichSeg, type TeamProfile } from "../data/team-profiles";
 
 // Round 29 (Worker A, 2026-12-09): team profile pages, built from the
 // FRESH live madebyshape.co.uk /about/<slug>/ HTML (fetched 2026-12-09,
 // saved under ~/workspace/r29/live-html-profiles/). Live page structure:
-//   - full-bleed hero banner photo (h-screen-fix) with the name/role H2
-//     overlaid at the bottom (name white, role grey)
+//   - full-bleed hero banner photo (h-screen-fix) with a WHITE gooey card
+//     overlapping the bottom: "• Meet the Team" label pill ("You?" on
+//     want-to-work) above the name in black + role in grey — rebuilt in
+//     round 30 to live's exact structure/sizes (fresh r29 live HTML +
+//     live's compiled CSS); the old white-text-on-photo hero is gone
 //   - intro: left column H3 + "Get to know <First>" button (#profile-text),
 //     right column the intro paragraphs
 //   - facts strip (mobile, lg:hidden) — one fact pill + a refresh button
@@ -59,6 +62,11 @@ const REFRESH_SVG_PATH =
 
 const QUOTE_SVG_PATH =
   "M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z";
+
+// Round 30: live's gooey corner-notch quarter-circle (same path as the
+// meet-the-team TeamChip uses) — the hero label pill's bottom-right notch
+// and the portrait caption chip's corners.
+const NOTCH_SVG_PATH = "M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z";
 
 function internalHref(href: string): string {
   // Live copy links to madebyshape.co.uk pages; the replica serves the
@@ -172,6 +180,22 @@ function ProfileCard({ profile }: { profile: TeamProfile }) {
           <img src={portrait.src} alt={portrait.alt} loading="lazy" />
         </div>
       </div>
+      {/* Round 30: live's portrait caption — the white chip bottom-left
+          holding the FIRST name + role (live's caption role, which differs
+          from `role` for Mike/Joe/Chris/Sully — see captionRole in the
+          data file). Same shared .r8-team-chip device as /meet-the-team/. */}
+      <div className="r8-team-chip">
+        <svg className="r8-team-chip-notch r8-team-chip-notch-tl" viewBox="0 0 100 100" aria-hidden="true">
+          <path d={NOTCH_SVG_PATH} />
+        </svg>
+        <svg className="r8-team-chip-notch r8-team-chip-notch-br" viewBox="0 0 100 100" aria-hidden="true">
+          <path d={NOTCH_SVG_PATH} />
+        </svg>
+        <div>
+          <div className="r8-team-chip-name">{profile.short}</div>
+          <div className="r8-team-chip-role">{profile.captionRole ?? profile.role}</div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -202,7 +226,25 @@ function WorkCarousel({ slugs }: { slugs: string[] }) {
   };
   return (
     <>
-      <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+      <div
+        ref={trackRef}
+        className="profile-work-track"
+        style={{ display: "flex", gap: 24, overflowX: "auto", scrollSnapType: "x mandatory" }}
+      >
+        {projects.map((p) => (
+          <div
+            key={p.slug}
+            style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}
+          >
+            <WorkCard project={p} />
+          </div>
+        ))}
+      </div>
+      {/* Round 30: live's work-carousel Previous/Next sit AFTER the track,
+          centred (fresh r29 live HTML: first work card @122341, Prev
+          @177116, Next @177748 — both in a `w-full flex justify-center
+          mt-10` row below the cards). The replica had them before it. */}
+      <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 40 }}>
         <a
           href="#"
           className="carousel-nav-btn"
@@ -232,25 +274,17 @@ function WorkCarousel({ slugs }: { slugs: string[] }) {
           </svg>
         </a>
       </div>
-      <div
-        ref={trackRef}
-        className="profile-work-track"
-        style={{ display: "flex", gap: 24, overflowX: "auto", scrollSnapType: "x mandatory" }}
-      >
-        {projects.map((p) => (
-          <div
-            key={p.slug}
-            style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}
-          >
-            <WorkCard project={p} />
-          </div>
-        ))}
-      </div>
     </>
   );
 }
 
 export default function ProfilePage({ profile }: { profile: TeamProfile }) {
+  // Round 30: live's "Who next?" name block shows the NEXT member's
+  // portrait-caption role ("Web developer" for Joe, "Accounts & Finance"
+  // for Chris), not their hero role — resolve it from the data file.
+  const nextProfile = TEAM_PROFILES[profile.next];
+  const nextRole = nextProfile?.captionRole ?? nextProfile?.role ?? profile.nextRole;
+  const nextShort = nextProfile?.short ?? profile.nextName.split(" ")[0];
   const blogPosts: BlogCarouselPost[] = profile.blog
     .map((b) => {
       const p = findBlogPost(b.slug);
@@ -285,9 +319,65 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
         .profile-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:#f5f5f5;height:100vh;min-height:560px}
         .profile-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
         .profile-hero-shade{position:absolute;top:0;left:0;width:100%;height:240px;opacity:.8;background:linear-gradient(to bottom,#010202,transparent);z-index:2}
-        .profile-hero-inner{position:relative;z-index:3;width:100%;padding-bottom:64px}
-        .profile-hero h2{font-size:clamp(36px,4.5vw,64px);line-height:1;letter-spacing:-.025em;font-weight:700;margin:0;color:#fff}
-        .profile-hero h2 .profile-hero-role{display:block;color:#d4d4d4;margin-top:8px}
+        .profile-hero-inner{position:relative;z-index:3;width:100%;margin-bottom:64px}
+        /* Round 30: live's hero is a WHITE gooey card overlapping the photo,
+           NOT white text on the photo (fresh r29 live HTML + live's compiled
+           CSS app-1ce29d0770.css). Structure, verbatim from live:
+             - card wrapper: w-auto flex flex-col items-start z-20 max-w-xl
+               (36rem) my-6 mx-2 | lg:m-10; outer px-2 | sm:px-6 | xl:px-12 |
+               2xl:px-20 | 3xl:px-40 | 4xl:px-60 (= .container-outer) w-full
+               mb-16 (64px) relative z-30
+             - label pill: white, pt-1 px-4 rounded-xl (12px) rounded-b-none
+               (lg:pt-2), dot 6px + "Meet the Team" text-sm (14px) /
+               lg:text-base (16px) font-light text-gray-600 (#010202),
+               mb-2 (8px) / lg:mb-3.5 (14px); white 12x28 tab at its
+               bottom-left (translate-y-1/2) + 24px quarter-circle notch at
+               its bottom-right (translate-x-full rotate-180)
+             - h2: text-1xl (27.6px) | md:text-2xl (32px) | lg:text-4xl
+               (48px) | 2xl:text-5xl (60px @1450px) | 4xl:text-6xl (72px
+               @2100px), leading-none tracking-tight, white bg, name span
+               pl-3 (12px) / lg:pl-5 (20px) + role div text-gray-300
+               (#676767) px-3 / lg:px-5, py-2 (8px) / lg:py-3 (12px),
+               -mt-4.5 (-18px) over the label, gooey-content (display:inline,
+               box-decoration-break:clone, filter:url(#goo) stdDeviation 6)
+               — the Firefox @supports fallback (filter:none, flex column)
+               does not apply in Chromium, so it is not reproduced here.
+           Want-to-work: label "You?", no role line. */
+        .profile-hero-card{position:relative;z-index:20;display:flex;flex-direction:column;align-items:flex-start;width:auto;max-width:576px;margin:24px 8px}
+        @media(min-width:1024px){.profile-hero-card{margin:40px}}
+        .profile-hero-label-wrap{position:relative;z-index:10;margin-bottom:8px}
+        @media(min-width:1024px){.profile-hero-label-wrap{margin-bottom:14px}}
+        .profile-hero-label-tab{position:absolute;bottom:0;left:0;z-index:20;width:12px;height:28px;background:#fff;transform:translateY(50%)}
+        .profile-hero-label{position:relative;display:inline-flex;background:#fff;border-radius:12px 12px 0 0;padding:4px 16px 0}
+        @media(min-width:1024px){.profile-hero-label{padding-top:8px}}
+        .profile-hero-label-inner{display:inline-flex;align-items:center;gap:8px}
+        .profile-hero-label-dot{width:6px;height:6px;border-radius:999px;background:#010202;flex-shrink:0}
+        .profile-hero-label-text{font-size:14px;font-weight:300;color:#010202}
+        @media(min-width:1024px){.profile-hero-label-text{font-size:16px}}
+        .profile-hero-label-notch{position:absolute;bottom:2px;right:0;width:24px;height:24px;color:#fff;fill:currentColor;transform:translateX(100%) rotate(180deg)}
+        .profile-hero-h2{display:inline;background:#fff;color:#010202;font-size:27.6px;line-height:1;letter-spacing:-.025em;font-weight:700;margin:-18px 0 0;padding:8px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;filter:url(#profile-goo)}
+        @media(min-width:768px){.profile-hero-h2{font-size:32px}}
+        @media(min-width:1024px){.profile-hero-h2{font-size:48px;padding:12px 0}}
+        @media(min-width:1450px){.profile-hero-h2{font-size:60px}}
+        @media(min-width:2100px){.profile-hero-h2{font-size:72px}}
+        .profile-hero-name{display:inline;position:relative;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        @media(min-width:1024px){.profile-hero-name{padding-left:20px}}
+        .profile-hero-role{display:inline;position:relative;color:#676767;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        @media(min-width:1024px){.profile-hero-role{padding:0 20px}}
+        /* Round 30: the small "Meet <FullName>" label above the intro H3
+           (live: inline-flex dot + text-sm/lg:text-base font-light,
+           mb-3; xl:absolute xl:top-2 xl:left-4 with the H3 xl:indent-48
+           = 192px so its first line clears the label). Jo Edwards and
+           want-to-work have no such label on live. */
+        .profile-meet-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+        .profile-meet-label .dot{width:6px;height:6px;border-radius:999px;background:#010202;flex-shrink:0}
+        .profile-meet-label-text{font-size:14px;font-weight:300;color:#010202}
+        @media(min-width:1024px){.profile-meet-label-text{font-size:16px}}
+        @media(min-width:1280px){
+          .profile-intro-left{position:relative}
+          .profile-meet-label{position:absolute;top:8px;left:16px;margin-bottom:0}
+          .profile-intro-h3{text-indent:192px}
+        }
         .profile-intro-h3{font-size:clamp(24px,2.5vw,40px);line-height:1;letter-spacing:-.025em;font-weight:600;margin:0 0 40px}
         .profile-body-p{font-size:16px;line-height:1.75;font-weight:300;margin:0 0 24px}
         @media(min-width:1280px){.profile-body-p{font-size:18px}}
@@ -305,11 +395,30 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
         .profile-next-chip{position:absolute;top:24px;left:24px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:12px 12px 12px 0;padding:8px 16px;font-size:15px;font-weight:300}
         @media(min-width:1024px){.profile-next-chip{top:40px;left:40px}}
         .profile-next-chip .dot{width:6px;height:6px;border-radius:999px;background:#010202}
-        .profile-next-name{display:inline-block;background:#fff;border-radius:0 24px 24px 0;padding:8px 20px 8px 12px;margin:-18px 0 0 0;font-size:clamp(24px,3vw,48px);line-height:1;letter-spacing:-.025em;font-weight:700;position:relative;z-index:2}
-        .profile-next-name .profile-next-role{display:block;color:#d4d4d4;margin-top:4px}
+        .profile-next-name{display:inline-block;background:#fff;border-radius:0 24px 24px 0;padding:8px 20px 8px 12px;margin:-18px 0 0 0;font-size:32px;line-height:1;letter-spacing:-.025em;font-weight:700;position:relative;z-index:2}
+        @media(min-width:1024px){.profile-next-name{font-size:48px}}
+        @media(min-width:1450px){.profile-next-name{font-size:60px}}
+        @media(min-width:2100px){.profile-next-name{font-size:72px}}
+        .profile-next-name .profile-next-role{display:block;color:#676767;margin-top:4px}
+        /* Round 30: live's "Learn more about <First>" gooey button sits in
+           a white corner box at the card's bottom-right (pl-4 pt-4
+           rounded-tl-2xl | lg:rounded-tl-3xl bg-white) with two 40px
+           (lg 48px) quarter-circle notches. It is a <span>, not a link:
+           live nests this button-div inside the card's outer <a>, so the
+           replica renders it as a non-anchor gooey button. */
+        .profile-next-learn{position:absolute;bottom:0;right:0;z-index:20;background:#fff;padding:16px 0 0 16px;border-top-left-radius:16px}
+        @media(min-width:1024px){.profile-next-learn{border-top-left-radius:24px}}
+        .profile-next-learn-notch{position:absolute;width:40px;height:40px;color:#fff;fill:currentColor}
+        @media(min-width:1024px){.profile-next-learn-notch{width:48px;height:48px}}
+        .profile-next-learn-notch-l{bottom:-1px;left:1px;transform:translateX(-100%) rotate(180deg)}
+        .profile-next-learn-notch-t{top:1px;right:-1px;transform:translateY(-100%) rotate(180deg)}
       `}</style>
 
-      {/* Hero banner */}
+      {/* Hero banner — Round 30: rebuilt to live's white gooey card
+          (see CSS above for the live evidence). Label "Meet the Team"
+          ("You?" on want-to-work) above the name in black; role in
+          #676767 below it. Outer wrapper is .container-outer = live's
+          px-2 | sm:px-6 | xl:px-12 | 2xl:px-20 | 3xl:px-40 | 4xl:px-60. */}
       <div className="profile-hero">
         {profile.heroImg && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -317,11 +426,45 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
         )}
         <div className="profile-hero-shade" />
         <div className="profile-hero-inner">
-          <div className="container">
-            <h2>
-              {profile.name}
-              {profile.role && <span className="profile-hero-role">{profile.role}</span>}
-            </h2>
+          <div className="container-outer">
+            <div className="profile-hero-card">
+              <div className="profile-hero-label-wrap">
+                <div className="profile-hero-label-tab" />
+                <div className="profile-hero-label">
+                  <div className="profile-hero-label-inner">
+                    <div className="profile-hero-label-dot" />
+                    <div className="profile-hero-label-text">
+                      {profile.slug === "want-to-work-at-madebyshape" ? "You?" : "Meet the Team"}
+                    </div>
+                  </div>
+                  <svg className="profile-hero-label-notch" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d={NOTCH_SVG_PATH} />
+                  </svg>
+                </div>
+              </div>
+              <h2 className="profile-hero-h2">
+                <span className="profile-hero-name">
+                  {profile.name}
+                  {"\u00A0\u00A0"}
+                  <br />
+                </span>
+                {profile.role && <span className="profile-hero-role">{profile.role}</span>}
+              </h2>
+              <svg width="0" height="0" style={{ position: "absolute" }} colorInterpolationFilters="sRGB" aria-hidden="true">
+                <defs>
+                  <filter id="profile-goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                    <feColorMatrix
+                      in="blur"
+                      mode="matrix"
+                      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                      result="goo"
+                    />
+                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                  </filter>
+                </defs>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -331,6 +474,17 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
         <div className="container" style={{ paddingTop: 40, paddingBottom: 40 }}>
           <div style={{ display: "flex", flexWrap: "wrap" }}>
             <div style={{ width: "100%" }} className="profile-intro-left">
+              {/* Round 30: live's small "Meet <FullName>" label above the
+                  intro H3 (fresh r29 live HTML). Absent on live for Jo
+                  Edwards and want-to-work (meetLabel null). */}
+              {profile.meetLabel !== null && (
+                <div className="profile-meet-label">
+                  <span className="dot" />
+                  <span className="profile-meet-label-text">
+                    {profile.meetLabel ?? `Meet ${profile.name}`}
+                  </span>
+                </div>
+              )}
               {profile.introHeading && (
                 <h3 className="profile-intro-h3">{profile.introHeading}</h3>
               )}
@@ -379,6 +533,38 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
                     ))}
                   </div>
                 ))}
+                {/* Round 30: live's "Follow <First> on [LinkedIn]" gooey
+                    button after the last Q&A answer (fresh r29 live HTML —
+                    Andy, Ella, Joe, Kerry, Natasia, Tom only, i.e. exactly
+                    the profiles with a LinkedIn URL). Live's anchor has no
+                    target (same-tab), and the LinkedIn glyph sits inside
+                    the lime pill before the arrow chip. Rendered with the
+                    shared gooey-btn classes so GooeyButton itself is
+                    untouched. */}
+                {profile.linkedin && (
+                  <div style={{ marginTop: 20 }}>
+                    <a href={profile.linkedin} className="gooey-btn">
+                      <span className="gooey-pill">
+                        <span style={{ display: "inline-flex", alignItems: "center" }}>
+                          Follow {profile.short} on
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 448 512"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            style={{ marginLeft: 8 }}
+                          >
+                            <path d={LINKEDIN_SVG_PATH} />
+                          </svg>
+                        </span>
+                      </span>
+                      <span className="gooey-chip">
+                        <ArrowIcon />
+                      </span>
+                    </a>
+                  </div>
+                )}
               </div>
               <div className="profile-qa-side">
                 <div style={{ position: "sticky", top: 40, display: "flex", flexDirection: "column", gap: 24 }}>
@@ -500,7 +686,33 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
               </span>
               <span className="profile-next-name">
                 {profile.nextName}
-                {profile.nextRole && <span className="profile-next-role">{profile.nextRole}</span>}
+                {nextRole && <span className="profile-next-role">{nextRole}</span>}
+              </span>
+              {/* Round 30: live's "Learn more about <First>" gooey button
+                  in a white corner box at the card's bottom-right (fresh
+                  r29 live HTML). A <span>, not a link — live nests this
+                  button inside the card's outer <a>. */}
+              <span className="profile-next-learn">
+                <svg
+                  className="profile-next-learn-notch profile-next-learn-notch-l"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                >
+                  <path d={NOTCH_SVG_PATH} />
+                </svg>
+                <svg
+                  className="profile-next-learn-notch profile-next-learn-notch-t"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                >
+                  <path d={NOTCH_SVG_PATH} />
+                </svg>
+                <span className="gooey-btn">
+                  <span className="gooey-pill">Learn more about {nextShort}</span>
+                  <span className="gooey-chip">
+                    <ArrowIcon />
+                  </span>
+                </span>
               </span>
             </a>
           </div>

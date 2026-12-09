@@ -68,9 +68,6 @@ const FACEBOOK_PATH =
   "M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z";
 const LINK_PATH =
   "M580.2 267.3c56.2-56.2 56.2-147.4 0-203.6s-147.4-56.3-203.6 0L365.3 75l45.3 45.3 11.3-11.3c31.2-31.2 81.9-31.2 113.1 0s31.2 81.9 0 113.1L421.8 335.2c-31.2 31.2-81.9 31.2-113.1 0-25.6-25.6-30.3-64.3-13.8-94.6 1.8-3.4 3.9-6.7 6.3-9.8L250 192.4c-4.3 5.7-8.1 11.6-11.4 17.8-29.5 54.6-21.3 124.2 24.9 170.3 56.2 56.2 147.4 56.2 203.6 0l113.1-113.2zM59.8 244.7c-56.2 56.2-56.2 147.4 0 203.6s147.4 56.2 203.6 0l11.3-11.3-45.3-45.3-11.3 11.3c-31.2 31.2-81.9 31.2-113.1 0s-31.2-81.9 0-113.1l113.2-113.1c31.2-31.2 81.9-31.2 113.1 0 25.6 25.6 30.3 64.3 13.8 94.6-1.8 3.4-3.9 6.7-6.3 9.8l51.2 38.4c4.3-5.7 8.1-11.6 11.4-17.8 29.5-54.6 21.3-124.2-24.9-170.3-56.2-56.2-147.4-56.2-203.6 0L59.8 244.7z";
-const CLOSE_PATH =
-  "M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z";
-
 const JOB_HERO: Record<string, { src: string; srcSet: string; alt: string }> = {
   "account-manager": {
     src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-183.jpg?w=1600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011889&s=518a63aaa057de5553f2b95a1f80be03",
@@ -441,11 +438,11 @@ export default async function CareerJobPage({ params }: { params: Promise<{ slug
             <div className="car-job-side">
               <div className="car-job-sticky">
                 <div className="car-job-join">
-                  <a href="#" className="car-job-join-close" data-job-card-close aria-label="Dismiss">
-                    <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                      <path d={CLOSE_PATH} />
-                    </svg>
-                  </a>
+                  {/* Round 30 (check 29): live's "Join us!" card has NO
+                      close/Dismiss link (0 "dismiss" in all 8 fresh live
+                      job HTMLs, r27) — the R25 close button is removed,
+                      with its CSS (.car-job-join-close) and JS wiring in
+                      CareersSections.tsx. */}
                   <div className="car-job-join-img">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={HERO_IMG} alt="Shape April 2022 HR 175" loading="lazy" />

@@ -249,7 +249,7 @@ export default function CulturePage() {
 @media(min-width:1280px){.r17-team-quote{font-size:36px}}
 @media(min-width:1800px){.r17-team-quote{font-size:48px}}
 .r18-quotes{overflow:hidden}
-.r18-quotes-track{display:flex;transition:transform .5s ease}
+.r18-quotes-track{display:flex;transition:transform .5s ease;cursor:pointer}
 .r18-quote-slide{flex:0 0 100%;min-width:0}
 .r18-vid-thumb{position:absolute;inset:0;z-index:20;transition:opacity 1s}
 .r18-vid-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -843,6 +843,33 @@ function r17WireCarousel(trackId, prevId, nextId) {
       all('[data-quote-btn]').forEach(function (b) { b.classList.toggle('r17-thumb-active', b === btn); });
     });
   });
+  // Round 30 (check 29): live's quotes carousel (Swiper
+  // js-carousel-quotes-450617) carries pointer handlers on its
+  // container, so the browser reports the shared quotes generic as
+  // clickable — the replica's track had no listener at all. A real DOM
+  // click listener is attached here (a React onClick would sit on the
+  // root, not the track, and would not flip the AX clickable flag).
+  // Clicking a quote advances to the next one, cycling, keeping the
+  // active thumb in sync; the current index is read back from the
+  // track's own transform so thumb clicks and track clicks agree.
+  // (Live quirk, disclosed: a plain click on live advances nothing —
+  // its clickability is incidental to Swiper's drag handlers — but the
+  // replica needs a genuine click target, and advance-on-click is the
+  // carousel's natural action.) The tabindex=-1 grouping (round 26)
+  // is untouched.
+  (function () {
+    var track = document.getElementById('cul-quotes-track');
+    if (!track) return;
+    var btns = all('[data-quote-btn]');
+    if (!btns.length) return;
+    track.addEventListener('click', function () {
+      var m = /translateX\(-(\d+)%\)/.exec(track.style.transform || '');
+      var cur = m ? parseInt(m[1], 10) / 100 : 0;
+      var next = (cur + 1) % btns.length;
+      track.style.transform = 'translateX(-' + (next * 100) + '%)';
+      btns.forEach(function (b, j) { b.classList.toggle('r17-thumb-active', j === next); });
+    });
+  })();
   all('[data-vid-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();

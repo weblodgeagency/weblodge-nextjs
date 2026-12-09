@@ -195,7 +195,6 @@ export function CareersStyles() {
       @media(min-width:2100px){.car-job-content{flex-basis:56.25%}}
       .car-job-join{position:relative;display:none;width:100%;margin-top:16px;overflow:hidden;border-radius:16px;background:var(--lime)}
       @media(min-width:1024px){.car-job-join{display:flex;flex-wrap:wrap}}
-      .car-job-join-close{position:absolute;top:0;right:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--text);text-decoration:none;z-index:10}
       .car-job-join-img{position:relative;width:96px;flex-shrink:0}
       .car-job-join-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
       .car-job-join-text{flex:1;display:inline-flex;flex-wrap:wrap;align-items:center;padding:24px;min-width:0}
@@ -440,9 +439,12 @@ export function TeamCarouselSection() {
                     Mike, Ella, Jo, Nick, Joe, Chris). This shared section
                     is the job-pages one, so it renders the 6-member
                     subset in live's job-page order; /careers keeps its
-                    own 9-member copy in app/careers/page.tsx. The x2
-                    loop duplication is kept (live Swiper loop clones). */}
-                {[...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL].map((m, i) => (
+                    own 9-member copy in app/careers/page.tsx. Round 30
+                    (check 29): live's job-page carousel holds 18 entries
+                    in the browser (6 members x3 — live server HTML holds
+                    6, Swiper loop clones add 12 client-side), so the
+                    track renders the 6 members three times, not twice. */}
+                {[...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL].map((m, i) => (
                   <TeamCard key={`${m.slug}-${i}`} member={m} />
                 ))}
               </div>
@@ -589,14 +591,6 @@ export function CareersScript() {
         };
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
-        // R25 item 10: "Join us!" card close button (live hides the card).
-        all('[data-job-card-close]').forEach(function (btn) {
-          btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            var card = btn.closest('.car-job-join');
-            if (card) card.style.display = 'none';
-          });
-        });
         return true;
       };
       // R26 item 10c: Share rail — social links open live's 600x400

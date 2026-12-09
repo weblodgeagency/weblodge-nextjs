@@ -23,7 +23,10 @@ export async function generateMetadata({
   const profile = TEAM_PROFILES[slug];
   if (!profile) return {};
   return {
-    title: `${profile.name} | MadeByShape`,
+    // Round 30: live's want-to-work <title> is "Want to work at
+    // MadeByShape? | MadeByShape" (fresh r29 live HTML) while its H2 stays
+    // "Want to work at Shape?" — profile.title carries the override.
+    title: profile.title ? `${profile.title} | MadeByShape` : `${profile.name} | MadeByShape`,
     description: profile.introHeading,
   };
 }

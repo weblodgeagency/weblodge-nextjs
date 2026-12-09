@@ -22,6 +22,19 @@ export type TeamProfile = {
   nextImg: { src: string; alt: string } | null;
   nextName: string;
   nextRole: string;
+  // Round 30: live's portrait-caption role (and the "Who next?" name-block
+  // role) differs from `role` for 4 profiles — Mike "Designer", Joe
+  // "Web developer", Chris "Accounts & Finance", Sully "HR", and the
+  // want-to-work card "Want to work at Shape?" (fresh r29 live HTML).
+  captionRole?: string;
+  // Round 30: the small "Meet <FullName>" label above the intro H3.
+  // Undefined = "Meet " + name; null = live shows no label (Jo Edwards
+  // and want-to-work have none in the fresh r29 live HTML).
+  meetLabel?: string | null;
+  // Round 30: page <title> override — live want-to-work <title> is
+  // "Want to work at MadeByShape? | MadeByShape" while its H2 stays
+  // "Want to work at Shape?".
+  title?: string;
   linkedin: string | null;
   buttonLabel: string | null;
   portrait: { src: string; alt: string } | null;
@@ -98,6 +111,7 @@ export const TEAM_PROFILES: Record<string, TeamProfile> = {
     name: "Jo Edwards",
     short: "Jo",
     role: "Web Developer",
+    meetLabel: null,
     introHeading: "Jo is a web development maestro, weaving digital wonders with every line of code.",
     intro: [[{ t: "Jo specialises in crafting unique websites, each infused with distinct branding styles. In the world of web development, Jo stands out by creating not just websites but digital experiences. In her moments between projects, she leverages her creativity to produce engaging illustrations, icons, infographics, and animation showreels." }], [{ t: "With a keen eye for detail and a passion for innovation, Jo brings a dynamic edge to our web development team. Outside of work, Jo's life revolves around her English bull terrier," }, { t: "Dipper", href: "https://madebyshape.co.uk/about/dipper/" }, { t: "!" }]],
     favourites: ["Hockey team captain", "Favourite Film, Princess Mononoke", "Favourite food, Ramen", "Favourite Brand, Vivenne Westwood", "Massive Wallace and Gromit fan"],
@@ -119,6 +133,7 @@ export const TEAM_PROFILES: Record<string, TeamProfile> = {
     name: "Mike Ashurst",
     short: "Mike",
     role: "Web Designer",
+    captionRole: "Designer",
     introHeading: "Mike is a dedicated web designer, skillfully shaping digital aesthetics with precision.",
     intro: [[{ t: "Fresh out of uni with a first-class degree from Salford University, Mike dove straight into the Shape team. Mike has an innate ability to translate ideas into visually stunning digital experiences. His keen eye for design and attention to detail make him an invaluable asset to our team. Now, he's not just a web designer but a dad, too. He's become a pro at designing and changing nappies ... talk about mastering the art of multitasking!" }]],
     favourites: ["Avid Wigan Warriors fan", "Pro Nappy changer", "Used to push pedals, now I push prams", "Favourite food, Dominoes Pizza", "Won loads of bike races", "Favourite Music: Tropical House"],
@@ -203,6 +218,7 @@ export const TEAM_PROFILES: Record<string, TeamProfile> = {
     name: "Joe Buckley",
     short: "Joe",
     role: "Web Developer",
+    captionRole: "Web developer",
     introHeading: "Introducing Joe Buckley, our esteemed web developer",
     intro: [[{ t: "Joe's journey in digital started at Sheffield Hallam, where he studied Digital Media Production. It was during his final year that he delved into the world of web development, channelling his skills to create a vibrant website for a local children’s rugby club. Since then, Joe has been weaving his coding magic, turning ideas into seamless digital experiences. Beyond the digital realm, Joe has a soft spot for the finer things in life — especially cheese." }]],
     favourites: ["Loves: Football", "Loves: Dogs", "Favourite Artist: Jungle", "Favourite Typeface: Futura", "Dislikes: Driving", "Dislikes: DIY"],
@@ -224,6 +240,7 @@ export const TEAM_PROFILES: Record<string, TeamProfile> = {
     name: "Chris Golpys",
     short: "Chris",
     role: "Accounts & Finances",
+    captionRole: "Accounts & Finance",
     introHeading: "Chris Golpys, the financial maestro at MadeByShape, keeping the numbers in tune and the accounts in check.",
     intro: [[{ t: "As the daddy of the group, Chris is the go-to guy for all things accounts and finance. With a background as a Treasury Manager at ITV, he brings a wealth of financial wisdom to our dynamic team. Beyond the balance sheets, Chris is a devoted season ticket holder for United, cheering on his team with unmatched enthusiasm." }], [{ t: "In short, he's the financial guru who ensures our numbers add up and our goals are scored, both in and out of the office." }]],
     favourites: ["Wizard with Spreadsheets", "Favourite Drink: Cuba Libre", "Favourite Team : Man Utd", "Favourite Shape : Circle", "Favourite Dance : Salsa"],
@@ -350,6 +367,7 @@ export const TEAM_PROFILES: Record<string, TeamProfile> = {
     name: "Sully",
     short: "Sully",
     role: "Human Resources",
+    captionRole: "HR",
     introHeading: "Meet Sully, our furry Director of Paw-sitivity and Chief Ball Retrieval Officer at MadeByShape.",
     intro: [[{ t: "Sully's favourite aspect of working at Shape? ... The endless amount of room for the team to throw his ball around. Walking is his passion, especially in the local park where he gets to sniff all his other four-legged pals. He works in HR, but his main job is making everyone feel better, one wag at a time. Just make sure to watch out for your socks in the studio – Sully has his eye on them!" }]],
     favourites: ["I love socks", "Favourite ball: Scooby do", "Top 1% of swimmers in Manchester", "Favourite food: Salmon", "Love a good chest rub"],
@@ -371,6 +389,9 @@ export const TEAM_PROFILES: Record<string, TeamProfile> = {
     name: "Want to work at Shape?",
     short: "You",
     role: "",
+    captionRole: "Want to work at Shape?",
+    meetLabel: null,
+    title: "Want to work at MadeByShape?",
     introHeading: "",
     intro: [],
     favourites: ["Show us your personality", "Impress through your portfolio", "Tell us where you'd fit in"],
@@ -401,7 +422,7 @@ export const PROFILE_BLOG_PAGE1: Record<string, { title: string; readTime: strin
   "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio": { title: "How Luxury Travel Sites Sell a Harbour as Small as Bonifacio", readTime: "5 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=ef4670996c1e127e2d9c60d80fd4af27", author: "Mike", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3" },
   "how-small-businesses-can-align-seo-and-content-marketing-to-build-brand-visibility": { title: "How Small Businesses Can Align SEO and Content Marketing to Build Brand Visibility", readTime: "7 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Web-Design-Agency.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1662976055&s=06379580ac9dd2faefc574875956da3d", author: "Joe", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27" },
   "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing": { title: "How to Build a Career in the Creative Industry: From Design to Digital Marketing", readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-44.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143440&s=073adebbd4bec23d70318499111b3e52", author: "Tom", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e" },
-  "interviewing-for-an-email-marketing-role-deliverability-questions-you-should-be-ready-to-answer": { title: "Interviewing for an Email Marketing Role? Deliverability Questions You Should Be Ready to Answer", readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/email-marketing-thumb.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796655611&s=17a7cbd430e017175d6ea759be974e61", author: "", authorImg: "" },
+  "interviewing-for-an-email-marketing-role-deliverability-questions-you-should-be-ready-to-answer": { title: "Interviewing for an Email Marketing Role? Deliverability Questions You Should Be Ready to Answer", readTime: "4 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/email-marketing-thumb.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796655611&s=17a7cbd430e017175d6ea759be974e61", author: "Mike", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3" },
   "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe": { title: "PHP2Shell: Critical PHP Vulnerabilities and Why Your Site Is Safe", readTime: "2 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-157.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333884&s=906d034c36626074c286d2513a16a4d6", author: "Tom", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e" },
   "selling-off-plan-online-is-a-branding-job-not-a-listings-job": { title: "Selling Off Plan Online Is a Branding Job, Not a Listings Job", readTime: "5 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-188.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143459&s=58187874b3cd42095dd75277a89bb27d", author: "Nick", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Nick-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887829&s=37034fd9eec8db8e3b8fe951ac127ce4" },
   "shape-wrapped-2026-a-year-at-madebyshape": { title: "Shape Wrapped 2026: A Year at MadeByShape", readTime: "5 min read", image: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1885.jpeg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602472&s=55131c39f69faf20fc557769921afc5d", author: "Kerry", authorImg: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=7d61d7b2d62392632757028ff68e1bdc" },

@@ -68,10 +68,28 @@ export default function CaseVideo({
   // their overlay (only the pill button below says it), while live case
   // pages do — so blog embeds pass false.
   overlaySrOnly = true,
+  // Round 30 (Worker A) — Rise-only dark backdrop. Check 29: live's
+  // Rise dialog backdrop is DARK/BLACK while the replica's is
+  // light/blurred; Gary / testimonial / showreel stay light and
+  // PASS, so only Rise gets this. WARNING — not derivable from live
+  // HTML/CSS: fresh live rise.html modal 497746 and gary.html modal
+  // 409204 carry the IDENTICAL `.modal-background` layer, and live
+  // app.css gives it transparent + blur(10px) at >=1280px for both
+  // (r19/live-app.css `.modal-background{...--tw-bg-opacity:0}`),
+  // so no dark value exists in live's source — this variant follows
+  // check 29's render observation only. Value is the codebase's
+  // established dark-modal value (the pre-round-27 dark root, and
+  // live's gray-600 #010202 at 80% — same family as the modal
+  // control circles' rgba(1,2,2,0.7)); the blur(10px) from the
+  // class is kept underneath. If check 30 samples live's Rise
+  // backdrop as light/blurred like Gary's, DELETE this flag — it
+  // would then be a newly introduced mismatch, not a fix.
+  darkBackdrop = false,
 }: {
   vimeo: string;
   title: string;
   overlaySrOnly?: boolean;
+  darkBackdrop?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -294,11 +312,18 @@ export default function CaseVideo({
               at >=1280px, rgba(245,245,245,0.9) at 768-1279px — see
               globals.css). The old dark root background is gone; this
               layer is the backdrop now, exactly as on live (gary.html
-              modal 409204). z-10, so the panel below needs z-20. */}
+              modal 409204). z-10, so the panel below needs z-20.
+              Round 30 (Worker A): `darkBackdrop` (Rise only, passed
+              from app/work/[slug]/page.tsx) overrides the layer to
+              rgba(1,2,2,0.8) — check 29's live Rise backdrop is
+              dark/black vs the replica's light/blurred. Inline style
+              beats the globals >=1280px transparent rule; the
+              blur(10px) from the class stays underneath. All other
+              CaseVideo dialogs keep the light live backdrop. */}
           <div
             className="absolute top-0 left-0 w-full h-full z-10 modal-background"
             onClick={close}
-            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10, ...(darkBackdrop ? { backgroundColor: "rgba(1, 2, 2, 0.8)" } : {}) }}
           />
           {/* R28 (Worker B) — live's stack wrapper (gary.html modal
               409204): the panel is w-15/16 of a w-15/16 stack
