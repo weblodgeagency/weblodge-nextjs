@@ -1,6 +1,6 @@
 // Blog index grid, shared by /web-design-blog/ (page 1) and the
-// /web-design-blog/p2/ … /p27/ pages. The live index shows 18 posts per
-// page and pagination "1, 2, 3 … 27, Next page". Fresh live p1–p27 HTML
+// /web-design-blog/p2/ ... /p27/ pages. The live index shows 18 posts per
+// page and pagination "1, 2, 3 ... 27, Next page". Fresh live p1–p27 HTML
 // (r37, 2026-12-09): the newsletter block appears ONLY on page 1, after
 // the 12th card — p2–p27 have no newsletter markup at all (not even in
 // scripts). Cards show the post image, read time and title, with the
@@ -172,8 +172,6 @@ export default function BlogIndex({
           and 13 on p1 and does not exist on p2–p27 at all. */}
       {page === 1 && (
       <div className="faq-item" style={{ margin: "48px 0", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={MAILING_LIST_IMAGE} alt="Mailing list" loading="lazy" style={{ width: 120, height: "auto" }} />
         <div style={{ flex: "1 1 280px" }}>
           {/* Live: "Spam Free Newsletter" is a small eyebrow with a dot, not
               a heading — the block's only H3 is the line below. */}
@@ -185,10 +183,39 @@ export default function BlogIndex({
             onSubmit={(e) => e.preventDefault()}
             style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}
           >
-            <input type="email" required placeholder="Email Address" aria-label="Email Address" style={{ flex: "1 1 220px", padding: "10px 14px", borderRadius: 999, border: "1px solid var(--hatch-widget-border, #ddd)" }} />
+            {/* Round 38: live's email field is a floating-label input — the
+                input has id="form-input-emailAddress" and placeholder=" ",
+                and a <label for="form-input-emailAddress">Email Address</label>
+                sits AFTER the input, absolutely positioned over its top
+                (live: ml-5 top-4, pointer-events-none). The label association
+                is what exposes it as a clickable LabelText in the AX tree;
+                the replica previously had no <label> at all (aria-label only),
+                so the label never appeared. Input padding is top-heavy like
+                live's (pt-6 pb-2.5) so typed text sits below the small label. */}
+            <div style={{ position: "relative", flex: "1 1 220px" }}>
+              <input
+                type="email"
+                id="form-input-emailAddress"
+                name="emailAddress"
+                required
+                placeholder=" "
+                style={{ width: "100%", padding: "22px 14px 8px", borderRadius: 999, border: "1px solid var(--hatch-widget-border, #ddd)" }}
+              />
+              <label
+                htmlFor="form-input-emailAddress"
+                style={{ position: "absolute", left: 14, top: 6, fontSize: 12, color: "var(--muted)", pointerEvents: "none" }}
+              >
+                Email Address
+              </label>
+            </div>
             <button type="submit" className="btn btn-primary">Submit</button>
           </form>
         </div>
+        {/* Round 38: live's newsletter image sits AFTER the textbox — it is
+            the second flex child (right-hand column, items-end justify-end),
+            not before the heading. Same image/alt as before, only moved. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={MAILING_LIST_IMAGE} alt="Mailing list" loading="lazy" style={{ width: 120, height: "auto" }} />
       </div>
       )}
 
@@ -200,11 +227,11 @@ export default function BlogIndex({
 
       {/* Pagination — the live site's page-aware window, verified against
           FRESH live p1–p27 HTML (r35): a 5-page window centred on the
-          current page (current ±2, clamped to 1–27), plus "1" + "…" before
+          current page (current ±2, clamped to 1–27), plus "1" + "..." before
           it ONLY when the window starts at 5 or later (p7+ — live omits
-          "1" on p4/p5/p6, where the window starts at 2/3/4), plus "…" +
+          "1" on p4/p5/p6, where the window starts at 2/3/4), plus "..." +
           "27" after it ONLY when the window ends at 24 or earlier (up to
-          p22 — live omits the trailing "…" + "27" on p23, where the window
+          p22 — live omits the trailing "..." + "27" on p23, where the window
           ends at 25). "Previous page" when not on page 1, "Next page"
           when not on 27. Round 37 (item 10): live has NO <nav> wrapper
           and NO aria-label on the pagination — it is plain divs
@@ -222,21 +249,25 @@ export default function BlogIndex({
         {(() => {
           const lo = Math.max(1, page - 2);
           const hi = Math.min(TOTAL_PAGES, page + 2);
-          const items: (number | "…")[] = [];
-          if (lo > 4) items.push(1, "…");
+          const items: (number | "...")[] = [];
+          if (lo > 4) items.push(1, "...");
           for (let n = lo; n <= hi; n++) items.push(n);
-          if (hi < TOTAL_PAGES - 2) items.push("…", TOTAL_PAGES);
+          if (hi < TOTAL_PAGES - 2) items.push("...", TOTAL_PAGES);
           return items.map((item, i) =>
-            item === "…" ? (
-              // Live pagination ellipsis: a small centred "…" div (w-6 h-8
+            item === "..." ? (
+              // Live pagination ellipsis: a small centred "..." div (w-6 h-8
               // flex items-center justify-center), NOT a link and with NO
               // aria-hidden — aria-hidden made it invisible to text-based
               // page dumps, which is why checks kept reporting it missing.
+              // Round 38: live uses three ASCII periods "...", NOT the single
+              // U+2026 character — verified against fresh live p1/p5/p23 HTML
+              // (2026-12-10): zero U+2026 on all three pages, "..." in the
+              // pagination div on each.
               <div
                 key={`ellipsis-${i}`}
                 style={{ width: 24, height: 32, display: "flex", alignItems: "center", justifyContent: "center" }}
               >
-                <div>…</div>
+                <div>...</div>
               </div>
             ) : item === page ? (
               // Round 37 (item 10): live's current page is plain text in

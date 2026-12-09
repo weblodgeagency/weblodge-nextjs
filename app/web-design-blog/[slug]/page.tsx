@@ -6,6 +6,7 @@ import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_NEWER_3 } from "../../data/blog-newer-3";
+import { BLOG_NEWER_4 } from "../../data/blog-newer-4";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogHeroAlt, blogAvatarAlt, RELATED_HEADINGS } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
@@ -44,6 +45,10 @@ const AI_LINKS = [
 // https://madebyshape.co.uk/about/mike-ashurst/ (both verified live;
 // the other authors follow the same first-last slug pattern).
 function authorHref(author: string): string {
+  // Round 38: Jo Molloy's live byline anchor has an EMPTY href (ex-staff,
+  // no /about/ page — madebyshape.co.uk/about/jo-molloy/ 301s to
+  // /meet-the-team/). Return "" so the replica's byline matches live's DOM.
+  if (author.trim() === "Jo Molloy") return "";
   const slug = author.trim().toLowerCase().replace(/\s+/g, "-");
   return `https://madebyshape.co.uk/about/${slug}/`;
 }
@@ -60,6 +65,7 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_NEWER,
   ...BLOG_NEWER_2,
   ...BLOG_NEWER_3,
+  ...BLOG_NEWER_4,
 };
 
 // Escape plain text for the legacy-blocks fallback (the full bodies in
@@ -160,6 +166,13 @@ const HAS_CONTENTS = new Set([
   "what-is-a-branding-agency",
   "what-qualifications-do-you-need-to-work-in-seo",
   "working-from-home-as-a-designer-at-shape",
+  "best-fashion-ecommerce-shopify-websites",
+  "craft-cms-vs-wordpress",
+  "craft-commerce-tutorial-video",
+  "everything-you-need-to-know-about-hiring-a-branding-agency-in-2024",
+  "showcasing-what-we-can-do-branding-projects-before-and-after",
+  "the-benefits-of-using-craft-cms",
+  "the-best-branding-agencies-for-small-businesses",
 ]);
 
 // Round modal-player buttons (the live modal controls are <a href="">
@@ -710,6 +723,31 @@ function renderBlock(b: BlogPostBlock, i: number) {
           <div dangerouslySetInnerHTML={{ __html: b.html }} />
         </div>
       );
+    case "pre":
+      // Round 38: live code sample (<pre class="code py-6"><code> with
+      // highlight.js dracula theme). The replica has no highlight.js, so
+      // the block renders with the theme's own colours (dark #282a36
+      // background, #f8f8f2 text, rounded-2xl) and the verbatim code text.
+      return (
+        <pre
+          key={i}
+          className="post-code"
+          style={{
+            marginTop: 32,
+            padding: "24px 20px",
+            background: "#282a36",
+            color: "#f8f8f2",
+            borderRadius: 16,
+            overflowX: "auto",
+            fontSize: 15,
+            lineHeight: 1.6,
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+            whiteSpace: "pre",
+          }}
+        >
+          <code dangerouslySetInnerHTML={{ __html: b.html }} />
+        </pre>
+      );
     default:
       return null;
   }
@@ -1020,17 +1058,22 @@ export default async function BlogPostPage({
                 {hasContents && (
                 <div style={{ background: "var(--panel)", borderRadius: 16, padding: 20 }}>
                   <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 12 }}>Contents</div>
-                  <nav>
-                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                      {tocItems.map((t) => (
-                        <li key={t.id}>
-                          <a href={`#${t.id}`} style={{ fontSize: 15, lineHeight: 1.4, color: "var(--text)", textDecoration: "none" }}>
-                            {t.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
+                  {/* Round 38: live's Contents links are BARE — no <nav> (or
+                      any) wrapper element around them (fresh live HTML of
+                      20-years-in-the-industry, 2026-12-10: the "Contents"
+                      heading and the link list sit in plain divs inside the
+                      sticky column; the links are JS-injected into a plain
+                      div). The <nav> wrapper is removed; links, order and
+                      the sticky top:112px on the .post-toc aside are unchanged. */}
+                  <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+                    {tocItems.map((t) => (
+                      <li key={t.id}>
+                        <a href={`#${t.id}`} style={{ fontSize: 15, lineHeight: 1.4, color: "var(--text)", textDecoration: "none" }}>
+                          {t.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
                 )}
                 {readTime && (

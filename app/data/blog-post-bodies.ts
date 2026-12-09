@@ -23,7 +23,12 @@ export type BlogPostBlock =
   | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string }
   | { tag: "video"; src: string; poster?: string }
   | { tag: "iframe"; src: string; title?: string }
-  | { tag: "table"; html: string };
+  | { tag: "table"; html: string }
+  // Round 38: code sample — live <pre class="code py-6"><code> with
+  // highlight.js dracula theme; html holds the escaped code text with
+  // newlines/indentation preserved. Only the-benefits-of-using-craft-cms
+  // has these (3 blocks); no r35–r37 article does.
+  | { tag: "pre"; html: string };
 
 export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
   "7-pre-launch-checks-for-websites-serving-customers-in-multiple-countries": [
@@ -21065,6 +21070,3717 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "p",
       "html": "Let us know what your site looks like in Comic Sans"
+    }
+  ],
+  "a-day-in-the-life-of-a-digital-designer": [
+    {
+      "tag": "p",
+      "html": "Day to day life can be quite hectic, fast paced, yet interesting.. I’m constantly juggling hobby and work life, along with other responsibilities such as feeding my Hamster, Tortoise, budgie and&nbsp;3 cats.. you'd be forgiven for thinking my house was a wildlife sanctuary 🤣"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Pets.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604319137&s=a052ade05d6da7b214f0dc5c7c2f4b75",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<em>Left to Right: Dennis playing with Tolly &amp; Ginger the hamster</em>"
+    },
+    {
+      "tag": "h4",
+      "html": "5:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Depending on whether I have training or not that morning depends on what time I get up, I regularly do a 20-30 mile training ride before work as this helps me to do a double days training. I'm a keen cyclist racing for a team so I tend to spend the majority of my spare time on my bike, fixing my bike, or looking at buying things for my bike 🚴🏻‍♂️<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Hi-Tom.jpg?w=1200&h=1600&q=100&auto=format&fit=crop&dm=1604328839&s=6f0c6888f9e473970ee494b7a729bf1d",
+      "alt": ""
+    },
+    {
+      "tag": "h4",
+      "html": "7:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Arrive at work, have a shower, clean up and get ready for the day.. with a huge bowl of Aldi’s very own Choco Pillows! 🍫"
+    },
+    {
+      "tag": "h4",
+      "html": "8:00<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Every day starts with me checking my emails, responding to client requests, and seeing what jobs I may have for the day alongside my already scheduled work. I make it a daily task to check Drift, Drift is a messaging app on our website which allows&nbsp;us&nbsp;to talk to our website visitors and customers in real-time, from anywhere...&nbsp;<br>"
+    },
+    {
+      "tag": "h4",
+      "html": "8:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "On a Monday we have a meeting with everyone and Andy goes over what we need to get done that week, we brainstorm on current projects, fire ideas at each other and generally help each other with our creative work. A lot can be taken from these meetings, as we are all creative people we all have different, more unique ways of solving problems. It's an invaluable thing for me as it helps me to see where I may have gone wrong in a project, or to help solve a problem I&nbsp;may have overlooked."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Morning-Meeting.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604324393&s=730850e9cbf235b1359987c1e9f520cf",
+      "alt": ""
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Talking-thorugh-work.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604326777&s=c73e565974c1e6d2f50c61816246943d",
+      "alt": ""
+    },
+    {
+      "tag": "h4",
+      "html": "12:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "We eat!… Dinner time is time for playing cards, monopoly, and generally talking about our social lives... Me Tom and Jason usually talk all things Triathlons, cycling and sport<br>We have fun, joke, laugh and sometimes take the mick out of each other."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Playing-Cards.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604329135&s=dca41085c4eb92d6e4413479e98ed684",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<em>I must be winning* here as I have a smile on my face.<br><br>*Disclaimer I&nbsp;don't like losing </em>😭"
+    },
+    {
+      "tag": "h4",
+      "html": "13:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Back to it, after a quick re charge of the batteries over lunch it’s time to get some work done.. Again, check emails or any messaged left on the answer phone.&nbsp;"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Being-productive.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604398721&s=ce97b5484b1819419913dcc333eb0456",
+      "alt": ""
+    },
+    {
+      "tag": "h4",
+      "html": "14:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "BREW!… Me and Tom have a strict schedule for brewing up throughout the day, some may say it’s unhealthy but we don’t really care.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Coffee-Photo.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604398254&s=04fc17fe7bdf82a2efd0a72322b4bf69",
+      "alt": ""
+    },
+    {
+      "tag": "h4",
+      "html": "16:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "If I’ve not got any tight deadlines, or anything which needs urgent attention, it’s time to clock off."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Cycling-after-Work.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604326245&s=ed6f30f04812ca03d528be1fa2b58044",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<em>Tom wearing one of those funny pointy helmet things</em>"
+    },
+    {
+      "tag": "h4",
+      "html": "17:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Most evenings I’ll go ride my bike, which can be anything from 20 mile, up to 70 mile.. I attend weekly group training rides which can be quite intense. I quite like the time I spend on the bike as it helps me to unwind from the stresses of the designer life."
+    },
+    {
+      "tag": "h4",
+      "html": "20:30<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Get home after my evening ride, have tea… Yes in Wigan the evening meal is called tea 🤣"
+    },
+    {
+      "tag": "h4",
+      "html": "What makes <a href=\"https://madebyshape.co.uk/web-design-blog/why-our-studio-just-outside-of-manchester-works-for-us/\">our studio</a> different?"
+    },
+    {
+      "tag": "p",
+      "html": "Our Studio is unique in the way it's run, we have fun, are productive and have a great click with each other... I enjoy spending time here, we are never far from a bit of banter or funny moments... here are a few bonus images from over the last few months."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Stuido-Shenanigans-2019.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604328497&s=93de2cbf3aaf2155983514283d19bb97",
+      "alt": ""
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Dogs-in-the-studio.jpg?w=1200&h=1600&q=100&auto=format&fit=crop&dm=1604327055&s=ea8ed30abf0ad53a8e3e4a519dcc992e",
+      "alt": ""
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Dinner-Time.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604326979&s=021bded830109962ee959c3a82754f57",
+      "alt": ""
+    }
+  ],
+  "a-peek-into-madebyshapes-environment": [
+    {
+      "tag": "h3",
+      "html": "A good workplace environment is crucial because it sets the stage for happy employees, teamwork, and getting stuff done."
+    },
+    {
+      "tag": "p",
+      "html": "It’s scientifically proven that the interior design of an environment promotes creative thinking, innovation and productivity. Our office is designed by our team. When people get what they want from their office space, they want to come here every day."
+    },
+    {
+      "tag": "p",
+      "html": "We now reside 15 minutes from Manchester, in a very convenient location, near 2 train stations, a motorway, and the East Lancashire road. We found a space and over the years have gradually increased the size and spent money on interior design. The space now looks fantastic but it has slowly improved as our business grew. <br>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/contact/\">Get in touch</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=2d9f0fd68ca6a9a99492b3005d07cf76",
+      "alt": "Jason going through website wireframes at MadeByShape",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=652965670e22250727215cd3135f15c5 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=f0d4e39ade17f12084f35e9730cf195a 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=a81affbc282100b790cbbd7c9e1975e9 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=6f4c38996ac4cb3a24dba16685553437 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=a1b8d793678c9402bf16e279a7e5a20c 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=1b694876da2165790b9e1303cd1eef17 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=b08cd6e5f8c600923b6fddb80777708b 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Let's go back to the start...<br>"
+    },
+    {
+      "tag": "p",
+      "html": "If we skip a few years to the point when MadeByShape was born, our thought process was very different. We had to create awareness of our new brand to bigger companies and attract new clients. We could no longer rely on network connections to give constant work for a growing agency. To create a successful agency, our thought process was the following:<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "We need a studio where we can work, and where clients can come to meet us.",
+        "It needs to be in Manchester, so we can connect with our businesses in the city, and people can walk past and see <a href=\"https://madebyshape.co.uk/web-design-blog/why-our-studio-just-outside-of-manchester-works-for-us/\">our studio</a>.",
+        "We need a space we can grow into when we hire more staff.",
+        "A studio makes us look bigger, better and more professional.<br>"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Which out of the above do you think caused us problems?"
+    },
+    {
+      "tag": "p",
+      "html": " It was the fact that we ‘thought’ we needed to be in Manchester city centre. When in fact, we didn’t, and we still don’t."
+    },
+    {
+      "tag": "p",
+      "html": "Some people could argue for the benefits, and I understand some of them. But for us as a company, and how we operate - it simply doesn’t work. For starters, the commute wastes at least 3 hours for each member per day. 3 hours stuck in traffic every day is not good for anybody. Getting to work and feeling stressed before opening a computer is also not good for anybody. We didn’t want staff to be stressed and on edge. So now that we are in a convenient location - all my staff drive away from traffic and feel fresh on arrival at work. The maximum commute takes 30 minutes."
+    },
+    {
+      "tag": "p",
+      "html": "Our clients are all over the world, but some are in the North West of England, and further afield that needs travel organising. If I was in Manchester, these local commutes would be much harder - getting out of Manchester in traffic sometimes takes 1 hour to do just that. If a meeting was needed at short notice, we are now in a much more convenient and flexible location. We also have an onsite car park which is free of charge which is a bonus."
+    },
+    {
+      "tag": "p",
+      "html": "When we lose client pitches, I always ask why. And nobody has ever said that we lost a pitch because we weren’t in the city centre of Manchester. And as we have grown over the years, we have clients all over the world. From clients in Australia, China, Miami, London, Dublin, Paris, Manchester, Cheshire etc. Most of the communication is done via email or phone."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=ea2f9f9013b4c3c318f2648738ad25b1",
+      "alt": "Shape April 2022 HR 18",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=05c886bf09ea92be9ea878b01d60270c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=b03ae2d8b93ce35b971d4d88bbd06512 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=3d3640d6c93aee23a893652c70ff26a0 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=3e5c432ec58011df27f99978c640f429 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=fc6cdbb9e13e0303d5739b859fff980b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=6e0fc7c3e32708db80fe3ef7ff6cadff 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=895917d25808466c1df24edb59ab02f2 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=0946d452ef61a73244f850d80a27f3e2",
+      "alt": "Shape April 2022 HR 12",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=ad75d48ab1df2168dd26743fc5872e4a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=80027bdc65ffbcc02a9b6785ad7c0f52 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=27ee40069e8db4c6920fa4869adbb0b5 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=528c2d4df13c77a88e28b067c47c1322 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=9cfa4040c6464407f236368d44c37e84 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=95836ee01498c1a6f7cddcafd3e2fc2a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=bced21223de1d433295d80b7980d67a2 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "MadeByShape Meeting Room"
+    },
+    {
+      "tag": "h3",
+      "html": "Our brand and our culture is massively important. Our studio interior reflects us as people, as a business and how creative we are."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=197af39e734b05044677870b1120b60f",
+      "alt": "Shape April 2022 HR 96",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=8535898474d9de3ecc3ffad16f129648 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=02e67ce388f148fddbba9e48e4b17825 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=79770d3de43ce4b72da7ede4329607b3 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=795c1d5edc026cd3de33cebd7b73b606 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=cdcfdc321a26747b8655f1447f382e04 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=5e0619de797d334d0d8fe7c997ad1ae6 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=eb973ebbed5638d547691bb8eecbdad9 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=49e13dc49c745a23e92c2c10cf3c0b02",
+      "alt": "Shape April 2022 HR 111",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=0dcb1015eca1bb6b78cd9968fc80be6d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=f40a5c64097871b438a53cbd8cc682e5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=a34d637e936f631a9e106201d8948ccb 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=adc91883569067ce02b51fca98372d22 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=e797a2b83eed707851d1da423fba8e53 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=51a76be36d6c8fa7a0937c6d3f84c4ac 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=b42f5c6fc078ee32336f92db5f7b0c37 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "We believe a studio or work environment should reflect the nature of the business you run, and therefore support all of your personal needs."
+    },
+    {
+      "tag": "p",
+      "html": "Not only do our staff use the space, but we also have clients and potential businessmen and women visiting your office frequently, making it even more important that our space is visually appealing and inviting. It's a great opportunity to impress and reinforce our uniqueness and individual approach. Not only do we want to show how creative we are, but how we understand brands, direction, brand image, and also the comfort and purpose of our working environment."
+    },
+    {
+      "tag": "p",
+      "html": "Inside our studio, we have a kitchen, a working area with iMacs, a small library, a chill-out area with comfy chairs and a sofa. We have a big meeting room with all the latest tech, and bags of personality throughout."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=dcf910c138fead366c9efed1fcb8ac7d",
+      "alt": "Shape May 2022 HR 39",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=29a04ce4faa5199101cb9afd2ec9f5bb 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=b6a3908a027770fe582dc549d57c70d6 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=d05b2c03c852521c69863e9f23d0bac9 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=cc3b7e8df2ba991906680c2fcb60a84a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=067b4eddd8166531c21798f22284ede1 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=b1c354d06442c39794e755fa2214582a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=128ef237f4f2d404ee049e2ee3a2a769 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=3b52296601117b3ad62a2ad37050bac0",
+      "alt": "Shape April 2022 HR 227",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=aad86a52003174f0adba07b910821554 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=23b9e957b564f00e94cd34a97ca53cd1 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=12cf48b98a5f7ced5932187d814b9143 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=800623b1069898885535ca4dab976049 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=0327fd85f45f2d5931d06a5630556796 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=8aa1c45fc32dfe164a1d39e8dbcf975f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=d7e064dc88387c3f89dfc63437afd492 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Shape is like a home away from home, a relaxed approach to work but we get sh*t done and make stuff look sexy."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+      "alt": "Ellaprofikle",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=0c036c7406eb9a79bd9b4f886d7b5e1e 200w"
+    },
+    {
+      "tag": "p",
+      "html": "Ella Dawson"
+    },
+    {
+      "tag": "p",
+      "html": "Web Designer"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=f30c07ce32bcab1d69b1418cf3ccb12f",
+      "alt": "Shape April 2022 HR 160",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=b6dc2e2625c1069ed7649bdfb7bf1415 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=980efae11e62cb0e1d8f65a9aa8aa512 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=2a4b3932e07b6298c55570affbdb4972 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=427b6f1fd7ae45850e756845d6d3c3b6 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=7ceea94a835b55837037241413467dd8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=80d277b428a76c3d846b7d252e443f96 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=a5b0df8c84cb04cc0fa9afcfea2eaf00 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=040aa0e7024027cbcac1abbcc1691c9c",
+      "alt": "Shape April 2022 HR 219",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=09dbd5f02c2104aef12de7ac79cde381 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=cd745e0d01348ecb3e8b9e49966512d2 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=849d3439ed3fdc32647f35f3e3012954 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=bf356f6eec98aaa632018597cdd048e0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=f654add90037995e93142145a44ee2bf 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=b7ed8a12b9688fcf44cc9f6fa722aaed 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=045eb4ea6ac7737a81390387eeae740c 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "A mint working environment – working with a team that are all genuinely passionate about what they do"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-449.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050205&s=4c3606a0408ccff369a2f620859c3610",
+      "alt": "Kerry portrait madebyshape",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-449.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050205&s=05ad50e6c42162e217c67c2f392967b4 200w"
+    },
+    {
+      "tag": "p",
+      "html": "Kerry Hounslea"
+    },
+    {
+      "tag": "p",
+      "html": "Content Writer"
+    }
+  ],
+  "abbie-johnson-worthwhile-work-experience": [
+    {
+      "tag": "h2",
+      "html": "Here at Shape we allow a number of students to visit <a href=\"https://madebyshape.co.uk/web-design-blog/why-our-studio-just-outside-of-manchester-works-for-us/\">our studio</a> for work experience at certain times throughout the year. Here's a great little article from Abbie, our latest recruit, and her opinion on 'worthwhile work experience'."
+    },
+    {
+      "tag": "p",
+      "html": "When I was a student, I understood the importance of gaining valuable experience in the industry, mainly because Mark Scargill and Tash Willcocks drilled it into me (and I trusted them). I advise as a University Lecturer that everybody should get at least 3 placements during their University course. But some students either don't seem to understand OR don't have the motivation to go out and get placements."
+    },
+    {
+      "tag": "p",
+      "html": "I asked Abbie to give me her thoughts on the process of getting in touch with Shape and how she felt whilst she was in the studio, so... here you go, hopefully this will give a great insight from the students perspective."
+    },
+    {
+      "tag": "p",
+      "html": "\"A few months ago I found myself scouring the internet to find worthwhile work experience that would help me stand out from the crowd. As an English student the stereotypical ‘what are you going to do with that degree?’ pressure can occasionally bother me and send me in a panic. Furthermore, as I am from all the way up North in Teesside, I do believe there is a significantly less amount of opportunities to take, so I knew I would have to take matters into my own hands. I found an array of things from newspaper writing, journal writing, ad writing but it wasn’t until I came across MadeByShape that content writing had even entered my mind."
+    },
+    {
+      "tag": "p",
+      "html": "I came across their website rather randomly in my Google search and as it loaded I instantly noticed\nhow it exulted modernity. I hesitated slightly in contacting them because, in all honesty, I knew next\nto nothing about websites and still wasn’t 100% sure if there was a relevant place for me there.\nHowever, I left a message for them on their <a href=\"https://madebyshape.co.uk/contact/\">contact</a> page."
+    },
+    {
+      "tag": "p",
+      "html": "I was so grateful when <a href=\"https://madebyshape.co.uk/about/andy-golpys/\">Andy</a> got back to me as quick as he did and he explained that he thought\nthere was definitely things for me to learn at Shape if I could answer a few questions about myself. I\nknew as soon as one of them was ‘do you have a sense of humour?’ that this was definitely a\ncompany I’d be lucky to spend time at. Months passed and my three week placement was\napproaching quickly with emails still passing back and forth as Andy introduced me to the concept of\n<a href=\"https://madebyshape.co.uk/search-engine-optimisation/\">SEO</a>, something he promised I would know lots about by the end of my time there. He wasn’t lying."
+    },
+    {
+      "tag": "p",
+      "html": "On my first day, I was introduced to Mark Preston, an expert in SEO, who spent a day explaining ‘the\nbasics’ to me. Andy then went on to help me get my mind around it and before long I knew the\nimportance of keywords, the thought process that has to go into website content before it’s\npublished and how to ensure I’m targeting the right audience in my writing. Each week I was\nintroduced into something new, from the analytics of websites, to blog writing, Photoshop and\nInDesign; I used programmes I’d never heard of, was throwing phrases such as ‘optimising outreach’\nlike they just slipped off the tongue and I was starting to understand the technical jargon that all the\nlads were throwing around. I felt like quite the tech head. <br>"
+    },
+    {
+      "tag": "p",
+      "html": "When graduation time finally comes around I can say, honestly, that I hope whatever job I find\nmyself in has the atmosphere that Andy and his team have built over at Shape. From the get go I was\nmade to feel like one of them and found myself laughing 90% of the day. The studio itself mirrors\nthe same feeling that I got when I first found myself on their website, a modern professionalism that\nhas a contemporary edge to it which I think further reflects just how they work over at\nMadeByShape. They know how to work hard but have fun doing it and, even from just at my time\nthere, I can see that Andy is a boss who understands how staff who feel appreciated will do more\nthan is expected."
+    },
+    {
+      "tag": "p",
+      "html": "If you’re currently in the middle of deciding whether or not to work with Shape I’d put it as simply\nas: do it. From a behind the scene look I can see a team who are working with their client’s best\ninterests in mind, spending hours a day perfecting <a href=\"https://madebyshape.co.uk/web-design/\">website design</a> layouts, content, SEO and logistics\nall to keep company’s customers pouring in. They use their skill and talent to share the modern feel\nthat first attracted me to their company, with their own client’s websites."
+    },
+    {
+      "tag": "p",
+      "html": "I thoroughly enjoyed every day that I spent down in Manchester with all of the team and I have\nwalked away with a new, technical facet of my degree that will vamp up my CV and give an edge to\nthe English skills I leave University with and with new experiences that will make me appealing to the\nmore technical industries, all of which I have MadeByShape to thank for.\""
+    }
+  ],
+  "best-fashion-ecommerce-shopify-websites": [
+    {
+      "tag": "p",
+      "html": "As a Web Designer, I often find myself trawling the internet and looking at various types of websites.... sometimes this is for a current project I'm working on, or a new project, and one thing I have started to notice is that although bespoke, one-off websites are best, there are more and more template based websites popping up in the industry. From Wordpress websites and Squarespace, to Wix and Shopify... So I thought I'd round up some of my favourite Fashion websites which are built using&nbsp;Shopify...&nbsp;"
+    },
+    {
+      "tag": "h2",
+      "html": "Cubittis"
+    },
+    {
+      "tag": "p",
+      "html": "A nice, minimal website for a glasses manufacturer based in London. We love the way the website is product driven with it’s large product images and simple design."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://cubitts.com/\">https://cubitts.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Cubittis.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809253&s=fcba247cb597919b1b4ab8f40c42195e",
+      "alt": "Cubittis"
+    },
+    {
+      "tag": "h2",
+      "html": "Foolish"
+    },
+    {
+      "tag": "p",
+      "html": "A product driven Shopify website, with professional photography throughout it really makes the products stand out."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.wearefoolish.co.uk/\">https://www.wearefoolish.co.uk...</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Foolish.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809288&s=1019a6f2426c07d3e9a5353a222e1b87",
+      "alt": "Foolish"
+    },
+    {
+      "tag": "h2",
+      "html": "Dormeuil"
+    },
+    {
+      "tag": "p",
+      "html": "A very refreshing website which follows the latest trends of websites with a horizontal layout. We love the page animations when you click through the products, it gives the site more depth and adds a layer to the experience for the user."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.capsule.dormeuil.com/\">https://www.capsule.dormeuil.c...</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Dormeuil.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809256&s=c43c9e0b6e9000acf05412dd4eab45e1",
+      "alt": "Dormeuil"
+    },
+    {
+      "tag": "h2",
+      "html": "Odolls"
+    },
+    {
+      "tag": "p",
+      "html": "A female fashion website, which has some great photography throughout with the use of large full screen images on the homepage. A female fashion brand website with new products added frequently, this site offers a lot of up to date fashion pieces ranging from casual wear to night wear."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theodollscollection.com/\">https://theodollscollection.co...</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Odolls.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809282&s=bd2c53d3df9df36ab78e00137c14f812",
+      "alt": "Odolls"
+    },
+    {
+      "tag": "h2",
+      "html": "Mammut"
+    },
+    {
+      "tag": "p",
+      "html": "A very image based website, with professional videography and photography throughout. This not only results in a very slick, modern website but it also shows the conditions the product is best in… so this helps to sell the product."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.mammut.com/uk/en\">https://www.mammut.com/uk/en</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Mammut.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809258&s=146d34f1f0a934dc2f2ba34e9b7bdbc4",
+      "alt": "Mammut"
+    },
+    {
+      "tag": "h2",
+      "html": "Relevé"
+    },
+    {
+      "tag": "p",
+      "html": "Another image based female fashion website, which a very minimal design with large/clean product images."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://releveclothing.com/\">https://releveclothing.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Releve.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809278&s=fa5cafb79a21ebf6a5b41ccc87459cd1",
+      "alt": "Releve"
+    },
+    {
+      "tag": "h2",
+      "html": "Mia"
+    },
+    {
+      "tag": "p",
+      "html": "Some nice use to typography styles to create hierarchy and photography throughout, The subtle scrolls and animations add to the user experience as you scroll down the page. This makes it more impressive that it’s been built in <a href=\"https://webflow.com/\">Webflow</a>, which is a codeless website builder."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://mia-ecommerce.webflow.io/\">https://mia-ecommerce.webflow....</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Mia.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809265&s=c0b1961fc0eeb5df13354b04c36500bc",
+      "alt": "Mia"
+    },
+    {
+      "tag": "h2",
+      "html": "Kalso"
+    },
+    {
+      "tag": "p",
+      "html": "Another great website which has some inticing features, We like the loader when you first land on the site which has different fonts and counts up from the year the company started to the present day. Once on the site, it’s like a history of the company with lifelike polaroids and old photos."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.kalso.com/\">https://www.kalso.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Kalso.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809262&s=ccf5647df553ef4e453cf1d21a424c38",
+      "alt": "Kalso"
+    },
+    {
+      "tag": "h2",
+      "html": "Gymshark"
+    },
+    {
+      "tag": "p",
+      "html": "Created In 2012 By Teenager Ben Francis And A Group Of His High-School Friends,&nbsp;Gymshark Is A Fitness Apparel &amp; Accessories Brand, Manufacturer And Online Retailer Based In The United Kingdom, Supported By Millions Of Highly Engaged Social Media Followers And Customers In 131 Countries."
+    },
+    {
+      "tag": "p",
+      "html": "I&nbsp;think what sets this one a part from their competition is the quality of photography, depth of content, and the volume of influencers they have who they endorse to sell their products.. Gymshark seem to have taken the fitness market by storm in the last few years and that's down to some quality marketing and advertising."
+    },
+    {
+      "tag": "p",
+      "html": "The website design may be quite basic, but the photography and product shots bring it to life, every time I go on this site I almost feel like I HAVE to buy something!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://uk.gymshark.com/\">https://uk.gymshark.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Gymshark.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809248&s=19200ac327eab01228553d8dab34f344",
+      "alt": "Gymshark"
+    },
+    {
+      "tag": "h2",
+      "html": "Millk"
+    },
+    {
+      "tag": "p",
+      "html": "Conceived in 2016 and designed for everyday living and playing - with a focus on essentials in practical shapes and soft, natural, versatile fabrics.<br>Millk is the newest project of two Australian mums - both who found it difficult to source thoughtful and practical clothing for their young babies. with the concept in mind of buying less but ensuring what they had would be well lived in, worn and adored."
+    },
+    {
+      "tag": "p",
+      "html": "I like the minimalism of this website, the large image which direct the users attention to the products, the colours, and the broken grid... it makes the website have a very inviting and friendly feel which is perfect for their target market<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://millk.co/\">https://millk.co/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Millk.jpg?w=2830&h=1672&q=100&auto=format&fit=crop&dm=1604316784&s=83dac61a917d9ba749db06e27e668bbc",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "RileyStudio"
+    },
+    {
+      "tag": "p",
+      "html": "Gender-Neutral Wardrobe Staples, that are Kind on the Planet....&nbsp;Sustainability is a journey, and we are just getting started. We are dedicated to educating our community so that one day sustainability isn’t just a buzzword, but the norm.<br>\"We’re on a journey towards sustainability, for people and the planet. By sourcing recycled materials, and working with ethical partners, we’re committed to doing things the right way, not the easy way\""
+    },
+    {
+      "tag": "p",
+      "html": "Similar to GymSharks approach... RileyStudios is built upon quality photography, and great marketing.. The website is full width on the screen making the products really stand out.. the fonts are basic so that the products are the main focus for the user.. and to be honest... and company with the values which&nbsp;Riley has is a winner for me!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://riley.studio/\">https://riley.studio/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Riley-Studio.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809240&s=cc8db00b547469b9726f5e402622c125",
+      "alt": "Riley Studio"
+    },
+    {
+      "tag": "h2",
+      "html": "Taylor Stitch"
+    },
+    {
+      "tag": "p",
+      "html": "Constructed to perfection and responsibly built for the long haul. We’ve taken 10 years of feedback and are doubling down on our commitment to building the best possible clothing while pledging to limit our environmental impact. From fiber to fabric to factory to end functionality, Taylor Stitch has grown from a need for products without limitations that could handle chopping wood, surf sessions, snagging trout, or simply heading to the office."
+    },
+    {
+      "tag": "p",
+      "html": "This website captures the attention of the user as soon as they land on their site.. the style of the photography coupled with the nice serif headers gives off a modern, up market feel... As I scroll through the site, each slide tells a story, a story of how this product will impact your life... thus making me want to buy them!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.taylorstitch.com/\">https://www.taylorstitch.com/</a><br><br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Taylor-Stitch.jpg?w=2830&h=1672&q=100&auto=format&fit=crop&dm=1604316795&s=b9cc6bcfa70a63716171fc1b3d80efe4",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Triangl"
+    },
+    {
+      "tag": "p",
+      "html": "Again... similar to GymSark... Triangl really push their marketing to the next level by endorsing well-known influencers on social media to advertise their products. The design is very much image orientated with the homepage being ONLY a full screen slideshow of product images, quality lifestyle photography from various scenes helps the user almost envision themselves wearing the products.. once past the homepage, the site is completely made up of products spanning 3 across which when hovered shows a lifestyle image of that product."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://triangl.com/\">https://triangl.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Triangle-2.jpg?w=2830&h=1672&q=100&auto=format&fit=crop&dm=1604316293&s=b90d168a381363a49944d051d075017c",
+      "alt": ""
+    }
+  ],
+  "craft-cms-3-server-requirements": [
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theovoby.com/what-is-craft-cms-the-ultimate-guide\">Craft CMS</a> is a flexible,&nbsp;user-friendly CMS content management system for building bespoke websites. It's incredibly simple to use both from a user point of view, and a coders perspective.&nbsp;It's jam packed with a load of useful <a href=\"https://theovoby.com/the-main-features-of-craft-cms\">features</a> which make setting up and&nbsp;maintaining your website a breeze."
+    },
+    {
+      "tag": "p",
+      "html": "We've put together this blog to help you setting up a server, and the server requirements in Craft CMS 3.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "If you’re new to Craft CMS we'd suggest having a look at this <a href=\"https://madebyshape.co.uk/web-design-blog/craft-cms-tutorial-video/\">helpful article</a>."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=c6c56265e0e9b2cd3fc1b8f3dfb976d2",
+      "alt": "Required PHP Extensions",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=dd433242b56bd06f67bb8ecb3b23ec67 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=912d8225cc86a0285632c5a0e5d8d907 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=dac19066f8478a495f996b4e208ee3af 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=4b5cdf858dcce4948598412f924bafc7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=4ac6d7cadfbf445436e0ae7d45d8fb84 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=b4a573f51025c52eecefa8d72860b924 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=6fd3bdd9f5629ae990f59ad138d9a5f4 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Required PHP Extensions<br>"
+    },
+    {
+      "tag": "p",
+      "html": "To start with, let's get you up to scratch with the required PHP Extensions to use Craft CMS 3"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<a href=\"https://secure.php.net/manual/en/book.ctype.php\">ctype</a>",
+        "<a href=\"http://php.net/manual/en/book.curl.php\">cURL</a>",
+        "<a href=\"http://php.net/manual/en/book.image.php\">GD</a> or <a href=\"http://php.net/manual/en/book.imagick.php\">ImageMagick</a>",
+        "<a href=\"http://php.net/manual/en/book.iconv.php\">iconv</a>",
+        "<a href=\"http://php.net/manual/en/book.json.php\">JSON</a>",
+        "<a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String</a>",
+        "<a href=\"http://php.net/manual/en/book.openssl.php\">OpenSSL</a>",
+        "<a href=\"http://php.net/manual/en/book.pcre.php\">PCRE</a>",
+        "<a href=\"http://php.net/manual/en/ref.pdo-mysql.php\">PDO MySQL Driver</a> or <a href=\"http://php.net/manual/en/ref.pdo-pgsql.php\">PDO PostgreSQL Driver</a>",
+        "<a href=\"http://php.net/manual/en/book.pdo.php\">PDO</a>",
+        "<a href=\"http://php.net/manual/en/class.reflectionextension.php\">Reflection</a>",
+        "<a href=\"http://php.net/manual/en/book.spl.php\">SPL</a>",
+        "<a href=\"http://php.net/manual/en/book.zip.php\">Zip</a>",
+        "<a href=\"http://php.net/manual/en/book.dom.php\">DOM</a>"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "We'd highly&nbsp;recommend <a href=\"https://imagemagick.org/index.php\">ImageMagick</a> for expanding handling options and&nbsp;the <a href=\"https://www.php.net/manual/en/book.intl.php\">Intl extension</a> for rich internationalization support."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=67218beeed3c58c7adda231ad0a74006",
+      "alt": "Optional PHP Methods and Configurations",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=da493c5af91b8416586760230d1376b5 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=bd6cfb7e3c9c68fddc11a54ac5d7fcaa 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=3acf252b9ecef2003218b95bbf48ae67 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=38834ba3d9a2a2e8e60099560e355291 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=0d5ae78623c5a1501a050e0a36093f93 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=0cff7bff3c11f0d55b2de5aa0a501405 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=daf13a590b440868c852053b6bfbbde2 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Optional PHP Methods and Configurations"
+    },
+    {
+      "tag": "p",
+      "html": "Some shared <a href=\"https://theovoby.com/craft-cms-hosting-which-hosting-provider-is-best\">hosting</a> environments will disable certain common PHP methods and configurations that affect Craft features."
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<a href=\"http://php.net/manual/en/filesystem.configuration.php#ini.allow-url-fopen\">allow_url_fopen</a> must be enabled for installing and updating&nbsp;plugins from the Craft Plugin Store.",
+        "<a href=\"http://php.net/manual/en/ref.exec.php\">proc_*</a> methods must be enabled so that you can utilize the Plugin Store and send emails.",
+        "<a href=\"https://www.php.net/manual/en/function.ignore-user-abort.php\">ignore_user_abort</a> must be enabled for the <a href=\"https://craftcms.com/docs/3.x/config/config-settings.html#runqueueautomatically\">default, web-based queue runner</a> to work."
+      ]
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=1130cdd315c6bb328ac3d3755d3aa2b7",
+      "alt": "Required Database User Privileges",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=98ca181b4eb7557692b9678c48137510 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=cad1c5cf1dd0c2d8f904c6cdf3118239 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=263f22b158812aadf9a62ea159a2fd93 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=952dca16213b0d48c62044961711a8dd 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=f78381571687e68e1f6db052cd95a776 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=f01532769bc1eacf88eb065d69e0861f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=1e2f04502d7312d1ebbe9f529357da04 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Required Database User Privileges"
+    },
+    {
+      "tag": "p",
+      "html": "The database user you tell Craft to connect with must be given&nbsp;the following privileges:"
+    },
+    {
+      "tag": "h3",
+      "html": "MySQL/MariaDB"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Select",
+        "Insert",
+        "Delete",
+        "Update",
+        "Create",
+        "Alter",
+        "Index",
+        "Drop",
+        "References",
+        "Lock Tables"
+      ]
+    },
+    {
+      "tag": "h3",
+      "html": "PostgreSQL"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Select",
+        "Insert",
+        "Update",
+        "Create",
+        "Delete",
+        "References",
+        "Connect"
+      ]
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=88bb381b1ab5d95d933b040556b901ba",
+      "alt": "Control Panel Browser Requirements",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=5e3c891c977902fcef964a5dc2714e41 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=e07d63bb07e2de3de4c1369107a3f5f3 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=14f3f7b3668d5130a1cf440c5abc44ee 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=1fe78af1811afed6614776a5d3c32d30 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=4550cf4d5c2ca17abfa15ae751c381e8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=8ec85f7c02c86c53cebe4e5bd7b00c54 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=5e98116429eaac9c4f4bdee54448cade 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Control Panel Browser Requirements"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theovoby.com/craft-cms-how-to-access-the-control-panel\">Craft’s control panel</a> requires you to use&nbsp;a browser that <a href=\"https://caniuse.com/#feat=es6-module-dynamic-import\">supports JavaScript modules</a>."
+    },
+    {
+      "tag": "h3",
+      "html": "Windows &amp; macOS"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<a href=\"https://www.mozilla.org/en-GB/firefox/new/\">Firefox 67+</a>",
+        "<a href=\"https://www.google.com/intl/en_uk/chrome/\">Chrome 63+</a>",
+        "<a href=\"https://www.apple.com/uk/safari/\">Safari 11.1+</a>",
+        "<a href=\"https://www.microsoft.com/en-us/edge\">Edge 79+</a>"
+      ]
+    },
+    {
+      "tag": "h3",
+      "html": "Mobile"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "iOS: Safari 11+",
+        "Android: Chrome 81+ or Firefox 68+"
+      ]
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=55f436dae04ccebab53bb5544390f245",
+      "alt": "Other things to bear in mind",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=75456989b114b36b58c394e9c5ed883e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=2b25b2a70fb49f66651332c76a7e23ea 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=95765dcf3d1fd58dae45e8f7b5c2d992 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=00f1851ee1137e28807b106d4f34192c 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=b56197e12b460915e76048244b6593a5 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=354df04550a6bc98c06f9d9507d02be3 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=749db55927aa1e9e0cd8bc633cf38cac 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Other things to bear in mind"
+    },
+    {
+      "tag": "h3",
+      "html": "Additional Server Requirements"
+    },
+    {
+      "tag": "p",
+      "html": "On top of the “Mandatory Server Requirements”, the project might need additional requirements. E.g. If a plugin is used that requires an additional PHP extension, we may require this to be installed if using a 3rd Party provider. You will be notified of any additional requirements when the project is in the development stage.<br>"
+    },
+    {
+      "tag": "h3",
+      "html": "3rd Party Access"
+    },
+    {
+      "tag": "p",
+      "html": "If using a 3rd party hosting provider (One not provided through MadeByShape) then the responsibility for the server to be setup with the minimum requirements is the clients responsibility. MadeByShape will be available for guidance and advice, but if required to configure/setup a server this will potentially incur additional costs on top of the original quote for the project. Additional to this, backups are the responsibility of the clients, not MadeByShape.<br>"
+    },
+    {
+      "tag": "h3",
+      "html": "DNS Access"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theovoby.com/craft-cms-how-to-access-the-control-panel\">MadeByShape</a> may require DNS access to configure a server. This is generally to connect mail delivery services, and point new domains at servers. If this is not available, then we will provide the details that need to be configured.<br>"
+    }
+  ],
+  "craft-cms-vs-wordpress": [
+    {
+      "tag": "h2",
+      "html": "Introducing the contenders"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theovoby.com/craft-cms-vs-wordpress-which-is-better\">Craft vs. WordPress</a>: a CMS conflict for the ages. Just ask any developer and they'll have an opinion over which one’s superior."
+    },
+    {
+      "tag": "p",
+      "html": "In fact, so do we."
+    },
+    {
+      "tag": "p",
+      "html": "Alright, <strong>*Spoiler alert*</strong>... it's Craft."
+    },
+    {
+      "tag": "p",
+      "html": "But before we tell you why, it’s only fair to introduce the contenders…<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=c0d9bc29fff98b8b6e5d6f474b0c03cf",
+      "alt": "Wordpress homepage",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=06d214214c1c0d12f98648fe1ddc2802 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=1cbb397fbd2f200990a16ae984efbd04 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=ae2c457d2b2f41aaf7b58dc0ca07e31c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=bf0180ccd2123266b986e6d906123ea5 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=45d389201bab74eabdc203d29ee83bfd 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=1347af0502cdbe767b022d6365d96525 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=1fafde478c26d875595e9e4f48b8a7f3 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "What is WordPress?"
+    },
+    {
+      "tag": "p",
+      "html": "Launched in 2003, <a href=\"https://wordpress.com/\">WordPress</a> is a content management system (CMS) that helps business owners, developers and bloggers worldwide create content."
+    },
+    {
+      "tag": "p",
+      "html": "In fact, WordPress started its life as a blogging platform and served that purpose well for many years. It was only in 2010 when WordPress 3.0 was released - complete with custom post types and better custom taxonomies - that it began to resemble the powerful CMS we know today. One that’s used by some pretty notable brands, including Time Magazine, The New Yorker, Sony, Disney and The New York Times."
+    },
+    {
+      "tag": "p",
+      "html": "One of the big selling points is that it allows people to create websites <em>without </em>having to use traditional HTML editor software."
+    },
+    {
+      "tag": "p",
+      "html": "So you’d think developers would love it, right?"
+    },
+    {
+      "tag": "p",
+      "html": "Not necessarily."
+    },
+    {
+      "tag": "p",
+      "html": "In fact, WordPress was voted by developers as the most dreaded platform to use in<a href=\"https://insights.stackoverflow.com/survey/2019#most-loved-dreaded-and-wanted\"> 2019</a> and<a href=\"https://insights.stackoverflow.com/survey/2020#technology-most-loved-dreaded-and-wanted-platforms\"> 2020</a> (Stack Overflow’s annual Developer Surveys)."
+    },
+    {
+      "tag": "p",
+      "html": "Nonetheless, WordPress' market share is now <strong>43% of all </strong><a href=\"https://w3techs.com/technologies/details/cm-wordpress\"><strong>websites</strong></a> (according to W3Techs) - even those without a content management system."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=d53f84f3ece0ea14822601bff881aa65",
+      "alt": "Craft cms homepage",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=2d5b2d63b7ea93d77b294944fb3ae785 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=8d8da220ace97348e95e47a986ebd6db 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=fe5d93efb011a0b08ff091f75747b307 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=a33fd80e6ee76f28a567ddcda5226893 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=c0ea1fd3d5341b39b8042cb9e788cc03 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=d3c8482df652cf5299e96b60962ba0fc 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=99a1624fee3b0b3f4bbd79283efdb364 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "What is Craft CMS?"
+    },
+    {
+      "tag": "p",
+      "html": "Founded in 2013 by Pixel and Tonic,<a href=\"https://madebyshape.co.uk/craft-cms/\"> Craft CMS</a> is an off-the-shelf Content Management System that’s <em>relatively </em>new in the game. But despite how formative it is, it’s fast becoming the preferred choice for many developers and content authors looking to build custom websites."
+    },
+    {
+      "tag": "p",
+      "html": "OK, it’s got some way to go in catching up with WordPress - but that’s had a decade to get ahead. And among the 40,000 websites that have been built <a href=\"https://theovoby.com/companies-who-are-already-using-craft-cms\">using Craft CMS are some big company&nbsp;names</a>, including:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Ikea",
+        "Adidas",
+        "Netflix",
+        "Oakley",
+        "Mixmag Media",
+        "Barefoot Contessa",
+        "Vector Media",
+        "Samuelson"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "So why <em>are </em>more brands and <a href=\"https://theovoby.com/why-developers-choose-craft-cms\">developers turning to Craft</a>? Let's find out."
+    },
+    {
+      "tag": "h2",
+      "html": "Craft CMS vs WordPress: weighing up the pros and cons<br>"
+    },
+    {
+      "tag": "h3",
+      "html": "Content management"
+    },
+    {
+      "tag": "p",
+      "html": "Simply put, <strong>Craft CMS </strong>offers unrivalled flexibility. It’s an open canvas and, therefore, just about works for any project."
+    },
+    {
+      "tag": "p",
+      "html": "This is because Craft doesn’t assume it knows what your site wants to be. Instead, it designs around your content allowing you to set up custom fields and section types that support your specific needs."
+    },
+    {
+      "tag": "p",
+      "html": "And these fields can have as many customisable content blocks as you like - within reason. Because Craft gives your authors <em>just </em>the right amount of flexibility, while still ensuring it will work on the front end."
+    },
+    {
+      "tag": "p",
+      "html": "Importantly, Craft’s abundance of features are baked into its core. This makes content management dead easy as you don't end up with a plethora of plugins clogging up the sidebar. At Shape, we create<a href=\"https://madebyshape.co.uk/web-design-blog/craft-commerce-tutorial-video/\"> Craft tutorials</a> for our clients in case things get complicated. They don’t tend to need them though."
+    },
+    {
+      "tag": "p",
+      "html": "On the flip side, getting the best out of <strong>WordPress</strong> requires a lot of add-ons. And the functionality you do have is somewhat hampered by its rigid framework; one that was initially built for <em>blogging </em>- not as a CMS or eCommerce platform. Essentially, every page is treated like an article which makes the admin area feel unfit for purpose."
+    },
+    {
+      "tag": "p",
+      "html": "Sure, developers have found ways to make the functionality in WordPress work - but it’s not intuitive. Craft CMS gives you a blank slate to work with so there’s no need to shoehorn plugins to “make it work”."
+    },
+    {
+      "tag": "p",
+      "html": "And on the subject…<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=d37299ac4c3b21056367271e03055018",
+      "alt": "Craft cms plugins",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=193a4fb13f3d67a43c61ac3db246eec2 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=f136037f24598fe35b213f61bd7801c8 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=2a4a12e7020cd4ae166adee0e5d3c6ac 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=25614672b618d300b60a7aa7008f9c1e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=e7b346ed9ff47df34fec2b2fc0b66b91 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=0df5aedeccf526a5fc88e2f74ebde9de 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=8f3419839ec91283239e81305cd513ef 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Plugins"
+    },
+    {
+      "tag": "p",
+      "html": "OK, let's get this out of the way first."
+    },
+    {
+      "tag": "p",
+      "html": "The <a href=\"https://theovoby.com/a-full-list-of-craft-cms-plugins-plus-what-they-do\">number of plugins for</a><strong><a href=\"https://theovoby.com/a-full-list-of-craft-cms-plugins-plus-what-they-do\"> Craft</a> </strong><em>pales </em>in comparison to those available in <strong>WordPress</strong>. At around 500 vs almost 60,000, there's simply no competition."
+    },
+    {
+      "tag": "p",
+      "html": "But you know what?"
+    },
+    {
+      "tag": "p",
+      "html": "Craft does <em>so </em>much “out of the box” that you’re unlikely to ever need them."
+    },
+    {
+      "tag": "p",
+      "html": "And if you do?"
+    },
+    {
+      "tag": "p",
+      "html": "Well, you’re in safe hands. Because the minds behind Craft CMS actually <em>started </em>in plugin development. That means they’ve thought long and hard about how to make the plugin store as user-friendly as possible. Some of the best features of Craft CMS plugins are:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "The ability to <strong>trial plugins</strong> before buying to see how they look and feel inside the site",
+        "<strong>Craft Commerce -</strong> a plugin that's designed to turn your website into a powerful eCommerce platform (you can<a href=\"https://madebyshape.co.uk/craft-commerce/\"> find out more about Craft Commerce</a> here)",
+        "Licensing is a <strong>one-off fee</strong> and renewal is an optional annual cost",
+        "Integration with leading <strong>third-party services</strong>, e.g. Stripe, Mailchimp and Amazon",
+        "The ability to <strong>contact plugin developers directly</strong> via GitHub - perfect for feature requests and bug fixes"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "On the subject of contacting <a href=\"https://theovoby.com/a-simple-guide-to-craft-cms-plugin-development\">plugin developers</a>, Craft has a professional community that’s passionate about enhancing the product. These developers are often working in established businesses and will write custom modules - as opposed to publishing plugins. And if they do contribute to plugins, they’re open-source ones. So rather than replicating plugins, they’re improving the ones that are already there."
+    },
+    {
+      "tag": "p",
+      "html": "Unlike the WordPress plugin store, Craft’s emphasis is on <em>quality</em>, not quantity - which is no bad thing. After all, the more third-party plugins your site relies on, the more susceptible it is to security risks."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=d31b29b42645815a3faa8c15bf3ee16d",
+      "alt": "Craft cms security",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=46b67f3159d6d806c971ab6c21f8155a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=60b7f64682108bbe1cf476a0d2cbc0eb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=add300f853d6507fcf9c52397b728807 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=656fd785400a8412c5ef018a23cd8591 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=c057b176f838627d10d6a8921ea46d04 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=c04da156c1658fda7783018040d4decc 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=42ff01c10b76cf18bcdf8d5e94f72023 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Security"
+    },
+    {
+      "tag": "p",
+      "html": "Staggeringly, 90% of <a href=\"https://www.itpro.co.uk/security/33149/90-of-hacked-cms-sites-in-2018-were-powered-by-wordpress\">hacked CMS sites</a> in 2018 were powered by <strong>WordPress</strong>."
+    },
+    {
+      "tag": "p",
+      "html": "And things haven’t improved since then either."
+    },
+    {
+      "tag": "p",
+      "html": "On 9 December 2021, 1.6 million <a href=\"https://www.wordfence.com/blog/2021/12/massive-wordpress-attack-campaign/#:~:text=December%209%2C%202021-,1.6%20Million%20WordPress%20Sites%20Hit%20With%2013.7%20Million%20Attacks%20In,arbitrary%20options%20on%20vulnerable%20sites.mpaign/#:~:text=December%209%2C%202021-,1.6%20Million%20WordPress%20Sites%20Hit%20With%2013.7%20Million%20Attacks%20In,arbitrary%20options%20on%20vulnerable%20sites.\">WordPress sites</a> were hit by 13.7 million attacks in 36 hours."
+    },
+    {
+      "tag": "p",
+      "html": "The good news is that WordPress does release updates regularly to try and fix security issues. But the not-so-good news is that there’s often a disconnect between WP’s plugins and updates."
+    },
+    {
+      "tag": "p",
+      "html": "Essentially, if a plugin is unsupported, old or hasn't been renewed, an update can effectively break your website. And with thousands of plugins available, it's no surprise that there's going to be a few security flaws too."
+    },
+    {
+      "tag": "p",
+      "html": "On the other hand,<strong> Craft </strong>includes one-click updates for users. So at the press of a button, you can ensure all of your plugins have the latest features, bug fixes and <a href=\"https://theovoby.com/craft-cms-and-security\">security enhancements</a>."
+    },
+    {
+      "tag": "p",
+      "html": "Behind the scenes, Craft uses PDO for database queries. Essentially, this method of database switching helps prevent SQL injection attacks; a technique that attackers use to gain unauthorised access to a web application’s database. To combat this, Craft validates sensitive cookie data using a private key, ensuring there’s no tampering."
+    },
+    {
+      "tag": "p",
+      "html": "So if you’re not a developer and you’re planning on using WordPress, you’ll need to factor in the extra cost of regular maintenance to ensure your website and plugins stay safe and up to date."
+    },
+    {
+      "tag": "p",
+      "html": "Bringing us to the elephant in the room.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=d800016b15cc583d8630f875eca2562f",
+      "alt": "Craft cms vs wordpress cost",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=2dcd6ddd4471bdd5549c056aa7031aa4 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=7b5a4b16f2defb0284af8ff149f711c8 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=7f33cb578a2390b192238500c19f2975 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=72a2348ccaf05bfc801dc354ea61917a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=b969f63175b2a62dc7deaf82e5f64197 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=91d3f4ac8ddd71756f07a700b95c45a7 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=ace663dd79078dd56604bf8564d430cf 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Costs"
+    },
+    {
+      "tag": "p",
+      "html": "So, Craft vs WordPress - who's punching above their weight in terms of price?"
+    },
+    {
+      "tag": "p",
+      "html": "Well, costs between WordPress and Craft CMS can vary considerably - all depending on how customised the solution becomes."
+    },
+    {
+      "tag": "p",
+      "html": "In theory, a <strong>WordPress</strong> site <em>could </em>be the most cost-effective option for your business. But that’s if you’re looking to get something up and running quickly and are happy with something a little more “off the shelf”."
+    },
+    {
+      "tag": "p",
+      "html": "But with so many sites vying for your customer’s attention and little to no time to make an impact, it’s hard to argue that a template will cut it in 2022."
+    },
+    {
+      "tag": "p",
+      "html": "While WordPress is free to use, most of the premium integrations or themes can rack up costs into the hundreds. Essentially, as soon as you start customising and building upon WordPress, that's when the costs start stacking up. And if you’re having to install an abundance of plugins to get the most out of the solution - not to mention relying on an external hosting partner for support - things can become pretty pricey. The key difference is that a lot of the functionality you “plugin” and pay for with WordPress is already included with the Craft licence."
+    },
+    {
+      "tag": "p",
+      "html": "Speaking of which, Craft is <em>technically </em><a href=\"https://theovoby.com/is-craft-cms-open-source\">open source</a>. However, you do need to pay the licence fee to use it commercially."
+    },
+    {
+      "tag": "p",
+      "html": "However, a big selling point of Craft CMS is that one year of Basic Developer Support comes with a Craft Pro licence. So if there are any issues, you know they'll be resolved without delay."
+    },
+    {
+      "tag": "p",
+      "html": "Craft CMS can be a cost-effective option if you’ve got multiple brands or segmented services too. That's because it lets you manage these sites from within a <em>single </em><a href=\"https://theovoby.com/how-to-install-craft-cms\">install</a>. Usually, a headache when it comes to optimisation."
+    },
+    {
+      "tag": "p",
+      "html": "Speaking of which…<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=5ab2bddcf4264e9c1e9c6e178b03f98f",
+      "alt": "Craft cms vs wordpress seo",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=883a4914d0cfc33e82906be479e30825 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=f3a9f4d5bc2f9c042ad80fc6b1709e8f 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=152e253a64519899de4524b7febdbc37 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=64dcaff607d26afb3784a7f88a620926 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=26588b60b1b0f51721afda1ce53575a0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=4ed116f2d894a6cddf865c5429a995e4 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=2b44fb66a5cb4c079e0e7c0f7f2200e0 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "SEO"
+    },
+    {
+      "tag": "p",
+      "html": "There’s no doubt about it, <strong>WordPress</strong> is <em>great </em>for SEO."
+    },
+    {
+      "tag": "p",
+      "html": "In terms of plugins, you can't get much more user friendly than Yoast SEO. Since 2008, its easy traffic light system has helped millions of people optimise their websites."
+    },
+    {
+      "tag": "p",
+      "html": "Add to that the fact you can easily optimise metadata, permalinks and for mobile, WordPress is a safe space for spiders."
+    },
+    {
+      "tag": "p",
+      "html": "But you know what? Craft’s no slouch either."
+    },
+    {
+      "tag": "p",
+      "html": "As standard, Shape includes SEOmatic as part of our <strong>Craft CMS</strong> build. This handy tool is a fully turnkey SEO system that will implement all the latest <a href=\"https://theovoby.com/is-craft-cms-good-for-seo\">SEO</a> best practices for Craft CMS 4. It’s comprehensive, powerful, and flexible"
+    },
+    {
+      "tag": "p",
+      "html": "But SEO’s not just about plugins; it comes down to performance too."
+    },
+    {
+      "tag": "p",
+      "html": "To perform well, websites need to be easy to navigate for both users and spiders. Craft websites trump WordPress here because it allows you to create a more unique and user-friendly website - one that <em>isn't </em>hampered by unstructured menus, buried pages and excess tags."
+    },
+    {
+      "tag": "p",
+      "html": "But these issues don’t just affect the UX and how crawlable your site is, they slow it down too. <br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=6fbf71e09592d583e428968be6db8d9c",
+      "alt": "Craft cms vs wordpress performance and speed",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=c622e9902f8c9f1570abb01c6a57cbde 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=1df689941664cd9519d41ec12a77e7d9 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=fda90a2077d76fa17ae1275801775cab 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=66d15b234597dc2863d3595088dbc7ac 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=0cfb73b02dabe8e440d195a40de43489 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=1a6ad9d2c6280c929cbf47f95b6ce83f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=a596c68092627169ac1eaad9950d45a0 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Performance and speed"
+    },
+    {
+      "tag": "p",
+      "html": "It’s no secret, Google hates slow websites - that's why it penalises them."
+    },
+    {
+      "tag": "p",
+      "html": "And you know what, users penalise slow websites too. Research shows that 40% of users will <a href=\"https://www.websitebuilderexpert.com/building-websites/website-load-time-statistics/#:~:text=Ideally%2C%20you%27ll%20want%20your,seconds%20before%20abandoning%20a%20site.\">abandon a site</a> if it takes longer than three seconds to load."
+    },
+    {
+      "tag": "p",
+      "html": "One of the main loading issues with <strong>WordPress</strong> is that it becomes sluggish if it gets too bloated with plugins. And how do you solve an issue like speed? More plugins."
+    },
+    {
+      "tag": "p",
+      "html": "A typical <strong>Craft CMS</strong>&nbsp;site is generally much faster than WordPress - even with some plugins installed. That’s because more of its core functionality is already in the code. In fact, most Craft sites are able to score ‘100’ on Google’s<a href=\"https://developers.google.com/speed/pagespeed/insights/\"> PageSpeed</a> Tool - that’s if they’ve been developed correctly."
+    },
+    {
+      "tag": "p",
+      "html": "To help with performance, Craft CMS uses a standard called Model-View-Controller (MVC). The MVC ensures Craft CMS only delivers the necessary components when they’re needed, keeping things nice and nippy."
+    },
+    {
+      "tag": "p",
+      "html": "Craft doesn’t buckle under pressure either and can handle larger websites too. For example, our most recent project had over 10,000+ entries and 400,000+ users. Not only that, its daily growth was around 20 articles and 100 users per day (on average). At this capacity it is important you follow some essential technical steps to ensure things run smoothly. To help, we’ve outlined them all for you <a href=\"https://madebyshape.co.uk/web-design-blog/large-websites-and-performance-in-craft-cms/\">here</a>."
+    },
+    {
+      "tag": "p",
+      "html": "It is however worth remembering that a “smooth” experience might not be the same for everyone…<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=816ee143c1f93e1ff4b9866c1b2da028",
+      "alt": "Craft cms vs wordpress Accessibility",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=d578cce40c2ecc10d0f0f65d2410555d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=69e1533ec72843edab46b4b05d7408f6 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=e50137e3ecf13a4270bf683ebd171324 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=3facfd0c94b28c602f16e210d963a6ff 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=5ccfaf6fbde811e5ee854689a2524327 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=5b3736312b103bafd94508082ed9c1a3 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=959d87e2980bd382e0b8a786f06fcf4f 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Accessibility"
+    },
+    {
+      "tag": "p",
+      "html": "According to the<a href=\"https://www.who.int/publications/i/item/9789241564182\"> WHO World Report on Disability</a>, over a billion people have some form of disability. To put that figure into context, that’s about 15% of the world’s population."
+    },
+    {
+      "tag": "p",
+      "html": "Fortunately, web accessibility isn't an oversight for either WordPress or Craft CMS."
+    },
+    {
+      "tag": "p",
+      "html": "According to <strong>WordPress</strong> it: “aims to make the WordPress Admin and bundled themes fully WCAG 2.0 AA compliant where possible,” and all new code released by the company must conform to these guidelines."
+    },
+    {
+      "tag": "p",
+      "html": "However, WordPress didn't make the shortlist to design the new W3C website; W3C being the international standard-bearer for inclusive web experiences across all browsers and devices."
+    },
+    {
+      "tag": "p",
+      "html": "Instead,<a href=\"https://w3c.studio24.net/docs/cms-selection-report\"> W3C appointed <strong>Craft CMS</strong></a> for the project. What's more, Accessibility London will also be using the CMS for its updated website too."
+    },
+    {
+      "tag": "p",
+      "html": "You can’t get much more or a glowing endorsement than that.<br>"
+    },
+    {
+      "tag": "h2",
+      "html": "Craft CMS or WordPress - which should you choose?"
+    },
+    {
+      "tag": "p",
+      "html": "So, Craft CMS vs WordPress - who takes the title?"
+    },
+    {
+      "tag": "p",
+      "html": "Well, for us at Shape, you’ve no doubt guessed where our favouritism lies.<strong> Craft CMS</strong> allows us to develop bespoke solutions for our clients; websites that pop off the page just like the best brands should. Its versatility makes it the perfect choice for everyone from small business owners and marketing teams to content editors and in-house developers."
+    },
+    {
+      "tag": "p",
+      "html": "At Shape, we're part of an ever-growing community of developers using Craft. With that in mind, we know how to help you get the most out of its base functionality and powerful features. Importantly, our passionate development team has the expertise to <strong>enhance Craft</strong> - not just work within it."
+    },
+    {
+      "tag": "p",
+      "html": "If you’re interested to read more about Craft, we've gone into more detail about<a href=\"https://madebyshape.co.uk/web-design-blog/the-benefits-of-using-craft-cms/\"> the benefits of Craft CMS</a> here."
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Looking for expert&nbsp;</strong><a href=\"https://madebyshape.co.uk/craft-cms/\"><strong>Craft developers</strong></a><strong>?&nbsp;</strong><a href=\"https://madebyshape.co.uk/contact/\"><strong>Get in touch</strong></a><strong> to chat about how Craft Commerce can boost your eCommerce project today.</strong>"
+    }
+  ],
+  "craft-commerce-tutorial-video": [
+    {
+      "tag": "p",
+      "html": "Following on from our last post regarding a <a href=\"https://madebyshape.co.uk/web-design-blog/craft-cms-tutorial-video/\">tutorial video of Craft CMS</a>, we've created a walkthrough video outlining how to use <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> and its many benefits."
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/560517989?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-08-at-16.03.03.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756602&s=f40644b7e16ab5bcb9f33b20905d066d",
+      "alt": "Screenshot 2021 07 08 at 16 03 03",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-08-at-16.03.03.png?w=400&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756602&s=0dd9549af8216aba049bb92dbdca0d93 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-08-at-16.03.03.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756602&s=e0901ab0174f0997c97ed109d9d35d91 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-08-at-16.03.03.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756602&s=6ca88fab35274efac0b43a0a9bd51b76 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-08-at-16.03.03.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756602&s=28de6df54b3df43b87b6405419b1ab2f 1600w"
+    },
+    {
+      "tag": "h3",
+      "html": "Introduction to Craft Commerce"
+    },
+    {
+      "tag": "p",
+      "html": "We take a look through Craft Commerce. The <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a> system we use for every one of our <a href=\"https://madebyshape.co.uk/craft-commerce/\">eCommerce</a> websites. Once you’ve installed <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> to your Craft CMS you’ll notice the Commerce tab on the left hand side bar, this has a few sub sections which we’ll talk you though."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=faece62e3280c368254b08838d81326e",
+      "alt": "1 CC Intro",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=b117187e1ce6778290bbc8ab18e51085 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=c0b2b37ffd62c640dab34764a326934c 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=53ad832bd963703284780f01ec707d0e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=a1d41422d70f0530b345e970e12dccdc 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=a4bb9aa118807ca215100b9acbc31576 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=9a09c8327b725df9e99e435fbdef0262 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=900311faabf2195ddf1826f8eb93a82f 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Orders in Craft Commerce"
+    },
+    {
+      "tag": "p",
+      "html": "Similar to how the entries are laid out in the ‘Entries’ of the CMS these are ordered as a table view. You can filter these in a variety of ways via the ‘order status’ bar on the left. These can be set up completely custom as per project and are colour coordinated to help make things a little clearer."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=52b6a4226755e69bbf9cc7bac59119fb",
+      "alt": "2 CC Orders",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=501cd9ae612466669502e51d02c6668b 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=4654efad4c52cc8b9e8aa9cb8e2a497f 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=c6bbda2eb92a4d13871553b3ae8495f9 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=c603370a541f56b1e7ff00d388143425 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=ee430fc7a383b914be2c64d4ed96ffe3 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=26883a2150ed0ae44c936c34aff5e598 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=e133d3a64b93fca2922859a9d0d5d8a6 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Order detail"
+    },
+    {
+      "tag": "p",
+      "html": "Once you click into an individual order straight away you can see all the important information you may need like Customer details, Billing and Shipping address are shown above the fold."
+    },
+    {
+      "tag": "p",
+      "html": "There are also a few tabs at the top to view different information about the order."
+    },
+    {
+      "tag": "p",
+      "html": "The cool thing with Craft is all the information/order details can be downloaded in one click as a pdf for your records."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=44295047e15fdd32b391b2d8a52d3c40",
+      "alt": "3 CC Order view",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=4f6a27d178210370a659e2a460c2b05b 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=439c04a3299b2aabcfbb810737283f6e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=d6c13d3f5c06671a2c83f5bdc1fcf989 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=202b665f2bd337bbf887749147ab31dd 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=0f2ab95ba4e678b63652b1e0cacef6cb 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=eea0ae5121bdfbd6c4f1fe7665e74705 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=77764a75e6deea3cef1c69a49b51694a 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Editing Products in Craft CMS / Craft&nbsp;Commerce"
+    },
+    {
+      "tag": "p",
+      "html": "This is similar to editing an entry, it’s really simple and easy to do. The products can be filtered on the left by ‘Product Types’ by No Variants, Variants, and Colour Variants."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=1e911af9efb216b9aa459867c1b83112",
+      "alt": "4 CC Editing Products",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=1250d0e20fb4c083fcfe07d1e9466122 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=9cfe67e5f38370f749a320b092b0dead 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=3220e6266b03dd22100f215599c779d1 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=187e7005adab0d634e4d728136f18261 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=9a5fa0f6b0dc62a9619155f3cf3dae56 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=7f7faf6a6c4d595207561c99a28f66b9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=2e760663b445c36e2750407a1fb47d40 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Product View in Craft Commerce"
+    },
+    {
+      "tag": "p",
+      "html": "The product detail page is really simple in Craft, all of the general field are again exactly the same as what we’d use to edit an entry. There are a few different tabs at the top which hold all of the product information. On the right hand bar there are a few of the product details like the slug, post date, enabled, and a few other helpful bits."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=914472537d29f8050dbb7a2a33efa241",
+      "alt": "5 CC Product",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=45664b03046b3dad26b453a06ea63dea 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=488935c7accbcdc94bf65b5b2ea72c1b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=88ace80d06370eb1931e76f3321a504f 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=49f3ae5a9faf2db1c0258c3abc168fcd 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=041cd2fc2b0774b7dbae321f036f5874 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=e6711054c5e73fc79b1bde5d4107b19a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=98c630184ca0d365b357865ddd743268 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Customers"
+    },
+    {
+      "tag": "p",
+      "html": "This tab is where all of the customer information is kept. You can view a customers orders, any active carts, or inactive carts, and their address."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=16b32b493d95e668afafb4aafddba4b6",
+      "alt": "7 CC Customers",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=7b9f621b8da9d0c496294a8899ffb03f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=6dbdc702017e16c53e88ec54f89b01ff 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=8630b722c4e910f3c38212345a96d8d1 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=3ed4551a71bd63370d4fa9bda32081f6 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=1080032f29f9922cc6de5c3de7587d0b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=ab64d6c70278f5ab47e4f2486cac3b72 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=3c57ba493743750043eb9a788d3b5033 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Craft Commerce&nbsp;Promotions"
+    },
+    {
+      "tag": "p",
+      "html": "This is where you can create unique promotions throughout your e-commerce website. In the video I have created a test promotion to show you how a promotion is created. This page is a very powerful features on Craft Commerce in the way that you can completely customise any promotion with a load of cool features to tailor it to your target market."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=c4b86effd96f9e94da6f7a470d38c698",
+      "alt": "8 CC Promotions",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=93a02089a7df6f9a533a83849732edba 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=d9edb0e07565c92755d8cc01016c9edb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=09e2be926045a295f6517d8b7898fbdd 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=3c3aa753868f53200071441d023ddd3e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=cfb8cb81c48f1c9d91332ac8819e60a4 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=233484872550119389bde50e960533fe 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=bae84b83169c130d8191126119295077 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Shipping"
+    },
+    {
+      "tag": "p",
+      "html": "This is where you can set up a variety of shipping methods bespoke to your business. In this example there is only 1 type of shipping but there is no limit to the number of different variants you want to create."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=4e867a736a2a5ffd1cd60d98ed5e60a3",
+      "alt": "9 CC Shipping",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=c1b96c563761cb988fc49a1ccf5bfc4e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=aae255f0f0304ea0d1a93f99d2939510 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=2c07376ccba1f367db4a9b8d626723f2 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=55dfefe21cf8a3903b809b3c3fb3baa1 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=f579cc6d3d20c91e57ac51cb5f9bc532 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=a28fb3d2aa45b9591164bcd0ff2812b6 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=3de6b8d5fd31e727ea559b119b14af23 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Shipping Detail"
+    },
+    {
+      "tag": "p",
+      "html": "This page is very simple, you give the entry a name, a handle, and a few ‘Shipping Rules’ this is so that the method only appears when those rules are being matches I.e Orders under £50"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=52ee67ac47e1f9bc4a733c86ad352142",
+      "alt": "10 CC Shipping Detail",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=c9056390045a6ed9b5307a795857fb38 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=ce2797f26a36ff07eb82af9914e79741 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=93c3c1c35bcdd7a6092852f15ecb313a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=d3b69d731780b4b5101c380f2ad2b582 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=64a31975409d8b158962f48d8a13c6f6 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=83d27fadbdeb303e0d58ea5a2327d12e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=e7cbf4bcc5268eb9b6bc0af030039452 2000w"
+    }
+  ],
+  "everything-you-need-to-know-about-hiring-a-branding-agency-in-2024": [
+    {
+      "tag": "h2",
+      "html": "Introduction"
+    },
+    {
+      "tag": "p",
+      "html": "You’re here because you’re thinking of hiring a <a href=\"https://madebyshape.co.uk/branding/\">branding agency</a> for your business. This is the first step on the road to success. Your brand will be the primary factor for so many people when deciding whether they want to buy from you, partner with you, or even retweet you."
+    },
+    {
+      "tag": "p",
+      "html": "Good branding can give people the right impression in the <a href=\"https://www.oberlo.co.uk/blog/branding-statistics\">0.05 milliseconds</a> it takes them to judge your website (find out about <a href=\"https://madebyshape.co.uk/web-design-blog/the-speed-of-your-website-is-incredibly-important-and-heres-why/\">page speed</a> if you want them to be able to make that judgement)."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/why-hire-a-branding-agency/\">The agency you hire</a> will ultimately determine how your customers view your brand. Putting this project in their hands is one of the most important decisions you will ever make as a business owner."
+    },
+    {
+      "tag": "p",
+      "html": "So what is there to the hiring process? What are the probing questions you need to ask? Where do you start in your research process? What are the red flags you should look out for? Who do you trust?"
+    },
+    {
+      "tag": "p",
+      "html": "You trust us, of course.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Get comfy because this is our complete, comprehensive guide to hiring a branding agency in 2024."
+    },
+    {
+      "tag": "h4",
+      "html": "Download our guide How to Hire a Branding Agency. We cover a lot in this article, but our downloadable guide includes templates, step-by-step processes, checklists, and exercises for every single stage of the hiring process, as well as some extra info."
+    },
+    {
+      "tag": "p",
+      "html": "How to Hire a Branding Agency"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">Download now</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Why is Branding Important?"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=b03c007b6913f7e75ae565918ae5f2a1",
+      "alt": "Springboard New Logo",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=24bebd8d00428582d6023613ef901ed3 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=fa77d221dea5b9d98e7eff4410734a12 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=7411c72dee4e7d3beba861e420c0870d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=0c474e1d71bd8a5cc57e461afa494910 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=768941673ca3862ba9e8c8e67d2a0f05 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=ec90139afdfd55b33e8a7c26e912e76f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=25ccb384c66a718957f6bd9ba22c9513 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=e965a4541631903f0101d5c2d4a77a88",
+      "alt": "Springboard Old Logo",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=7c477f6959f27882a103957e70c9a3ea 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=c205ceec337b93992977ade392f6dd1a 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=eeac808ce418f8d5bca49c4119bbe049 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=24367d9eeaa2260fc9d914ab0a496aa1 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=4aeed233152a470f7551784e427316b5 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=f26c7c03fc8f6beb1c2133de808fbd90 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=47699e3d17929331d577b97ff97176ca 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=b03c007b6913f7e75ae565918ae5f2a1",
+      "alt": "Springboard New Logo",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=24bebd8d00428582d6023613ef901ed3 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=fa77d221dea5b9d98e7eff4410734a12 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=7411c72dee4e7d3beba861e420c0870d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=0c474e1d71bd8a5cc57e461afa494910 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=768941673ca3862ba9e8c8e67d2a0f05 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=ec90139afdfd55b33e8a7c26e912e76f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=25ccb384c66a718957f6bd9ba22c9513 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "This is arguably the most important aspect of any company. It is the way a business communicates with the world. Branding makes your company recognisable and memorable, but it also brings your employees a sense of inclusion and identification that is essential to loyalty and commitment.<br>"
+    },
+    {
+      "tag": "h3",
+      "html": "Here are some <a href=\"https://www.oberlo.co.uk/blog/branding-statistics\">branding statistics</a> to prove its importance:<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "46% of consumers would pay more to brands they trust.",
+        "Brand consistency is responsible for a 33% increase in revenue.",
+        "77% of consumers choose to buy from brands that share their values.",
+        "88% of consumers value authenticity when deciding whether to support a brand."
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "The top factor is, of course, success. Good branding makes your business more likely to succeed. This is why it's so important to be clear on exactly what you want to achieve, communicate it clearly, and know that your branding strategy agency also understands you. To be able to do this,"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">download our guide</a>"
+    },
+    {
+      "tag": "p",
+      "html": "and fill out the audit at the front."
+    },
+    {
+      "tag": "h4",
+      "html": "Without branding, what is a company?<br>"
+    },
+    {
+      "tag": "ol",
+      "items": [
+        "Relatable ethics and values that can’t be communicated.",
+        "A mission without images, words, or sounds to convey itself.",
+        "An ambiguous, undefined personality that can’t be shown off or identified with."
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "<br><a href=\"https://madebyshape.co.uk/about/ella-dawson/\">Ella Dawson</a> is the resident branding sorceress at MadeByShape. What does she have to say about the importance of branding? Well, I asked."
+    },
+    {
+      "tag": "blockquote",
+      "html": "Branding is what your customers remember you as, the impression and mark you want to make on people which gives your customers a sense of who you are and what you stand for. It’s important that people have a representation of your brand through a symbol, type, colour, design etc, that goes way beyond just a logo, allowing you to create relationships and appeal to emotions. — Ella Dawson"
+    },
+    {
+      "tag": "h2",
+      "html": "Why work with a branding agency?"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=c1a2a142e36e920c585a022275675a5a",
+      "alt": "Slack logo",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=7c2edca99ede7bcc5e7768b9da5141d9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=c8b3babfdf83de0b034f157a26eb4742 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=15fb20fafb7ef1577bf27db3508f86ce 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=c226e0aeb590c4845b0f6d89f8f90eb7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=10c2ed23f21526e8b1d22dc9721df056 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=c555eac84cd79287546d4bc8cbd6a86e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=9dd19f5493ecc87d9c1b7f9618e7f52c 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: <a href=\"https://commons.wikimedia.org/wiki/File:Slack_Technologies_Logo.svg\">commons.wikimedia.org</a>"
+    },
+    {
+      "tag": "p",
+      "html": "If you have a job, you’ve probably heard of the internationally-recognised communication platform Slack. A <a href=\"https://madebyshape.co.uk/web-design-blog/what-is-a-branding-agency/\">branding agency</a> created slack’s unmistakable branding. You’d be surprised at the amount of logos you see around you right now that were created by agencies."
+    },
+    {
+      "tag": "p",
+      "html": "Unless you run a large company, it’s likely you don't have your own in-house design team. This is the case for most businesses because there’s simply no reason to run a design team every day, and the associated costs can be quite high."
+    },
+    {
+      "tag": "p",
+      "html": "But even large companies with in-house creative teams still approach agencies to work with them on branding projects. Here are some of the main reasons hiring a branding agency is a good idea.<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<strong>Wide-ranging knowledge and skills</strong>: agencies have built their business around the branding industry. Their understanding of how to approach branding projects and execute them is usually much more in-depth than their in-house counterparts because of their experience.",
+        "<strong>Industry experience and trends</strong>: As with the above point, an agency will be able to bring years of combined industry experience and insight into trends to the table to make your brand as strong as it can be in your market space.",
+        "<strong>Cost-effective</strong>: it’s no secret that one of, if not the, most expensive overhead of any business is employee wages. Agencies offer a cheap solution to companies that don’t have the resources or can't justify hiring a full-time design team.",
+        "<strong>Time-saving</strong>: putting your brand project into the hands of any agency is often a way of working smarter. While all agencies will require your input, letting one run with your project after agreeing on certain KPIs means you can get on with other things.",
+        "<strong>Fresh eyes</strong>: living with your business and brand every day can turn you blind to how the outside world perceives it. Hiring an agency will give you the invaluable benefit of an outsider’s input, combined with the insider knowledge of the branding market."
+      ]
+    },
+    {
+      "tag": "h2",
+      "html": "Types of Branding Agencies"
+    },
+    {
+      "tag": "p",
+      "html": "Not all <a href=\"https://madebyshape.co.uk/branding/\">branding agencies</a> are cut from the same cloth. There are many different types of agencies that offer branding alongside other services, such as a branding and marketing agency. Choose an agency that offers the right services for you.<br>"
+    },
+    {
+      "tag": "table",
+      "html": "<table><tbody><tr><td>Agency Type</td><td>Services</td><td>Pros</td><td>Cons</td></tr><tr><td>Design and Creative</td><td>Graphic designBrand designAnimationIllustrationPhotographyFilm and videoWeb designWeb developmentContent WritingUX and UI design</td><td>Excellent visual command of your brand identity. Highly skilled, intuitive brand experiences that speak to your audience.</td><td>Brand assets are only taken so far. No opportunity to professionally launch your new brand through marketing</td></tr><tr><td>Marketing and PR</td><td>Digital and print marketingContent marketingSEOPRLink buildingContent writingWeb developmenteCommerce</td><td>Expert strategic promotion of your brand, maximising brand awareness and conveying the right message to the right people.</td><td>Visual, audio, and written brand assets will need to be provided to market the brand.</td></tr><tr><td>Full Service</td><td>All of the aboveMay also offer web hosting, brand management, and consultation services.</td><td>A well-rounded skillset means access to more possibilities for your brand.</td><td>Resources could be stretched too thinly if an agency is poorly managed.</td></tr></tbody></table>"
+    },
+    {
+      "tag": "p",
+      "html": "You likely won’t find a branding creative agency or a branding marketing agency that only offers one or two services. All agencies are different, and usually, they will offer a unique combination. Here’s an example of how services overlap."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=fd6a5cc214b764cb2f15273b2a572374",
+      "alt": "Made By Shape Venn Diagram",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=b11fafe42b368db28ea141e18c87251f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=df36aa5338a88c7ce286aeeaac4249fa 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=931f2959b25685544290b0c9edde5cef 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=61c0454698c9ace34fa681cd0e034167 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=0a117d2d2449b78e07704a3eafa3a3f8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=32000e3a6db5b786a72865730d374c65 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=e976b534496c19daf5bd5a2d7e567fd9 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Types of Agencies"
+    },
+    {
+      "tag": "h2",
+      "html": "A Step-By-Step Process to Hiring a Branding Agency"
+    },
+    {
+      "tag": "h3",
+      "html": "1. Define Your Objectives:"
+    },
+    {
+      "tag": "p",
+      "html": "Where will your branding project go if you don’t know what success looks like? The first step is defining what you want to achieve. This will help you determine what you want for your money and give every branding design agency you approach a good solid foundation to present you with realistic options."
+    },
+    {
+      "tag": "p",
+      "html": "If you aren’t clear on goals, look for a branding and design agency that can help you define them. This is where relationship building is also essential because you will be trusting the agency to define true goals that align with your business trajectory. More on this later."
+    },
+    {
+      "tag": "p",
+      "html": "Either way, you need to go in with a confident plan and pathway. Your branding objectives should be carefully crafted, not just pulled out of a discussion with the C-suite team. Our <a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">guide to hiring a branding agency</a> includes an audit template and some exercises that will help you define your objectives properly and present them to the agencies you approach."
+    },
+    {
+      "tag": "h3",
+      "html": "Examples of common goals for branding projects:<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Increase brand awareness",
+        "Increase customer retention",
+        "Refine the brand message",
+        "Update the brand identity"
+      ]
+    },
+    {
+      "tag": "h2",
+      "html": "2. Research and Discover Branding Agencies"
+    },
+    {
+      "tag": "p",
+      "html": "You’ll probably start with a google search: ‘branding agency nearby’ or ‘top branding agency UK’. Remember that being at the top of Google isn’t just a result of branding success but also artful <a href=\"https://madebyshape.co.uk/search-engine-optimisation/\">search engine optimisation</a>. You’ll need to dig deeper to determine if these agencies measure up in the branding world."
+    },
+    {
+      "tag": "h3",
+      "html": "Where should you look for a UK branding agency?<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Google"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "While the first page of Google is a great place to start, make sure to refine your searches to show results more relevant to your needs. ‘Luxury hotel branding agencies’ will certainly cut the legwork out of the process over ‘branding agencies’ (unless you aren’t a luxury hotel, of course).<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Referrals"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "If you’ve got a certain company in mind that gets you excited about branding, or you’ve seen a style that you really think would work on your business, ask! Unless it’s a direct competitor, most companies will be happy to point you in the direction of the agency that did their branding. What is more, you could also get an invaluable inside scoop on what the agency is like before you even contact them. The same goes for business partners, advisors, and even friends, ask people you trust for recommendations of real branding agencies with good reputations. <br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Social media"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Social media plays a more significant part in our lives all the time, for many companies, it's the way their audiences discovered them (it’s how <a href=\"https://madebyshape.co.uk/about/natasia-rubin/\">yours truly</a> found <a href=\"https://www.instagram.com/madebyshape/\">MadeByShape</a> in the very beginning). This is especially true of design-related companies like branding agencies who tout their work on visual platforms like <a href=\"https://www.instagram.com/madebyshape/\">Instagram</a>, <a href=\"https://dribbble.com/madebyshape\">Dribbble</a>, and <a href=\"https://www.behance.net/madebyshape\">Behance</a>.<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Directories"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "If you’re looking for a top 10 branding agency list, websites like Clutch and Sortlist will regularly rate and cite companies internationally, including top branding agencies. These websites base their ratings on categories where clients can leave reviews combined with their own vetting processes. Sorting and filtering by factors like budget, location, and services help to narrow down the search and save time finding the best marketing agency for company branding."
+    },
+    {
+      "tag": "p",
+      "html": "Speaking of finding a branding agency UK businesses trust, take a look at what they’re talking about on their blog. Are there lots of helpful resources like <a href=\"https://madebyshape.co.uk/web-design-blog/brand-brief-how-to-write-one-free-template/\">how to write a branding brief with a free template</a> and <a href=\"https://madebyshape.co.uk/web-design-blog/why-a-digital-first-approach-is-essential-for-your-brand/\">why a digital-first approach is best for your brand</a>? This sort of high-quality content signals that the company knows their shit when it comes to design agency branding."
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Form Criteria on Which to Judge Agencies</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "As professionals of their own, marketing agency branding wow you with flashy website design and compelling user experience when you visit their sites. Creative agency branding is definitely an indicator of the quality of work you can expect, but it’s not everything. Remain vigilant in your search, and don’t let these honeypots get you early on. Create criteria of factors that matter to you and stick to them throughout your research process. This will become more important later on."
+    },
+    {
+      "tag": "p",
+      "html": "Here are some solid criteria to find the best creative branding agency. We cover how to find these in our guide.<br>"
+    },
+    {
+      "tag": "ol",
+      "items": [
+        "Personality/values",
+        "Relevance",
+        "Location",
+        "Cost",
+        "Experience/portfolio",
+        "Testimonials/reviews"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "In today’s world, finding a branding agency UK, London, or Europe-based isn’t the number one priority anymore. With the power of The Cloud, Google Drive, and video call and recording software like <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-love-loom-video-recorder/\">Loom</a>, many companies consider themselves international branding agencies or online branding agencies. MadeByShape is a global branding agency working with clients in all corners of the world, and it never affects our ability to deliver fantastic projects."
+    },
+    {
+      "tag": "p",
+      "html": "Similarly, the cost is all relative. Searching for a ‘cheap branding agency’ isn’t going to get you very far, as a good strategic branding agency will provide a bespoke quote after getting a detailed understanding of what you need. Any agency that offers a price off the cuff or presents you with a price list should be treated with suspicion."
+    },
+    {
+      "tag": "h2",
+      "html": "3. Create a Shortlist"
+    },
+    {
+      "tag": "p",
+      "html": "Here; the best approach is to compare the objectives you set out in the first step with what the agencies on your list can deliver. Do you need animation for your branding? Check whether the branding agency does animation or video. What are the budget limitations? Is this a niche area that requires specialist creative branding and a branding agency with previous experience in the same area?"
+    },
+    {
+      "tag": "p",
+      "html": "If you downloaded our <a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">guide to hiring the right industry branding agency</a>, use the audit you completed at the beginning and compare the resultant objectives to all the information you gathered in the previous research and discovery stage. Give each company branding agency a rating between one and five for relevance to your objectives, and add any notes you need to to convey why you gave them that score."
+    },
+    {
+      "tag": "table",
+      "html": "<table><tbody><tr><td>Agency Name</td><td>Personality/Values</td><td>Location</td><td>Cost</td><td>Skills</td><td>Experience</td><td>Testimonials</td><td>Notes</td></tr><tr><td>MadeByShape</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>Mint</td></tr></tbody></table>"
+    },
+    {
+      "tag": "h4",
+      "html": "<strong>You can find this table as a template in our downloadable guide to hiring a branding agency.</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "How to Hire a Branding Agency"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">Download now</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "4. Request a Proposal"
+    },
+    {
+      "tag": "p",
+      "html": "When you contact a branding services agency and register interest, they will begin to produce a proposal to present to you. This is your chance to test them a bit and make sure you get the most out of this essential stage to gain insight into how they approach projects."
+    },
+    {
+      "tag": "h4",
+      "html": "What should you ask for and provide at this stage?<br>"
+    },
+    {
+      "tag": "ol",
+      "items": [
+        "Provide your brand objectives (you can show them your audit as well as a brand brief if you create one, templates for both are in <a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">our guide</a>). This will ensure any proposed direction and design ideas are already relevant to what you want to achieve.",
+        "Define what you would like to see in examples of previous work, be it projects for similar companies to yours or projects of the same budget range.",
+        "Ask for references. This lets you speak to other clients and ask your own questions, getting a deeper comprehension of the agency’s work processes than their case studies will show you.",
+        "Ask for some draft examples. Producing some work to illustrate the teams' skills is a common component of a branding proposal. Let the agency know what sort of visual examples you would like to see."
+      ]
+    },
+    {
+      "tag": "h2",
+      "html": "5. Partnership"
+    },
+    {
+      "tag": "p",
+      "html": "You will meet the team you'll be working with during the proposal presentation. This is one of the most important steps in determining the best branding agency for you. The chemistry between you is vital to the project's success. Are the key stakeholders in the company invested in the relationship? This, too, is critical in building a good connection that produces ROI."
+    },
+    {
+      "tag": "p",
+      "html": "The importance of a good relationship doesn’t mean an agency isn’t capable or flexible enough if you don't get along with them. Sharing a vision, ethics, and even team personality traits all factor into a successful branding agency’s ability to accurately see your ideas and connect on human and professional levels. This organic relationship can help inspire a shared vision with better fidelity to your true brand identity."
+    },
+    {
+      "tag": "p",
+      "html": "Remember to go with your gut on how you feel about the team. This gut feeling tells you if you’ll be friends with someone you’ve just met or if you have that spark with someone on a date. This chemistry is exactly the same, even though it’s in a professional setting."
+    },
+    {
+      "tag": "p",
+      "html": "At MadeByShape, our primary aim is to work with clients with whom we share a vision because those are the most rewarding and successful projects. <br>"
+    },
+    {
+      "tag": "blockquote",
+      "html": "The client and agency relationship is super important to us here at Shape and we always make sure our personality matches one another. We want to be the right fit for each other from the get-go and build relationships to last a lifetime. If you’re someone that has trust in us to deliver and wants to work with people who love what they do, then we’re just your cup of tea. — Ella Dawson"
+    },
+    {
+      "tag": "p",
+      "html": "We’ve all heard cautionary tales about pitch presentations, after which the client never saw those faces again. Getting a clear idea of who you will work with at this initial stage is vital so be sure to ask the question during the proposal presentation."
+    },
+    {
+      "tag": "p",
+      "html": "Many clients worry that they will never hear from the C-suite members of the company again. Directors often do take a back seat following this initial meeting. It’s not always a bad thing and depends on the size and operation of the agency. We think it's important to have sight of what’s going on, so Andy and Jay are always in the background to let clients know they’re still there."
+    },
+    {
+      "tag": "p",
+      "html": "MadeByShape co-founder,&nbsp;<a href=\"https://madebyshape.co.uk/about/andy-golpys/\">Andy</a>, finds a balance between being present and giving the project the space it needs."
+    },
+    {
+      "tag": "blockquote",
+      "html": "It’s important for me or Jay to handle the initial enquiry, get to know the client, brief, expectation, and direction. From that point onward, our account manager will run the communication. I have regular check-ins with the client to make sure everything is running smoothly, but I’ve got full faith in the expertise of our team, so we don't need to worry about quality checking, just client satisfaction. — Andy Golpys"
+    },
+    {
+      "tag": "h3",
+      "html": "6. Sustainability and Success"
+    },
+    {
+      "tag": "p",
+      "html": "Once you’ve made the decision and partnered with an agency, ensure the relationship's longevity. The next step is to get a scope of work document, a Gantt chart, or a similar plan to map out milestones along the road and ensure you both know what to expect.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=41f21d539fd71cd8bfa768784520fa0e",
+      "alt": "Made By Shape Gantt Chart",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=38b47afbc6841b705821ba5c4bcd51f3 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=ccc305542d3b4f8be894b924f35532f7 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=7f597c361bf3d687fc7448f313dcb682 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=f86e4c9f78e335b3eb54fcf237ea4aed 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=71ad7a371b0bae863a7dbadd66d5b7d1 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=ece6336c78ee42d835ae01f1a2386d7a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=40281a5c471aa90f04423c0d6bb4410a 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Example of Gantt chart"
+    },
+    {
+      "tag": "p",
+      "html": "Don’t let go of the KPIs you set out at the beginning. Set up recurring meetings to ensure you always have communication and always have a touchpoint to work towards. Establish benchmark data if you need to. All of this helps to make your agency accountable."
+    },
+    {
+      "tag": "p",
+      "html": "Your new specialist branding agency will draw up a contract or terms of business for you both to sign. Make sure the document contains the following and that the terms are agreeable to you before signing.<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Names, addresses, and contact information of both parties",
+        "A deadline for the work to be completed or the contract’s duration",
+        "A full and detailed scope of the work agreed",
+        "Terms of payment (when will payment be made? In full at the end? After certain milestones?)",
+        "Terms for late payment (when is the deadline for payment? Is there a fee for late payments?)",
+        "Conditions for adding work outside of the initial scope (what rate is extra work billed at? What constitutes extra work?)",
+        "A termination clause (what happens when you want to end the relationship?)",
+        "An indemnity clause (what if things outside both of your control affect the relationship?)",
+        "What happens if the contract is breached",
+        "Who owns the assets that are created, and at what point? (for example, are assets owned by the agency until payment is processed?)",
+        "Does there need to be a non-disclosure agreement?"
+      ]
+    },
+    {
+      "tag": "h3",
+      "html": "<strong>Help Your Agency Help You</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "It’s important to remember that a branding project is a two-way street, and without your input, an agency won’t do as good a job as if you just let them run with it. This isn't a sign that your agency isn’t good enough; it's just common sense. As the business owner, you’ve grown and lived through the ups and downs of your business. You know it inside and out—better than anyone. Help your agency by providing as much information as they need."
+    },
+    {
+      "tag": "p",
+      "html": "Here are the most valuable pieces of information you can give to your agency (unless you’ve agreed that they do this research).<br>"
+    },
+    {
+      "tag": "ol",
+      "items": [
+        "Your brand audit, including SWOT analysis and SMART goals",
+        "Your brand brief",
+        "Market research and customer/audience profiles",
+        "A list of your competitors",
+        "Current brand guidelines",
+        "Contact information (names, phone numbers, email addresses, roles relevant to the project, times of availability)"
+      ]
+    },
+    {
+      "tag": "h4",
+      "html": "Download our guide How to Hire a Branding Agency. It’s a step by step guide you can fill in and show to your agency at all stages of the process to help you get the most out of your money and effort."
+    },
+    {
+      "tag": "p",
+      "html": "How to Hire a Branding Agency"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://made-byshape.files.svdcdn.com/production/uploads/files/How-to-Hire-a-Branding-Agency-MadeByShape.pdf?dm=1657020327\">Download now</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Want to know more about <a href=\"https://madebyshape.co.uk/web-design-blog/place-branding-what-is-it-and-why-should-you-know/\">place branding</a>? Perhaps you’re interested in product branding agency work, such as <a href=\"https://madebyshape.co.uk/web-design-blog/why-are-so-many-car-brands-simplifying-their-identities/\">why car brands are simplifying their identities</a>. Find out more in our blog. Brand designer Ella also doles out some of the best agency <a href=\"https://madebyshape.co.uk/web-design-blog/branding-sources-of-inspiration/\">branding sources of inspiration</a> and <a href=\"https://madebyshape.co.uk/web-design-blog/big-brands-back-in-the-day/\">classic corporate branding agency examples</a>."
+    },
+    {
+      "tag": "h2",
+      "html": "Branding Terminology"
+    },
+    {
+      "tag": "p",
+      "html": "Swotting up on brand lingo isn’t just a good way to better understand what to expect at the pitch presentation. It’ll give you an edge when communicating with agencies and let them know that you know what you’re talking about."
+    },
+    {
+      "tag": "p",
+      "html": "Here are some of the most important terms in branding."
+    },
+    {
+      "tag": "table",
+      "html": "<table><tbody><tr><td>Term</td><td>Definition</td></tr><tr><td>Ambassador</td><td>A person who represents or promotes a company’s brand, building trust among its audience.</td></tr><tr><td>Assets</td><td>Visual, audible, or tangible elements that embody a brand’s identity. For example, logo files, animated adverts, posters, uniforms, and brand guidelines.</td></tr><tr><td>Brand Awareness</td><td>The extent of familiarity people have with a brand’s presence, meaning, and message.</td></tr><tr><td>Brand Guidelines</td><td>A document outlines the rules of how a brand should be presented through any relevant aspect, such as visual design, message, tone of voice, etc.</td></tr><tr><td>Brand Hierarchy</td><td>The positioning and structure of multiple brands within an organisation.</td></tr><tr><td>Brand Identity or Visual Identity</td><td>All of the visual, audible, and tangible assets associated with a brand.</td></tr><tr><td>Brand Positioning</td><td>Where a brand is positioned in the market in relation to its competitors.</td></tr><tr><td>Brand Recognition</td><td>The accuracy and extent to which people can identify a brand through attributes like brand assets.</td></tr><tr><td>Collateral</td><td>A collection of brand assets and media used to market a brand.</td></tr><tr><td>Differentiation or Brand Gap</td><td>The nature and extent to which a brand is different to its competitors.</td></tr><tr><td>Pictorial Mark</td><td>A graphics-based logo, often an icon, that is purely pictorial and doesn't contact any words, such as the Nike logo.</td></tr><tr><td>Trust Signals</td><td>Evidence that helps brands build rapport with customers and audiences, helping them to feel secure in decisions to do with the brand.</td></tr><tr><td>Wordmark</td><td>A text-based logo usually made up of words alone, such as the Coca-Cola logo.</td></tr></tbody></table>"
+    },
+    {
+      "tag": "p",
+      "html": "So now you’re all set—time to start looking for an agency that’ll make all your dreams come true."
+    },
+    {
+      "tag": "p",
+      "html": "Or you could just ask us. We’re an award-winning branding agency, so we’re pretty good at it. Fill in our&nbsp;<a href=\"https://madebyshape.co.uk/contact/\">contact form</a> or email Andy and Jay at <a href=\"mailto:hello@madebyshape.co.uk\">hello@madebyshape.co.uk</a>.<br>"
+    }
+  ],
+  "kirsty-meredith-new-project-manager-at-madebyshape": [
+    {
+      "tag": "p",
+      "html": "Hiya! I’m Kirsty and I’m the newest addition to the Shape team. I started my new role as Project Manager three short weeks ago and each day here at Shape since then has been a learning curve for me. It has definitely been a big change going from studying at University to working on projects in the design studio just outside of Manchester, but I feel like I am developing my skills everyday here."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=23ee9483df9217671a9fa0c80db97f24",
+      "alt": "Mg 7821",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=fe0439d62de4c09043c2f6a173ac2187 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=8b5ba220852f88f0af7ad4fe18c1644d 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=0f31d0d39980af086514e280d82be4e0 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=7f128816492f4f75a4dbb3801e57c34b 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=1d28e7f6080771a41f7c111e73b479e8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=38ef9960ad32d2b0c1b6e3e29be207f8 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=ab67c1c51a1b5fa3d0d4f5f10509c452 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=86509b03819d900e9b662d6887eb4e79",
+      "alt": "Mg 7680",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=a24973477e8eb0c52caba0e6d60fcb82 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=c0b7f54f23918d6fcff28422fe8d2fb9 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=e8f6ca95c085202b2002e96b58a9cb29 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=f1e39c96b5ee2cf6599c487a006365de 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=f15ee762261a90f8b0e97a1eaa0db631 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=43a883f0d61f66f856d5b371919fdce9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=8c4a253c98de8bc2de1968a115c012ea 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "What is my background?"
+    },
+    {
+      "tag": "p",
+      "html": "I have always known that I wanted to do a placement year once I began studying for my Illustration degree; so much so that this influenced my choice of University to study at. The University of Huddersfield seemed to offer everything I wanted in a undergraduate course including the option of undertaking a placement year with a company in my chosen field, and with having an industry network database of around 450 companies around the world which is constantly growing, it seemed like a no brainer to me which course I was going to choose!"
+    },
+    {
+      "tag": "p",
+      "html": "I wanted a placement that would put me in a position to stand out and show people what I could really do, not just making tea and answering phone calls. When I came across MadeByShape I was immediately impressed by their website and client base, but it wasn’t until I began reading some of their <a href=\"https://madebyshape.co.uk/web-design-blog/\">blog posts</a> that I thought this was potentially somewhere that could give me this opportunity."
+    },
+    {
+      "tag": "p",
+      "html": "I sent Shape a brief email explaining my situation and enquiring about any potential opportunities Andy and his team may be able to offer me within Illustration. I was shocked when he got back to me almost immediately asking me a few questions about myself, one of them being; ‘<em>What are your three favourite songs right now?’</em>. After that I was intrigued and knew I had come across something quite unique in comparison to the other agencies I had spoken to and that MadeByShape were a team that I would be lucky to be a part of."
+    },
+    {
+      "tag": "p",
+      "html": "I then spent a few days in the studio to see if this was the kind of environment I could see myself working in. After spending that short amount of time here getting to know the fantastic team at Shape, I just knew this was the right place for me."
+    },
+    {
+      "tag": "h2",
+      "html": "What will my roles consist of?"
+    },
+    {
+      "tag": "p",
+      "html": "Since starting at Shape and taking on my new position of Project Manager within the team, the thoughts I had of being extremely fortunate to be here have just been reinforced. I will be working on projects that are based around illustration as this is the background I originate from, but more importantly I will be communicating with our lovely clients; whether this be via email or over a coffee to answer any queries that they may have."
+    },
+    {
+      "tag": "h3",
+      "html": "\"Client relationships are very important to us and by adding an extra friendly face to the team, our clients will feel at ease as we grow and win awards. My diary includes a lot of travelling, so having Kirsty on board means that our clients will be well looked after on a regular basis.\" -&nbsp;<a href=\"https://madebyshape.co.uk/about/andy-golpys\">Andy Golpys, Co-Founder</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Other roles for me will include making creative content for Shape and also finding ways to develop the business further. These skills are all essential for success in my future career and therefore I think I am definitely at an advantage to many other students undertaking a placement year as Shape is the perfect place to be constantly learning and developing. I won't just be making tea and being a runner. I'll be getting my hands dirty on live projects and working with real clients on a day to day basis."
+    },
+    {
+      "tag": "p",
+      "html": "I am extremely grateful to Andy, <a href=\"https://madebyshape.co.uk/about/jason-mayo\">Jason</a> and the rest of the <a href=\"https://madebyshape.co.uk/about\">MadeByShape team</a> for giving me this opportunity and I am so excited to see what the future holds for me at Shape!"
+    },
+    {
+      "tag": "p",
+      "html": "If you'd like to arrange a chat over a coffee, or email, let me know. My email is: <a href=\"mailto:kirsty@madebyshape.co.uk\">kirsty@madebyshape.co.uk</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=af7935d280cad94085ee176bd74ebe40",
+      "alt": "Mg 7773",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=aea03d3124d020273485046e8f9b60ac 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=34a6976a927652d9a36ca8861701502d 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=faa7ee263efa466821b5921ae6331fd6 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=4689a135195fd78e24b312a7fc5a2d23 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=2a232779534aa19e9979bd574b5b5ca8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=44d9c9788631b38c598d91d0ed9e9508 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=201b5171333608406732ef5ad6aed04c 2000w"
+    }
+  ],
+  "shopify-vs-craft-commerce": [
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=671f02ae1e37f0d368af87b4ddbf2fc5",
+      "alt": "Shopify vs commerce header",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=5da3cf8772fead5407357aa94519acaf 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=cd533fbff38f21409a5e8ac14e53290f 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=96f2a18d9ed1e5a1cf91e74a67cfdf49 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=512302bfaec8d257b130a9a4805ad9ba 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=4d9dfbcf356a05089f5bf0053cf94398 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=c02386e73c4308633fd33891d2c0005b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=0d3d286cf72cb15f1fabae52939bb1a1 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Starting an eCommerce website is a daunting thought. Clients don't know what CMS they want, why they need it and what the best tool for the job is. In our experience, some clients have been misled and come to us for a better solution and honest advice.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "But this is not a one-sided article about which platform is best or <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-use-shopify/\">why we use Shopify</a>&nbsp;or Craft. We design and build for both platforms (but, as developers, we certainly have our favourite! <em><strong>Cough</strong></em>&nbsp;<a href=\"https://madebyshape.co.uk/craft-cms/\">Craft Commerce Verified&nbsp;Partner</a>). The idea is to outline what each platform can bring to a project, and why you should choose that solution. So let's begin."
+    },
+    {
+      "tag": "h2",
+      "html": "The platforms"
+    },
+    {
+      "tag": "p",
+      "html": "One <a href=\"https://madebyshape.co.uk/web-design-blog/the-benefits-of-using-shopify/\">benefit of&nbsp;Shopify</a> is that it is&nbsp;a hosted platform that lets you build an eCommerce website using existing templates and themes. It may need a developer to tweak it to get it&nbsp;how you want it, but essentially you can be up and running fairly quickly."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> is built on top of the very popular&nbsp;<a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a>&nbsp;which  has a tonne of benefits of its own. But essentially this will let you build a more bespoke eCommerce website, and will require technical knowledge (this is where we can help you out, <em>nudge nudge</em>)."
+    },
+    {
+      "tag": "p",
+      "html": "Both platforms come with 2 options:"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Craft Commerce</strong>\n<br>Commerce Lite &amp; Commerce Pro"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Shopify</strong>\n<br>Shopify &amp; <a href=\"https://www.shopify.co.uk/plus\">Shopify Plus</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Essentially, both \"lite\" versions of each platform have limited features, as expected, such as number of items allowed in the basket (Craft Commerce) and high transaction fees (Shopify)."
+    },
+    {
+      "tag": "p",
+      "html": "Our general rule of thumb is that if you're starting out selling basic products, and not worried too much about flexibility as you're maybe a startup, then both Shopify and Craft Commerce Lite are a good choice. This is with the addition that Craft Commerce lite will allow you a lot more extensibility."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=a4b6c1049fc76d1b9d1d7161927630b4",
+      "alt": "Shopify vs commerce native",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=3ba9a550f4051e85bddcafcf63c6d3ee 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=00a941411044829df6c4e28aa55b27c5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=0abea6e927b06e6b69fcc003e57c7e23 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=5f4c678f71aeca3722ec6efb59fd9f13 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=2298e7327b1da3e650634f554e1b9ce7 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=a2226b9928127ff8c47f8d4c8abe723e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=3756cd0e70b21c0cb63757f5dd411179 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Native Features"
+    },
+    {
+      "tag": "p",
+      "html": "As features for both platforms go, they are very much the same. They both have good basket options, you can add different variations of products (colours, sizes, etc), mobile/responsive control panels, choices of different gateways (PayPal, Stripe etc), refunds via an order, customer groups, inventory management and the ability to create sales, discounts, and coupon codes."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify though does come with a very good set of <a href=\"https://www.shopify.co.uk/online/ecommerce-solutions#analytics/\">analytics and SEO</a> options. But don't let this scare you from choosing Craft Commerce. Plugins like <a href=\"https://plugins.craftcms.com/seomatic\">SEOMatic</a> will add amazing SEO functionality and <a href=\"https://plugins.craftcms.com/commerce-widgets\">Commerce Widgets</a> will give you stats and&nbsp;analytics for your store."
+    },
+    {
+      "tag": "p",
+      "html": "Craft Commerce trumps Shopify by having a more \"content-driven\" approach. With Craft Commerce, because it's built on top of <a href=\"https://craftcms.com/\">Craft CMS</a>, you can create <em>anything, and I mean, anything. </em>Within Shopify, we would be able to design and implement custom pages for you but there would be certain limitations to what can be edited and how elements can be reused.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify does pride itself on its support and is very good at this. This is why we recommend clients that choose Craft Commerce to go on a support plan with us to get this level of support."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=85ae0cdcdef6f58e617b26b67ff7a90e",
+      "alt": "Shopify vs commerce plugins",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=8b85daeab8fee02f5dbef2334f27399f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=1df42af8af01b0223404c60dfb38ed14 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=b7b7ffed66835005c22ea24be71ff660 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=f6d3f617f69e6d5021fed92fb272babb 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=ac834c4999007dc69d8d0d533c383efe 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=a431eedcdaaf97657b19307c93e3d7cf 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=cad3cd3582f1002b2b47bdab10a3d977 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "3rd Party Integrations"
+    },
+    {
+      "tag": "p",
+      "html": "Most clients love Shopify because it comes with a whole bag of <a href=\"https://apps.shopify.com/\">3rd party integrations</a>, and generally, these are one-click installs with very little setup or technical knowledge needed. The only downside to this is for each add-on there usually comes a monthly cost. So you rack up a big monthly bill quite quickly."
+    },
+    {
+      "tag": "p",
+      "html": "Craft Commerce is growing its list of 3rd party integrations thanks to the release of the <a href=\"https://plugins.craftcms.com/categories/ecommerce\">plugin store</a>. Whilst the amount of plugins is nowhere near the scale of Shopify, you might find Craft CMS already comes with features that you'd be paying extra for on Shopify such as order PDF templates, subscriptions and digital products. Or it would be very easy to add in what you require, with no monthly cost."
+    },
+    {
+      "tag": "p",
+      "html": "We highly recommend the following plugins for Craft Commerce:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<a href=\"https://plugins.craftcms.com/abandoned-cart\">Abandoned Cart</a><br>Adds the ability to send multiple email reminders to customers that have abandoned their carts",
+        "<a href=\"https://plugins.craftcms.com/web-payments\">Web Payments</a><br>Adds support for Apply Pay &amp;&nbsp;Google Pay",
+        "<a href=\"https://plugins.craftcms.com/google-shopping-feed\">Google Shopping Feed</a><br>Adds the ability to display your products in a Google Shopping search",
+        "<a href=\"https://plugins.craftcms.com/craft-commerce-back-in-stock\">Back In Stock</a><br>Allows customers to register interest on out-of-stock products",
+        "<a href=\"https://plugins.craftcms.com/purchase-patterns\">Purchase Patterns</a><br>Keep track of, and show which products customers have previously bought together"
+      ]
+    },
+    {
+      "tag": "h2",
+      "html": "Scalability"
+    },
+    {
+      "tag": "p",
+      "html": "If you're wanting scalability through the <a href=\"https://madebyshape.co.uk/shopify/\">Shopify</a> platform, your only option here is Shopify Plus <em>(pricing is secretive, as it's bespoke per client)</em> This is due to Shopify mainly relying on plugins to extend your commerce store. The base options for Shopify are enough for small or&nbsp;medium stores that don't intend to outgrow the platform anytime soon."
+    },
+    {
+      "tag": "p",
+      "html": "We regularly get clients that have outgrown their Shopify stores, and this is when we recommend Craft Commerce (Either Lite, or Pro depending on the requirements).&nbsp;Because it's built on top of Craft CMS, you have the ability to create <a href=\"https://craftcms.com/features/all#multi-site\">multiple stores</a> under one control panel and also have <a href=\"https://craftcms.com/features/all#localization\">multiple language or regional options</a> <em>(E.g. a UK, German and French store)</em>. This is just not possible with Shopify, but Craft Commerce has this in the bag, by default."
+    },
+    {
+      "tag": "p",
+      "html": "The good thing with both platforms is they use a 'handlebars' style&nbsp;coding language (Shopify uses <a href=\"https://www.shopify.co.uk/partners/blog/topics/learning-liquid\">Liquid</a>, and Craft Commerce uses <a href=\"https://twig.symfony.com/\">Twig</a>), so moving between the platforms is relatively seamless for a developer."
+    },
+    {
+      "tag": "p",
+      "html": "So, to conclude, if you want a quick store and are happy to customise an existing template Shopify is your go-to. If you want an eCommerce store that can scale and be cost-effective in the long run, Craft Commerce is your solution."
+    },
+    {
+      "tag": "p",
+      "html": "Find out what we think of <a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-woocommerce/\">WooCommerce vs Shopify</a> or <a href=\"https://madebyshape.co.uk/web-design-blog/the-best-shopify-plugins/\">Shopify's best plugins</a>."
+    },
+    {
+      "tag": "p",
+      "html": "We offer both <a href=\"https://madebyshape.co.uk/shopify/\">Shopify</a> and <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> development, with MadeByShape being an official <a href=\"https://craftcms.com/partners/madebyshape/\">Craft Commerce Certified Partner</a>&nbsp;and having built numerous stores including <a href=\"https://madebyshape.co.uk/web-design-blog/best-fashion-ecommerce-shopify-websites/\">Shopify fashion websites</a> like&nbsp;<a href=\"https://madebyshape.co.uk/work/riley-studio/\">Riley Studio</a>."
+    },
+    {
+      "tag": "p",
+      "html": "Head over to our <a href=\"https://madebyshape.co.uk/project-planner/\">project planner</a> to kick start your eCommerce project today."
+    }
+  ],
+  "showcasing-what-we-can-do-branding-projects-before-and-after": [
+    {
+      "tag": "h2",
+      "html": "Introduction"
+    },
+    {
+      "tag": "p",
+      "html": "Have you ever heard the saying \"You're only as good as your last piece of work\"?&nbsp;Well at <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>, we're quite proud of the work we create. Whether you're a small start up looking for us to create your brand, tone of voice, website... the lot, or you're an established brand looking for a website refresh, we're&nbsp;here to help. No matter how big or small the project is, we're certain we can help you to achieve your goals through the work we do."
+    },
+    {
+      "tag": "p",
+      "html": "But don't take our word for it, we've put together some of our <a href=\"https://madebyshape.co.uk/work/\">recent projects</a> below so you can visually see what we can achieve."
+    },
+    {
+      "tag": "h2",
+      "html": "MiChild"
+    },
+    {
+      "tag": "p",
+      "html": "We built a brand that was approachable and rooted in trust, whilst maintaining playful elements. With the help of&nbsp;<a href=\"https://madebyshape.co.uk/about/ruby-jayne/\">Ruby</a>, we created bespoke brush strokes to create a visual network of constantly interchanging patterns that showcase the never-ending creativity of the MiChild Nurseries."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=2e4ec47532952d85007312996dc8244d",
+      "alt": "Mi Child logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=c2e1d2948300690b4d9ff0408fc69f15 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=d4b251db9c907a9e43170deb5209deb2 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=a408c4491397c4f6df1f3f9499089160 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=b4ff8dac7a9ac594933c8c821e835684 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=d49d81811eae6157304628cbefd56d7f 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=f251ccca8281058ccbd14c18887d98cf 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=5c8cecec492502e55e614064d8a3c21f 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=14eadfff0e62ae6caf574731f2d938a5",
+      "alt": "Mi Child logo before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=fdaab2bc2215651fd8b8b60620c07daf 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=b7dce1e8b56d9e1940e0c91d931874f3 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=507088d77a567e2ec6492d6a77ce9561 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=4962a912ea279757ca063cff7e7247a9 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=d34721aa12fb754c2374f8266611d7fe 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=72533f474ef5ae5b77342ed5371290dc 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=115740fe67202336607d51ddef78aa8b 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=2e4ec47532952d85007312996dc8244d",
+      "alt": "Mi Child logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=c2e1d2948300690b4d9ff0408fc69f15 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=d4b251db9c907a9e43170deb5209deb2 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=a408c4491397c4f6df1f3f9499089160 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=b4ff8dac7a9ac594933c8c821e835684 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=d49d81811eae6157304628cbefd56d7f 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=f251ccca8281058ccbd14c18887d98cf 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=5c8cecec492502e55e614064d8a3c21f 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=9525a8e66e1f23cf5a6f62f51f7e435c",
+      "alt": "New Site Mi Child",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=cf90c4c35face7744328dcef56f5d774 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=332f173a614862a00f99a21c928ef0e5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=02d324dd5c8809a63a885a5583211295 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=141c6f55e8c3256640eb9dc1f4a1fb0f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=b68af5845a4a3bab70930d3e89e8a684 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=2140e275627e61eb883c9230e031b44d 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=1837a522fd1c92e4e42d9a774602d6ec 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=95f541ff190e38615970448cd69358f9",
+      "alt": "Old Site Mi Child",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=178b60f8838e540175b9977db49eef4d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=ad2cefd5d2d555b29117c2d02a8b26c5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=55729c54dcdbdda3eb90916edb21d424 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=3c100a9ba7c7ffb2ac7ff7967445ff5f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=4382e3b968deb9536a60e8814e3927b4 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=56e60b77dfad595ee2580d637ec6dee0 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=7500388ad088daba24aba77f80549161 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=9525a8e66e1f23cf5a6f62f51f7e435c",
+      "alt": "New Site Mi Child",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=cf90c4c35face7744328dcef56f5d774 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=332f173a614862a00f99a21c928ef0e5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=02d324dd5c8809a63a885a5583211295 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=141c6f55e8c3256640eb9dc1f4a1fb0f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=b68af5845a4a3bab70930d3e89e8a684 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=2140e275627e61eb883c9230e031b44d 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=1837a522fd1c92e4e42d9a774602d6ec 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=f08892c256fad6b25a2124984d0e1527",
+      "alt": "Mi Child",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=559f5720c163656e9d40bd8d80e96ca6 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=1fb14e0f2caec00a6a22e17c1775a63c 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=b82b470bab8cacaa446373f6168c1cf5 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=00d14d019f3e47183d48e7000a1b8ed8 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=88427c8753706f7edb79004f78add294 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=7f5d645cabd2d9c8ed5f5ff5ff314f7e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=da077d1c008384807e77fcbe41751ddb 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/michild/\">MiChild</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "iET"
+    },
+    {
+      "tag": "p",
+      "html": "iET needed help in creating tone of voice for the brand, and writing the english content to set a specific tone for their audience. Not only is the content SEO friendly, it clearly defines what services iET offer and sets them apart form competitors in a friendly but professional manner."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=36920e11ee337985045352d555bbaac9",
+      "alt": "I ET after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=c0c1c065acce2d61d40db53f38ef73a5 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=b1641c9cfee3fa0e13cce5d1c8b90755 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=2f76730624ce74daed3c748b3df03188 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=5affe4a5c4b0d00d7daa62cdb2ad919d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=163e92db516a40aba6e7dd4ada22202d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=7afa1bc8cd5aaa8f4492494bb3d714f9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=c60dd3386face5cc90fb7f508cb50bce 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=a4ed121d582448db536106620952337c",
+      "alt": "I ET before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=32c01149a3f5e88f5c135a0ab0a7883a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=3cbb485a3e6aeab6edcce0186112b9b7 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=0e564f28f5ce3716e952fb5d33d5b4bd 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=6ca5bf466e11bb93c37a3c35c4c863e5 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=8b81e680576f59e16cff40eb5432db70 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=390e3b4a39d07f39bf5aff4d87a14514 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=f3665d3212b6bfbd3f7297638073a40d 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=36920e11ee337985045352d555bbaac9",
+      "alt": "I ET after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=c0c1c065acce2d61d40db53f38ef73a5 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=b1641c9cfee3fa0e13cce5d1c8b90755 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=2f76730624ce74daed3c748b3df03188 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=5affe4a5c4b0d00d7daa62cdb2ad919d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=163e92db516a40aba6e7dd4ada22202d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=7afa1bc8cd5aaa8f4492494bb3d714f9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=c60dd3386face5cc90fb7f508cb50bce 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=56b9ee14ce306733b22038976554651f",
+      "alt": "I ET",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=e3f3b2a01bdca28fc344cdfa501ccc05 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=1da6faf332b42801af45c91fd94dfb92 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=3a3af70fa5e9a66ef07f102df60dc8b4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=066c961a0116c102851d6870c2483b2d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=65e358a960e1be229babf3b7ce488476 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=a61d360c2d480ef2c751486870513cbf 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=48d3428968767cdd73a09f1d1752197f 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/iet/\">iET</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Skew"
+    },
+    {
+      "tag": "p",
+      "html": "Drawing back from our branding strategy we created a new distinctive website that aimed to push boundries. The website structure has been rearchitected to improve user experience and organic SEO, making the design more user-friendly, with clear touchpoints to drive users through the website."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=f491c4920e1ad344cdd235a10e105266",
+      "alt": "Skew After",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=e06791c85686250a9f9f7520b2f5aadf 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=06c78d512275b5af529a20ba2ed13f02 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=56ef71ca0cb0ab3f542ac51efd71f2b0 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=8728a91576ce85d48f1267905fef8a76 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=d2cbfd3b342044e5a8981376887dbbfe 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=2c380e3749263f55161517237c3d3414 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=2bdc6f31ab0220e104b9bdb9c2711f80 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=8ea6f47bf595521d449c1bce4bc71df8",
+      "alt": "Skew Before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=3fc2d085af15616383fbdcba41dfd4a5 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=74b2b4ee936bcc5d372ab3f88af17cdd 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=f59d6bf1f3064568df5fb6c2584412a4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=76262fc46096bfc8ffb42b1d2c23ee13 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=4dbe50c62ac8bfdcdcc1d2f88b594f4a 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=62e6d15254b9fd55c5e5c4d76a45840e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=d1516e4b9d268278aac3eac15836a765 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=f491c4920e1ad344cdd235a10e105266",
+      "alt": "Skew After",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=e06791c85686250a9f9f7520b2f5aadf 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=06c78d512275b5af529a20ba2ed13f02 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=56ef71ca0cb0ab3f542ac51efd71f2b0 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=8728a91576ce85d48f1267905fef8a76 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=d2cbfd3b342044e5a8981376887dbbfe 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=2c380e3749263f55161517237c3d3414 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=2bdc6f31ab0220e104b9bdb9c2711f80 2000w"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/710280650?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=9bafe7a145573838bf94263f3bb46fe3",
+      "alt": "Skew brand assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=02c3e36598d0ea2e7e4713cd7bc531e6 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=a24c92d190571723e6b39b3fc415f4fd 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=6e5ce25639bbd4868d3fc0d44ddea442 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=23674f80fdbe47c9205361f39c076311 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=7c0e3d142852241dba80fb484ba6af54 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=92735655fcb7cb73df1da1f42771a1c0 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=e0beeace359b6f1e6a75859c58f1e9f5 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/skew-studio/\">Skew</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Shevington Vale"
+    },
+    {
+      "tag": "p",
+      "html": "Too many school websites target children, adding games, printed colour sheets etc when in fact the large majority of users are parents. Simple functionalities on the site offer valuable information for parents such as a calendar stating holidays, term times, downloadable information surrounding school dinners etc."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=2f92dcc2c50e61139dab52c886a331e3",
+      "alt": "Shevinton New",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=d1ac8c4263ffe27188b0aab10975171d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=070446ed4f3adb97356402b5d2f71abe 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=c5ece9739e56f093e34b279b68630fdb 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=278175adcf78635eba5342dcf98d5aaa 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=f316b933e170898e72020e77ddb9f7c9 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=b1fb31e4e9ffb9e716a65f8c816a4c96 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=143fc72956e730edad67c4b000852b39 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=bd8f558464beac2ae96eff0e071773f5",
+      "alt": "Shevington Old",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=160dbde18e7491ec6a115a73feacec01 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=6086cf8e75d18760f448d97dbdcea2af 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=52d646fa79cd749fdba3b514060eabce 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=639c88bada7aa2e1948c4ed2517fb5d2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=90921d97061a95ad11cbaf964e92ef7f 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=1cd81fd6300ab38e389e46039522ed0c 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=1b92ee7da51fa1867f8fcec1d719510d 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=2f92dcc2c50e61139dab52c886a331e3",
+      "alt": "Shevinton New",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=d1ac8c4263ffe27188b0aab10975171d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=070446ed4f3adb97356402b5d2f71abe 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=c5ece9739e56f093e34b279b68630fdb 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=278175adcf78635eba5342dcf98d5aaa 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=f316b933e170898e72020e77ddb9f7c9 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=b1fb31e4e9ffb9e716a65f8c816a4c96 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=143fc72956e730edad67c4b000852b39 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=c8e9c751c6d7593a454ee2719b2e2c4d",
+      "alt": "Shevington Vale brand assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=522dc2578971ad320319858e8d56f6f6 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=dbe8961e9aa54e9466bf8c7451c82e1b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=34ead3f7475f21e8af96f218ccdf03f0 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=197994304f5417e4118719d6feacb1af 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=33ee564bef561a5d264fb0b4228906cf 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=4e0351e0a6623d511b29fd3ecb4cf228 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=93128062480247d672c4b1556be7ca37 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/\">Shevington Vale</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Kent"
+    },
+    {
+      "tag": "p",
+      "html": "We aimed to create an authentically corporate website that visually expressed Kent’s position as a leading player in the global energy industry, whilst also injecting a contemporary style and approach that is slightly disruptive in the marketplace - and that expresses “The Energy Within.”"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=aa24b200e743867295aa9c40c1e15dd4",
+      "alt": "Kent after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=49375036945945e816a0c0541db9f16f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=396c81178fa86702b3ff1527e0844f37 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=b4378b0f7091484850bce37094137405 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=d1dcabadb085afe38745737333df9d37 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=8a45cf49d33ce05ca013f17465bc0c3b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=4a99e030161a2daa1ea1121793e2f5b4 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=79b4ee2ff9b03bf48ac31ba09807ec40 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=59628833d9b3551ccada5e7f31710e6c",
+      "alt": "Kent before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=690e0d2dc715c2930ad07ee9bd6390d1 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=3bc22dfc4f5390c8034dbd9cc923d77b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=ff3eccbe6c9eda837cdf81b9a85fdebf 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=8bcec0dd48d5e8feed34adf8e5bfe5d1 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=7caaedf980911547f05811c25edccc7f 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=a3b2775b2c93ad0d43088fea4bbc2e72 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=aae8e2e2f908bf81648c4e6ec5cb37b8 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=aa24b200e743867295aa9c40c1e15dd4",
+      "alt": "Kent after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=49375036945945e816a0c0541db9f16f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=396c81178fa86702b3ff1527e0844f37 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=b4378b0f7091484850bce37094137405 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=d1dcabadb085afe38745737333df9d37 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=8a45cf49d33ce05ca013f17465bc0c3b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=4a99e030161a2daa1ea1121793e2f5b4 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=79b4ee2ff9b03bf48ac31ba09807ec40 2000w"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/603859729?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "h2",
+      "html": "Social Shepherd"
+    },
+    {
+      "tag": "p",
+      "html": "As part of the brief, we designed and developed a bespoke website that unifies Social Shepherd's offerings and personality creating a clear and consistent view of the agency. Social Shepherd is about making marketing fun and fluff-free."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=ec3c7722a9e13b7c65529d83726420e2",
+      "alt": "Social Shepherd after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=bbfb3aea3a395572daf1482e95103ccd 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=6f43b511df79cd5fe8ce6a5762473c22 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=62dfc67d68e8b5a8c6f06d6b4510d03c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=a5f1e69ee238fa4ab1973b06cd84579e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=60596a6e04c967b237918361e8a79c02 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=b98d2ce1bd53f552fbde0216cdb605ea 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=5925df55fef61f031a961f91f8289ccc 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=c9b36bde1953885673af44148c88dd47",
+      "alt": "Social Shepherd before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=f114b73727a521a8f1c57087fdf474ab 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=b5bbdbb5d832cd3914e8609e342e2792 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=27545a90787b2017fb453d6ea4da4450 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=1db595c296f06bf0723067fd4136fb4f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=41f53dd9c13a0782cb99540bcb8ac085 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=41f5460b3f9a48257a9fc7a068262aa4 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=bd5379255a700b4ec26c4a9df81eb44c 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=ec3c7722a9e13b7c65529d83726420e2",
+      "alt": "Social Shepherd after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=bbfb3aea3a395572daf1482e95103ccd 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=6f43b511df79cd5fe8ce6a5762473c22 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=62dfc67d68e8b5a8c6f06d6b4510d03c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=a5f1e69ee238fa4ab1973b06cd84579e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=60596a6e04c967b237918361e8a79c02 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=b98d2ce1bd53f552fbde0216cdb605ea 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=5925df55fef61f031a961f91f8289ccc 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=0e671db1785331b64c5db1389d81cab5",
+      "alt": "Social Shepherd",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=3220224f5b89de2551cd233903cb0637 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=531f509529b0e3b51436003b65edf8fb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=575e2a8ad4023670d018039a532cf55d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=0d833c398f22f318caafd187d7010a67 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=d53b3e8e74648ae5277916cb0d01108c 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=7aa35c4bc1dcf95cd399b379d19dcb86 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=e499fcba78d1b598b073a1c88fc6ae26 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/social-shepherd/\">Social Shepherd</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Studio25"
+    },
+    {
+      "tag": "p",
+      "html": "We aimed to create an immersive digital experience that would break away from traditional grid structures, helping communicate the idea of diversity within its offering, as well as projecting the culture that Studio 25 holds."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=7aff88cc49c6e70f44d43c46c40ae104",
+      "alt": "Studio25 after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=2cba712e62b86f740444eb099080ac79 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=6ef2fee61bf54659e368dcd06966b213 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=778429d9848dd60e98e833fda3a12fd4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=ce311c52995c9b86ecac27abb70e85e4 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=2adc3232f076db500c0f21020719e726 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=8a5872916a3b0c925c4cc54c9e1e9b76 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=5bf5eac2dfb1ca0da6d0d8e19a6218c9 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=ad13acb3787cf3b5ff728d5368a2a8a1",
+      "alt": "Studio25 before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=43d119fcd735dd2779769f2b1c16d84a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=3924bfb6a74b8e598da427be9645ba17 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=344afb171adf350a356225d561153912 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=d100c50b369b8969fca170ea98182f45 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=7f87622373bb3040c5eff82880ad992a 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=76ed97f87c9a687051713dbee98030e9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=8fa4e42357efc8dfdc561a86a9431b2e 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=7aff88cc49c6e70f44d43c46c40ae104",
+      "alt": "Studio25 after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=2cba712e62b86f740444eb099080ac79 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=6ef2fee61bf54659e368dcd06966b213 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=778429d9848dd60e98e833fda3a12fd4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=ce311c52995c9b86ecac27abb70e85e4 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=2adc3232f076db500c0f21020719e726 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=8a5872916a3b0c925c4cc54c9e1e9b76 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=5bf5eac2dfb1ca0da6d0d8e19a6218c9 2000w"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/611533991?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=9a57de7880de75d4d606836b5f97fe04",
+      "alt": "Studio 25",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=d7960dea540a758c0e3a88008619cbe1 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=5c976ea4e62c2f1955fcc35f303d496a 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=0fd4e646055c1e30f3867e995d3b1f96 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=204c9fb175b85f152958f5daa7835278 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=02a72778cf0f314d0a3cf10689e5ffae 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=db7e0f91b745053a919132204af98cc6 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=3008d76a99992213b39039e61f75a3c5 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/studio-25/\">Studio 25</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "InsideOut Contracts"
+    },
+    {
+      "tag": "p",
+      "html": "The previous site was outdated, had bugs and wasn't as powerful as their competitors. We listened to the issues they had with the old site, how we could improve their sales flow and created a site that now boasts a whole range of new features. The ability to customise furniture online, change colours, materials etc. and view immediately saved hours of communication for the sales team. The user experience is much more refined, improving conversions and functionality on page."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=8121cefb6ec9576f86ac2c0ab6dd9859",
+      "alt": "Inside Out after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=9e61a13e1da0a395acbf5d04457b7e19 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=783d0fc6f6dc2a2e29daed09d405242e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=9ce8789fb94213585db86a26b7425f4d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=1d0388c06bd82c381ddd01c219c407b7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=b76d342df5601236136aa36a16d70f36 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=afb3f524c6b98238c0c81a1e150080c9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=ce4a58818ae1a3dd7c5307b5aa6e12be 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=ccf69a608262390b82176f859a5bab5b",
+      "alt": "Inside Out before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=3dade36e006043264a006ac250d882d7 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=a632ecca396825122e1065b9e8e2b271 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=1f2328f1046727b4e929c73b26f48f2b 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=09ade554807e45388bdd6ba59e4a926f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=cb9520734fb50e66c0c1b473a3ea6043 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=e99012c56325abb483d6ac67140afb57 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=0afee99e7edb0b2ddb41674797489ea7 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=8121cefb6ec9576f86ac2c0ab6dd9859",
+      "alt": "Inside Out after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=9e61a13e1da0a395acbf5d04457b7e19 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=783d0fc6f6dc2a2e29daed09d405242e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=9ce8789fb94213585db86a26b7425f4d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=1d0388c06bd82c381ddd01c219c407b7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=b76d342df5601236136aa36a16d70f36 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=afb3f524c6b98238c0c81a1e150080c9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=ce4a58818ae1a3dd7c5307b5aa6e12be 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=9ba8fb082b17af4c5af3533de0f8d9a5",
+      "alt": "Inside Out brand assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=1c7339b36ce401671069a937316c3863 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=811ca7779fe7c4f75af838319c4ec65b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=94b438227075f338606968114cebaf74 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=da16f7bd1acdb7994f288aa219633dd6 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=0142d258a7260e0fe74708400953a6a4 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=e41560163472a7c4fcdbe62bd1f1745a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=e55982d4088e287d3f00082562ca0412 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/inside-out-contracts/\">InsideOut Contracts</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Mysa Skincare"
+    },
+    {
+      "tag": "p",
+      "html": "Born under the concept of purity and inspired by relaxation, Mysa aims to find an optimal solution to treat skin problems with natural ingredients. The design aims to depict peace and relaxation into everyday life, something that Mysa is proud of with the Swedish translation being 'a nice relaxing time'."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=bfc39ec6fb33e5f2a29d6eff95fea1ad",
+      "alt": "Mysa after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=4b0e0460fde7bdd131c7bcb01100d28c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=cd5d3709c01027127c9d119ca9941c44 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=1995b1a6e446884e0753b5f85bba4a42 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=f1f13ce0d4668ddbea65f2cb765ee842 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=c7f9728cbd277b6a745c352438999e31 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=0ab437343bc747b1b40d537ad7d4c73f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=9fa547d1ae9389c017360225aa44c079 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=418469c847e85d533087e046e1224958",
+      "alt": "Mysa before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=56dd641bc4a97c2eedcf59baadaf937c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=28e9c33f67d0fc7168d30078f79e92da 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=9ce35793035cfb82bebd0973a8965c01 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=9ce972a1eb0227700a1e56476351eeec 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=de45228486f3bb6b00fb5ac7790e9355 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=0ec8ce74e0ddb141a35e95fb7a0111e7 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=6bd5afeba10c92f0e2458e4e4be53ba9 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=bfc39ec6fb33e5f2a29d6eff95fea1ad",
+      "alt": "Mysa after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=4b0e0460fde7bdd131c7bcb01100d28c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=cd5d3709c01027127c9d119ca9941c44 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=1995b1a6e446884e0753b5f85bba4a42 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=f1f13ce0d4668ddbea65f2cb765ee842 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=c7f9728cbd277b6a745c352438999e31 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=0ab437343bc747b1b40d537ad7d4c73f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=9fa547d1ae9389c017360225aa44c079 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=6a5f5fe8da7d18b82a5f4388d1c93d87",
+      "alt": "Mysa brand assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=9e9a56aa88bcbb927d8cfe07841c3d3f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=39a73841946bc836cab13c5ec9327d6d 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=9094d811b7555408f307ff48603af254 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=9de36b0ed895ca19a72591970cb25c13 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=b01350b279d14d991b95dddf651bb9f0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=0f92448d2eb7a5403edd28aa8e63ecf3 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=1ab78fe8ff8136d94329dddee714b0d4 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/mysa-skincare/\">Mysa Skincare</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=c73773e940d12b00e1d70018ed374b3e",
+      "alt": "Repentance after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=6b2b591e90d097415ed2b4089fe7fc45 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=818d58cea6d8605d93e55c2681f2f901 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=c66f59171b0dd03f67179d6a8adc282a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=a280b5f4d42dea9a7c7ba806799a3806 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=6cc4064fc3c433ef7fd0a8544ed3065d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=1448fb74e63d8afe1a446671e8bfddef 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=3a43d7e29fc45f6fb7daa6a9f1d72c9a 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=0b54c55920868cbe45091bc4e4416f10",
+      "alt": "Repentance before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=e5547783b9855718f989d8a4cf44089e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=e98a65aa89b89cb0d3e87aafbc84ca51 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=e3ad64ee0f7914cd6c767c6caa0157e4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=87efe287bbec548af45f2c844c8eba53 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=5dcf33409d70bbd771c8216f88810b08 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=bfde504598e100c6a18d5ba1a02408a5 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=497d1731ab8e73d4578e6af2c516de7f 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=c73773e940d12b00e1d70018ed374b3e",
+      "alt": "Repentance after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=6b2b591e90d097415ed2b4089fe7fc45 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=818d58cea6d8605d93e55c2681f2f901 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=c66f59171b0dd03f67179d6a8adc282a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=a280b5f4d42dea9a7c7ba806799a3806 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=6cc4064fc3c433ef7fd0a8544ed3065d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=1448fb74e63d8afe1a446671e8bfddef 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=3a43d7e29fc45f6fb7daa6a9f1d72c9a 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Stoneletters"
+    },
+    {
+      "tag": "p",
+      "html": "Stoneletters create bespoke headstones and architectural pieces through a personal and caring service, so the brand and website needed to reflect this. The website needed to feel exclusive without seeming too corporate."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=0837324aa8e562fc618b87b84cad961e",
+      "alt": "Stoneletters after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=645c89d0fc4040dcb5baac3697032728 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=8bc291c3912f5f582a3988630571bc27 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=45154ae6bb5c0b1dd44397b149b6d015 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=eab6052a4707389d94066b5d5eeea0ec 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=e8eb944b97d7b8652ff26aa4ab11ab03 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=7d6d42a35025b3f35ecd144d9ef2bb95 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=2ab763bc31093b507f03294c0f204c80 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=b5236bfe537d6f8ecaeca3cba920621b",
+      "alt": "Stoneletters before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=a5e61c2563ff578e27fdd75dec9c91f9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=fb4ecf09bb123e8eab246af747123091 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=32b8283867bfc37244766de1bbe02d0c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=6749ac411203957a43577ac4e1ff22ec 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=0218e5ce126b657e62cdfc821ba64943 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=bcf10b0b1d2b47844f86da5d1a9aa329 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=dc4f68067742665ef1cd814e46c55c14 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=0837324aa8e562fc618b87b84cad961e",
+      "alt": "Stoneletters after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=645c89d0fc4040dcb5baac3697032728 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=8bc291c3912f5f582a3988630571bc27 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=45154ae6bb5c0b1dd44397b149b6d015 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=eab6052a4707389d94066b5d5eeea0ec 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=e8eb944b97d7b8652ff26aa4ab11ab03 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=7d6d42a35025b3f35ecd144d9ef2bb95 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=2ab763bc31093b507f03294c0f204c80 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=d68b46ab205ea796fee0ff2e37b46d84",
+      "alt": "Stoneletters",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=61d414d7e64e01eb117027fb689ce539 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=f1401b11ad9f41b68952ad85d69e77eb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=6a2d462338edb0ddc6e906b08915111a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=c46a363a9b78efacf821f6a2730e2432 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=b31272d34652615aa55f521680ebd3d6 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=460806f514ba548eaa6f27ebc4e30248 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=0fb9ab5773e1a8460247738ce421a93c 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/stoneletters/\">Stoneletters</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Springboard"
+    },
+    {
+      "tag": "p",
+      "html": "We created a new&nbsp;brand which has a&nbsp;clean and modern&nbsp;look and feel.&nbsp;It was important throughout the design process to make sure&nbsp;the brand didn't feel too corporate, but also not too playful."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=bef1bf569589d8d227b4ba8fefa04a26",
+      "alt": "Springboard logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=ebc3f7da6d2f6cf2b73cd3b9d69458ea 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=9683a118e77cbb3fad4498cc294b2743 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=6c8764b2a86ef3229c7d7d1cb539a218 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=9df5db5ec4de21b0045ef1a5d4c0ca84 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=792e6a91fa6be256dabda1edda460aac 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=7f53a800947958ac01c8010effb73640 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=45edbc4f8db3934fa09fd1989010ce3c 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=7d5217a5cf89bf803f837d899b33613a",
+      "alt": "Springboard logo before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=a0260d104746fcb0e1b2a1cbb2cc20e2 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=69f3641541b4c21c71b4c6da8c6c4f4e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=83b0eabab3b46b16419f9b1e4ca7c528 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=f164a947a9b0ea67f33271f31aff96b2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=4914969ec8862a6b0ecfc501166ea381 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=b8afe014ced0467908bb5f33a9b5e19e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=c776198eb22f288c7cb6e6af9285bdf9 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=bef1bf569589d8d227b4ba8fefa04a26",
+      "alt": "Springboard logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=ebc3f7da6d2f6cf2b73cd3b9d69458ea 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=9683a118e77cbb3fad4498cc294b2743 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=6c8764b2a86ef3229c7d7d1cb539a218 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=9df5db5ec4de21b0045ef1a5d4c0ca84 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=792e6a91fa6be256dabda1edda460aac 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=7f53a800947958ac01c8010effb73640 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=45edbc4f8db3934fa09fd1989010ce3c 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=69e1a3a565d92a9b4e4f0e9a19cc5067",
+      "alt": "Springboard brand assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=fe08ae1732de3f5a77983aca4e7a120b 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=90c0a21a69b3d0279c578f841ac76b7e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=f5cf2cbe40c875b22dc7428d53bc9cef 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=f3b82f291abd49de4c18c05eb48587b2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=3e0a2d7cceb4d470838535b8cdb0b7e7 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=76008670c37a5b71a99e38c5b26a1fce 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=d01acf75d3e90388fab4eab725c3d085 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/springboard-supplies-a-fresh-new-brand-identity-shopify-store/\">Springboard Supplies</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "This is Digital"
+    },
+    {
+      "tag": "p",
+      "html": "We defined a bold new identity to reflect the growth and energy that This is Digital is loaded with, while conveying approachability and excitement about their work. We created a visual language that captures the nature of the business by developing the logo, colour palette, typography, tone of voice, and visual style, which was then rolled out across various collateral."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=68caff50c9caaed509419454b7388f88",
+      "alt": "Ti D logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=cfa6acb8b08972d9be00077b304e0159 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=a9a5d06944250d4b67ee246667dd6e01 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=7bcac3e250a04c96cdb0f54874b65255 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=0a4730fdc3be885873307e5f8b21c620 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=b9cc514f9f92b2bb03edaa8c3677a30b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=a5a422fc17fec4222b86f92dda79f702 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=c00e634030788dae7ad5f02af0a7de09 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=ee73b85eb7ad2e5ccafe4ad236303043",
+      "alt": "Ti D logo before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=d05b84ca6b075d038b0ff0fd69812a70 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=0a40b08dd56866d4db5eae3f9b437cc1 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=5f730182eabc895ca69e411c7882cca4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=bbf129e733f1258c1fa8ffbefda5f364 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=4d6d5bd9d40104e58c445634e9c1ba8e 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=e2c62a29ad9f066a31d988aff585bff2 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=2b303e96f91ffe47f614a9b8a90d1668 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=68caff50c9caaed509419454b7388f88",
+      "alt": "Ti D logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=cfa6acb8b08972d9be00077b304e0159 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=a9a5d06944250d4b67ee246667dd6e01 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=7bcac3e250a04c96cdb0f54874b65255 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=0a4730fdc3be885873307e5f8b21c620 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=b9cc514f9f92b2bb03edaa8c3677a30b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=a5a422fc17fec4222b86f92dda79f702 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=c00e634030788dae7ad5f02af0a7de09 2000w"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/664697498?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=cf777ce8d304cb70e88686df6ffff5bf",
+      "alt": "This is Digital",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=5c9abea1d0154d17f35838bc85598d2d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=fc81194739af2ff2a6d0ac9e41b43f98 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=4c812a4761a9868f01b678f4d9b0a884 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=701183fc89b63e1dce475519fa2f9435 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=7c9bcf1aaf67126be209591abb5ff374 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=82ddbb84ff9ebc619e1cb304f9602deb 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=daf150390fbc3cd0118146623101b3bc 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/this-is-digital/\">This is Digital</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "High House Barn<br>"
+    },
+    {
+      "tag": "p",
+      "html": "High house barn were looking to modernise their brand identity starting with their logo. We started from the ground up by choosing an elegant and modern serif font, and created a minimal logo icon to better represent their services and what they offer."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0244cec0efd18090a4290e54c58e6306",
+      "alt": "High house barn logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=e115fc26abdf6422ff60ed852f0e0743 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=131034e1348dc40a7e180bb541db6f43 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0f6832e6e1cfd36600efacaf4ea097cb 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=6544642990dd4b89cc5b264898ef9115 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=f4476116ce062e9902a1d6cc406ce0dd 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0a40d07c392d21a351d7aad5c318b777 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=66b77dd82f53716cbea4d15f4e77499d 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=6b2716201ee236c4aaa39ebac5e41dda",
+      "alt": "High house barn logo before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=820db6f50a2fe0b1dd18927a519eb5fd 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=2203e5ae7c3716e346a4aacfcc3a5ffa 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=40e872fbf279bae1201c0a15dbbc7bc5 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=6dcf6400751170a8f6cea86cb2705fea 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=33e53baef78404de713924e2dabfa9fe 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=bf4bbd2d98514ce25a01d91ea43fb009 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=13331712de87e0974fbdfbebcb38df38 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0244cec0efd18090a4290e54c58e6306",
+      "alt": "High house barn logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=e115fc26abdf6422ff60ed852f0e0743 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=131034e1348dc40a7e180bb541db6f43 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0f6832e6e1cfd36600efacaf4ea097cb 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=6544642990dd4b89cc5b264898ef9115 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=f4476116ce062e9902a1d6cc406ce0dd 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0a40d07c392d21a351d7aad5c318b777 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=66b77dd82f53716cbea4d15f4e77499d 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Idyll Home"
+    },
+    {
+      "tag": "p",
+      "html": "An elegant and simple approach to homeware.&nbsp;We created a look and feel that would mirror Idyll's luxury products and design, balanced with a strong contemporary representation that would be as functional as it was visually strong."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=fa8e111e122d7d459dc416f750595d89",
+      "alt": "Idyll homes logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=78410a262cc48c54c30902f74b102536 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=b582483e0eac4a695fd4110b7df1cf98 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=35db4a03aa25db6f2f3f3cb3e2b31f49 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=4612ddf1736cc471cf7f44f4a259a8c4 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=6282fc9213cc0bed69cb68e4951fd547 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=4522058fe8767a12e0fc08fc7fd785da 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=c7efbc1c38bc787c51f157fe8e493b44 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=d47a28b356502272e42a72e6fb552d8f",
+      "alt": "Idyll homes logo before 2",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=7684256ff03ffe052d165279be147a4f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=512bd0449b66aec434bbd7ab99b75f2d 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=500fa9b7a95796db1f28c749ac846c12 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=b85c902afb5eb6bee57f55334b6d81dd 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=4fc10bc790f8150a2b7cab36bd12bd55 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=8354290900157ac7d860893a3a43c559 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=0400c3b5507f25fdcdc9a641fb2edc2a 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=fa8e111e122d7d459dc416f750595d89",
+      "alt": "Idyll homes logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=78410a262cc48c54c30902f74b102536 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=b582483e0eac4a695fd4110b7df1cf98 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=35db4a03aa25db6f2f3f3cb3e2b31f49 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=4612ddf1736cc471cf7f44f4a259a8c4 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=6282fc9213cc0bed69cb68e4951fd547 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=4522058fe8767a12e0fc08fc7fd785da 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=c7efbc1c38bc787c51f157fe8e493b44 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=6ee0b89693656005f390fa9bbbbad7d6",
+      "alt": "Idyll Homes brand assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=3b27a366768d7b08af5458226c05b66c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=2bbaa14acbd14d6bb945549f2602512b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=c505b161c72c689b546b405e7f2a7aff 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=bb0a0dd47befb6aa62a778fd271b2db0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=5ddb2ce5089b82dfe8ca354793e028a4 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=e1b26b19b9244c05ddee58f3733c8903 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=a614c82f7f12dc46d9d0acd7220145b1 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/idyll-home/\">Idyll Homes</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "The Invisible Orthodontist"
+    },
+    {
+      "tag": "p",
+      "html": "TIO is a forward-thinking and progressive brand, and the logotype needed to reflect these characteristics. By creating a fully bespoke logotype, this enabled us to be bold with its rollout, helping TIO with a new brand system that reflected the simplicity and nature of their offerings, leveraging the brand language at the same time."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=26180f74f3dc6381e2768b329a1f2b13",
+      "alt": "TIO logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=db375c3cb43fc2961cb1f8b26e36c4f3 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=3872f3cdf117f36f1c2e88c1c19d586c 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=d6abb39135efcd9b70130fd156613bac 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=3e939abefef4aa2ef8c78149271006c7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=e772d168584a95fc9d5d868021f72949 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=71df92c7b7d0bb1fde1d1dad40ab32cc 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=ea2162050badba312a9ff3c509a98b87 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=6e7b02027f013d59395ca8a80e3ba32d",
+      "alt": "TIO logo before",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=fbfb72cf5e630a7f09c1901d5d982a11 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=5d4ecce994f885c9494d486ed79355b6 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=b5df08d373834d60b7ba08bcb1033d42 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=678ecf3516557e1591b40f76f49092e1 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=20a74e149db730f9f24f32e5592fc5f8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=4f6f7f61c3402f8cdb325a636ff12568 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=d8d358fe46b72c0713fe803002e85d93 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=26180f74f3dc6381e2768b329a1f2b13",
+      "alt": "TIO logo after",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=db375c3cb43fc2961cb1f8b26e36c4f3 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=3872f3cdf117f36f1c2e88c1c19d586c 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=d6abb39135efcd9b70130fd156613bac 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=3e939abefef4aa2ef8c78149271006c7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=e772d168584a95fc9d5d868021f72949 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=71df92c7b7d0bb1fde1d1dad40ab32cc 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=ea2162050badba312a9ff3c509a98b87 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=dee026592f9cc98856668a7daf68043e",
+      "alt": "The invisible orthodontist",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=8a47566880257c4656039562890d8136 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=2db93c55ddd584124f1705959c64ba4e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=ba51a15a169327c2468b99190dbf8898 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=72d984c60635520a34359ab30d5ba473 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=be01a92223d91797a8de7c61f812bfbb 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=d150f4b1d49f2e4f53a4b8f749815749 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=642df469984e887f83fa398325fdff2c 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/the-invisible-orthodontist/\">The Invisible Orthodontist</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Bonus content"
+    },
+    {
+      "tag": "p",
+      "html": "Here are a few more examples of the work we've done recently for clients all over the world, in different types of companies. At Shape, we wear our heart on our sleeve and feel that each and every one of our clients should have a finished project which we would be happy to use for our own brand. We've also worked on projects for&nbsp;<a href=\"https://beechholdings.co.uk/\">Beech Holdings</a>,&nbsp;<a href=\"https://chorltonfireworks.com/\">Chorlton Fireworks</a>,&nbsp;and&nbsp;<a href=\"https://mapartments.co.uk/\">M Apartments</a>&nbsp;as well as&nbsp;<a href=\"https://olgam.com/\">Olgam Life</a>&nbsp;in Miami,&nbsp;<a href=\"https://www.slickwillies.co.uk/\">Slick Willies Skateboards</a>&nbsp;in London, <a href=\"https://www.nsinails.co.uk/\">NSI Nails</a>&nbsp;in Manchester,&nbsp;<a href=\"https://garyneville.com/\">Gary Neville</a>&nbsp;and&nbsp;<a href=\"http://natterjackmarketing.co.uk/\">Natterjack Marketing</a>."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=0e671db1785331b64c5db1389d81cab5",
+      "alt": "Social Shepherd",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=3220224f5b89de2551cd233903cb0637 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=531f509529b0e3b51436003b65edf8fb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=575e2a8ad4023670d018039a532cf55d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=0d833c398f22f318caafd187d7010a67 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=d53b3e8e74648ae5277916cb0d01108c 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=7aa35c4bc1dcf95cd399b379d19dcb86 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=e499fcba78d1b598b073a1c88fc6ae26 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/social-shepherd/\">Social Shepherd</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=ddc90ae910cb06175143103d17a0db54",
+      "alt": "Releve",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=5e6ee1d76eccc48930d2ad8c516278de 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=009be326791fd40b318fda1ce435527b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=45c87a74b6bdfed7e2a9697a8d1bdc5c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=68a4eaad43f159b514dbcae973e8c9a2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=828e5a9251e5da10a200712caa07b9eb 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=8d5b75c1b9f5b60e3661f7044d86fefa 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=96c00addbad019eceaf71a3235b14e5a 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/releve-clothing/\">Releve Clothing</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=e81be52e033c6d1911df08788ebd5705",
+      "alt": "Co co",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=d5944e205a1aecba3813b425c24c91b7 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=65352b1b297fe3c22ac0edd2879364ff 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=f949d8202cc34346eddb8e705e170bc6 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=e53302c594a71d179f87d1b91c50d238 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=03271e80be542c641d9d234005ac15df 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=6e0fa9ceb1884e00224073301e36cf00 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=e9c29eeb5a8ccb708481463705c726c6 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/coandco/\">co&amp;co</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=b50e297d827944fc91dde24e90f323fc",
+      "alt": "Nordic Moose",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=38542c967143784828b547d456965063 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=444c0607e78f07992abfa9b21fa5e67b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=32190f8f1917bc86df8d31ce11fb5538 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=267f2e17243c0473eaf56133dfdad65a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=08b295fca51e505d0047e1b8c7c9c598 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=60efba9897a818c7652cd75575d066d0 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=fdcd8837b9b30b68fb0578255ee7248b 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Nordic Moose by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=0a65297d69872da6cef67df838264794",
+      "alt": "Re ver",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=8e46dda2c3e3a109522b97b07153ae7e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=782b8f818c36a99b5aa93a4bf2c3f3b5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=c649879e742d534724535bdf2d05f663 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=1895fa94bd4da24b5ca68fa0019c3726 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=4f681b6234ed9c191091858e4a3b2469 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=3bbdba69d5881e81895c43e495cfa819 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=e88b866f26512164d641862769d88fb6 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Re.ver Nutrition by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=392aa15a16d74f7bca1bedb75a53817a",
+      "alt": "Njorun",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=76923ecc22ce4a83b063bae45a3f5801 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=967d428949d4bb1df67c2899fc30e6c5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=36c1403d0c6c6b49fec4667b7db24865 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=0b5aa2ff938cbebc7be878164bc9853b 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=7507fe5801abe23d69a316c5b4f1803e 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=67a96315efc0c27037d98a9000d4e30a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=7737009c9c5542a28a4b01a5b6ed2fd7 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/work/njorun-active/\">Njorun</a> by <a href=\"https://madebyshape.co.uk/branding/\">MadeByShape</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Conclusion"
+    },
+    {
+      "tag": "p",
+      "html": "You can find more examples of how we’ve helped our clients in our <a href=\"https://madebyshape.co.uk/work/\">agency portfolio</a>. And guess what? They all started with a <a href=\"https://madebyshape.co.uk/web-design-blog/brand-brief-how-to-write-one-free-template/\">brand brief</a>!"
+    }
+  ],
+  "the-benefits-of-using-craft-cms": [
+    {
+      "tag": "h2",
+      "html": "Introduction"
+    },
+    {
+      "tag": "p",
+      "html": "Clients need a user-friendly area to change the content on their website. An area&nbsp;where they don't see the backbones of the website and all the scary looking code.&nbsp;Somewhere they can go in, click a few links, type a bit of text into some fields, add a few images, and click Save.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "This is why we run all of our websites through a CMS (Content Management System). Most websites these days use a CMS, so the client can manage content easily. There are loads of different CMS frameworks out there, some more popular than others..."
+    },
+    {
+      "tag": "p",
+      "html": "The majority of our clients ask us the same questions when it comes to enquiring about CMS platforms. \"Do you work with Wordpress?\". Our answer is always \"No, we don't\".&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "We are happy to say this to our clients, because we are confident in offering them a better service and experience. This comes in the form of <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS.&nbsp;</a><br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=4a2978b88fc72f81c71c1ce2a771b968",
+      "alt": "Craft main",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=512157de95b4b02c85923f61b16e5323 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=086242f03a76a5de22afc2b400f50cae 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=e44b8851b98026098cde840b8eace132 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=a9f13c7b203c9eaa96e53d77a3fa9f1c 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=da2231ce4c34c675923c61905f9b4224 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=14334edf51ac01ca2672505ea400b59b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=ade8d78b3bffdc73c7f8028d089d2dfb 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Who or what is Craft CMS?"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theovoby.com/what-is-craft-cms-the-ultimate-guide\">Craft CMS</a> is an off-the-shelf Content Management System for building custom websites.&nbsp;We have been using it for years now, and since making the switch over to it, there has been no looking back.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "There are so many different options when it comes to choosing a CMS, so why do we love Craft CMS so much? Well, we feel that it offers exactly what we require, and what we believe our clients require too. It is powerful, flexible, has an <a href=\"https://craftcms.com/community\">ever-growing and extremely active community</a>, and it allows you to do whatever you want to do with a website!"
+    },
+    {
+      "tag": "p",
+      "html": "In this article, I am going to talk about some of the standout features of Craft CMS&nbsp;from a client/management side and a designer/developer side. Then you will hopefully understand why we love working with it so much."
+    },
+    {
+      "tag": "h2",
+      "html": "The Basics"
+    },
+    {
+      "tag": "p",
+      "html": "So let's start with the easy stuff which Craft CMS is so good at. First and foremost, it is a CMS, so we need the ability to add and edit pages with ease. Craft calls these <a href=\"https://craftcms.com/docs/3.x/entries.html\">Entries</a> and you can have as many entries as you like. You can set up different entry types, so you can have general pages, blog pages, recipe pages etc. This helps to keep everything nice and organised."
+    },
+    {
+      "tag": "p",
+      "html": "Entries can contain a multitude of fields for the client to add content into. These fields are all extremely user-friendly and intuitive. Out of the bag, Craft CMS comes with:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<a href=\"https://theovoby.com/understanding-craft-cms-and-assets\">Assets</a> (for uploading images and files)",
+        "Categories",
+        "Checkboxes",
+        "Colour Picker",
+        "Date/Time",
+        "Dropdown",
+        "Entries",
+        "Lightswitch",
+        "Matrix (we'll get to this one shortly...)",
+        "Number",
+        "Plain Text",
+        "Radio Buttons",
+        "Rich Text",
+        "Table",
+        "Tags"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "You can create as many of these fields as you like, and can use them across all entry types. So if you have an assets fields for a 'Thumbnail Image', you can use the exact same field for blogs and for recipes. This is a great benefit for keeping familiarity between editing pages.&nbsp;"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-basics.png?w=1600&h=1415&q=100&auto=format&fit=crop&dm=1664289591&s=e5bd0e6d63ae9142c8881b5e4f87d5fd",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "As you can see from the screenshots above, the user interface in Craft is so clean. It really is a beautiful place to edit your website!&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "You can see a few of the simple built-in fields being used in the example entry. There is a category field, so you can related that entry to a specific category. A couple of image fields, one for a thumbnail, and another to be featured in that entry.&nbsp;&nbsp;And finally&nbsp;a Rich Text field. The Rich Text field is great for articles and blogs, it allows for the client to add content-rich text onto pages, including headings, quotes, lists, images, links etc.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "So you can see that pages can be super easy to edit. This is just the starting point though..."
+    },
+    {
+      "tag": "p",
+      "html": "Recently I created a little video walkthrough of Craft CMS to help see some of its awesome features in action. Grab some popcorn and hit play below!"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/547838747?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=94d413c8b32b9dca564900aba611a989",
+      "alt": "Shape home screenshot",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=400&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=06c142ffd8c89f010b5e242b23db7af5 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=b25f702bdd064aacb43c82b2cc5ddea8 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=b98b9d9c601b26c945abde55aeffc4f2 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=4895eaaf3df8b905f257b590ae7508cb 1600w"
+    },
+    {
+      "tag": "h2",
+      "html": "Image Editor"
+    },
+    {
+      "tag": "p",
+      "html": "Craft CMS also comes with its very own <a href=\"https://craftcms.com/features/all#image-editor\">Image Editor. </a>This is particularly handy for resizing, rotating, flipping and cropping your images before showing them off on your website."
+    },
+    {
+      "tag": "p",
+      "html": "A super nifty feature that comes in this Image Editor is called 'Focal Point'. This allows you to set the where the website should look to in the image. With a lot of images on websites covering specific areas, this means the most important part of the image is always on show, no matter the screen size or device."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-image-editor.png?w=2000&h=1204&q=100&auto=format&fit=crop&dm=1612445524&s=ec72fe8999cce46dbaf7200108b7e9ed",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Matrix"
+    },
+    {
+      "tag": "p",
+      "html": "This is the biggie for me with Craft CMS."
+    },
+    {
+      "tag": "p",
+      "html": "One of the biggest benefits to using Craft CMS is being able to let designers be as creative as they like with the structure of pages and content. And it is primarily the <a href=\"https://craftcms.com/docs/3.x/matrix-fields.html\">Matrix field</a> that makes this possible.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://theovoby.com/craft-cms-matrix-fields-and-blocks\">Matrix fields</a> make it possible to build flexibility into pages. You can split up the content in a design into different 'blocks', which can then be used as many times as you like, and in whatever order you like. You can create as many of these blocks as you like, and they can include any number and type of fields.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The beauty of this is that it allows every single page to be different and engaging. You aren't stuck to the same format of 'Hero, Image, Text' for example.&nbsp;<br>"
+    },
+    {
+      "tag": "p",
+      "html": "As you can see below, we have grouped our blocks into different categories, and within each category are a number of different block types to format that type of content. So under 'Text', we have:&nbsp;"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Text Columns",
+        "Text Boxes",
+        "Text, List and Pop-out Image",
+        "Accordion",
+        "Statistics"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Even just with these different blocks, we can really mix up the way the content is laid out per page.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "What an absolute dream!"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-matrix.png?w=1600&h=1124&q=100&auto=format&fit=crop&dm=1612297833&s=90ddd9981496bd4f8cd0520db897e2ac",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<br>In one of the latest Craft CMS updates, the ability to change the layout of your&nbsp;fields within Matrix field&nbsp;has become available also. This is great as it can help to make things look neater per block, save a lot of space on the page, overall giving an even better user experience for one of the best CMS features out there!"
+    },
+    {
+      "tag": "h2",
+      "html": "Live Preview"
+    },
+    {
+      "tag": "p",
+      "html": "Something that is often asked for by clients to the ability to live preview&nbsp;pages when they are editing them. This is available within Craft CMS, meaning the client can update content and see the changes they are making in real-time.&nbsp;This is all done without saving the entry too, so the public can only see these changes once you hit Save.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "This is a brilliant tool as it allows you to see how your content fits into the design without having to publish. So if it looks a mess, only you can see the mess! But if it looks great, hit save and let everyone see your awesome changes!"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=d5f62c7b04377ae8ec40b5e81e59755e",
+      "alt": "Craft cms live",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=63fe4af5f994574d2d1469f0a190541a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=282c9d14bbf764391f2d0aa5492fd050 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=ab485159d353bfd1f16cd3a1015e213e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=cf0d468f9025a12348c7a09e541eb184 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=12eab9afa20c1c207c1581ff3b35cffc 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=4ae5155cb35663ac2cb014fe795f9933 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=b04a6d81dc5fdac0e0524f018ddeaa89 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Responsive Control Panel"
+    },
+    {
+      "tag": "p",
+      "html": "This is something you can actually see happening with the Live Preview above. Notice how the area for editing has shrunk down and stacked all the content / fields. That's because Craft CMS comes out the box with a fully responsive <a href=\"https://theovoby.com/craft-cms-how-to-access-the-control-panel\">control panel</a>.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "This is a big deal as&nbsp;it allows you to edit your website on any device. Heading out for a meeting and need to update your content quickly? No problem, just jump on your phone, login and make the change! Boom!"
+    },
+    {
+      "tag": "h2",
+      "html": "Editing Pages"
+    },
+    {
+      "tag": "p",
+      "html": "The main task that clients are going to be using the CMS for is editing content. This needs to be as intuitive as possible.&nbsp;There are a few things that definitely get a thumbs up from me when it comes to Craft CMS and it's features for editing pages."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-editing.png?w=1600&h=1124&q=100&auto=format&fit=crop&dm=1612294858&s=b5eaf3a4bfdbaff3d77d2c53e5b6756b",
+      "alt": ""
+    },
+    {
+      "tag": "h4",
+      "html": "Automatic Saving"
+    },
+    {
+      "tag": "p",
+      "html": " Firstly, Craft automatically saves entries as you are editing them. This is obviously brilliant because no matter who you are, sometimes you just forget to click save, or you hit <em>cmd + q.&nbsp;</em>Don't worry, we've all been there! But Craft has go you covered!"
+    },
+    {
+      "tag": "h4",
+      "html": "Revisions"
+    },
+    {
+      "tag": "p",
+      "html": "Further to this, your changes also get saved as different 'revisions'. This is also known as 'version controlling'. So as you go along and make various changes to the page you are editing, Craft will be storing these changes as different revisions. This is very handy if you decide to get rid of a block of content for example, and then a few days later you want to add it back in.&nbsp;"
+    },
+    {
+      "tag": "h4",
+      "html": "Control over Publishing"
+    },
+    {
+      "tag": "p",
+      "html": "While Craft CMS is taking note of all the changes you have made, only you get to decide when to publish these changes.&nbsp;This can then be taken a step further as it allows you to decide exactly when you want to publish the changes with a 'Post Date' option. So you can time entries to go live in the future and Craft will publish them at that date and time. Neat huh!"
+    },
+    {
+      "tag": "h4",
+      "html": "Sharing Page Previews"
+    },
+    {
+      "tag": "p",
+      "html": "Another feature worth mentioning here is sharing previews of the page privately. Whilst pages have not yet been published, you can still get a link to share to other people so they can check out what you have done so far.&nbsp;"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=bb271696e9b2d4b75819829e5c7ef957",
+      "alt": "Craft plugin store copy",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=44cdac7ec01450532a3e759d6fb2e7d8 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=3042b682f0f66195ebec478d08f164c2 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=2fa3b2296c0fc5905b67f70d65c7154c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=5d9dcb34c1f53c680b74c6339a297666 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=a90c33c5a0560c3d1a3f7117a6732dbb 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=710ec098a159b5bd17038a1aa62d0bf5 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=12fb977c280fd66cac61f025257f01e4 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Craft Plugin Store"
+    },
+    {
+      "tag": "p",
+      "html": "There is such a strong community based around Craft CMS and this feeds right into their ever-growing <a href=\"https://plugins.craftcms.com/\">Plugin Store</a>. <a href=\"https://theovoby.com/a-full-list-of-craft-cms-plugins-plus-what-they-do\">Plugins</a> can really enhance a website in terms of functionality and performance.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The makers of Craft CMS initially started in <a href=\"https://theovoby.com/a-simple-guide-to-craft-cms-plugin-development\">plugin development</a>, so this is something they have really considered to make it a great experience for developers and clients."
+    },
+    {
+      "tag": "p",
+      "html": "Some of the most impressive features of the Plugin Store include:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "When developing a Craft CMS locally, you have complete access to the <a href=\"https://theovoby.com/user-guide-how-do-i-add-plugins-to-craft-cms\">plugins that you have added</a>. They are installed as trials, meaning you can 'try before you buy'. This is a great benefit for developers and clients as all work can be carried out before purchasing any licensing.&nbsp;",
+        "Licensing is a one-off payment and then renewal is a separate, optional, annual price. This is a positive from both client and developer side again.&nbsp;",
+        "All plugins are managed actively via GitHub, so you can post feature requests and bug fixes direct to the plugin developers.&nbsp;"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "In our Craft CMS build, we have a few plugins already installed, as our go-to plugins that we use on every website. Below is a list of these awesome plugins, and also a couple of others that I have really enjoyed working with.&nbsp;"
+    },
+    {
+      "tag": "table",
+      "html": "<table><thead><tr><th>Plugin</th><th>Description</th></tr></thead><tbody><tr><td>Blitz</td><td>Intelligent static page caching for creating lightning-fast sites.</td></tr><tr><td>Imager X</td><td>Ninja powered image transforms.</td></tr><tr><td>SEOMatic</td><td>SEOmatic facilitates modern SEO best practices &amp; implementation for Craft CMS 3. It is a turnkey SEO system that is comprehensive, powerful, and flexible.</td></tr><tr><td>Super Table</td><td>Super-charge your Craft workflow with Super Table. Use it to group fields together or build complex Matrix-in-Matrix solutions.</td></tr><tr><td>Craft Commerce</td><td>An amazingly powerful and flexible e-commerce platform for Craft CMS.</td></tr><tr><td>Freeform</td><td>The most reliable, intuitive and powerful form builder for Craft.</td></tr><tr><td>Minify</td><td>A simple plugin that allows you to minify blocks of HTML, CSS, and JS inline in Craft CMS templates.</td></tr><tr><td><a href=\"https://plugins.craftcms.com/typedlinkfield\">Typed link field</a></td><td>A Craft field type for selecting links.</td></tr><tr><td>Colourit</td><td>A slick colour picker fieldtype plugin for the Craft CMS 3 control panel.</td></tr><tr><td>Follow</td><td>Allows Users to follow each other, or other elements (Categories, Tags etc).</td></tr><tr><td>Back in Stock</td><td>Back In Stock for Commerce notifies subscribed users that a product is back in-stock via an automated email.</td></tr><tr><td>Sprout Reports</td><td>Powerful custom reports.</td></tr></tbody></table>"
+    },
+    {
+      "tag": "p",
+      "html": "To view more fantastic plugins that are available for Craft CMS, head over to the <a href=\"https://plugins.craftcms.com/\">plugin store.</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=a7896753994834dd57b415b10ac54a16",
+      "alt": "Craft plugin store",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=57735b428e691b06128731c678e24f9e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=ddeba2c1fed93cc4f6f0cdd9e18431c9 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=01f86efd80bc2204951eb6e2d3661cfb 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=1b1b7656f3b8d64d585f212802cf99d2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=eaa2651dd78ef5beac52714cc9407e1b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=984c64c4cfad591d7747ead7b3c73e19 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=0a1fa49104c68657eebbc450a114f5a5 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Craft Console"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://console.craftcms.com/\">Craft Console</a> is an account area where you can manage the licenses that have been purchased for all of your clients websites.&nbsp;This service is primarily for <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS developers</a>, but definitely worth mentioning as it is a brilliant feature.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "From this portal, you can:&nbsp;"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Track your order history of licenses for both Craft CMS and it's plugins",
+        "Organise your licenses per website",
+        "Get notifications when licenses have expired",
+        "Renew your licenses individually",
+        "Publish plugins to the plugin store",
+        "View your plugins order history and licenses"
+      ]
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=a30ffd6a272813ab6049d450c5121790",
+      "alt": "Craft config",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=cff0462aa09fb919c9867bd2c5181505 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=e20b6b8651552488bb0d79b082624935 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=1fc84cc94a30f4013db9071fb511039e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=7f8de93ca4469adf525b2eaad58dccf0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=b6f25b336925b9e8967eb22b4cd2f0ad 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=705cd3b22a94d5488ad8cf30c6d35448 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=d031b1245c6955a8d67355a034c9d776 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Twig"
+    },
+    {
+      "tag": "p",
+      "html": "When it comes to templating with Craft CMS, we use the PHP templating language called <a href=\"https://twig.symfony.com/\">Twig</a>. This is an extremely powerful template engine which compiles templates down to plain, optimised PHP files.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Switching over to Craft CMS was the first time I had come across <a href=\"https://theovoby.com/understanding-the-craft-cms-twig-filters\">Twig</a>, and it turned out to be a super quick and easy learning curve.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Let's go through a couple of simple snippets of code to give a teaser of twig and what it offers..."
+    },
+    {
+      "tag": "h4",
+      "html": "Looping through entries"
+    },
+    {
+      "tag": "pre",
+      "html": "{% set entries = craft.entrie.section('blog').limit(10) %}\n\n{% for entry in entries %}\n    &lt;h1&gt;\n        {{ entry.title }}\n    &lt;/h1&gt;\n    &lt;p&gt;\n        {{ entry.description }}\n    &lt;/p&gt;\n{% endfor %}"
+    },
+    {
+      "tag": "p",
+      "html": "So, above&nbsp;we have a simple for loop which is looping through a variable we have created for blog entries. We are also limiting this loop to only show 10 entries.&nbsp;"
+    },
+    {
+      "tag": "pre",
+      "html": "{% set query = craft.app.request.getQueryParam('q') %}\n\n{% set entries = craft.entries()\n    .section('blog')\n    .search(query)\n    .all() %}\n\n{% if entries %}\n    &lt;h3&gt;Search Results&lt;/h3&gt;\n    &lt;ul&gt;\n        {% for entry in entries %}\n            &lt;li&gt;{{ entry.getLink() }}&lt;/li&gt;\n        {% endfor %}\n    &lt;/ul&gt;\n{% else %}\n    &lt;p&gt;Sorry, no results for &lt;strong&gt;{{ query }}&lt;/strong&gt; were found.&lt;/p&gt;\n{% endif %}"
+    },
+    {
+      "tag": "p",
+      "html": "We can take that for loop a bit further now, by introducing a search query into the entries variable. Then we can wrap a conditional around our results to either show any results in a list, or let the user know there were no results.&nbsp;"
+    },
+    {
+      "tag": "h4",
+      "html": "Using Components"
+    },
+    {
+      "tag": "pre",
+      "html": "{# Code in 'products/_index' #}\n\n{% set products = craft.products %}\n\n{% for product in products %}\n    {% include '_components/card/product' with {\n        product: product\n    } %}\n{% endfor %}\n\n\n\n{# Code in '_components/card/product' #}\n\n{% if product is defined %}\n    &lt;div class=\"product\"&gt;\n        &lt;div class=\"product__title\"&gt;\n            {{ product.title }}\n        &lt;/div&gt;\n        &lt;div class=\"product__price\"&gt;\n            {{ product.price|commerceCurrency() }}\n        &lt;/div&gt;        \n    &lt;/div&gt;\n{% endif %}"
+    },
+    {
+      "tag": "p",
+      "html": "Developers should always strive to achieve DRY code. This stands for \"Don't Repeat Yourself\". Twig offers a number of solutions to keep your templates DRY.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The above is an example of using an 'Include'. You can see that we are looping through our products, and including the '_components/card/product' within this loop. This means that the code that is in the file '_components/card/product' will be used.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The beauty of this is, if you need to include the product card on another template, you can simple 'include' that file, rather than duplicate the code.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Craft and Twig also come with the following options to keep your content DRY:&nbsp;"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "<a href=\"https://craftcms.com/docs/3.x/dev/twig-primer.html#embeds\">Embeds</a>",
+        "<a href=\"https://craftcms.com/docs/3.x/dev/twig-primer.html#macros\">Macros</a>",
+        "<a href=\"https://craftcms.com/docs/3.x/dev/twig-primer.html#includes\">Includes</a>"
+      ]
+    },
+    {
+      "tag": "h2",
+      "html": "Documentation"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://craftcms.com/docs/3.x/\">Full documentation</a> on how to setup and use Craft CMS is available. It has recently been re-written for improved legibility. This is extremely beneficial for developers looking at using Craft CMS for the very first time.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The main topics covered in he documentation are:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Installing &amp;&nbsp;Updating",
+        "Configuration",
+        "System Overview",
+        "Element Types",
+        "Field Types",
+        "Front End Development",
+        "Twig Templating"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Each of these areas have their own sub-topics as they go into great detail across the board. Full documentation is also available for their plugin <a href=\"https://craftcms.com/docs/commerce/3.x/\">Craft Commerce.&nbsp;</a><br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=8e65b36bee5b53d6415824f78addc469",
+      "alt": "Craft documentation",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=b49fc81dc0d96a4b1b445a782a2de40e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=73d311e7091e220064d8f61853890dc1 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=02b5c423b0f336b3611204d564e31f16 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=912898454001b0b1bfd1a328a5c4166a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=a029649b96b4cdc3cd31a6cc851f108b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=372a8afd400dc3cd733983d3c9fd8eee 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=af118893f1bed829703711343883a4e7 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Project Config"
+    },
+    {
+      "tag": "p",
+      "html": "One of the most recent updates to come from <a href=\"https://craftcms.com/blog/craft-3-5-released\">Craft CMS (3.5)</a> is the project config. This allows developers to keep system settings in sync across all environments. It uses YAML files which store the system settings, and can be committed to your projects repository in the same way the rest of the sites template files are. <br><br>This reduces the step of having to manually apply any system setting changes across all environments. Instead, they are all made locally and deployed across all environments. <br><br>It also reduces the risk of human error when having to manually add/edit/delete fields and other settings across different environments. If you make a spelling mistake, now it will only be made in one place, and can be corrected in one place too. <br><br>The fact these are stored as files means that you can track the changes you have made over time. This sits in nicely with version controlling, so if you wish to revert some system settings you have recently made temporarily, you can do that simply by reverting back to a previous commit. <br><br>Below is a list of what exactly is stored within the Project Config files:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Asset volumes and named image transforms",
+        "Category groups",
+        "Craft and plugin schema versions",
+        "Craft edition",
+        "Email settings",
+        "Fields and field groups",
+        "Global sets (settings only, not their content)<br>",
+        "GraphQL schemas, and the access settings for the public schema",
+        "Matrix block types",
+        "Plugin editions and settings",
+        "Routes defined in Settings → Routes",
+        "Sections and entry types",
+        "Sites and site groups",
+        "System name, time zone, and status (live/offline)<br>",
+        "Tag groups",
+        "User settings and user groups"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Overall, this creates a much more efficient, and solid workflow for devs. More information on this can be found over in the <a href=\"https://craftcms.com/docs/3.x/project-config.html\">Craft CMS Documentation</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Overview to the benefits of Craft CMS"
+    },
+    {
+      "tag": "p",
+      "html": "So as you can see, <a href=\"https://craftcms.com/\">Craft CMS</a>&nbsp;gives you some&nbsp;pretty damn good features. There is so much that it offers and this is only every going to increase. Updates are being shipped on a weekly basis, so it is only ever going to get better from here!&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "We truly look forward to continuing to work on Craft CMS for the foreseeable future, so we can offer all of our clients the wonderful features that Craft can give them.<br><br>Oh, and we also have <a href=\"https://madebyshape.co.uk/web-design-blog/craft-cms-tutorial-video/\">Craft CMS Tutorial Videos</a>, along with&nbsp;<a href=\"https://madebyshape.co.uk/web-design-blog/craft-cms-3-server-requirements/\">Craft CMS 3 Server Requirements</a>."
+    }
+  ],
+  "the-best-branding-agencies-for-small-businesses": [
+    {
+      "tag": "p",
+      "html": "Do your customers feel like they can trust your brand? Can they recognise it instantly in a sea of other brands fighting for their attention?&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Good branding can give your business personality and humanity, helping your audience to&nbsp;connect to you in ways that will increase engagement and profits in equal measure. Branding makes you recognisable and ensures your customers remember you and&nbsp;keep coming back."
+    },
+    {
+      "tag": "p",
+      "html": "For small businesses trying to compete on the world stage with other, larger, more established companies, branding can become a secret weapon. Using your brand to reach out to the right people in the right ways means you don't have to have an expensive ad campaign or endless reviews on Trustpilot."
+    },
+    {
+      "tag": "p",
+      "html": "Here are some of the best branding agencies for small businesses."
+    },
+    {
+      "tag": "h2",
+      "html": "The Best Branding Agencies for Small Businesses"
+    },
+    {
+      "tag": "p",
+      "html": "Starting from the top..."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=b8c70fbb4193f3c639692439d4dee728",
+      "alt": "I ET",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=2c52329876d1bacce2edd424173dc858 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=37aa47db50a552fe8051c80bac438200 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=1d9c7057aadd75187c48b7ccd9063686 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=e0112a69230da0311c0c88669eb6ea90 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=00c47a81b7963d88898ada1e3ce37d31 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=73e2842a8b00461f042f1936ca58dc00 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=05b2caa2419a86cbf5d779b7d85f1255 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: <a href=\"https://madebyshape.co.uk/work/iet/\">iET</a> by MadeByShape"
+    },
+    {
+      "tag": "h3",
+      "html": "1.<a href=\"https://madebyshape.co.uk/\"> MadeByShape</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Manchester-based MadeByShape is an award-winning agency specialising in branding, web design, web development, eCommerce, and organic SEO."
+    },
+    {
+      "tag": "p",
+      "html": "The team offers creative talent, industry knowledge, a bespoke, professional, trustworthy service, and a good sense of humour."
+    },
+    {
+      "tag": "p",
+      "html": "One of their greatest skills lies in their ability to adapt to business size, industry, and sector without a second thought, so even the smallest of businesses can feel confident that they’ll enjoy a professional, personalised approach, regardless of budget and project size."
+    },
+    {
+      "tag": "p",
+      "html": "Their impressive portfolio features everyone from big names like Blackberry and L'Occitane, to smaller businesses like home accessories and furnishing retailers&nbsp;<a href=\"https://madebyshape.co.uk/work/idyll-home/\">Idyll Home</a>&nbsp;and women’s active and loungewear store&nbsp;<a href=\"https://madebyshape.co.uk/work/releve-clothing/\">Relevé Clothing</a>."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=a5410a2ee1573cf396a0b5d363b87dd1",
+      "alt": "Shape Releve Clothing",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=1a0cb4ace7c1fd86783fd3e3906ad8c3 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=b274895d9397ad4f433bbef44672183a 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=56178ca64623ea99bdaffe34d694fb5a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=55cc83e706f581576bc602f9e06e6fcc 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=fc597a748131f49c012af2cc924af4f8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=4f4fa3c71e33a5d593f296ee95bb7a3e 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=f9db1fae5eb0a79435bc9a0af96368a5 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: Relevé Clothing by <a href=\"https://madebyshape.co.uk/\">madebyshape.co.uk</a>"
+    },
+    {
+      "tag": "p",
+      "html": "View <a href=\"https://madebyshape.co.uk/work/\">MadeByShape's full portfolio</a>."
+    },
+    {
+      "tag": "p",
+      "html": "If this is your first foray into branding for your small business, you may feel nervous about what to expect. This is where MadeByShape shines, and their independent reviews paint a picture of a friendly and approachable yet talented and communicative team who go out of their way to make any client, big or small, feel at ease."
+    },
+    {
+      "tag": "p",
+      "html": "They handle every branding project in-house, from research and theory to implementation. Flexible payment plans are available, and clients are given regular updates throughout the project."
+    },
+    {
+      "tag": "p",
+      "html": "When working with Shape you can expect to take advantage of the extensive range of skills and insights that the whole team of branding and web designers, web developers, SEO specialists, and copywriters can provide. Likewise, if you do need to add on extra services, say a new website to roll out to match your new branding,&nbsp;then you’re in the right place."
+    },
+    {
+      "tag": "p",
+      "html": "Feel like Shape may be the right fit for you?&nbsp;<a href=\"https://madebyshape.co.uk/contact/\">Get in contact</a>.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=10edcb6c2a3094d3d42704537814a851",
+      "alt": "Ditto",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=5100e6ec9235db2ed868e3e7a35ebb5f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=d94168e0d0cf5c67bf57c9dcc1df7d59 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=863f86144195b27b5cc84d6bb5d4fce9 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=9c314fe866924c3bff2332ffafb0eb6f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=bc209dc3386be75724264f024b262379 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=0b5744c37aa7cd2fd208792f173fdc19 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=b82fe1df4f8c6cb78d39beca12377729 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: Falconhurst by <a href=\"https://www.ditto.uk.com/\">Ditto</a>"
+    },
+    {
+      "tag": "h3",
+      "html": "2. <a href=\"https://www.ditto.uk.com/\">Ditto</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Ditto is an independent boutique branding consultancy and creative design agency based on a beautiful Victorian farm in rural Kent. They’re a family business: father and daughter, Derek and Hannah, and Hannah’s partner, Dan."
+    },
+    {
+      "tag": "p",
+      "html": "Their clients range from ambitious start-ups to established brands looking to breathe new life into their identity."
+    },
+    {
+      "tag": "p",
+      "html": "They offer a fresh yet familiar, and thoughtful approach that brings together all of the elements of a brands identity to weave a rich story – the tone of voice and language, the typography, the colour palette, illustration, the nuances of photography and written word to create an identity with true depth that builds a connection at every possible level."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=6b2a82f924047592cb434aebb15b0c1d",
+      "alt": "Thomas Cookie Co",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=d5998331f5da8dbf03ef67a02eaf1651 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=69b6fb60dfcfd7f421dc9b36ceb45ab3 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=628d251223b91e4e315e538ec137cd22 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=3c678ef4f3a4e8462892f6da98bca76e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=188af94cd665e903c077d0fbd7ca8e7f 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=ac539570e773c7af7f7859b24da7d010 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=04ec0110dab88781c3e0d67cd701306d 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: Thomas Cookie Co by <a href=\"https://www.ditto.uk.com/\">Ditto</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Their portfolio features a range of clients including gourmet cookie purveyors&nbsp;<a href=\"https://www.ditto.uk.com/thomas-cookie-co\">Thomas Cookie Co</a>, personalised gift retailers&nbsp;<a href=\"https://www.ditto.uk.com/portfolio/sundays-daughter\">Sunday’s Daughter</a>, and sustainable and cruelty-free skincare range&nbsp;<a href=\"https://www.ditto.uk.com/portfolio/eaves-organics\">Eaves Organics</a>."
+    },
+    {
+      "tag": "p",
+      "html": "Ethical, welcoming, and focused on forming long-lasting and positive client-agency relationships, this notable agency is a fantastic option for a small business."
+    },
+    {
+      "tag": "h3",
+      "html": "3. <a href=\"https://noramble.co.uk/\">Noramble</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Noramble was founded to allow different perspectives and experiences to collide and form incredible things.<br><br>Since 2020, they have had an unwavering passion for design and an insatiable curiosity towards pushing boundaries. Believing&nbsp;<a href=\"https://www.dodopackaging.co.uk/\">custom packaging for small business UK</a>&nbsp;isn't just a box or a carton – it's a powerful storytelling experience."
+    },
+    {
+      "tag": "p",
+      "html": "For small businesses like the ones Noramble works with, branding doesn't stop at a logo or colour palette. The physical experience matters just as much — and choosing the right&nbsp;<a href=\"https://theproductboxes.com/\">packaging company</a> is often what separates a memorable brand from a forgettable one. When design thinking extends to the box, the bag, and the label, the whole brand story becomes tangible."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=f2a69e7837e9442487825ab927266fa4",
+      "alt": "Screenshot 2024 05 28 at 07 55 13",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=daa94fa44b0f54bfe13335b448b9e355 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=a0c02ea0b739daab9dfd3ec2e18bd226 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=a602b60ebef7eadc460138edb2c92d55 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=5f5f19e284114481114238a063e2b955 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=aa2ad9b8af7b15f95f46e951d64878b1 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=c6f145bcb4905e10ef33670229527d21 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=8c315baebf2e734734d4b4f0055fb37d 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: Zingara by <a href=\"https://noramble.co.uk/\">Noramble</a>"
+    },
+    {
+      "tag": "h3",
+      "html": "4. <a href=\"https://www.thisisjamhot.com/\">Jamhot</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Glasgow-based Jamhot is an international creative strategy, branding and design studio that works with clients of all sizes, throughout the world."
+    },
+    {
+      "tag": "p",
+      "html": "They believe in the power of focused creative teams to achieve big things and have purposefully kept their Scottish studio small and sustainable while enabling their clients to grow. When you work with Jamhot you deal directly with the experienced studio founders who work in close partnership with all clients. Regardless of business size, clients can feel confident that they’ll feel connected and heard throughout the branding process."
+    },
+    {
+      "tag": "p",
+      "html": "Their specialities include design and branding, creative campaigns, copywriting, art direction, photography, film and video, illustration and animation, and digital design and development."
+    },
+    {
+      "tag": "p",
+      "html": "Clients range from power players like BBC Music and Visit Scotland, to rising stars such as&nbsp;<a href=\"https://www.thisisjamhot.com/work/whitetail-gin\">Whitetail Gin</a>&nbsp;and&nbsp;<a href=\"https://www.thisisjamhot.com/work/hokum\">Hokum Speciality Coffee</a>&nbsp;to take their brands to new heights.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=117d388d2952880fde49e6a6a00147bb",
+      "alt": "Brand pursuit",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=1149964926f17ba47a6b8b2484857e50 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=b95f6c58060fa1c4631f58826860c050 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=8b3e0bf40cc6c6751250abcbe7565c36 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=b4ab2f81548e3814aa6d80eec728fb2d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=89d356c321b937f01e81dbd373dcba8d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=38f8a9772a4834c54e442abdc0818b8c 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=fc9d5ff942a160f3c55c697ffc9f7775 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: Shape Beyond <a href=\"https://brandpurist.com/\">Brandpurist.com</a>"
+    },
+    {
+      "tag": "h3",
+      "html": "4. <a href=\"https://brandpurist.com/\">Brand Purist</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Their <a href=\"https://brandpurist.com/clients/\">portfolio</a> features work from a range of industries including fashion, tech, media, professional services, retails, arts and culture, and more.While offering all of the usual branding services, Brand Purist have recently launched something a little different — brand sprints. These packages make them particularly desirable to any small business or start-up looking to launch their brand on a lower budget and in as little as 10 days.Clients can choose from four options, all geared towards the key stages of the branding process, just in a compressed form with maximum efficiency."
+    },
+    {
+      "tag": "h3",
+      "html": "5. <a href=\"https://wearecoandco.com/\">Co&amp;Co</a>"
+    },
+    {
+      "tag": "p",
+      "html": "5th on our list in co&amp;co, a marketing agency in Manchester who specialise in Brand. We asked Jordan Stachini, Founder, what her thoughts were on Branding:"
+    },
+    {
+      "tag": "p",
+      "html": "\"Establishing your brand values, the right language to use, and how to communicate with your target audience is crucial in creating a successful brand identity. We will create a full brand voice style sheet outlining how all materials should be written, the values you hold as a brand and how these should be conveyed in all materials.\""
+    },
+    {
+      "tag": "p",
+      "html": "If you’re a small business in need of branding from the ground up, or a total brand overhaul, then London agency Brand Purist should absolutely be on your list."
+    },
+    {
+      "tag": "p",
+      "html": "Included design assets for all four sprints include the essential items that most businesses need to get started. These include a logo, typographic style and colour palette, email signature, brand guidelines, social media profiles, letterhead and business card design."
+    },
+    {
+      "tag": "p",
+      "html": "Brand sprints are a highly collaborative experience, and one of the reasons they make branding more affordable is that work is shared between the sprint team. Clients aren’t expected to design their own logo for example, but they will be expected to contribute to competitor and audience analysis. Clients will also have to attend around 5 hours of workshop and feedback sessions during the ten-day sprint."
+    },
+    {
+      "tag": "p",
+      "html": "A good option if you’re in a hurry, have a particularly low budget, and fancy diving into the process yourself."
+    },
+    {
+      "tag": "p",
+      "html": "For clients looking for a more detailed, full-service approach, where you hardly need to worry about a thing, the comprehensive classic branding package is recommended."
+    },
+    {
+      "tag": "h2",
+      "html": "How important is branding?"
+    },
+    {
+      "tag": "p",
+      "html": "Your audience should have no problem instantly recognising your brand and should be able to differentiate you from your competitors easily. There are more brands than ever out there, and recognisability does wonder for fostering loyalty. While branching out and trying something new isn’t a bad thing, consumers generally like to know what they’re getting, and will repeatedly go back to their favoured, trustworthy brands."
+    },
+    {
+      "tag": "p",
+      "html": "Research shows that <a href=\"https://www.accenture.com/_acnmedia/pdf-43/accenture-strategy-gcpr-customer-loyalty.pdf\">57%</a> of customers spend more money on brands they’re loyal to, and a loyal customer is a repeat customer. Not only do they enjoy the product, service or experience they’ve come to expect, but they look forward to future releases knowing that the brand can be trusted to offer a positive experience.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Imagine this. You’re on the other side of the world, you’re alone and don’t speak the local language. You’re tired, thirsty and you stumble across a shop selling drinks and snacks. You don’t recognise the names or packaging of anything in the fridges until a bold, bright, red can with that infamous white typography shines back at you. Before you’ve even opened the can you know exactly what you’re getting. You’re instantly put at ease and pick up and pay for it without a second thought. You could have just as easily enjoyed or even preferred one of the many drinks in that fridge, but the emotive relationship you have with Coke won out."
+    },
+    {
+      "tag": "p",
+      "html": "You remember having your first red can at a birthday party as a child, the personalised bottle your crush found and bought for you when you were a teen, and the Christmas advert that gets you in the festive spirit every year. Via some extremely smart branding and a strategy that spans decades, Coca-Cola has focused on building its brand, instead of a product. The product itself has changed only minimally over the years, but instead of advertising how delicious coke may be, they’ve invested in creating an idea of what life with coke is like."
+    },
+    {
+      "tag": "p",
+      "html": "Throughout multitudes of campaigns, Coca-Cola has consistently communicated one strong, memorable and compelling message: pleasure. Enduring, simple slogans such as “Enjoy” and “Happiness” never go out of style and translate easily to every human around the world."
+    },
+    {
+      "tag": "p",
+      "html": "And while the visuals have progressed since its launch in 1886, the white typography and red colour haven’t changed in any dramatic way since the 1950s."
+    },
+    {
+      "tag": "p",
+      "html": "There is no better example of branding done well, and the companies enduring success just goes to show the importance of good branding and the power of having a strong visual identity."
+    },
+    {
+      "tag": "p",
+      "html": "Now while the famous company may be a huge conglomerate, a strong branding strategy can benefit any business big or small. Just remember, even Coca-Cola started somewhere."
+    },
+    {
+      "tag": "p",
+      "html": "While the budgets and scale may differ, even the smallest, fledgling business will benefit greatly from hiring a brand agency and finding one needn’t be a struggle."
+    },
+    {
+      "tag": "h2",
+      "html": "Why use a Brand Design Agency?"
+    },
+    {
+      "tag": "p",
+      "html": "An established brand design agency will have a deep understanding of the importance of branding, and they’ll know how best to create a tailored strategy for your business that will get you the best possible results."
+    },
+    {
+      "tag": "p",
+      "html": "Branding agencies use extensive research, industry knowledge, and impressive design skills to create a visual story that will be communicated across a variety of formats, platforms and environments including logos, apps and websites, social media, magazines, physical environments and more."
+    },
+    {
+      "tag": "p",
+      "html": "With so many of our interactions now online, it stands to reason that some of the personality and humanity have left the business owner–consumer relationship, but you can still build a positive relationship with your audience without ever meeting them in the flesh."
+    },
+    {
+      "tag": "p",
+      "html": "With endless options of where to spend their hard-earned cash, consumers are becoming more conscious of a brand’s values for example, and care more about just the product experience. <a href=\"https://www.accenture.com/t20181205t121039z__w__/us-en/_acnmedia/thought-leadership-assets/pdf/accenture-competitiveagility-gcpr-pov.pdf#zoom=50\">66%</a> of consumers say transparency is one of the most attractive qualities in a brand, and this can be communicated via considered and consistent brand design."
+    },
+    {
+      "tag": "p",
+      "html": "When working with a brand design agency you’ll have access to the necessary expertise and industry experience required to design effective brand strategies that support the entire process from conceptualisation to implementation."
+    },
+    {
+      "tag": "p",
+      "html": "The core components of a branding strategy include:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Logo design – One of the very first interactions your audience will have with your brand, and one of the foundations of your brand identity. Once designed it’ll be across all physical and digital channels of your business including your website, social media, business cards, products, packaging, and more."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Brand identity – Your brand identity should be immediately recognisable and inform your audience who you are, the nature of the brand, what you stand for, and give insight into the services and/or products you offer through consistent, strategically planned visuals. The purpose of a brand’s visual identity is to create an emotive, lasting impression, and it should leave your audience with an instant idea of the personality of your brand.<br><br>A cohesive brand identity doesn't end on screen. For product businesses, it carries through to every physical touchpoint — and partnering with a trusted<a href=\"https://theproductboxes.co.uk/\"> packaging manufacturer UK</a> ensures that the visual language crafted by your branding agency translates consistently onto shelves and through letterboxes. What a customer holds in their hands should feel as considered as what they see on your website."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Brand messaging – Crafting the right message is critical to the success of any branding strategy. All communications across a range of channels, including website copy, social media content and more, should be tailored to communicate the message of who you are and what you can offer to your audience. A brand design agency will show you how to establish trust with your audience and tell your story, using guidelines tailor-made for your small business."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Brand positioning – Brand positioning allows you to define your brand and helps both you and your audience clarify what lies at the very core of your business proposition. It should cement what you can offer to your audience that others can’t and, when demonstrated effectively, why you are the most valuable, credible, and reliable. The goal is essentially to position yourself as the very best option for your audience, regardless of what your competitors are doing."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Brand voice - tone of voice is crucially important to establish your brand’s personality and position. It should articulate who you are, what you stand for, and how you can serve your audience. A <a href=\"https://madebyshape.co.uk/branding/\">branding agency</a> will be able to pinpoint the perfect tone for your business, using in-depth research and analysis of your target audience and industry. Done well, it should successfully reflect your brand and company and should be used consistently across all platforms, including your website, social media, blogs and any communication you have with your audience."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Social media branding – No business in 2022 can succeed without some sort of a presence on social media, and it’s imperative to use these channels to demonstrate your brand’s messaging, identity and voice in a way that’ll retain and attract your target audience. A brand agency will demonstrate to you how you can use your branding guidelines to boost brand awareness, attract your audience to engage, and cement yourselves as the main player in your respective industry."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Brand style guide – One of the most valuable things that a branding agency will provide you with is a clear and concise style guide that’ll detail everything from logo usage and typography to tone of voice, visuals, colour palette, and more. This document will instruct how your branding should be communicated and is crucial to ensuring the strategy is rolled out correctly, consistently and ultimately effectively at all levels of the business, from social media interns to stakeholders."
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Implementing these branding strategies tailored for you by an agency will ensure that your business is viewed exactly how you wish to portray it, in line with a carefully researched strategy. With good branding, you can increase brand recognition, increase goodwill and trust, increase business value, entice new customers, and build a positive, valuable, and lasting relationship with your entire audience."
+    },
+    {
+      "tag": "p",
+      "html": "There are hundreds of brand agencies in the UK all suited to a variety of business sizes, sectors, and industries."
+    },
+    {
+      "tag": "p",
+      "html": "If you’re a smaller business and on the hunt for a branding agency, it’s important to keep an eye out for a team that is experienced and comfortable working with companies of your size. By doing so, you can be confident that you’ve chosen an agency that will be able to use its skills and industry knowledge to get you the very best results. A smaller budget needn’t mean sub-par results."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=78ba5ae1322e692ff2b5dc6bd12be853",
+      "alt": "Studio 25",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=63eb5ff50451207d5ab222280145129c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=2f5a8d80c23436c49e9f5536403cd1b5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=a2bded627535858e3bde1509362b0c3d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=1ea3fbffc7b4c3a7000b7e13cf17fc49 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=a0081d9a9bbc41f5baffe45df437aeae 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=effad89d0db1212be726adf2e1d114f3 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=b70990d59b1dab3c785a5e75bb7aa3c8 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Image source: <a href=\"https://madebyshape.co.uk/work/studio-25/\">Studio25</a> by MadeByShape"
+    },
+    {
+      "tag": "p",
+      "html": "With so many branding agencies working across the UK, we hope our list has given you an idea of the breadth of talent and experience available to you even if you’re a small business dipping its toe in the branding waters for the very first time."
+    },
+    {
+      "tag": "p",
+      "html": "If you have questions about how to find the agency for you, visit&nbsp;<a href=\"https://madebyshape.co.uk/web-design-blog/how-do-i-choose-a-brand-design-agency/\">How do I choose a Branding Agency?</a>&nbsp;to read our tips and take another step closer to finding the right match."
+    }
+  ],
+  "the-differences-between-university-and-a-studio-environment": [
+    {
+      "tag": "p",
+      "html": "Going from studying at University to working on various projects here in Shape’s design studio has definitely been a huge learning curve for me. Since starting my degree in Illustration, I have been used to working on the same project for 4-6 weeks at a time, receiving constant feedback from tutors and peers, and my only responsibility being my own work."
+    },
+    {
+      "tag": "p",
+      "html": "I always knew I wanted to take the option of a placement year as a part of my study as I knew there were skills that I would develop by doing this that I would never learn being sat in the University studio. I wanted a placement that gave me the opportunity to not only work on my illustration but also to meet with clients and get to know the <a href=\"https://madebyshape.co.uk/web-design-blog/benefits-of-working-in-the-design-industry/\">design industry</a> on a professional level and Shape has given me the chance to develop skills in all of these areas and more. &nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Throughout the past two years of my study at university my interest in digital illustration has just grown stronger &amp; stronger. Before starting my study, I wasn’t quite sure what area of illustration I wanted to go into. There is such a wide range of different types and uses of illustration out there that I thought I’d never be able to find my niche. We were given a number of quite open briefs to work on and I always found myself steering towards digital techniques in every project I was doing. My skills in this area went from strength to strength and when the time came to start searching for a placement, I was certain this was the area I wanted to be working in."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=fe132a939102dc33ecd43cba7088fec2",
+      "alt": "Mg 7792",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=93ae8c2d5dba8979b06d0a1533be6a6d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=b405b174029dd6ad464aa749af273c0b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=6212e7cc96e3fe862ab5e97ef78c680a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=dce8832fc8b8e9e3a83267da524a9d04 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=0625d207a875be4757e5b68c684ea537 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=25903e8acd860a9b196850d73f12131b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=46c41282b7a26683997d3c57a79f1883 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "As the second year of my degree was coming to an end, I was still in search of the <em>right</em> placement. I came across MadeByShape on instagram one evening and immediately liked the look of their <a href=\"https://www.instagram.com/madebyshape/\">page</a>, and so after some further research I sent Andy a quick email enquiring about any potential placement opportunities they might be willing to offer. I was pleasantly surprised when he got back to me almost immediately and we arranged a meeting for the following week. I started at Shape just a couple of weeks later, and I really have enjoyed every minute of being here since!"
+    },
+    {
+      "tag": "p",
+      "html": "Under my new role as <a href=\"https://madebyshape.co.uk/web-design-blog/kirsty-meredith-new-project-manager-at-madebyshape/\">Shape’s Project Manager</a>, my experience has been completely different to university. I have been given a number of illustration projects since starting that I’ve been working on with deadlines of 2-4 days and it seems crazy now to think that I used to work to deadlines of around two months while I was at uni! I do feel like I’m getting used to the shorter deadlines &amp; working faster now, but I know I still have a lot to learn during this experience and I am really looking forward to developing new skills &amp; constantly building on these as I go along."
+    },
+    {
+      "tag": "p",
+      "html": "The biggest difference between university &amp; working under my new role has to be the responsibilities I have been given alongside my illustration work. Andy told me when I accepted this placement that I would not be sat doing illustration the whole time as he felt that would not benefit me in terms of learning new skills that will be essential for my career when I finish university and I agree with him. I have been communicating with clients, both in person &amp; over email, creating content for Shape and coming up with ideas to develop the business further. These are all things I have never and would never have done if I was stuck in the university studio and I feel extremely lucky to be given the opportunity to do so."
+    },
+    {
+      "tag": "p",
+      "html": "Working in the studio full time has made me realise that when you love what you’re doing it doesn’t feel like work at all, and getting out of bed every morning to come to work doesn’t have to feel like a chore. It is different to what I have been used to the last two years, but the studio is a really easy environment to work in. Everybody has a great sense of humour and we have a lot of laughs, but we know when we need to get our heads down and get on with our work. I have already gained so much experience since being here and I am excited to see what the future holds for me whilst I am working at Shape."
+    },
+    {
+      "tag": "h4",
+      "html": "Things to bear in mind when it comes to finding the&nbsp;<em>right</em> placement/job:"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Don’t be afraid to get in touch. I wouldn’t be here if I hadn’t of enquired about the opportunity, and a big part of the job is contacting and communicating with clients, so this is essential."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Get used to managing your time effectively - deadlines in a real working environment are not as long or as lenient as when you are at uni."
+      ]
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Take the job seriously - but not too seriously. Have a laugh and enjoy the experience! But know when it is time to get your head down and get your work done."
+      ]
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=54f33664261a41b9bebbe0d694c4431e",
+      "alt": "Kirsty 1",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=b898c34a21b4d00af9faf153d36a2052 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=e8c919198a0a003b11fac805be74929b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=9fa7fed4dfb2a69894dec645d7d43781 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=0d9505a8ee580a1920e0415d46d032ca 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=ce9d22768c9ab21271df99568dc59882 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=eb6f365f853d07306d120f925f9ca5d9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=2e533871f0a2232aab8e4f6f6bc299f9 2000w"
+    }
+  ],
+  "the-ethos-behind-madebyshape-the-core-values-that-shape-us": [
+    {
+      "tag": "h2",
+      "html": "At MadeByShape, our ethos is simple – We produce good work for good people."
+    },
+    {
+      "tag": "p",
+      "html": "We believe that by focusing on creating a positive, collaborative experience for our clients, we don't just deliver a project; we build relationships that last.&nbsp;The outcome? Work that speaks for itself and clients who become our advocates, bringing more opportunities through their recommendations and continuous collaboration<br>"
+    },
+    {
+      "tag": "p",
+      "html": "Here’s a closer look at the principles that guide every step we take:"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Client-Centric Collaboration:</strong>\nEvery project begins with the mindset that it's a joint venture, a creative partnership aimed at crafting something truly spectacular – a portfolio gem for both us and our client. We dive in with the intent to understand, not just your requirements, but your vision – your brand's heartbeat.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Creating Comfortable Conversations:</strong>\nWhether it's a casual catch-up in a coffee shop or a structured meeting in <a href=\"https://madebyshape.co.uk/web-design-blog/why-our-studio-just-outside-of-manchester-works-for-us/\">our studio</a>, our goal is to make you feel at home. We want every interaction with MadeByShape to leave you feeling informed, involved, and excited about the journey.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Simplifying the Complex:</strong>\nOur process is designed to be transparent and jargon-free. We cut through the waffle/technical chatter, presenting you with a proposal that's as clear as it is comprehensive. It's about making sure you're not just on board but also in tune with every aspect of the project.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Starting on the Same Page:</strong>\nAlignment from the outset is crucial. We initiate projects by sharing references, setting a clear direction, and ensuring that both parties share a unified vision. It's not just about being on the same page; it's about drawing that page together.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Designing, Refining, Perfecting:</strong>\nThe design phase is a dynamic dialogue. We present, you feedback, and together we refine. Ensuring that each element, each page, not only meets but exceeds your expectations.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>From Concept to CMS:</strong>\nOnce the design is dialled in, our technical maestros take the reins. We bring the visual concept to life, integrating it meticulously with Craft CMS, setting the stage for inserting content.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Content with a Purpose:</strong>\nContent insertion isn't just a task; it's a craft. We ensure that every word, and every image is placed with purpose, enhancing the design, engaging the visitor, and elevating your brand's narrative.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Test, Debug&nbsp;and Tweak:</strong>\nBefore we take your site live, the final stage involves debugging and testing before we launch the site. This helps us to&nbsp;iron out any wrinkles, ensure compatibility across browsers, and perfect the user experience. It's the final step in our commitment to quality, a testament to our ethos of excellence.<br><br>At MadeByShape, our ethos isn't just about the work we do; it's about the way we do it. It's about creating a stress-free journey, ensuring that every project is not just a task but a testament to a partnership built on trust, creativity, and a shared vision of excellence.&nbsp;<br>"
+    },
+    {
+      "tag": "p",
+      "html": "We understand that behind every project is a dream, a vision, a story waiting to be told. That’s why we approach each project not just as a task to be completed, but as a narrative to be woven, with your brand as the main character."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/contact/\">Get in touch</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=53a9381ff94e78a219ea16ecfd3ea022",
+      "alt": "Mike smiles during a meeting at MadeByShape",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=9fed2090eabb62246264fceb60a371aa 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=4abd08ec69a13844edc16667370abc87 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=441bdbf5480cf3a7632209209a714adc 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=cfb088d654dda756d36b0a839af836a3 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=5a8aa73f66d146e5080d19456fcc0958 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=2367b9129712fa14898f10fc4ded4628 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=542c91817725801ff1d52395225f3895 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Mike, Web Designer at MadeByShape"
+    },
+    {
+      "tag": "p",
+      "html": "We believe that a happy team leads to happy clients, and this belief is the cornerstone of our approach. Regular team outings, individual check-ins, and an environment that champions open communication and mutual respect – all these elements come together to create a workspace where innovation thrives and boundaries are pushed."
+    },
+    {
+      "tag": "p",
+      "html": "In essence, the ethos of MadeByShape is all about&nbsp;blending quality, and creativity, with a genuine care for the people we work with and for. It's not just about the websites we build or the designs we create; it's about the experiences we deliver and the lasting impressions we leave"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=66d6195fe8106286a348a97bdab3c753",
+      "alt": "Andy smiles during a team meeting at the MadeByShape studio",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=b0cbd345850c8ef992ec4ed0f229a48b 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=fcc9a6964a9acb24fcc6b1f63eb86522 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=841c47e77c778f92206945fce0983057 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=90356fad74778c9d37dada12f09c9601 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=16c466db44c7260924743b1b05465ee0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=8f48c679ce26a0266f37631ffef88341 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=0dc62fd50876373b4d66b59f5fbdad38 2000w"
     }
   ]
 };

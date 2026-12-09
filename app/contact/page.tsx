@@ -73,7 +73,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
         <a href="/web-design-blog/the-importance-of-a-website-budget/">
           importance of a website budget
         </a>{" "}
-        a while back and it’s still relevant.
+        a while back and it's still relevant.
       </>
     ),
   },
@@ -92,7 +92,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
         <a href="/web-design-blog/the-importance-of-a-website-budget/">
           importance of a website budget
         </a>{" "}
-        a while back and it’s still relevant.
+        a while back and it's still relevant.
       </>
     ),
   },
@@ -128,7 +128,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Can we arrange a phone call to discuss?",
-    a: "Yes of course, we can schedule a traditional phone call or zoom meeting into the diary that convenient for both parties. All of our staff work from home at the moment, and occasionally go into the studio. So it’s quicker to email us and organise a time for a discussion, rather than just ringing the studio number.",
+    a: "Yes of course, we can schedule a traditional phone call or zoom meeting into the diary that convenient for both parties. All of our staff work from home at the moment, and occasionally go into the studio. So it's quicker to email us and organise a time for a discussion, rather than just ringing the studio number.",
   },
 ];
 

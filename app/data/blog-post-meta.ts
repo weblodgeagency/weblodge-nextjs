@@ -1920,6 +1920,412 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
       "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/eppicurence.jpg",
       "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/madebyshape.jpg"
     ]
+  },
+  "a-day-in-the-life-of-a-digital-designer": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2019-06-25T16:21:00+01:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751485&s=5c5e291501971dcd925766f6114b37dd",
+    "related": [],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Pets.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604319137&s=a052ade05d6da7b214f0dc5c7c2f4b75",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Hi-Tom.jpg?w=1200&h=1600&q=100&auto=format&fit=crop&dm=1604328839&s=6f0c6888f9e473970ee494b7a729bf1d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Morning-Meeting.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604324393&s=730850e9cbf235b1359987c1e9f520cf",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Talking-thorugh-work.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604326777&s=c73e565974c1e6d2f50c61816246943d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Playing-Cards.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604329135&s=dca41085c4eb92d6e4413479e98ed684",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Being-productive.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604398721&s=ce97b5484b1819419913dcc333eb0456",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Coffee-Photo.jpg?w=2000&h=1333&q=100&auto=format&fit=crop&dm=1604398254&s=04fc17fe7bdf82a2efd0a72322b4bf69",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Cycling-after-Work.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604326245&s=ed6f30f04812ca03d528be1fa2b58044",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Stuido-Shenanigans-2019.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604328497&s=93de2cbf3aaf2155983514283d19bb97",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Dogs-in-the-studio.jpg?w=1200&h=1600&q=100&auto=format&fit=crop&dm=1604327055&s=ea8ed30abf0ad53a8e3e4a519dcc992e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Dinner-Time.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604326979&s=021bded830109962ee959c3a82754f57"
+    ]
+  },
+  "a-peek-into-madebyshapes-environment": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2024-01-30T08:30:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-22.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142719&s=c84a5eafd6ae40fb90a6ccff801094bb",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-106.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312935&s=2d9f0fd68ca6a9a99492b3005d07cf76",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=ea2f9f9013b4c3c318f2648738ad25b1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-12.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706012481&s=0946d452ef61a73244f850d80a27f3e2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=197af39e734b05044677870b1120b60f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Individuals-Black-Wall/Shape-April-2022-HR-111.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143082&s=49e13dc49c745a23e92c2c10cf3c0b02",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=dcf910c138fead366c9efed1fcb8ac7d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-227.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143520&s=3b52296601117b3ad62a2ad37050bac0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=f30c07ce32bcab1d69b1418cf3ccb12f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=040aa0e7024027cbcac1abbcc1691c9c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-449.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050205&s=4c3606a0408ccff369a2f620859c3610"
+    ]
+  },
+  "abbie-johnson-worthwhile-work-experience": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2017-08-21T15:06:00+01:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/abbie-johnson.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751882&s=183c7ea30fb36cf4b3a5f434db7d7196",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "best-fashion-ecommerce-shopify-websites": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2019-11-18T09:00:00+00:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Top-5-best-fashion-eCommerce-Shopify-websites.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751562&s=b3bf8c0f1499d72ab737f00d13d737ac",
+    "related": [
+      "website-trends-for-2019"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Cubittis.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809253&s=fcba247cb597919b1b4ab8f40c42195e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Foolish.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809288&s=1019a6f2426c07d3e9a5353a222e1b87",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Dormeuil.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809256&s=c43c9e0b6e9000acf05412dd4eab45e1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Odolls.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809282&s=bd2c53d3df9df36ab78e00137c14f812",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Mammut.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809258&s=146d34f1f0a934dc2f2ba34e9b7bdbc4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Releve.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809278&s=fa5cafb79a21ebf6a5b41ccc87459cd1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Mia.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809265&s=c0b1961fc0eeb5df13354b04c36500bc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Kalso.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809262&s=ccf5647df553ef4e453cf1d21a424c38",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Gymshark.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809248&s=19200ac327eab01228553d8dab34f344",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Millk.jpg?w=2830&h=1672&q=100&auto=format&fit=crop&dm=1604316784&s=83dac61a917d9ba749db06e27e668bbc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Riley-Studio.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809240&s=cc8db00b547469b9726f5e402622c125",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Taylor-Stitch.jpg?w=2830&h=1672&q=100&auto=format&fit=crop&dm=1604316795&s=b9cc6bcfa70a63716171fc1b3d80efe4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Triangle-2.jpg?w=2830&h=1672&q=100&auto=format&fit=crop&dm=1604316293&s=b90d168a381363a49944d051d075017c"
+    ]
+  },
+  "craft-cms-3-server-requirements": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2022-02-03T00:00:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Craft-CMS-3-Server-Requirements-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643881558&s=8543f69785573dd9733fa1b840139c18",
+    "related": [
+      "shopify-vs-craft-commerce",
+      "craft-commerce-tutorial-video"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=c6c56265e0e9b2cd3fc1b8f3dfb976d2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=67218beeed3c58c7adda231ad0a74006",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-Database-User-Privileges.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896684&s=1130cdd315c6bb328ac3d3755d3aa2b7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Control-Panel-Browser-Requirements.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896681&s=88bb381b1ab5d95d933b040556b901ba",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Other-things-to-bear-in-mind.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896680&s=55f436dae04ccebab53bb5544390f245"
+    ]
+  },
+  "craft-cms-vs-wordpress": {
+    "author": "Jo Molloy",
+    "authorRole": "Account Manager",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-03-22T08:00:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-221.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143509&s=0266afbd744d8e8a0cda2facd11b6ca4",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=c0d9bc29fff98b8b6e5d6f474b0c03cf",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=d53f84f3ece0ea14822601bff881aa65",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-plugins.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940541&s=d37299ac4c3b21056367271e03055018",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-security.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647940978&s=d31b29b42645815a3faa8c15bf3ee16d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-cost.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941147&s=d800016b15cc583d8630f875eca2562f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-seo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941250&s=5ab2bddcf4264e9c1e9c6e178b03f98f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-performance-and-speed.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941353&s=6fbf71e09592d583e428968be6db8d9c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-vs-wordpress-Accessibility.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647941569&s=816ee143c1f93e1ff4b9866c1b2da028"
+    ]
+  },
+  "craft-commerce-tutorial-video": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2021-07-08T16:00:00+01:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Craft-Commerce-Walkthrough-Video-Thumbnail-2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625757482&s=98afe81ddc47e656155a758123dd7c9e",
+    "related": [
+      "why-we-love-craft-commerce",
+      "best-fashion-ecommerce-shopify-websites",
+      "craft-cms-3-server-requirements",
+      "the-benefits-of-using-craft-cms",
+      "shopify-vs-craft-commerce"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-08-at-16.03.03.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756602&s=f40644b7e16ab5bcb9f33b20905d066d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-CC-Intro.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829482&s=faece62e3280c368254b08838d81326e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-CC-Orders.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=52b6a4226755e69bbf9cc7bac59119fb",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-CC-Order-view.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829481&s=44295047e15fdd32b391b2d8a52d3c40",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4-CC-Editing-Products.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829479&s=1e911af9efb216b9aa459867c1b83112",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-CC-Product.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829478&s=914472537d29f8050dbb7a2a33efa241",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-CC-Customers.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829487&s=16b32b493d95e668afafb4aafddba4b6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-CC-Promotions.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829486&s=c4b86effd96f9e94da6f7a470d38c698",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-CC-Shipping.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829484&s=4e867a736a2a5ffd1cd60d98ed5e60a3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/10-CC-Shipping-Detail.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625829483&s=52ee67ac47e1f9bc4a733c86ad352142"
+    ]
+  },
+  "everything-you-need-to-know-about-hiring-a-branding-agency-in-2024": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-07-12T16:07:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-97.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143363&s=9886c2ea64e1a5e420a8c26f02bbbd80",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=b03c007b6913f7e75ae565918ae5f2a1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=e965a4541631903f0101d5c2d4a77a88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=b03c007b6913f7e75ae565918ae5f2a1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Slack-logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655131661&s=c1a2a142e36e920c585a022275675a5a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Venn-Diagram.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656947513&s=fd6a5cc214b764cb2f15273b2a572374",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape-Gantt-Chart.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656946449&s=41f21d539fd71cd8bfa768784520fa0e"
+    ]
+  },
+  "kirsty-meredith-new-project-manager-at-madebyshape": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2018-07-23T12:41:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/Kirsty/Kirsty-Intro-Header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597752064&s=0013651d488c4e9af5909a15de4284c1",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7821.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=23ee9483df9217671a9fa0c80db97f24",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7680.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=86509b03819d900e9b662d6887eb4e79",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7773.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751703&s=af7935d280cad94085ee176bd74ebe40"
+    ]
+  },
+  "shopify-vs-craft-commerce": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2019-10-30T03:30:00+00:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=6b837ab67aec84c89f3470f5ca910265",
+    "related": [
+      "best-fashion-ecommerce-shopify-websites"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=671f02ae1e37f0d368af87b4ddbf2fc5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=a4b6c1049fc76d1b9d1d7161927630b4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-plugins.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=85ae0cdcdef6f58e617b26b67ff7a90e"
+    ]
+  },
+  "showcasing-what-we-can-do-branding-projects-before-and-after": {
+    "author": "Kerry Hounslea",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=7d61d7b2d62392632757028ff68e1bdc",
+    "datePublished": "2022-06-23T10:17:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Showcasing-what-we-can-do_-Before-and-After-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976810&s=7cf518b73c4aeebabec00f55d18b2859",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=2e4ec47532952d85007312996dc8244d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=14eadfff0e62ae6caf574731f2d938a5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=2e4ec47532952d85007312996dc8244d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=9525a8e66e1f23cf5a6f62f51f7e435c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Old-Site-MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196929&s=95f541ff190e38615970448cd69358f9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/New-Site-MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648196928&s=9525a8e66e1f23cf5a6f62f51f7e435c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322591&s=f08892c256fad6b25a2124984d0e1527",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=36920e11ee337985045352d555bbaac9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978745&s=a4ed121d582448db536106620952337c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iET-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655978742&s=36920e11ee337985045352d555bbaac9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/iET.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322589&s=56b9ee14ce306733b22038976554651f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=f491c4920e1ad344cdd235a10e105266",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-Before.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363293&s=8ea6f47bf595521d449c1bce4bc71df8",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Skew/Skew-After.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652363292&s=f491c4920e1ad344cdd235a10e105266",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=9bafe7a145573838bf94263f3bb46fe3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=2f92dcc2c50e61139dab52c886a331e3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevington-Old.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030412&s=bd8f558464beac2ae96eff0e071773f5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Shevington-Vale/Shevinton-New.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1648030416&s=2f92dcc2c50e61139dab52c886a331e3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Shevington-Vale-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324119&s=c8e9c751c6d7593a454ee2719b2e2c4d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=aa24b200e743867295aa9c40c1e15dd4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976212&s=59628833d9b3551ccada5e7f31710e6c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Kent/Kent-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976210&s=aa24b200e743867295aa9c40c1e15dd4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=ec3c7722a9e13b7c65529d83726420e2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976268&s=c9b36bde1953885673af44148c88dd47",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/TSS/Social-Shepherd-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976267&s=ec3c7722a9e13b7c65529d83726420e2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=0e671db1785331b64c5db1389d81cab5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=7aff88cc49c6e70f44d43c46c40ae104",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976333&s=ad13acb3787cf3b5ff728d5368a2a8a1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Studio-25/Studio25-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976331&s=7aff88cc49c6e70f44d43c46c40ae104",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Studio-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322608&s=9a57de7880de75d4d606836b5f97fe04",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=8121cefb6ec9576f86ac2c0ab6dd9859",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976376&s=ccf69a608262390b82176f859a5bab5b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Inside-Out-Contracts/InsideOut-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976374&s=8121cefb6ec9576f86ac2c0ab6dd9859",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/InsideOut-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324324&s=9ba8fb082b17af4c5af3533de0f8d9a5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=bfc39ec6fb33e5f2a29d6eff95fea1ad",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976422&s=418469c847e85d533087e046e1224958",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Mysa/Mysa-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976420&s=bfc39ec6fb33e5f2a29d6eff95fea1ad",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Mysa-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324530&s=6a5f5fe8da7d18b82a5f4388d1c93d87",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=c73773e940d12b00e1d70018ed374b3e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656095398&s=0b54c55920868cbe45091bc4e4416f10",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/REPENTANCE-x-SMILE/Repentance-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976477&s=c73773e940d12b00e1d70018ed374b3e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=0837324aa8e562fc618b87b84cad961e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976516&s=b5236bfe537d6f8ecaeca3cba920621b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Stoneletters/Stoneletters-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1655976515&s=0837324aa8e562fc618b87b84cad961e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Stoneletters.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322606&s=d68b46ab205ea796fee0ff2e37b46d84",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=bef1bf569589d8d227b4ba8fefa04a26",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337531&s=7d5217a5cf89bf803f837d899b33613a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656319806&s=bef1bf569589d8d227b4ba8fefa04a26",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Springboard-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656340805&s=69e1a3a565d92a9b4e4f0e9a19cc5067",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=68caff50c9caaed509419454b7388f88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334871&s=ee73b85eb7ad2e5ccafe4ad236303043",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TiD-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334859&s=68caff50c9caaed509419454b7388f88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/This-is-Digital.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322612&s=cf777ce8d304cb70e88686df6ffff5bf",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0244cec0efd18090a4290e54c58e6306",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334840&s=6b2716201ee236c4aaa39ebac5e41dda",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/High-house-barn-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334830&s=0244cec0efd18090a4290e54c58e6306",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=fa8e111e122d7d459dc416f750595d89",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-before-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656406653&s=d47a28b356502272e42a72e6fb552d8f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-homes-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337609&s=fa8e111e122d7d459dc416f750595d89",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Idyll-Homes-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656324758&s=6ee0b89693656005f390fa9bbbbad7d6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=26180f74f3dc6381e2768b329a1f2b13",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656334873&s=6e7b02027f013d59395ca8a80e3ba32d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/TIO-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656341353&s=26180f74f3dc6381e2768b329a1f2b13",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/The-invisible-orthodontist.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322610&s=dee026592f9cc98856668a7daf68043e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Social-Shepherd.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322603&s=0e671db1785331b64c5db1389d81cab5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Releve.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322598&s=ddc90ae910cb06175143103d17a0db54",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/co_co.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322587&s=e81be52e033c6d1911df08788ebd5705",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Nordic-Moose.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322595&s=b50e297d827944fc91dde24e90f323fc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Re.ver.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322597&s=0a65297d69872da6cef67df838264794",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Njorun.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656322593&s=392aa15a16d74f7bca1bedb75a53817a"
+    ]
+  },
+  "the-benefits-of-using-craft-cms": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2021-02-05T00:30:00+00:00",
+    "bannerYears": 6,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/benefits-of-craft-thumb-red.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612778903&s=df8a0391e3ee6941f00e241ad20cd49d",
+    "related": [
+      "craft-cms-3-server-requirements",
+      "shopify-vs-craft-commerce",
+      "craft-commerce-tutorial-video"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=4a2978b88fc72f81c71c1ce2a771b968",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-basics.png?w=1600&h=1415&q=100&auto=format&fit=crop&dm=1664289591&s=e5bd0e6d63ae9142c8881b5e4f87d5fd",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=94d413c8b32b9dca564900aba611a989",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-image-editor.png?w=2000&h=1204&q=100&auto=format&fit=crop&dm=1612445524&s=ec72fe8999cce46dbaf7200108b7e9ed",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-matrix.png?w=1600&h=1124&q=100&auto=format&fit=crop&dm=1612297833&s=90ddd9981496bd4f8cd0520db897e2ac",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-live.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612267803&s=d5f62c7b04377ae8ec40b5e81e59755e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-cms-editing.png?w=1600&h=1124&q=100&auto=format&fit=crop&dm=1612294858&s=b5eaf3a4bfdbaff3d77d2c53e5b6756b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store-copy_2021-02-03-103810.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348690&s=bb271696e9b2d4b75819829e5c7ef957",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-plugin-store.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612272025&s=a7896753994834dd57b415b10ac54a16",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-config.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612348958&s=a30ffd6a272813ab6049d450c5121790",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-documentation.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612352550&s=8e65b36bee5b53d6415824f78addc469"
+    ]
+  },
+  "the-best-branding-agencies-for-small-businesses": {
+    "author": "Kerry Hounslea",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=7d61d7b2d62392632757028ff68e1bdc",
+    "datePublished": "2024-10-09T16:26:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-April-2022-HR-14.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1658936921&s=339f9ff2ca79fa28d5c79c28b553c319",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=b8c70fbb4193f3c639692439d4dee728",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Releve-Clothing.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169665&s=a5410a2ee1573cf396a0b5d363b87dd1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ditto.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244118&s=10edcb6c2a3094d3d42704537814a851",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Thomas-Cookie-Co.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663169805&s=6b2a82f924047592cb434aebb15b0c1d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2024-05-28-at-07.55.13.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1716904950&s=f2a69e7837e9442487825ab927266fa4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/brand-pursuit.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663244934&s=117d388d2952880fde49e6a6a00147bb",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=78ba5ae1322e692ff2b5dc6bd12be853"
+    ]
+  },
+  "the-differences-between-university-and-a-studio-environment": {
+    "author": "Kirsty Meredith",
+    "authorRole": "Designer & Illustrator",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887123&s=6e7145ddc30405cc18849a47d271420f",
+    "datePublished": "2018-08-22T10:27:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751700&s=c786654b263d9a67e78424fd43da0f36",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/MG_7792.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751702&s=fe132a939102dc33ecd43cba7088fec2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/kirsty-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751701&s=54f33664261a41b9bebbe0d694c4431e"
+    ]
+  },
+  "the-ethos-behind-madebyshape-the-core-values-that-shape-us": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2024-01-30T08:30:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-97.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143363&s=9886c2ea64e1a5e420a8c26f02bbbd80",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=53a9381ff94e78a219ea16ecfd3ea022",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=66d6195fe8106286a348a97bdab3c753"
+    ]
   }
 };
 
@@ -1933,8 +2339,16 @@ export const AUTHOR_BIOS: Record<string, string> = {
   "Ella Dawson": "Hiya, I'm Ella. Brand designer and serial burrito consumer at MadeByShape. My blogs are mainly about design-related things.",
   "Jason Mayo": "I’m Jason, Co-Founder, Lead Developer, and full-time human to Sully (My pooch) When he’s not walking me, I’m off cycling or trying not to break something during DIY.",
   "Jo Edwards": "I'm Jo, a Web Developer at Shape - I love baking, gardening and I am obsessed with Bull Terriers.",
+  // Round 38: ex-staff author of craft-cms-vs-wordpress (live byline "Jo
+  // Molloy / Account Manager", bio from the live author box; her byline
+  // anchor has an empty href — see authorHref in [slug]/page.tsx).
+  "Jo Molloy": "Account Manager and chocoholic at Shape.",
   "Joe Buckley": "Web Developer at Shape – if I’m not watching football with a pint in hand, I’m building Craft CMS websites with my dog Dave (who mostly ‘helps’ by stealing my seat).",
   "Kerry Hounslea": "I'm Kerry. Content Writer at Shape – if you don't find me at my desk, I'm probably on holiday again 🌎✈️",
+  // Round 38: author of the-differences-between-university-and-a-studio-
+  // environment (live byline "Kirsty Meredith / Designer & Illustrator",
+  // bio from the live author box; straight apostrophes, as live serves).
+  "Kirsty Meredith": "Hi I'm Kirsty! If I'm not working, I'm travelling the world.",
   "Mark Hayes": "I live just outside of Manchester but I wasn't born here. I do love the city though.",
   "Mike Ashurst": "Hiya, I'm Mike - Web designer at Shape. My articles usually consist of design related stuff.",
   "Natasia Rubin": "Hello, I'm Natasia, and I'm a content writer for Shape.",
@@ -2458,8 +2872,11 @@ export const BLOG_HERO_ALTS: Record<string, string> = {
   "20-years-in-the-industry": "Shape April 2022 HR 32",
   "6-months-at-shape-what-ive-learnt": "Ella Intro",
   "career-as-a-female-web-developer": "Female coding",
+  "craft-cms-vs-wordpress": "Shape April 2022 HR 221",
+  "everything-you-need-to-know-about-hiring-a-branding-agency-in-2024": "Shape April 2022 HR 97",
   "how-to-migrate-your-website-from-magento-2-to-shopify": "Shape April 2022 HR 191",
   "proven-strategies-to-stay-on-top-of-google-search-rankings": "A view from the back of Kirsty's desk",
+  "shopify-vs-craft-commerce": "Shape May 2022 HR 39",
   "why-your-websites-logo-doesnt-need-to-be-bigger": "Shape April 2022 HR 221",
   "work-experience-at-shape-yasmine": "Parcel bag header",
 };
@@ -2476,6 +2893,12 @@ export const RELATED_HEADINGS: Record<string, string> = {
   "our-workation-to-whalley-via-airbnb": "Related Blogs",
   "why-havent-we-upscaled-our-web-design-business": "Related Articles",
   "why-we-love-craft-commerce": "Related Blogs",
+  // Round 38: the 15 newly built related targets carry their own live
+  // headings — "Related Blogs" on the two Craft Commerce articles and a
+  // fourth variant, "Related Craft Blogs", on craft-cms-3-server-requirements.
+  "craft-commerce-tutorial-video": "Related Blogs",
+  "craft-cms-3-server-requirements": "Related Craft Blogs",
+  "the-benefits-of-using-craft-cms": "Related Blogs",
 };
 
 // Live alt text of an author avatar. The live alt is a property of the

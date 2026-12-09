@@ -701,17 +701,19 @@ section.page-hero.about-hero{padding-top:80px}
    bottom-right. Same motif as the article .post-quote boxes (round 37
    worker A), sized to live's /about/ classes: text 18px | 20px at md,
    mark 20px, image 36px | 48px at lg. */
-.r37-about-quote{position:relative;background:var(--lime);border-radius:16px;margin-top:24px;overflow:hidden}
+.r37-about-quote{position:relative;background:var(--lime);border-radius:16px;margin-top:24px}
 .r37-about-quote-mark{position:absolute;top:0;left:0;width:20px;height:20px;margin:24px;color:#1a1b1e}
 .r37-about-quote-text{padding:24px;font-size:18px;line-height:1.25;text-indent:56px;letter-spacing:-0.025em;color:#1a1b1e}
-.r37-about-quote-foot{display:flex;align-items:flex-end;justify-content:space-between}
-.r37-about-quote-author{display:flex;align-items:flex-end;gap:8px;padding:0 24px 16px;flex:1 1 auto;min-width:0}
+.r37-about-quote-foot{display:flex;flex-direction:column;align-items:flex-start}
+.r37-about-quote-author{display:flex;align-items:flex-end;gap:8px;padding:0 24px 16px;flex:0 0 auto;min-width:0}
 .r37-about-quote-author img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:0 0 auto}
 .r37-about-quote-name{font-size:16px;line-height:1.25;color:#1a1b1e}
 .r37-about-quote-role{font-size:12px;line-height:1.4;color:#5a5a5a;font-weight:300}
-.r37-about-quote-notch{flex:0 0 auto;width:96px;padding-top:40px;margin-top:-32px;background:var(--bg);border-radius:16px 0 0 0}
+.r37-about-quote-side{flex:0 0 auto;width:96px;padding:40px 0 0 12px;margin:-32px 0 0 auto;background:var(--bg);border-radius:16px 0 0 0}
+.r37-about-quote-pill-desktop{display:none}
+.r37-about-quote-pill-mobile{width:100%;margin-top:12px}
 @media(min-width:768px){.r37-about-quote-text{font-size:20px}}
-@media(min-width:1024px){.r37-about-quote-author{gap:12px}.r37-about-quote-author img{width:48px;height:48px;border-radius:8px}.r37-about-quote-role{font-size:14px}.r37-about-quote-notch{width:160px;padding-top:56px;margin-top:0}}
+@media(min-width:1024px){.r37-about-quote-foot{flex-direction:row;justify-content:flex-end;align-items:flex-end}.r37-about-quote-author{gap:12px;flex:1 1 auto}.r37-about-quote-author img{width:48px;height:48px;border-radius:8px}.r37-about-quote-role{font-size:14px}.r37-about-quote-side{width:auto;padding:12px 0 0 12px;margin:0}.r37-about-quote-pill-desktop{display:block}.r37-about-quote-pill-mobile{display:none}}
 `,
         }}
       />
@@ -1431,11 +1433,15 @@ section.page-hero.about-hero{padding-top:80px}
                   <div className="r37-about-quote-role">Co-Founder</div>
                 </div>
               </div>
-              <div className="r37-about-quote-notch" aria-hidden="true" />
+              <div className="r37-about-quote-side">
+                <div className="r37-about-quote-pill-desktop">
+                  <GooeyButton dark href="/culture/">Learn about our culture</GooeyButton>
+                </div>
+              </div>
+              <div className="r37-about-quote-pill-mobile">
+                <GooeyButton dark href="/culture/">Learn about our culture</GooeyButton>
+              </div>
             </div>
-          </div>
-          <div style={{ marginTop: 24 }}>
-            <GooeyButton href="/culture/">Learn about our culture</GooeyButton>
           </div>
         </div>
       </section>

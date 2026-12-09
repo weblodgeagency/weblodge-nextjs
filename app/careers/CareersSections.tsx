@@ -483,18 +483,17 @@ export function TeamCarouselSection() {
 // "Meet the Boss" (Andy) as on the live job pages: the same Andy
 // image + "Follow Andy on" LinkedIn pill as the /careers
 // "Not for you?" block, under the "Meet the Boss" heading.
+// Round 38: live puts the Andy image BEFORE the heading in DOM order
+// (fresh live /careers/content-writer/ HTML: image card, then <h2>),
+// so the image group is first in the DOM here and the heading is
+// pulled back to first place visually with flex `order` — the visual
+// layout is unchanged, only the accessibility-tree order changes.
 export function MeetTheBoss() {
   return (
     <section>
       <div className="container">
         <div className="car-notyou">
-          <div style={{ maxWidth: 560 }}>
-            <span className="section-label">
-              <span className="dot" /> Meet the Boss
-            </span>
-            <h2 className="section-title" style={{ margin: 0 }}>Meet the Boss</h2>
-          </div>
-          <div style={{ display: "inline-flex", alignItems: "flex-end", gap: 24, flexShrink: 0 }}>
+          <div style={{ display: "inline-flex", alignItems: "flex-end", gap: 24, flexShrink: 0, order: 2 }}>
             <div>
               <div style={{ marginBottom: 20 }}>
                 <div style={{ fontSize: 20, lineHeight: 1.25 }}>Andy</div>
@@ -511,6 +510,12 @@ export function MeetTheBoss() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ANDY_IMG} alt="Andy Close up Square" loading="lazy" />
             </div>
+          </div>
+          <div style={{ maxWidth: 560, order: 1 }}>
+            <span className="section-label">
+              <span className="dot" /> Meet the Boss
+            </span>
+            <h2 className="section-title" style={{ margin: 0 }}>Meet the Boss</h2>
           </div>
         </div>
       </div>

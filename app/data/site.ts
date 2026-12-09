@@ -261,11 +261,53 @@ export const RELATED_EXCERPTS: Record<string, string> = {
   "the-best-web-design-agencies-to-work-for-in-the-uk":
     "These impressive web design agencies are setting the blueprint for dynamic workplaces that understand the importance of employee satisfaction.",
   "joe-buckley-why-i-chose-shape":
-    "I’m the newest addition to the team here at Shape,\u00a0if you want to get to know me better, go and take a read of my profile. ...",
+    "I’m the newest addition to the team here at Shape,&nbsp;if you want to get to know me better, go and take a read of my profile. ...",
   "springboard-supplies-a-fresh-new-brand-identity-shopify-store":
     "MadeByShape has designed an engaging new visual identity for Springboard Supplies, combined with a seamless Shopify store created for its customers.",
   "alex-smith-my-time-working-on-placement-at-shape":
     "During my final year at University, I had the opportunity to spend a couple of weeks on placement at Shape, and I'm so glad I did.ArrivingWhen I a...",
+  // Round 38: verbatim live related-card excerpts for the 15 newly built
+  // articles. As in round 37, the first-paragraph fallback renders the
+  // wrong words for every one of these: live's card excerpt is the meta
+  // description (showcasing, best-branding-agencies, craft-cms-vs-wordpress,
+  // abbie-johnson, craft-commerce-tutorial-video, craft-cms-3-server-
+  // requirements, the-benefits) or the opening text truncated by Craft to
+  // 146 chars + "..." (the-ethos, a-peek, everything-you-need, a-day-in-
+  // the-life, the-differences, kirsty-meredith, best-fashion) — never the
+  // replica fallback's 157 chars + "…". shopify-vs-craft-commerce's live
+  // card excerpt is literally "...". Each value below was read from the
+  // parent article's live carousel (all parents agree where a card appears
+  // on more than one).
+  "showcasing-what-we-can-do-branding-projects-before-and-after":
+    "At Shape, we're quite proud of the work we create. We've put together some of our recent projects below so you can visually see what we can achieve.",
+  "the-ethos-behind-madebyshape-the-core-values-that-shape-us":
+    "At MadeByShape, our ethos is simple – We produce good work for good people. We believe that by focusing on creating a positive, collaborative expe...",
+  "the-best-branding-agencies-for-small-businesses":
+    "Looking for a branding agency to help your small business or start-up grow? We've compiled a list of the best in the business to help you make your pick.",
+  "a-peek-into-madebyshapes-environment":
+    "A good workplace environment is crucial because it sets the stage for happy employees, teamwork, and getting stuff done. It’s scientifically prove...",
+  "everything-you-need-to-know-about-hiring-a-branding-agency-in-2024":
+    "Introduction You’re here because you’re thinking of hiring a branding agency for your business. This is the first step on the road to success. You...",
+  "craft-cms-vs-wordpress":
+    "WordPress may be the world’s most popular CMS - but don’t count out Craft. From cost to customisation, we’re weighing up the pros and cons. Read more.",
+  "a-day-in-the-life-of-a-digital-designer":
+    "Day to day life can be quite hectic, fast paced, yet interesting.. I’m constantly juggling hobby and work life, along with other responsibilities ...",
+  "the-differences-between-university-and-a-studio-environment":
+    "Going from studying at University to working on various projects here in Shape’s design studio has definitely been a huge learning curve for me. S...",
+  "kirsty-meredith-new-project-manager-at-madebyshape":
+    "Hiya! I’m Kirsty and I’m the newest addition to the Shape team. I started my new role as Project Manager three short weeks ago and each day here a...",
+  "abbie-johnson-worthwhile-work-experience":
+    "Here at Shape we allow a number of students to visit our studio for work experience at certain times throughout the year. Here's a great little ar...",
+  "craft-commerce-tutorial-video":
+    "We've created a walkthrough tutorial video outlining how to use Craft Commerce and its many benefits.",
+  "shopify-vs-craft-commerce":
+    "...",
+  "best-fashion-ecommerce-shopify-websites":
+    "As a Web Designer, I often find myself trawling the internet and looking at various types of websites.... sometimes this is for a current project ...",
+  "craft-cms-3-server-requirements":
+    "Want to set up a server in Craft? Here's a post with everything you need to know about setting up a server in Craft and the Craft 3 Server Requirements.",
+  "the-benefits-of-using-craft-cms":
+    "The benefits of using Craft CMS, a flexible content management system (CMS) that allows you too easily manage website content.",
 };
 
 // Blog index page 1 (18 posts, live order, from the live blog index).
