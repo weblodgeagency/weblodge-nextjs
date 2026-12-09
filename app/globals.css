@@ -4829,3 +4829,12 @@ section {
     font-size: 64px;
   }
 }
+
+/* Round 39 (Worker C): mirrors live's head <style> on every page
+   (`[x-cloak]{display:none}[data-freeform-controls]{display:none
+   !important}` — madebyshape.co.uk blog p1 HTML, byte offset 573).
+   Live's newsletter "Submit" button lives inside
+   <div data-freeform-controls>, so it is in the DOM but has no AX node.
+   Only the Freeform rule is reproduced here (the replica has no
+   Alpine x-cloak usage). */
+[data-freeform-controls]{display:none !important}

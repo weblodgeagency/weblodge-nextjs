@@ -308,6 +308,36 @@ export const RELATED_EXCERPTS: Record<string, string> = {
     "Want to set up a server in Craft? Here's a post with everything you need to know about setting up a server in Craft and the Craft 3 Server Requirements.",
   "the-benefits-of-using-craft-cms":
     "The benefits of using Craft CMS, a flexible content management system (CMS) that allows you too easily manage website content.",
+  "best-hotel-websites":
+    "Have you ever struggled to find a place to stay when looking to take a trip somewhere, whether it be a long weekend trip somewhere far from home, ...",
+  "craft-cms-tutorial-video":
+    "A tutorial video walkthrough which explains what Craft CMS is, what it can do, and how to use it.",
+  "do-you-need-to-be-on-all-social-media-channels":
+    "We see so many clients, individuals, agencies, businesses include links to social media accounts that are full of outdated content, blank content,...",
+  "henry-zyda-studio-placement":
+    "As a soon to be graduate, going on placements is a great way to gain valuable knowledge, and experience. You learn how a studio works and all the ...",
+  "how-to-avoid-web-design-cowboys":
+    "It doesn't take much to find dozens of online agencies promising a completely bespoke website for under £100, industry prices vary from agency to ...",
+  "inspirational-design-quotes-for-web-designers-and-graphic-designers":
+    "Inspirational quotes are becoming more and more popular on social media these days, especially instagram. We take a look at some of our favourite ones.",
+  "life-after-university-on-the-other-side-of-the-fence-working-at-shape":
+    "Wednesday this week marked 3 months since I went full-time at Shape design studio after finishing 2 years at The University of Salford. Earlier la...",
+  "new-shopify-ecommerce-website-for-riley-studio":
+    "Did you know we can build Shopify websites? No, well you do now. We've recently launched a new Shopify eCommerce website for Riley Uggla (you migh...",
+  "shopify-vs-woocommerce":
+    "An honest review of Shopify vs WooCommerce - the pros, cons and prices from award winning Web Design Agency, MadeByShape in Manchester, UK.",
+  "the-benefits-of-using-shopify":
+    "Looking at available themes, pricing, available plugins and much more - we delve into the benefits of Shopify for businesses online.",
+  "the-best-sites-for-web-design-inspiration":
+    "In this article we are going to talk about some of the major web design inspiration sites we frequently use to keep our creative tanks filled.",
+  "top-craft-cms-plugins":
+    "One of the many things we love about Craft CMS is the community based around this framework. It is ever-growing, highly active and full of wonderf...",
+  "typography-in-webdesign":
+    "...",
+  "we-love-craft-cms":
+    "...",
+  "web-development-trends-of-2023":
+    "As we begin to close out the year, it's a good time to review changes and trends that have come about throughout the year within web development. ...",
 };
 
 // Blog index page 1 (18 posts, live order, from the live blog index).

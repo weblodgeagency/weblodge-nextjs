@@ -208,7 +208,25 @@ export default function BlogIndex({
                 Email Address
               </label>
             </div>
-            <button type="submit" className="btn btn-primary">Submit</button>
+            {/* Round 39: live DOES serve a "Submit" button, but it is
+                never exposed in the AX tree — live's head <style> hides
+                the whole Freeform controls wrapper:
+                `[data-freeform-controls]{display:none !important}`
+                (blog p1 HTML, byte offset 573), and the button sits
+                inside it with live's exact attributes. The replica
+                previously rendered a VISIBLE btn-primary "Submit", which
+                check 38 saw as an extra named button. Mirror live: same
+                button, same wrapper, hidden by the same rule (added to
+                globals.css). The form still submits on Enter in the
+                email field, as on live. */}
+            <div data-freeform-controls="">
+              <div>
+                <div>
+                  <button type="submit" name="form_page_submit" data-freeform-action="submit" data-button-container="submit">Submit</button>
+                </div>
+              </div>
+              <div />
+            </div>
           </form>
         </div>
         {/* Round 38: live's newsletter image sits AFTER the textbox — it is

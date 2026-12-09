@@ -1928,7 +1928,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2019-06-25T16:21:00+01:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751485&s=5c5e291501971dcd925766f6114b37dd",
-    "related": [],
+    "related": ["life-after-university-on-the-other-side-of-the-fence-working-at-shape", "henry-zyda-studio-placement", "inspirational-design-quotes-for-web-designers-and-graphic-designers", "how-to-avoid-web-design-cowboys", "typography-in-webdesign", "the-best-sites-for-web-design-inspiration"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Pets.jpg?w=1600&h=1200&q=100&auto=format&fit=crop&dm=1604319137&s=a052ade05d6da7b214f0dc5c7c2f4b75",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A-day-in-the-life-of-a-Digital-Designer/Hi-Tom.jpg?w=1200&h=1600&q=100&auto=format&fit=crop&dm=1604328839&s=6f0c6888f9e473970ee494b7a729bf1d",
@@ -1996,9 +1996,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2019-11-18T09:00:00+00:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-5-shopfiy-websites/Top-5-best-fashion-eCommerce-Shopify-websites.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751562&s=b3bf8c0f1499d72ab737f00d13d737ac",
-    "related": [
-      "website-trends-for-2019"
-    ],
+    "related": ["new-shopify-ecommerce-website-for-riley-studio", "best-hotel-websites", "do-you-need-to-be-on-all-social-media-channels", "website-trends-for-2019", "web-development-trends-of-2023"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Cubittis.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809253&s=fcba247cb597919b1b4ab8f40c42195e",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-Fashion-Sites-Foolish.png?w=2500&h=1480&q=100&auto=format&fit=crop&dm=1641809288&s=1019a6f2426c07d3e9a5353a222e1b87",
@@ -2022,10 +2020,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2022-02-03T00:00:00+00:00",
     "bannerYears": 5,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Craft-CMS-3-Server-Requirements-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643881558&s=8543f69785573dd9733fa1b840139c18",
-    "related": [
-      "shopify-vs-craft-commerce",
-      "craft-commerce-tutorial-video"
-    ],
+    "related": ["top-craft-cms-plugins", "craft-cms-tutorial-video", "we-love-craft-cms", "shopify-vs-craft-commerce", "craft-commerce-tutorial-video"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Required-PHP-Extensions.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896688&s=c6c56265e0e9b2cd3fc1b8f3dfb976d2",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-3-Server-Requirements/Optional-PHP-Methods-and-Configurations.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1643896686&s=67218beeed3c58c7adda231ad0a74006",
@@ -2139,9 +2134,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2019-10-30T03:30:00+00:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-39.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341646&s=6b837ab67aec84c89f3470f5ca910265",
-    "related": [
-      "best-fashion-ecommerce-shopify-websites"
-    ],
+    "related": ["top-craft-cms-plugins", "we-love-craft-cms", "shopify-vs-woocommerce", "the-benefits-of-using-shopify", "best-fashion-ecommerce-shopify-websites"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-header.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=671f02ae1e37f0d368af87b4ddbf2fc5",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/shopify-vs-commerce-native.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751437&s=a4b6c1049fc76d1b9d1d7161927630b4",
@@ -2243,11 +2236,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2021-02-05T00:30:00+00:00",
     "bannerYears": 6,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/benefits-of-craft-thumb-red.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612778903&s=df8a0391e3ee6941f00e241ad20cd49d",
-    "related": [
-      "craft-cms-3-server-requirements",
-      "shopify-vs-craft-commerce",
-      "craft-commerce-tutorial-video"
-    ],
+    "related": ["craft-cms-tutorial-video", "we-love-craft-cms", "craft-cms-3-server-requirements", "shopify-vs-craft-commerce", "craft-commerce-tutorial-video", "top-craft-cms-plugins"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-main.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1612349165&s=4a2978b88fc72f81c71c1ce2a771b968",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/craft-basics.png?w=1600&h=1415&q=100&auto=format&fit=crop&dm=1664289591&s=e5bd0e6d63ae9142c8881b5e4f87d5fd",
@@ -2325,6 +2314,360 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=53a9381ff94e78a219ea16ecfd3ea022",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=66d6195fe8106286a348a97bdab3c753"
+    ]
+  },
+  "best-hotel-websites": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2019-10-15T00:00:00+01:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/blog-thumbs/best-hotel-websites-thumb.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751488&s=31c9006bb9481f56e4303e5a319350f8",
+    "related": [
+      "best-fashion-ecommerce-shopify-websites",
+      "typography-in-webdesign"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=3b55f5a0269d30ac6db1313b2a5d00a9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=d40e648728d93447da1aa050d9bd49d2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=49c6f87c1f4fbce9e23cab152fa9e6e6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=cfb4ee25a3b5067e2d5238ef43efdc88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=3bed7295e3feaa9b819c931177fbfb6a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=588ce95eb34b37d64b769c644c692556",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=71ea5c2c96f64ff776b400a4baefd943",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=5fbcc08cffab36619b82e1e033d75789",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=3bf969a3c943e86f17a687f30fdbac9a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=3eb4fd1c4983eaffa340011e90a76154",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=4915edb265a3fbf1f12b80a70295c57d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=3746bbbee2a02a2143a8e9ac44942c6a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=7b73fddfcadf72fb459430f24a4fff4f"
+    ]
+  },
+  "craft-cms-tutorial-video": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2021-07-08T15:44:00+01:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Craft-CMS-Walkthough-Video-Thumbnail.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625756296&s=3da8ce429b8607273c87409b463cf726",
+    "related": [
+      "top-craft-cms-plugins",
+      "the-benefits-of-using-craft-cms",
+      "our-culture-our-value-our-studio",
+      "craft-cms-3-server-requirements",
+      "shopify-vs-craft-commerce"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=0cfdefbf8c1a7ac9069d3c8bbdf0dac7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=cfb890c0c6c3f8427df72f2faee96f94",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=74f36896af1745995bc4ff02d1bcdc5e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=653287a5939e29045fa206e9b96f9f69",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=64f6e726592cf8bd8d91c0ae1e8516da",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=7d6b5e142119de0da7205a1f5bd627ff",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=d93a9377c784c61160f2e1018c3be4f1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=b2a97aa137d8bb7f133d50624f3edac9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=e82edcffac091cc5c2611dc540cca432"
+    ]
+  },
+  "do-you-need-to-be-on-all-social-media-channels": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2019-04-24T10:11:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=68dae30429684e56cccbce082b455cdb",
+    "related": [
+      "best-fashion-ecommerce-shopify-websites"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=5132b4ddad7aea4ee861b9ea8fa5db46",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=46c6b5560cef6dd03ebbe5c60ce99ad7"
+    ]
+  },
+  "henry-zyda-studio-placement": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2016-04-12T12:52:00+01:00",
+    "bannerYears": 11,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/henry-zyda.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751875&s=6cee5a0ad1ba8e56f16357630f8724a8",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/12717113_1671615136459987_1828355761_n.jpg"
+    ]
+  },
+  "how-to-avoid-web-design-cowboys": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2016-07-25T06:48:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/worboy-web-designer.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751863&s=226024f3d15f1a8ff52adf49488e033b",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/01-a-price-tells-you-nothing.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/02-business.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/portfolio.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/meet_them.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/locked_in.jpg"
+    ]
+  },
+  "inspirational-design-quotes-for-web-designers-and-graphic-designers": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2016-08-23T15:06:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Inspirational-design-quotes-for-web-designers-and-graphic-designers-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652697098&s=d26290cf35e826e851e9d47c90368e01",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Frank-Chimero_2022-10-20-115632_qsif.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266993&s=b6a9aedf87fd0a7b3019772974c1dd54",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Diana-Santos.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266886&s=2c8aca6523f3ff7651f5e6f371dc8b9d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Charles-Eames.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266741&s=0361dd0f4aa58d991696d3f3f687fae0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Matheus-Menezes.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266214&s=761b17a2b5ad51fac8dbab95f8574f38",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Shawn-Johnson.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265951&s=80e032b890fb4a16f275f59e83a29860",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Detria-Williamson.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265641&s=ad47e6a06f5aab4cf63330adb5b99cef",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Mohamed-Saad.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265478&s=204001f8fc65d80aedc8b6da7bf9eafb",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Leland-Dieno.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265158&s=f8142895d4c313ee1f69a1869e1416c3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Steve-Krug.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666264898&s=ffa1b3cfce7b74f25ccb86e705dd9dd4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Milton-Glaser.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696112&s=ae9ee808c997d017c8fffe99f955a1cb",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Rand.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696125&s=177c3e294a027e494359ff878a399dda",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paula-Scher.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696128&s=e7687713cc132c043292830619dc587f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Michael-Bierut.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696110&s=45d277532abc2ef44997c04d26710d17",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Antoine-de-Saint-Exup%C3%A9ry.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696093&s=15c9e6a0eed83382ee485edfeb1c41b1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Neville-Brody.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696114&s=8ef28e86a639e5b4f87a834523d482ea",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Joshua-Brewer.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696106&s=9b2ca9fade7b87c05e59fb59c7e91fdc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Saul-Bass.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696132&s=4f4aa6b8c97417fc69460cc7345af782",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Frank-Chimero.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696096&s=11cfd956a41e59fddadd3fc7fce508f1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Lindon-Leader.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696108&s=0377653af21e6c837f46b040ada0ee0d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Jeffrey-Zeldman.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696102&s=b55315e46a6b20c7a2fe7d02d536de0f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Trish-Parr.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696135&s=c373f890b6e864d60ffe23752c81b155",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Steve-Jobs.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696134&s=c7d9add8848fde878ac916e9faec41d0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Ralf-Speth.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696130&s=30250cf6b5f9794a419b02e572999fca",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Irene-Etzkorn.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696099&s=abe5dec122270bfed09bb0c8e2e0c0aa",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Cookson.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696122&s=bd05354d86fadacf6791799b1579dcc0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Arden.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696116&s=000eaf932d5ed1dc99fda2f2ba1d6026",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Cookson-2.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696118&s=46e63e785bf3b7b6340fa74b93fdea93",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Joe-Sparano.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696104&s=f29bea3bf452b4262e4bbb48074fd170",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Cookson-3.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696121&s=ea6027077de79653a4e35b7ee3b189e6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Andy-Warhol.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696091&s=dd6894a17a0a55d603b9b1677224e3b6"
+    ]
+  },
+  "life-after-university-on-the-other-side-of-the-fence-working-at-shape": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2015-07-30T22:00:00+01:00",
+    "bannerYears": 11,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/mike-ashurst.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751841&s=2496b22f7b94239bc4752e487da8faff",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "new-shopify-ecommerce-website-for-riley-studio": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2019-06-05T16:00:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-44.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341658&s=3e4d6e396438461373662f83b77718af",
+    "related": [
+      "4-creative-ecommerce-websites",
+      "best-fashion-ecommerce-shopify-websites",
+      "do-you-need-to-be-on-all-social-media-channels"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=100f30b931b29250f9ef16f9332f4aca",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=03861239d45af9d9e67f0f243a9d9bb5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=31ca1c6ced5decfb4a43ac27037e49e3"
+    ]
+  },
+  "shopify-vs-woocommerce": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-02-17T14:57:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=55ba87bdc8b0b5c700732b4b8d0e37e7",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=2d6e6dd3110596299f3a8a4f6679a4b4"
+    ]
+  },
+  "the-benefits-of-using-shopify": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-02-17T14:38:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/The-benefits-of-Shopify.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115839&s=6640b61e941abce15bb8ee29cb933012",
+    "related": [
+      "shopify-vs-woocommerce",
+      "why-we-use-shopify",
+      "shopify-vs-craft-commerce",
+      "best-fashion-ecommerce-shopify-websites",
+      "new-shopify-ecommerce-website-for-riley-studio"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=63973eff593ab108fe3952c6c2ab30cb",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=cb6bf446539cbff52b90089f02acab84",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=d82fc7bc5ba907230042cf8928a2b37c"
+    ]
+  },
+  "the-best-sites-for-web-design-inspiration": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2016-04-18T08:53:00+01:00",
+    "bannerYears": 11,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/web-design-inspo.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730111570&s=aaeb6dd2dd6b3840dc5c99b6aad62983",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=ede8f8258149c52a48eda3437bac75b7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=fdc77d790cc3452a311796e784579dab",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=b9b169209ec9c7bb14c5a295d0f9dc83",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=04a379c11d5ffe9c1a86bee9e96b3a27",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=9b3b3dfff888dd5c4a8b8c803b35ff56",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=489e6e1d52c60828f0cfadb1592d99c6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=5a9b8540753f4603af7a9d3c69d82994",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=55cedbf10b4c514ed635f98f6ce11e15",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=410a8a63ee61891c0b96772b3c7aaea4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=15a45f2bdfaebafe28bdba7bdecfe133",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=1f8d86963428c0effa16c77108c8c224",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=c2767a2f68263f41c0c6f26bad5397e0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=3e4065329f9620f40fb44c4ac15c17c7"
+    ]
+  },
+  "top-craft-cms-plugins": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2019-09-17T16:21:00+01:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/top-craft-cms-plugins.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751392&s=d91a437192ee16838541d3ca0b4045fd",
+    "related": [
+      "craft-cms-tutorial-video",
+      "we-love-craft-cms",
+      "craft-cms-3-server-requirements",
+      "the-benefits-of-using-craft-cms"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/plugin-store.png?w=1800&h=1193&q=100&auto=format&fit=crop&dm=1604316641&s=b3ac5d3b8f36addb60742558f80019fd",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/colourit.png?w=1180&h=292&q=100&auto=format&fit=crop&dm=1604483301&s=e0740e9f2cce539dfd999ae3d9df7b18",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/spoon.jpg?w=1224&h=766&q=100&auto=format&fit=crop&dm=1604332260&s=2f295dbb2af9b78c544397e99af4ba3c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/screenshot.jpg?w=3104&h=2340&q=100&auto=format&fit=crop&dm=1604323975&s=35bdfc3f6f79df6559eef2ec55078b3a"
+    ]
+  },
+  "typography-in-webdesign": {
+    "author": "Adam Ascroft",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder-male.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050411&s=9fe03e6fb9d0cbf138721035c935e08a",
+    "datePublished": "2015-06-19T00:29:00+01:00",
+    "bannerYears": 11,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-1.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=927181eb2fa707871962e0efeb1917b0",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=215753cf215ba820a3f333c4201f27fa",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=2c3f4455b2c736938379bdb1514f6f65",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=ff3251485edc962e3bbf388cfcbfec84",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=5143ae63b3a079172de2164a535c8b89",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=47542402e9acb6f899038f0e39bcc553",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=6140ab54834a0962a26d1267b0df26f6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=e46a232daf2ee4df35fe69bd52657541",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=ae84a87b0c495f44b40bcd7af9fb4091"
+    ]
+  },
+  "we-love-craft-cms": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2015-10-11T12:52:00+01:00",
+    "bannerYears": 11,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-thumb.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=1989e0839d2a3dc907d14c980b296eb5",
+    "related": [
+      "craft-cms-tutorial-video",
+      "top-craft-cms-plugins",
+      "the-benefits-of-using-craft-cms",
+      "our-culture-our-value-our-studio",
+      "shopify-vs-craft-commerce"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=8043e3f7cca1a128148345ad27c0a385",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=ac0d24c4410e209dbb47ff10b32cda24",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=7ac278ba3f4b71ab0d06a04b15d8510b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=43766a1130be7bc4bc808b4feb4d8a94",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=ce20c49073c84f1602a8a0c8d6ae777c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=4f6cef42798e273819cfd1eb995b2a5b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=3bafceae3e15bca6a4c39e97397e14f6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=e1b6a6f4d044b2e3e9e44548ddf9ff72"
+    ]
+  },
+  "web-development-trends-of-2023": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2019-11-10T13:02:00+00:00",
+    "bannerYears": 7,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/blog-thumbs/web-development-trends-2020-thumb.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751488&s=cd638cfc43d9d2835f52db4f29aca5bf",
+    "related": [
+      "website-trends-for-2019"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-02.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1597751371&s=7543e2ab885ab4bfe2383f85ab2627e1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-06.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604318201&s=fc17f0800115afdc82e525f7ee84f67a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-07.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604315062&s=4103bac254f0977b589333fabe8d32e6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-03.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604317232&s=c5e406723e0796f0f20386bbc511a3da",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-052.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604326684&s=73f3b8d5197a17a916bfd8c93baee2fc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-042.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604326652&s=7e6ace48ed044b9813bcf0cf3b2203f0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-08.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604412762&s=c64005285ce86ce25095046a5d549870"
     ]
   }
 };
@@ -2879,6 +3222,9 @@ export const BLOG_HERO_ALTS: Record<string, string> = {
   "shopify-vs-craft-commerce": "Shape May 2022 HR 39",
   "why-your-websites-logo-doesnt-need-to-be-bigger": "Shape April 2022 HR 221",
   "work-experience-at-shape-yasmine": "Parcel bag header",
+  "new-shopify-ecommerce-website-for-riley-studio": "Shape May 2022 HR 44",
+  "shopify-vs-woocommerce": "Shape April 2022 HR 219",
+  "the-best-sites-for-web-design-inspiration": "Web design inspo",
 };
 
 export function blogHeroAlt(slug: string, image: string): string {
@@ -2899,6 +3245,9 @@ export const RELATED_HEADINGS: Record<string, string> = {
   "craft-commerce-tutorial-video": "Related Blogs",
   "craft-cms-3-server-requirements": "Related Craft Blogs",
   "the-benefits-of-using-craft-cms": "Related Blogs",
+  "craft-cms-tutorial-video": "Related Blogs",
+  "the-benefits-of-using-shopify": "Related Blogs",
+  "we-love-craft-cms": "Related Blogs",
 };
 
 // Live alt text of an author avatar. The live alt is a property of the

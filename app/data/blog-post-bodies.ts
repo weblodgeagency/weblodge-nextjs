@@ -20,7 +20,16 @@ export type BlogPostBlock =
       quoteAttribution?: string;
     }
   | { tag: "ul" | "ol"; items: string[] }
-  | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string }
+  // Round 39 (check 38, item 2): live wraps some article figures in a
+  // link — <figure><a href="..."><img ...></a></figure> — with the img
+  // carrying no alt, so the link is UNNAMED in the accessibility tree
+  // (4-creative-ecommerce-websites x4, 5-of-the-most-inspiring-event-
+  // websites x5). `link` is that href; `emptyLinkBefore` is live's
+  // extra empty <a href="..."></a> before the image link in the Le
+  // Petit Salon figure only. The class is live's verbatim content-link
+  // class (inert here — the replica has no Tailwind — kept for exact
+  // DOM parity).
+  | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string; link?: string; emptyLinkBefore?: boolean }
   | { tag: "video"; src: string; poster?: string }
   | { tag: "iframe"; src: string; title?: string }
   | { tag: "table"; html: string }
@@ -4956,7 +4965,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "Image Credit: Shopify, retail eCommerce sales compound annual growth rate forecast (CAGR), 2020–2024. Sourced from <a href=\"https://www.statista.com/statistics/220177/b2c-e-commerce-sales-cagr-forecast-for-selected-countries/\">Statista</a><a href=\"https://www.shopify.com/plus/guides/global-ecommerce?itcat=plusblog&amp;itterm=how-to-do-smart-global-ecommerce\"></a>"
+      "html": "Image Credit: Shopify, retail eCommerce sales compound annual growth rate forecast (CAGR), 2020–2024. Sourced from <a href=\"https://www.statista.com/statistics/220177/b2c-e-commerce-sales-cagr-forecast-for-selected-countries/\">Statista</a><a href=\"https://www.shopify.com/plus/guides/global-ecommerce?itcat=plusblog&amp;itterm=how-to-do-smart-global-ecommerce\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a>"
     },
     {
       "tag": "p",
@@ -7803,7 +7812,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-13.11.48.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625833976&s=8252fa38dc0b8321459d402129502a81",
-      "alt": ""
+      "alt": "",
+      "link": "https://www.petfinn.com/"
     },
     {
       "tag": "p",
@@ -7824,7 +7834,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-13.36.18.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625834653&s=6f7f4bcb7e1993774a85327fffc11c58",
-      "alt": ""
+      "alt": "",
+      "link": "https://www.myafterglo.com/"
     },
     {
       "tag": "p",
@@ -7849,7 +7860,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-13.59.56.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625835691&s=ac767998bcc414f2dc678885ed153b15",
-      "alt": ""
+      "alt": "",
+      "link": "https://sandlandsleep.com/"
     },
     {
       "tag": "p",
@@ -7874,7 +7886,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-14.15.45.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625837430&s=4f23b8dca3347d34e3cd0a871fb0196f",
-      "alt": ""
+      "alt": "",
+      "link": "https://www.queengarnet.com/"
     },
     {
       "tag": "p",
@@ -7905,7 +7918,9 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-09.37.31.png?w=3064&h=1820&q=100&auto=format&fit=crop&dm=1625819920&s=a250f89be4be946ecc1a15df5e17b1c7",
-      "alt": ""
+      "alt": "",
+      "link": "https://www.lpslyon.fr/",
+      "emptyLinkBefore": true
     },
     {
       "tag": "p",
@@ -7922,7 +7937,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/mutek.jpeg?w=1800&h=1125&q=100&auto=format&fit=crop&dm=1625821719&s=85c2cf1564e99ac7984d868543d34e50",
-      "alt": ""
+      "alt": "",
+      "link": "https://montreal.mutek.org/"
     },
     {
       "tag": "p",
@@ -7939,7 +7955,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-10.20.10.png?w=3068&h=1820&q=100&auto=format&fit=crop&dm=1625822433&s=c4d71456835b9281c73b947a59c210b5",
-      "alt": ""
+      "alt": "",
+      "link": "https://benjaminrighetti.com/"
     },
     {
       "tag": "p",
@@ -7956,7 +7973,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-11.46.03.png?w=3240&h=1840&q=100&auto=format&fit=crop&dm=1625827623&s=56684446cbc6bf4d40d855b71a16217d",
-      "alt": ""
+      "alt": "",
+      "link": "https://www.chiaraluzzana.com/"
     },
     {
       "tag": "p",
@@ -7973,7 +7991,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-12.02.33.png?w=3168&h=1790&q=100&auto=format&fit=crop&dm=1625828799&s=038280443be81f43d81345124e5a9fd2",
-      "alt": ""
+      "alt": "",
+      "link": "https://summit.klarna.design/"
     },
     {
       "tag": "p",
@@ -16829,7 +16848,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h2",
-      "html": "<a href=\"https://www.springboardsupplies.co.uk/collections/early-years-messy-play\"></a>SEO"
+      "html": "<a href=\"https://www.springboardsupplies.co.uk/collections/early-years-messy-play\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a>SEO"
     },
     {
       "tag": "p",
@@ -18549,6 +18568,14 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "p",
       "html": "Image above: <a href=\"https://airbnb.design/introducing-airbnb-cereal/\">https://airbnb.design/introduc...</a>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://airbnb.design/introducing-airbnb-cereal/\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://airbnb.design/introducing-airbnb-cereal/\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a><a href=\"https://airbnb.design/introducing-airbnb-cereal/\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a>"
     },
     {
       "tag": "img",
@@ -20352,7 +20379,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/craft-cms-vs-wordpress/\"></a>With the recent turbulence in the WordPress ecosystem, many website owners and developers are re-evaluating their CMS choices. While WordPress has served millions well, its dominance has also led to some inherent challenges:"
+      "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/craft-cms-vs-wordpress/\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a>With the recent turbulence in the WordPress ecosystem, many website owners and developers are re-evaluating their CMS choices. While WordPress has served millions well, its dominance has also led to some inherent challenges:"
     },
     {
       "tag": "ol",
@@ -21001,7 +21028,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"\">https://www.netflix.com/gb/</a>"
+      "html": "<a class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\">https://www.netflix.com/gb/</a>"
     },
     {
       "tag": "p",
@@ -21014,7 +21041,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"\"></a><a href=\"http://www.nationalgeographic.com/magazine/2016/05/yellowstone-national-parks-bears-video/\">http://www.nationalgeographic.com/magazine/2016/05/yellowstone-national-parks-bears-video/</a>"
+      "html": "<a class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a><a href=\"http://www.nationalgeographic.com/magazine/2016/05/yellowstone-national-parks-bears-video/\">http://www.nationalgeographic.com/magazine/2016/05/yellowstone-national-parks-bears-video/</a>"
     },
     {
       "tag": "p",
@@ -21027,7 +21054,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"\"></a><a href=\"http://www.techstyle.com/\">http://www.techstyle.com/</a>"
+      "html": "<a class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a><a href=\"http://www.techstyle.com/\">http://www.techstyle.com/</a>"
     },
     {
       "tag": "p",
@@ -21053,7 +21080,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
-      "html": "<a href=\"https://madebyshape.co.uk/\"></a><a href=\"https://madebyshape.co.uk/\">https://madebyshape.co.uk/</a>"
+      "html": "<a href=\"https://madebyshape.co.uk/\" target=\"_blank\" class=\"underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600\"></a><a href=\"https://madebyshape.co.uk/\">https://madebyshape.co.uk/</a>"
     },
     {
       "tag": "p",
@@ -24781,6 +24808,2492 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=66d6195fe8106286a348a97bdab3c753",
       "alt": "Andy smiles during a team meeting at the MadeByShape studio",
       "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=b0cbd345850c8ef992ec4ed0f229a48b 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=fcc9a6964a9acb24fcc6b1f63eb86522 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=841c47e77c778f92206945fce0983057 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=90356fad74778c9d37dada12f09c9601 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=16c466db44c7260924743b1b05465ee0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=8f48c679ce26a0266f37631ffef88341 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=0dc62fd50876373b4d66b59f5fbdad38 2000w"
+    }
+  ],
+  "best-hotel-websites": [
+    {
+      "tag": "p",
+      "html": "Have you ever struggled to find a place to stay when looking to take a trip somewhere, whether it be a long weekend trip somewhere far from home, or somewhere abroad for a sunny holiday. Some of these hotel websites push the boundaries with creativity and functionality."
+    },
+    {
+      "tag": "p",
+      "html": "Here are my favourite hotel websites which I use either as inspiration, or to find somewhere to stay."
+    },
+    {
+      "tag": "h2",
+      "html": "Once in a lifetime"
+    },
+    {
+      "tag": "p",
+      "html": "A&nbsp;Luxury hotel&nbsp;website with a nice blue and gold colour palette, and a mixture of serif and san serif fonts... The website is such a nice experience, with slideshows, hovers and CTA's throughout. Which not only look nice, but let's you learn about the hotels history, and location."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.once-lifetime.com/en\">https://www.once-lifetime.com/en</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=3b55f5a0269d30ac6db1313b2a5d00a9",
+      "alt": "Once in a lifetime",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=bb726deb6febe0b49ec0569cd70ec4d2 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=b330f27368231c84fe32b39a787c65a1 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=9011555f69a1e077c94d7cf133251e28 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=4d95a14b3a9d4412b11af50bc751835f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=939e8c8892e25ef7b47e0fdb400c257d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=6624139dcbcc22fbfdbc411eda5b1030 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Once-in-a-lifetime.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983066&s=0ba417684b7d537cd6268c96903bb958 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "ULTIMA GSTAAD"
+    },
+    {
+      "tag": "p",
+      "html": "A hotel group who curate and build luxury hotels in the best locations all over the world.&nbsp;The landing page of this site consists of a single line heading and an auto playing video in the background, just by sitting at watching this 30 second clip I&nbsp;feel like I&nbsp;want to stay here. It's quite evident that these hotels are&nbsp;5* hotels in prime locations all over the world.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.ultimacollection.com/en\">https://www.ultimacollection.com/en</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=d40e648728d93447da1aa050d9bd49d2",
+      "alt": "ULTIMA GSTAAD",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=a16612b56a4a1d39c17f70716953670d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=ef620bb358286af2f337bee52b7388e4 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=112457da7f8c6b60d2dc85a691e2d8a6 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=dc3c0be8f12734a5d8168a0975789ac2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=185d22c548cc0d1c488591c67d2ec615 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=7ae95c3677abc9e9a39611a21be27f16 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/ULTIMA-GSTAAD.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983069&s=505ae80e91fc741d2f6326ae3369b0c3 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Fuente Real"
+    },
+    {
+      "tag": "p",
+      "html": "A nice, minimal and modern website design with an oversized hero heading. The pale creme background with a nice green brand colour make for a nice user experience, the photography is outstanding which helps to give the user a nice feel for the place."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://fuentereal.es/\">https://fuentereal.es/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=49c6f87c1f4fbce9e23cab152fa9e6e6",
+      "alt": "Fuente Real",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=7925eee5283283265de3c0a78f3d29c6 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=3757c7c19e15fc512a6d3180c5cf6239 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=77e21de148556d78c594eacc399551c8 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=e0e8d9ba226ded0d6b5370dbf9a7ca21 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=389ea3a8833d097bafd6ebd525176c34 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=2bb0d9b64421d753b6fe00f7ca139e8c 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Fuente-Real.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983061&s=2fc6ca133d7af5fdbbffb2a534b1e7a3 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Luštica Bay"
+    },
+    {
+      "tag": "p",
+      "html": "Another website similar to&nbsp;ULTIMA GSTAAD above, where they use a minimal designed hero header and a long video in the background to portray the feel of the hotel and it's location. I&nbsp;like these websites as they let the photography breathe, allowing the user to get a sense of the place.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://lustica.dev.fleava.com/\">https://lustica.dev.fleava.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=cfb4ee25a3b5067e2d5238ef43efdc88",
+      "alt": "Luštica Bay",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=a1d13c03783bcddc2da1d54a6de23cd5 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=92c413c3cab044d6751c2f48eb9ac99a 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=090427a424bd7018a29f3f8126939f29 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=b963a3b3b864860f4f64360af6282970 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=b648822e0f93f221d21cfb92c472ddc7 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=196475c27df6b36f0d5c8f95ee7226fd 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Lus%CC%8Ctica-Bay.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983065&s=6b38de38c61e39e4efffbbb05eb688c6 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "K11 ARTUS - Hotel &amp; Residences"
+    },
+    {
+      "tag": "p",
+      "html": "Now this is a website which is very unique in it's presentation, with the slider animating around the circle time line... this has set activities in which the guest could partake in should they choose to stay at the hotel. It's a very fresh and modern take on a hotel website."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.artus.com.hk/\">https://www.artus.com.hk/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=3bed7295e3feaa9b819c931177fbfb6a",
+      "alt": "K11 ARTUS Hotel Residences",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=e3e2fe24cd966fe0c9cf76438f4885f4 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=073f685132f7de42a86c19f0f004b405 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=f5e4f46d63746708d6ea979875dac483 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=892d6d2525e0c7cfe4174c8c83eb8cd0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=985a97cb0090022bbd33f0e325f902c4 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=87b39876f73ed9c76caabb76709ee8c5 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/K11-ARTUS-Hotel-Residences.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983639&s=4b21f145e7216de02d948a5937f1f950 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Caprocat"
+    },
+    {
+      "tag": "p",
+      "html": "Located in Mallorca, Sopain… this hotel was taken on as a restoration challenge, transforming the facilities to use as a hotel whilst complying with strict local regulation. The building has been declared of cultural interest and listed as a national Monument."
+    },
+    {
+      "tag": "p",
+      "html": "The website reflects the hotels class, with high end, professional photography and stylistic serif fonts throughout. The website tells the story of the location, history and heritage of the hotel.."
+    },
+    {
+      "tag": "p",
+      "html": "With its bespoke booking system, it’s very easy reserve your dates to stay at the hotel…"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://caprocat.com/\">https://caprocat.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=588ce95eb34b37d64b769c644c692556",
+      "alt": "Caprocat",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=c50b40e46ba6e23ed12174447bb843b8 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=f5ac48866b1ac50d0449a5e1a0b3f255 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=6a1e6d0f6f3d9f18ebf2a2408b126afd 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=d6ab86e102d67157782e0a3a9a89cf9d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=921740c902834924d3734bf48b3a4356 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=0ec9db3a6396f78b003c705e030f4984 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Caprocat.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983055&s=bb35add78ef2636996c475f422090513 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "AirBNB"
+    },
+    {
+      "tag": "p",
+      "html": "A Hotel inspiration blog wouldn’t be the same without a mention to AirBnb… their growth over recent years has been pretty astounding, their vast selection of hotels, apartments, bob’s and even activities is quite impressive."
+    },
+    {
+      "tag": "p",
+      "html": "The UI is clean, minimal and functional, branding on point and the User Experience is pretty clean and works a treat. I can find exactly what I want fast, and easily and even find things I didn’t know I wanted."
+    },
+    {
+      "tag": "p",
+      "html": "Overall a very good website."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.airbnb.co.uk/\">https://www.airbnb.co.uk</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=71ea5c2c96f64ff776b400a4baefd943",
+      "alt": "Airbnb",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=634aa58d99bb6290022ddad9faee19fd 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=687ab09a81ada922ac32a37cb661e8f1 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=08597dc6a3bf17170542368d5b67223b 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=b410fac64ade867326e4150a6086a59a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=defd83ede8cc8d188bc35809b517a930 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=82d2e04bd0659c43072839596305cba5 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Airbnb.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983050&s=071ce48e99e542b2f17fb4936ad138cd 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Casa Cook"
+    },
+    {
+      "tag": "p",
+      "html": "Another website with strong photography, this brings the whole vibe of the hotel up a notch… Makes me wish I was there, the website is minimal, with a nice colour palette. Their soft Beige background with a selection of greys and black make the website complete."
+    },
+    {
+      "tag": "p",
+      "html": "I like the style of photography, which reflects their class well."
+    },
+    {
+      "tag": "p",
+      "html": "“Each of our hotels is a passion project; they fit seamlessly together, but are never the same. Whether framed by a mountain or the sea, we find inspiration in the surrounding landscapes as much as the local culture.”"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://casacook.com/\">https://casacook.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=5fbcc08cffab36619b82e1e033d75789",
+      "alt": "Casa Cook 1",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=2d8faa89f4b5f6caade7307c48edd11e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=8069d74ac600a39b2ec09c3b39c7ca4f 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=911cd04e11f6257dbb3883a57a258afd 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=6b47c1216ceb28e07e4f8876e2fc6fdc 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=f62fe0ae40a681a0a4b0414325386e09 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=2e47780cf0fb40ce09b7d2088d0f9027 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/Casa-Cook-1.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751566&s=1a2a457d675dbc51405fc7f057c418cb 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Blonde hedgehog"
+    },
+    {
+      "tag": "p",
+      "html": "Based in the quiet cobblestoned streets of Saint Anne that lead to Alderney’s dramatic coastlines, The hotel is a warm and welcoming haven composed of three buildings; Clarence House, The Corner House and The Blonde Hedgehog itself. Housing two suites, seven rooms and one cottage, the property is inspired by the rustic beauty and charm of this enamouring island and designed to be a true home away from home."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.blondehedgehog.com/\">https://www.blondehedgehog.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=3bf969a3c943e86f17a687f30fdbac9a",
+      "alt": "Blonde hedgehog",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=0252fdd1db440baeebf5fa77b0d42178 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=915edf4b40f4137dc6d209036b35bec7 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=9784d77a2f907811d27296d4af1e108f 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=a8d59165b5defa381bf5feb0354f78e2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=e768a671db6a61021600049bd4c5b9f2 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=174eb9bf301b6bf77451676cdce8ce62 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blonde-hedgehog.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983052&s=562525737cade78c6567a963b8e5927b 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Harts Head"
+    },
+    {
+      "tag": "p",
+      "html": "Perfect for all occasions, The Harts Head Inn is the ideal venue for a whole spectrum of celebration. From romantic dates to life's big parties we can tailor your experience accordingly."
+    },
+    {
+      "tag": "p",
+      "html": "“At the Hart's Head we epitomise great hospitality: Fantastic food which celebrates pub classics as well as weekly specials from head chef Graham, combined with a warm welcome from Dean and the team in stylish surroundings.”"
+    },
+    {
+      "tag": "p",
+      "html": "Harts head consists of seven, stylish en-suite bedrooms just above the pub, meaning you have all you need for a fabulous break in the Dales."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://hartsheadhotel.co.uk/\">https://hartsheadhotel.co.uk</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=3eb4fd1c4983eaffa340011e90a76154",
+      "alt": "Harts Head",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=27485dd1a8ac92e7643ce5ac60573cec 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=c004b5a363a7a505671407f3dd198dad 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=d429d3f5cdc299d489124f4db819962a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=afdb4cadf795b6a2c136500c53f16c1f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=64b0b59320231321978f21453ec3f5c8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=e5e4839c2aa9befa5360f0b01188cb8c 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Harts-Head.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983063&s=4a7a51d44e54186a08c5e0d9726e398f 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "11 Mirrors Hotel"
+    },
+    {
+      "tag": "p",
+      "html": "Absolutely love the buttons, the outlined circle adds a level of creativity to this already class site."
+    },
+    {
+      "tag": "p",
+      "html": "I like the oversized headers, the offset grid, yet keeping in some sort of structure."
+    },
+    {
+      "tag": "p",
+      "html": "The Call to Actions are clear, concise and obvious… and the photography (again) is top class… that seems to be a recurring theme with all of the websites I have found, the photography is second-to-none. Theres nothing worse than designing/building a website, then the client puts in low quality, cheap images which look like they’ve taken them on their mobile phones, no amount of creativity can offset the lack of quality content."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://11mirrors-hotel.com/\">https://11mirrors-hotel.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=4915edb265a3fbf1f12b80a70295c57d",
+      "alt": "11 Mirrors Hotel",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=9a3785fc6802fea49cd6d8ab08a3da39 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=4b1d0f08126b0b4a4b81c1bd2f5c2788 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=2ba1b21f4a99f9bb4b35fb855b4df5cd 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=ec8504c37214343dd8ca82b176079db7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=582e4a1b3c5683b321455a8a3fb98d47 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=4b4162e17e5877b061278341d98fd007 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/11-Mirrors-Hotel.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983048&s=9e7ea5d0222635f0e1db0205a096c9df 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "El Moderne"
+    },
+    {
+      "tag": "p",
+      "html": "Minimal header, booking functionality above the fold, hamburger navigation keeping things clean."
+    },
+    {
+      "tag": "p",
+      "html": "I like the slideshow feature with a full bleed image and large text over the top, works really well…"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://elmodernehotel.com/en/\">https://elmodernehotel.com/en/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=3746bbbee2a02a2143a8e9ac44942c6a",
+      "alt": "El Moderne",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=2928173ebef1320aca80a8ebcaa0ab06 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=45865480b08626bf9fb345052e5fe361 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=0ac180c44b38376c4b59a5401aa5b0cf 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=342a262d2162ff2e36182b1a5c34f43f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=5cf5e10f63c0121feb4bf1f855699f5d 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=2c5af51fe2af647deb8e92c62b98d3e4 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/El-Moderne.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641983059&s=db8b0769e821bac1f3e9110d0b50a81f 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Humbert Poyet"
+    },
+    {
+      "tag": "p",
+      "html": "Although not strictly a hotel website, this website is for an architecture company and I had to share it… the text overlay, large, quality images, and the slideshow scroll are very very nice."
+    },
+    {
+      "tag": "p",
+      "html": "I used this as inspiration for a few of my recent projects, not only for it’s fonts and style, but for its minimal look and feel… as a sort of reminder to myself that a website can be minimal and yet still look great. I sometimes get carried away adding elements, and functionality to my designs that the content and idea gets lost."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.humbertpoyet.com/\">https://www.humbertpoyet.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=7b73fddfcadf72fb459430f24a4fff4f",
+      "alt": "Humbertpoyet 1",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=30ba3076b3c48670833feb02cc53f2d6 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=895f62a9fadee39b1330cf5d7cc658e6 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=7d7cee6988e0be649b99c0f755a2eb39 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=763bb646eae42653a596d05fa853be3b 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=e1114e8bb2b6ca219716bb466b4216e2 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=2d96e54c44ff4c37add76b6ddf4197d2 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Top-10-best-hotel-websites/humbertpoyet-1.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751561&s=7f3028eae204de249f10b11bd399027c 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "These are just a selection of some of my favourite hotel websites I have come across recently whilst browsing various award sites, I like to constantly look what’s out there to keep up with trends and what other studios are doing. It’s my way of keeping my designs current, and stylish…"
+    },
+    {
+      "tag": "p",
+      "html": "There's also external places to check for inspiration for <a href=\"http://www.designrush.com/best-designs/websites\">best website design</a> practices."
+    }
+  ],
+  "craft-cms-tutorial-video": [
+    {
+      "tag": "p",
+      "html": "Ever wondered what CMS we use for all of our clients? We use something called <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a>, and here's&nbsp;a video walkthrough which you can see below outlining what Craft CMS is, what it can do, and how to use it.<br>"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://player.vimeo.com/video/547838747?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+    },
+    {
+      "tag": "h3",
+      "html": "Introduction to Craft CMS"
+    },
+    {
+      "tag": "p",
+      "html": "Take a look at <a href=\"https://theovoby.com/what-is-craft-cms-the-ultimate-guide\">Craft CMS</a>, As you log in, you’re taken to the dashboard. This shows you all of the different tab groups and pages you have set up on your <a href=\"https://madebyshape.co.uk/web-development/\">website</a>.&nbsp;All of the main navigation is shown on the left hand bar of the dashboard."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=0cfdefbf8c1a7ac9069d3c8bbdf0dac7",
+      "alt": "1 Dashboard",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=981b421c26caace2999bb80d535c3f58 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=09bc2ef01f5cfbe41600dfd3d3f4070c 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=49354fd8f418d2a88c3a74283ce8d511 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=a4abdf63c29a313ed1a21d1b5ac2c031 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=921205eb89b0a1a73ce5c90944b35f1b 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=35f5fdbeb26b3a017d3f02c2eb593599 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/1-Dashboard.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824243&s=38206f3c10e616b2f921e9fc480dfd49 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Editing a page in Craft CMS"
+    },
+    {
+      "tag": "p",
+      "html": "For this tutorial we’re going to go into the homepage first. As you can see the is a <a href=\"https://theovoby.com/an-easy-guide-to-craft-cms-pagination\">paginated</a> list of fields which populate that page on the website. One of the cool features of Craft is the ‘Live Preview mode’ this gives you a look at the live page by shrinking down the editable fields on the left hand side of the browser, meaning you can edit the website in real time allowing you to check the changes before putting them live."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=cfb890c0c6c3f8427df72f2faee96f94",
+      "alt": "2 Preview mode",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=90ac528849bba4e55ef4910ef3077d4a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=bb6a1ca592a36365c055d8b6f5e92de6 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=bc3e1653260dec65428e17fced595889 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=5461b8b1f9f2e0cf9c15da8b508ce1df 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=93ecb374c5c4b290e8f984aeeac14951 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=55b611d201e645e0fbdd3608a7a499b7 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/2-Preview-mode.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824244&s=5dae96beb55b4f4717ffaabeb844ff1b 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "How a website is made up in Craft CMS."
+    },
+    {
+      "tag": "p",
+      "html": "When we build a website, we split the site up into blocks, which are then added into the CMS. These blocks are grouped based on what the website design is like. Sections are made up of Headings, buttons, links and plain text fields."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=74f36896af1745995bc4ff02d1bcdc5e",
+      "alt": "3 How a website is made up",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=73a3682c8e0dd1e63a992a05b5a3a97c 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=a51c1d33a12b187edca6b3c913f5bf5b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=fc5ee7dbe3d555e15d9bf88a7d09fbcc 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=9c98a6337d94a2665ad654d3f7c2f694 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=f7db04bab63006095315a1702e9e071c 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=ad9bd0db423efa438ec579c9a46c207b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/3-How-a-website-is-made-up.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824245&s=b5d686faa9cfa5bea65ae43ac4ab3b92 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Craft CMS&nbsp;Drafts"
+    },
+    {
+      "tag": "p",
+      "html": "Craft CMS has a cool feature where every time you make a change to a page, it saves a draft. This means if you aren’t happy with the latest version of the page you can easily go back and choose a different version using the draft dropdown in the top right of the page."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=653287a5939e29045fa206e9b96f9f69",
+      "alt": "4 Drafts",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=8558aeb1cf9874d7aaf6a75581001866 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=c605c8aa8212c41a23e6011687e2dbef 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=744bada9963e35d1f02ff5fbaf58b96b 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=647578a495c4fdef0fe1a60ac7107531 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=84b73f8175a9eebe76c74dbc86df8a1c 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=48c83785bafe41c5be178c990ae3ae60 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/4.-Drafts.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824247&s=f1de3035af5a3d0ada218461ddb0a711 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Global Settings in Craft CMS"
+    },
+    {
+      "tag": "p",
+      "html": "Globals is where we set up fields for using across the site, this is particularly good for headings and footers. Again this page is really simple to use, it’s built up of sections and links which correlate to the front end of the website which the user will see."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=64f6e726592cf8bd8d91c0ae1e8516da",
+      "alt": "5 Globals",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=e809e4ffc25873dda96948d6c72a4aa2 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=65143c2425119f3d4f33400bfa695ebd 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=a86e7874f1b37b0741c9f111afd2a18a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=61955cec9352248d0cafa56a44dd9d6b 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=da5086120e8ebc86ac21bace41d816d3 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=ad3b995529f8e83b6fd24b9d0efc784b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/5-Globals.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824248&s=d22369428d1b32ee32252b1492193df8 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Categories in Craft CMS"
+    },
+    {
+      "tag": "p",
+      "html": "Craft CMS allows you to create categories for things like <a href=\"https://madebyshape.co.uk/work/\">Case Studies</a>, <a href=\"https://madebyshape.co.uk/web-design-blog/\">Blog</a>, and many other things. In this example we see there is a list of categories for the MadeByShape blog. These are very easy to add, edit, disable and remove with a few simple clicks."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=7d6b5e142119de0da7205a1f5bd627ff",
+      "alt": "6 Categories",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=dd6977f56e680b249288ff4c3463ad28 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=a1de94c2eb7ad1d328c978c4315e40fc 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=eda897c875e842bbca439a354ded5b53 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=92282af8a9b61716f0d55357b731d01f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=fc877df2237ec12fd9d412dbcc26a059 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=f3861d655ecced59aff2825c578c944a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/6-Categories.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=84432c78851f3fdea1e833eba53ef966 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "<a href=\"https://theovoby.com/understanding-craft-cms-and-assets\">Assets in Craft CMS</a>"
+    },
+    {
+      "tag": "p",
+      "html": "A more in depth version of the pop up window when you want to add an asset to an entry. This is where all of your websites images and videos are stored. From here you can preview an asset, download, edit and a few other things from the dropdown window in the top left of the browser using the ’cog’ dropdown"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=d93a9377c784c61160f2e1018c3be4f1",
+      "alt": "7 Assets",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=2cdfa793b6b7a39e0a48402c2daa7cf6 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=aa8a7a76cdfca8f95b4b67d6dbb31bb8 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=76d11701fbb3ce2a8ccd55b7702d4b0c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=84084525b8d242c3059bca807609f830 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=354cf86fda2c7f0f63d27e8a240b0cf6 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=2b89c7e66ffd900537ef526647894de7 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/7-Assets.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824249&s=4367ed5743b4f2b6209499b30993d102 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Image editor in Craft CMS"
+    },
+    {
+      "tag": "p",
+      "html": "Craft CMS has a built in image editor where you can edit an image (or asset) directly within the CMS, this saves a whole bunch of time having to download the asset, edit and re-upload."
+    },
+    {
+      "tag": "p",
+      "html": "Within the image editor you can rotate, flip, and crop the image. You can also choose the ‘focal point’ on the image. The focal point is helpful when scaling your browser, so you can choose which point is the most important point on an image, so that no matter what device the user views your website from the images are always perfect, this saves having images cropped wrong on certain window sizes or devices."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=b2a97aa137d8bb7f133d50624f3edac9",
+      "alt": "8 Image editor",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=86725f1de5a51898712b631807fdbe36 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=45f29a3065c66ef9c2ebe771ccf5063b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=c56e9e873eee8d74652e5f0e0a416506 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=a5fc36fc7d7f1221a43f799040a5bce8 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=45b910fd7295b9606dc32bd19d3359b9 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=22abb96e97f3412d08fdbfaa136e4dcc 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/8-Image-editor.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824251&s=a870ff2666d7554a4325c7cc93dc0023 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Craft CMS&nbsp;Plug ins"
+    },
+    {
+      "tag": "p",
+      "html": "Craft CMS has a whole host of <a href=\"https://theovoby.com/a-full-list-of-craft-cms-plugins-plus-what-they-do\">plugins</a> to help you with your every day website needs. We run through the few we have on our <a href=\"https://madebyshape.co.uk/\">MadeByShape</a> site currently and tell you the benefits of those plugins. You can find out more about <a href=\"https://madebyshape.co.uk/web-design-blog/the-benefits-of-using-craft-cms/\">Craft CMS&nbsp;plugins</a> from this blog post"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=e82edcffac091cc5c2611dc540cca432",
+      "alt": "9 Plug ins",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=dc22b91df50d3e6ecc11002e5fe9e191 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=b42bd3081bcb34670d959e98a3a22c51 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=ed5a06ca4631261eaeb1039660f7910e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=9f3899f6cd315388e0cbb4a4503f5d4e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=5dcb3b53d20046aaaf499c0519e800f8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=9aecccb9559983cdba1b26ea2d4eea70 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-Walkthrough/9-Plug-ins.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625824252&s=de770e16b712f60b1944747d4dd4dc5a 2000w"
+    }
+  ],
+  "do-you-need-to-be-on-all-social-media-channels": [
+    {
+      "tag": "p",
+      "html": "We see so many clients, individuals, agencies, businesses include links to social media accounts that are full of outdated content, blank content, incorrect links, poor content or misused content. So we ask the question - Do you actually need to be on every single social media platform under the sun? Or should you just use the ones that are best for <u>your</u> business?"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=5132b4ddad7aea4ee861b9ea8fa5db46",
+      "alt": "Kirsty checks social media during her lunch break",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=57e46554dbf9feb13fda3571488e344d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=a5bfb56355a3c047afa597cce5c13705 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=5c3e2ef5adfbcb9f9268cfb6b07cac87 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=62555e7e7f38338f73976f1c1bbf8a2c 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=76fb647c6b1051270f9f20eea03cb066 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=d25d40daa1367fb67f3caa0943046499 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-166.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333780&s=56726ed2753f9ff92c80928f499ee2a6 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "The benefits of using social media"
+    },
+    {
+      "tag": "p",
+      "html": "In 2019, it is estimated that there will be around <strong>2.77 billion</strong> social media users around the globe, up from <strong>2.46 billion</strong> in 2017. Social network penetration worldwide is ever-increasing, so there's an obvious reason why businesses want to engage with customers/clients via social media."
+    },
+    {
+      "tag": "h3",
+      "html": "1. Increase brand awareness"
+    },
+    {
+      "tag": "p",
+      "html": "With nearly half of the world’s population using social media platforms, they’re a natural place to reach new and highly targeted potential customers. It's a way of targeting people who have never heard of your brand before."
+    },
+    {
+      "tag": "h3",
+      "html": "2. Humanize your brand"
+    },
+    {
+      "tag": "p",
+      "html": "Most people&nbsp;do not trust a brand until they see “real-world proof” that the brand is keeping its promises and sticking to their ethos. Showing&nbsp;the human side of your brand is very important. People engage with brands that show emotion, listen to customers, connect, and be real. If we solely showcased our portfolio on social media, it would become boring. So we show a mixture of work, lifestyle, studio environment, team trips, advice and thought leadership etc."
+    },
+    {
+      "tag": "h3",
+      "html": "3. Thought leadership"
+    },
+    {
+      "tag": "p",
+      "html": "Showcase your opinion, voice your thoughts on industry topics and&nbsp;let everyone listen online. The people close to you understand your opinion, what your views are on certain matters - but there's a lot of people out there you've never met, are based further away from you, that would love to hear your thoughts. It's a great way of telling clients that you understand, and your direction would be X, but it's also a good way to stay ahead of competitors and provide real insights into hot topics."
+    },
+    {
+      "tag": "h3",
+      "html": "4. Oh yeh, I've seen them before..."
+    },
+    {
+      "tag": "p",
+      "html": "It's a great way to keep popping into a viewers memory. That client may not need a website right now, but in 6 months time when they need a website - you're in the forefront of their mind because they follow your content on social media. It needs to be active, it needs to be regular - staying in a viewers memory is hard, so you need to engage consistently."
+    },
+    {
+      "tag": "h3",
+      "html": "5. Increase web traffic"
+    },
+    {
+      "tag": "p",
+      "html": "It's quite simple. The more visits your get to your website, the more chance you have of...."
+    },
+    {
+      "tag": "h3",
+      "html": "6. Lead Generation"
+    },
+    {
+      "tag": "p",
+      "html": "And that's why we all perform marketing campaigns."
+    },
+    {
+      "tag": "h3",
+      "html": "7. Increase Sales"
+    },
+    {
+      "tag": "p",
+      "html": "Lead Generation is one thing, but increasing sales is even better. Using social media to engage and get a viewer interested is the start, make sure that your website provides the final data to convert that viewer into a customer."
+    },
+    {
+      "tag": "h3",
+      "html": "8. Brand Reputation"
+    },
+    {
+      "tag": "p",
+      "html": "Your brand reputation is SO important. We've worked in the industry for many years and reputation doesn't happen over night. It's built up through winning awards, producing good work, having repeat customers, good testimonials, happy clients, etc etc. Social media is a great way of building up that trust with viewers, and building the brand reputation with people you may have never met in real life. Their impression and view of your business can be positive or negative through content you create."
+    },
+    {
+      "tag": "h3",
+      "html": "9. Audience engagement"
+    },
+    {
+      "tag": "p",
+      "html": "A great way to get quick answers is by creating polls or asking questions on platforms like Twitter and Instagram. You get instant answers from a large number of people that are interested in your brand (because they follow you). This can help in defining business decisions, business improvements, upscale, etc."
+    },
+    {
+      "tag": "h3",
+      "html": "10. Competitor Stalking"
+    },
+    {
+      "tag": "p",
+      "html": "We all do it. Admit it. And if you don't do it, why not?! You should always keep a close eye on your competitors and what they're up to. Some brands don't update their blog often enough, so you don't really know what they're doing day to day via the website. Social media is a great way of gaining an insight into a competitor, quickly and easily."
+    },
+    {
+      "tag": "h3",
+      "html": "11. Stay on top of industry news"
+    },
+    {
+      "tag": "p",
+      "html": "I personally don't read Newspapers, Magazines etc. I gain industry news and updates via Newsletters and Social Media. It's a very quick way of keeping on top of the latest news and views. It's very easy to scroll for 20 minutes each morning and sieve through the good content from bad."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=46c6b5560cef6dd03ebbe5c60ce99ad7",
+      "alt": "Insta madebyshape",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=424cca56e6050a07ce5b511fe37c5b68 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=585e817276784b9e71a8004450bcad57 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=a694022123f9120930f07b1027720f7a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=6d4a651f358a369beb25b54c30b9b7fa 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=18183d104e3bf0536e0777ab0c39fdad 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=ee6c0ae962cdec4fb6f72979c981cdbe 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/insta-madebyshape.jpeg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751453&s=36205a9b0a5caade81d3023a80a78054 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "The negatives of using social media"
+    },
+    {
+      "tag": "p",
+      "html": "Most of the positives listed above can be turned into negatives if poor content is created, or not created at all. Which leads us onto the main question <strong>Do you need to be on all social media channels?</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "The answer is No, in my opinion."
+    },
+    {
+      "tag": "p",
+      "html": "I see far too many people creating social media accounts for the sake of it. Sometimes clients don't know why they are linking to social, they just create accounts because they know what Twitter is and the amount of users on the site. Or because their competitors uses a platform, they must do it. My opinion here is to do what is right for YOUR business."
+    },
+    {
+      "tag": "h3",
+      "html": "Don't create a social account if you can't manage it"
+    },
+    {
+      "tag": "p",
+      "html": "If you know that you're not going to have the time to update your Twitter Feed, or your Instagram - or whatever platform it is, then don't create it in the first place. A first impression can stick, whether it's positive or negative. so let's just say that you created a Twitter page in January 2018, posted a welcome message, then never posted again. Now imagine a client visiting your website, clicking on the Twitter icon and going to your page in April 2019. They will instantly think you are either too busy to deal with clients, can't be bothered, or the business has closed during that period. <u>SO, it's better not to have a Twitter page at all, rather than have a Twitter page that has no content.</u>"
+    },
+    {
+      "tag": "p",
+      "html": "The same goes for poor content.<br>"
+    },
+    {
+      "tag": "p",
+      "html": "If you have created a social page just for the sake of it, or felt like you had to do it because everybody else is - you will be found out. Struggling to regularly create new content, keep on top of it, produce industry insights, brand insights, etc. will catch up with you and be obvious to viewers. Just reposting a magazines tweets, retweeting articles from The Drum, posting 'Happy Friyay' isn't going to improve your brand, and it's not going to win you clients. If you don't have the time or the expertise to regularly create fresh content, then hire somebody to do it for you. Or don't create the page in the first place.<br>"
+    }
+  ],
+  "henry-zyda-studio-placement": [
+    {
+      "tag": "p",
+      "html": "As a soon to be graduate, going on placements is a great way to gain valuable knowledge, and experience. You learn how a studio works and all the extra bits that go with that, that you would not otherwise see as an outsider."
+    },
+    {
+      "tag": "p",
+      "html": "Over a 2 week period, I came to Shape alongside my busy schedule at University where I was undertaking my Final Major Project, which in itself is a huge workload."
+    },
+    {
+      "tag": "p",
+      "html": "Throughout my time at Shape, I was tasked to undertake lots of different types of Design work, From logos and signage, to Designing a website from scratch which I really enjoyed."
+    },
+    {
+      "tag": "p",
+      "html": "While at Shape one of the days I went on a visit to see a client with Andy, I found this experience invaluable, it was a real eye-opener to see how Andy deals with Clients. I learned a lot from seeing how he would interact and speak to clients which has helped me with my confidence, which will help me in future pitches for freelance jobs."
+    },
+    {
+      "tag": "p",
+      "html": "From the start to the end of my placement I saw an improvement in my work. Being around other designers in that environment helps as you begin to soak in valuable knowledge. I found that the speed I began to produce work at increased rapidly as well. Don’t get me wrong, I am still slower than the rest of the studio but I understand that speed comes with time and the more experience you gain."
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/12717113_1671615136459987_1828355761_n.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "Overall I have a really enjoyable time at Shape, I have taken away a lot from the experience there and it has made me a better designer for it."
+    },
+    {
+      "tag": "p",
+      "html": "It's been a pleasure having Henry in the studio. Why not go check him out!"
+    },
+    {
+      "tag": "p",
+      "html": "Portfolio: <a href=\"http://henryzyda.com/\">http://henryzyda.com/</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Email: <a href=\"mailto:design@henryzyda.com\">design@henryzyda.com</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Instagram: <a href=\"https://www.instagram.com/henry_zyda/\">https://www.instagram.com/henry_zyda/</a>"
+    },
+    {
+      "tag": "p",
+      "html": "Twitter:  <a href=\"https://twitter.com/henry_zyda\">@henry_zyda</a>"
+    }
+  ],
+  "how-to-avoid-web-design-cowboys": [
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/01-a-price-tells-you-nothing.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "It doesn't take much to find dozens of online agencies promising a completely bespoke website for under £100, industry prices vary from agency to agency but there is usually a ball-park figure which is sure to get your quality for money. I can almost guarantee that if you decide to go with the bargain prices under £100, £500, £1,000 etc. you are more than likely to lose that money in the long run as the website won’t do anything for your business. You may aswell take your hard earned cash and burn it, because these poor quality, ugly looking excuse for a website will not get you any business for your company."
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/02-business.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "If you try to cut corners and go with the cheapest solution it’s more than likely to lose you money in the long run if the website gets any bugs or fixes, or you need to update it and they insist on doing all the content themselves whilst charging you expensive amounts of money to do so. Use specialists, who win awards for building creative solutions rather than a company who 'also' does web design."
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/portfolio.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "At first glance, any portfolio can look out of this world, you see work which is of a very high standard and like most of their stuff. Make sure you search religiously throughout all of their projects, go to the live sites and see if the functionality is as good as it looks. Is the website as good as you initially thought?"
+    },
+    {
+      "tag": "p",
+      "html": "You may even want to contact the owner of the website and ask who designed and built it, you’d be surprised at how many cowboy designers use other peoples work and try to pull it off as their own!"
+    },
+    {
+      "tag": "p",
+      "html": "Is their own website good? May sound like a stupid question. But if their own website isn't great, then how will they create a good website for you?"
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/meet_them.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "Book a meeting with your chosen designer, meet to have a coffee, go to their studio, invite them to your place.. however you decide to do it, just make sure you do it."
+    },
+    {
+      "tag": "p",
+      "html": "If they refuse to meet in person, and insist it isn't important then they are sure to be a little dodgy, and you should question whether they are legit."
+    },
+    {
+      "tag": "img",
+      "src": "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/locked_in.jpg",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "Some web designers have contracts which state the code for your website, meaning they own the website. You are unaware of this until you want to change servers or go with another agency and they hold your website hostage, and then have the cheek to charge you to buy it back, you paid good money for their service and the website still doesn't belong to you."
+    },
+    {
+      "tag": "p",
+      "html": "Do they have testimonials? Have you followed up those testimonials? How did you find them? Did somebody recommend them? If so, why? All questions you should think about before starting a new project with a new agency. It's important to do your research, meet them, discuss the project, and get everything in place before you pay any deposits or invoices."
+    },
+    {
+      "tag": "p",
+      "html": "If you need a website, and are unsure as to what agency to go with don’t hesitate to get in touch with us. Give us a <a href=\"https://madebyshape.co.uk/contact\">Call</a> or <a href=\"https://madebyshape.co.uk/contact\">Email us</a> for a chat about your projects."
+    }
+  ],
+  "inspirational-design-quotes-for-web-designers-and-graphic-designers": [
+    {
+      "tag": "p",
+      "html": "Inspirational quotes are becoming more and more popular on social media these days, especially instagram. We recently&nbsp;expanded our studio, adding a brand new kitchen and a meeting&nbsp;room.&nbsp;In the past, we have commissioned illustrators to decorate sections of our walls and use their freehand talent to include inspiraitonal quotes and illustrations that represnt our brand and vision."
+    },
+    {
+      "tag": "p",
+      "html": "Now with freshly painted walls, it's time to choose a new quote for our studio that will inspire and impress clients visiting us for the first time. More than likely this quote with inspire and touch new clientele who have never visited us before. On that note, here's some popular inspirational design quotes found online for your viewing. If you're looking for inspiration on a design project you'r working on, decoraitng your studio, looking for content to use on your social media accounts or for whatever other reason, I hope you find some use of these motivational quotes."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Frank-Chimero_2022-10-20-115632_qsif.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266993&s=b6a9aedf87fd0a7b3019772974c1dd54",
+      "alt": "Frank Chimero"
+    },
+    {
+      "tag": "p",
+      "html": "“People ignore designs that ignore people”<br>Frank Chimero"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.creativeboom.com/features/frank-chimero/\">Creativeboom.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Diana-Santos.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266886&s=2c8aca6523f3ff7651f5e6f371dc8b9d",
+      "alt": "Diana Santos"
+    },
+    {
+      "tag": "p",
+      "html": "“Creativity is nothing but the way to solve new problems.”<br>Diana Santos"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.themarginalian.org/2012/06/15/charles-eames-quotes/\">Themarginalian.org</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Charles-Eames.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266741&s=0361dd0f4aa58d991696d3f3f687fae0",
+      "alt": "Charles Eames"
+    },
+    {
+      "tag": "p",
+      "html": "“The role of the designer is that of a good, thoughtful host anticipating the needs of his guests.”<br>Charles Eames"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.themarginalian.org/2012/06/15/charles-eames-quotes/\">Themarginalian.org</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Matheus-Menezes.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666266214&s=761b17a2b5ad51fac8dbab95f8574f38",
+      "alt": "Matheus Menezes"
+    },
+    {
+      "tag": "p",
+      "html": "“The alternative to good design is always bad design. There is no such thing as no design.”<br>Matheus Menezes"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.designinnovationglobal.com/events-design-thinking/speakers/shawn-johnson\">Designinnovationglobal.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Shawn-Johnson.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265951&s=80e032b890fb4a16f275f59e83a29860",
+      "alt": "Shawn Johnson"
+    },
+    {
+      "tag": "p",
+      "html": "“You must develop trust within your organization to create a fearless mentality that is supportive, aligned and collaborative.”<br>Shawn Johnson"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.designinnovationglobal.com/events-design-thinking/speakers/shawn-johnson\">Designinnovationglobal.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Detria-Williamson.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265641&s=ad47e6a06f5aab4cf63330adb5b99cef",
+      "alt": "Detria Williamson"
+    },
+    {
+      "tag": "p",
+      "html": "“When you really go for inclusion and belonging, that’s when you start to see retention. That’s when you start to see innovation and heightened creativity.”<br>Detria Williamson"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.invisionapp.com/inside-design/detria-williamson-design-better-podcast/\">Invisionapp.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Mohamed-Saad.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265478&s=204001f8fc65d80aedc8b6da7bf9eafb",
+      "alt": "Mohamed Saad"
+    },
+    {
+      "tag": "p",
+      "html": "“A successful website does three things:&nbsp;It attracts the right kinds of visitors.&nbsp;Guides them to the main services or product you offer.&nbsp;Collect Contact details for future ongoing relation.\"<br>Mohamed Saad"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.artstation.com/mohamedsaad\">Artstation.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Leland-Dieno.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666265158&s=f8142895d4c313ee1f69a1869e1416c3",
+      "alt": "Leland Dieno"
+    },
+    {
+      "tag": "p",
+      "html": "“Your website is the center of your digital eco-system, like a brick and mortar location, the experience matters once a customer enters, just as much as the perception they have of you before they walk through the door.”<br>Leland Dieno"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://unfckwp.com/\">Unfckwp.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Steve-Krug.jpg?w=1250&h=1000&q=100&auto=format&fit=crop&dm=1666264898&s=ffa1b3cfce7b74f25ccb86e705dd9dd4",
+      "alt": "Steve Krug"
+    },
+    {
+      "tag": "p",
+      "html": "“If there’s one thing you learn by working on a lot of different Web sites, it’s that almost any design idea–no matter how appallingly bad–can be made usable in the right circumstances, with enough effort.”<br>Steve Krug"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://theagilerevolution.com/tag/steve-krug/\">Theagilerevolution.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Milton-Glaser.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696112&s=ae9ee808c997d017c8fffe99f955a1cb",
+      "alt": "Milton Glaser"
+    },
+    {
+      "tag": "p",
+      "html": "“There are three responses to a piece of design – yes, no, and WOW! Wow is the one to aim for.”<br>Milton Glaser"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.grapheine.com/en/history-of-graphic-design/milton-glaser-graphic-design\">Grapheine.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Rand.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696125&s=177c3e294a027e494359ff878a399dda",
+      "alt": "Paul Rand"
+    },
+    {
+      "tag": "p",
+      "html": "“The public is more familiar with bad design than good design. It is, in effect, conditioned to prefer bad design, because that is what it lives with. The new becomes threatening, the old reassuring.”<br>Paul Rand"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://paulrand.design/work/\">Paul Rand's website</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paula-Scher.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696128&s=e7687713cc132c043292830619dc587f",
+      "alt": "Paula Scher"
+    },
+    {
+      "tag": "p",
+      "html": "“It’s through mistakes that you actually can grow. You have to get bad in order to get good.”<br>Paula Scher"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.hotfootdesign.co.uk/white-space/paula-scher-exhibition-manchester/\">Hotfootdesign.co.uk</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Michael-Bierut.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696110&s=45d277532abc2ef44997c04d26710d17",
+      "alt": "Michael Bierut"
+    },
+    {
+      "tag": "p",
+      "html": "“If you do good work for good clients, it will lead to other good work for other good clients. If you do bad work for bad clients, it will lead to other bad work for other bad clients.”<br>Michael Bierut"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.designboom.com/design/michael-bierut-interview/\">Designboom.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Antoine-de-Saint-Exup%C3%A9ry.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696093&s=15c9e6a0eed83382ee485edfeb1c41b1",
+      "alt": "Antoine de Saint-Exupéry"
+    },
+    {
+      "tag": "p",
+      "html": "“A designer knows he has achieved perfection not when there is nothing left to add, but when there is nothing left to take away.”<br>Antoine de Saint-Exupéry"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://catalog.obitel-minsk.com/blog/2019/10/antoine-de-saint-exupery-as-a-christian\">Catalog.obitel-minsk.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Neville-Brody.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696114&s=8ef28e86a639e5b4f87a834523d482ea",
+      "alt": "Neville Brody"
+    },
+    {
+      "tag": "p",
+      "html": "“Digital design is like painting, except the paint never dries.”<br>Neville Brody"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://medium.com/@evacrawfordmckee/typographers-neville-brody-5b192ad6757a\">Medium.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Joshua-Brewer.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696106&s=9b2ca9fade7b87c05e59fb59c7e91fdc",
+      "alt": "Joshua Brewer"
+    },
+    {
+      "tag": "p",
+      "html": "“Socrates said, “Know thyself.” I say, “Know thy users.” And guess what? They don’t think like you do.”<br>Joshua Brewer"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://blog.uxfol.io/how-to-become-a-great-designer/\">Blog.uxfol.io</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Saul-Bass.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696132&s=4f4aa6b8c97417fc69460cc7345af782",
+      "alt": "Saul Bass"
+    },
+    {
+      "tag": "p",
+      "html": "“I want to make beautiful things, even if nobody cares, as opposed to ugly things. That’s my intent.”<br>Saul Bass"
+    },
+    {
+      "tag": "p",
+      "html": "Photograph © <a href=\"http://www.thelooniverse.com/\">Harrie Verstappen</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Frank-Chimero.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696096&s=11cfd956a41e59fddadd3fc7fce508f1",
+      "alt": "Frank Chimero"
+    },
+    {
+      "tag": "p",
+      "html": "“Good design is all about making other designers feel like idiots because that idea wasn’t theirs.”<br>Frank Chimero"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://frankchimero.com/\">Frankchimero.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Lindon-Leader.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696108&s=0377653af21e6c837f46b040ada0ee0d",
+      "alt": "Lindon Leader"
+    },
+    {
+      "tag": "p",
+      "html": "“I strive for two things in design: simplicity and clarity. Great design is born of those two things.”<br>Lindon Leader"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.disruptorawards.com/2014-honoree-blog/2018/12/29/lindon-leader\">Disruptorawards.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Jeffrey-Zeldman.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696102&s=b55315e46a6b20c7a2fe7d02d536de0f",
+      "alt": "Jeffrey Zeldman"
+    },
+    {
+      "tag": "p",
+      "html": "“Content precedes design. Design in the absence of content is not design, it’s decoration.”<br>Jeffrey Zeldman"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.zeldman.com/about/\">Zeldman.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Trish-Parr.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696135&s=c373f890b6e864d60ffe23752c81b155",
+      "alt": "Trish Parr"
+    },
+    {
+      "tag": "p",
+      "html": "“If you think math is hard, try web design.”<br>Trish Parr"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.linkedin.com/in/trishparr/?originalSubdomain=ca\">Linkedin.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Steve-Jobs.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696134&s=c7d9add8848fde878ac916e9faec41d0",
+      "alt": "Steve Jobs"
+    },
+    {
+      "tag": "p",
+      "html": "“Design is not just what it looks like and feels like. Design is how it works.”<br>Steve Jobs"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.macworld.com/article/540956/steve-jobs-apple-path-to-success.html\">Macworld.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Ralf-Speth.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696130&s=30250cf6b5f9794a419b02e572999fca",
+      "alt": "Ralf Speth"
+    },
+    {
+      "tag": "p",
+      "html": "“If you think good design is expensive, you should look at the cost of bad design.”<br>Ralf Speth"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://royalsociety.org/people/ralf-speth-10607/\">Royalsociety.org</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Irene-Etzkorn.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696099&s=abe5dec122270bfed09bb0c8e2e0c0aa",
+      "alt": "Irene Etzkorn"
+    },
+    {
+      "tag": "p",
+      "html": "“There is no such thing as a boring project. There are only boring executions.”<br>Irene Etzkorn"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.siegelvision.com/ireneetzkorn\">Siegelvision.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Cookson.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696122&s=bd05354d86fadacf6791799b1579dcc0",
+      "alt": "Paul Cookson"
+    },
+    {
+      "tag": "p",
+      "html": "“Websites promote you 24/7: No employee will do that.”<br>Paul Cookson"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://soundcloud.com/paul-cookson-poet\">Soundcloud.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Arden.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696116&s=000eaf932d5ed1dc99fda2f2ba1d6026",
+      "alt": "Paul Arden"
+    },
+    {
+      "tag": "p",
+      "html": "“It’s not how good you are, it’s how good you want to be”<br>Paul Arden"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"http://scampblog.blogspot.com/2008/04/paul-arden.html\">Scampblog.blogspot.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Cookson-2.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696118&s=46e63e785bf3b7b6340fa74b93fdea93",
+      "alt": "Paul Cookson"
+    },
+    {
+      "tag": "p",
+      "html": "“Great web design without functionality is like a sports car with no engine.”<br>Paul Cookson"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.edgehill.ac.uk/news/2020/04/award-winning-edge-hill-poet-backs-liverpools-year-of-reading-campaign/\">Edgehill.ac.uk</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Joe-Sparano.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696104&s=f29bea3bf452b4262e4bbb48074fd170",
+      "alt": "Joe Sparano"
+    },
+    {
+      "tag": "p",
+      "html": "“Good design is obvious. Great design is transparent.”<br>Joe Sparano"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://twitter.com/modoinc/status/1389612409770450954\">Twitter.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Paul-Cookson-3.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696121&s=ea6027077de79653a4e35b7ee3b189e6",
+      "alt": "Paul Cookson"
+    },
+    {
+      "tag": "p",
+      "html": "“Websites should look good from the inside and out.”<br>Paul Cookson"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://worldstorytellingcafe.com/paul-cookson/\">Worldstorytellingcafe.com</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Inspirational-design-quotes/Andy-Warhol.jpg?w=2500&h=2000&q=100&auto=format&fit=crop&dm=1652696091&s=dd6894a17a0a55d603b9b1677224e3b6",
+      "alt": "Andy Warhol"
+    },
+    {
+      "tag": "p",
+      "html": "“The idea of waiting for something makes it more fascinating”.<br>Andy Warhol"
+    },
+    {
+      "tag": "p",
+      "html": "Source: <a href=\"https://www.britannica.com/biography/Andy-Warhol\">Britannica.com</a>"
+    },
+    {
+      "tag": "p",
+      "html": "We hope these curated design quotes spark inspiration and drive your creativity, whether you're revamping your digital platforms, brainstorming for your next big project, or simply looking for a fresh perspective in your design journey. Each quote aims to ignite a passion for design that resonates deeply and encourages innovative thinking."
+    },
+    {
+      "tag": "p",
+      "html": "If you feel inspired and wish to discuss creative ideas, or if you're curious about implementing these philosophies in your own projects, pop into our studio! We'd love to meet, share ideas, and help bring your creative visions to life. <a href=\"https://madebyshape.co.uk/contact/\">Get in touch.</a>&nbsp;"
+    }
+  ],
+  "life-after-university-on-the-other-side-of-the-fence-working-at-shape": [
+    {
+      "tag": "p",
+      "html": "<strong>Wednesday this week marked 3 months since I went full-time at Shape design studio after finishing 2 years at The University of Salford.</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "Earlier last week I attended my graduation held at the Lowry, outside the university building at Media city. Finishing with a 1st class honours made all of the hard work seem worth it."
+    },
+    {
+      "tag": "p",
+      "html": "It was around the time I was starting my Final Major Project at University, Some time in early February when I come across a recent <a href=\"https://madebyshape.co.uk/web-design-blog/how-to-get-work-experience-at-a-web-design-agency/\">blog post</a> on Shapes website outlining they were looking for a young, designer with a sense of humour for 3 weeks placement.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>At first I didn't get the innuendo being used and frankly I am a little embarrassed if I'm honest!</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "I think I may have been a little blinded with sheer excitement at the prospect of getting the chance to get some valuable work experience in a Studio which had a portfolio of clients some would dream of working with!"
+    },
+    {
+      "tag": "p",
+      "html": "I remember rushing to my computer early the next morning and sitting there hour after hour putting together a pdf online portfolio good enough for them to consider me. Most studios don’t see much of the applicant, and the hardest thing is putting a personality to the emails or wrk you send but I was in a unique position as Andy and Jason, both owners at Shape were my tutors at University and I got to know them well, more so Jason as we both had an obsession with all things bikes."
+    },
+    {
+      "tag": "p",
+      "html": "This, I feel was what set me apart from the many other applicant who were in my class, as I has similar interest and personality as Andy and Jason, Nevertheless I still felt some pressure to put together a quality, well designed portfolio which not only showcased my talents as a designer, but showed I was the “Prawn” they were looking for."
+    },
+    {
+      "tag": "p",
+      "html": "I remember I made a cringe worthy rip-off of the Starbucks logo.. Picture it, Same colours, same fonts.. but replacing the mermaid with a prawn, Cringe.. I know but it did the trick, I got an email straight back asking me to give the studio a call."
+    },
+    {
+      "tag": "p",
+      "html": "The next day I started my 3 weeks placement. For the duration of my FMP at University I attended the Studio 3 days a week, going in every Tuesday, Wednesday, Thursday with the following 2 days spent attending University to complete my work I had there. Looking back it was a busy period with me having to spend most of my spare time in the evenings doing my Final Major Project. I finished university with an open mind after completing almost 10 weeks placement at Shape and seeing first hand, how working in a design studio differs from life as a student."
+    },
+    {
+      "tag": "p",
+      "html": "Everyone knows, and gets given the same boring talks from their tutors about how easy we have it as students and how we will have a shock when leaving education to get a job, with the tutors being partly right in the fact that it is generally hard work and at times stressful working this profession, I am really enjoying working since leaving university! I wouldn't change it for anything."
+    },
+    {
+      "tag": "p",
+      "html": "At university we generally had 6 or 7 weeks to complete a brief, which was usually an advertising campaign or a small branding re-design, with us getting a mind-blowing full year to design and build a website with 3 working pages."
+    },
+    {
+      "tag": "p",
+      "html": "<strong><em>Working couldn't be any more different than that at University, I must admit I thought Andy was joking when I got my first full website design with him giving me 2 days to fully complete.</em></strong>"
+    },
+    {
+      "tag": "p",
+      "html": "Up to now, 3 months in I have designed almost 10 websites, not to mention the numerous smaller briefs, the odd logo, adding extra pages to existing websites making for a thick portfolio of work, as apposed to the one I had built in the 5 years I spend in education from the 3 years spent at College after School, to moving on to 2 years at University."
+    },
+    {
+      "tag": "p",
+      "html": "Clients include:"
+    },
+    {
+      "tag": "p",
+      "html": "Mike Moran Illustration, <a href=\"http://madebyriley.co.uk/\">MadeByRiley</a>, Bloomsbury Music, Turley, Recognosco to name a few, Most of my designs are still in the build stage or waiting for content from the client to push live."
+    },
+    {
+      "tag": "p",
+      "html": "This was a typically boring brief with boring content, lots of downloads and information. The hard part about approaching a brief like this is to pick apart the important information, create hierarchy and break things up so that the site is a simple as possible for the user."
+    },
+    {
+      "tag": "p",
+      "html": "I have just finished designing the recognosco webpage who are one of the largest speech recognition companys in the world. They didn't have a website design when we were approached to deisgn it, and with it I got to re-design their logo and create a brand guidelines for them which was fun."
+    },
+    {
+      "tag": "p",
+      "html": "Amongst the designs I have done upto now, I have been lucky to be given a variety of different project types which keeps it anything but boring, I go to work almost on a daily basis not knowing what I will do, which keeps things fresh and keeps me on my toes. Although I would'nt neccesarily class myself as an Illustrator I have completed a few Illustration briefs, one creating bespoke character designs for a restaurant which opens its doors soon in Manchester, and another more recently for a company called <a href=\"http://www.turley.co.uk/\">Turley</a> who are \"one of the UK’s most successful planning consultancies.\""
+    },
+    {
+      "tag": "p",
+      "html": "I feel I am slowly getting upto pace in terms of becoming a professional, efficient Web Designer, But I still have a lot of work to do, I still need to work on learning how to build sites which are fully responsive to use on all mobile and desktop devices. Having not done any such work as yet, On one side I am dreading the thought of having to code any sort of design in the studio as the level required to do so far surpasses that of creating a 3 working page site in Dreamweaver at University, But on the other hand I can’t wait to get started and I see it as another challenge where I’m sure I will be tested but It will ultimately make me a better designer. I don’t think I could have asked for a better place to leave University as my first proper job and feel lucky to be in such a position."
+    },
+    {
+      "tag": "p",
+      "html": "Working full-time has started to make me realise that working doesn't have to be a chore, or that place you hate to go to, getting a job I truly enjoy takes away any such feelings and going to work feels good. The daily games of Monopoly brings endless laughs, coupled with the friendly competitiveness of winning makes the dinners that much more enjoyable. We have an on-going leaderboard every month where the one with the least points has to clean the studio, Tom recently sat out of the games for 2 days due to the competitiveness being too much. he says its the best thing he has ever done ha."
+    }
+  ],
+  "new-shopify-ecommerce-website-for-riley-studio": [
+    {
+      "tag": "p",
+      "html": "<em>Did you know we can build Shopify websites?</em> No, well you do now. We've recently launched a new Shopify eCommerce website for Riley Uggla <em>(you might know her from the tv show, Made In Chelsea) </em>and her sustainable clothing&nbsp;fashion brand <a href=\"https://riley.studio/\">Riley Studio</a>."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=100f30b931b29250f9ef16f9332f4aca",
+      "alt": "Riley studio browser",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=c9c77f442fad1d7a5eb2bd8b1a485534 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=c1b8cf535fc19bc2b2e9a2abd9cef4d5 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=2c2cefd30ab91de110c0aa2e48d5c99f 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=f9994341826fdf5a1b82bcdcd2087a93 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=8ba11bdbf53dfbbb6f2e863e8c32f585 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=7d3fe3643f68291f9d9c1403ea80ca5b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-browser.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644419720&s=f3a3b45ac4b20d9b6fc1073f225d740d 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Why did Riley Studio get in touch?"
+    },
+    {
+      "tag": "p",
+      "html": "The client didn't feel like the previous website was optimised for SEO, and were limited with functionality in the previous platform - which was Squarespace."
+    },
+    {
+      "tag": "p",
+      "html": "After a successful period of MadeByShape improving Organic SEO results on the old website&nbsp;and after a discussion, we decided Shopify was the best solution for the new website.&nbsp;MadeByShape and Riley Uggla previously worked together on a different project in the past and it's always good to know previous clients appreciate your work and want to collaborate again."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=03861239d45af9d9e67f0f243a9d9bb5",
+      "alt": "Riley studio logo",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=9ff797089d5da2d42f1b6b6c6aa66610 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=fa043e23ddd448f6b16f5af94a1e3f70 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=d594e92287a9e65767e105a45796a956 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=a1a8d2b54bab6e646c6f3e98370b410b 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=1e12d2cb651a3005e8c0ffbe2acd1b15 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=7b2caf02257a39a2ff90ff30cd224264 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-logo.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420371&s=c1e7335fe9f34e2dca60f913d54f7b06 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Why choose Shopify?"
+    },
+    {
+      "tag": "p",
+      "html": "The turnaround time would be quicker. The project would be cheaper. The client didn't want a complicated website. In short, we explained all the benefits of using <a href=\"https://madebyshape.co.uk/shopify\">Shopify</a>, and all the negatives. We explained that we'd prefer to build the site in <a href=\"https://madebyshape.co.uk/craft-cms\">Craft CMS</a> but this particular project didn't have the requirements to start from scratch."
+    },
+    {
+      "tag": "p",
+      "html": "We were able to achieve a functional eCommerce website that met all the needs of the project including features like discounts, product categories, mega menu, live instagram feed, newsletter signup, blog."
+    },
+    {
+      "tag": "p",
+      "html": "As you may know, Shopify comes with limitations so it does make sense to weigh these up before choosing the third party eCommerce solution. On this particular project, the client wanted custom designed pages to display the brand in the right manner. Although the product pages were great as standard - the info based pages were lacking in creativity from the template the client decided to go with. This meant that we had to design and build into Shopify custom pages. The good thing about this is that the brand is reflected in the right way, it looks good to end users. The bad thing is that these pages are now not editable within Shopify for the client to amend as and when they wish. But as thye are text based pages, the client decided that this was fine as they will rarely be altered."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=31ca1c6ced5decfb4a43ac27037e49e3",
+      "alt": "Riley studio ipad",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=3eee3192bd1557fa9739a11d709a986a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=8fba498bc74f4829be9f649b121e6a30 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=b3a84b148274584895882fbaa35cec63 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=c62476933150e9732d801a049bc560dd 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=25e09053d707a1e51a121d0ec70a6502 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=7000d5d92df71c4ac3d0a1c2bbd42c43 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/riley-studio-ipad.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1644420081&s=a99a4e64f8f24747346eebe568114afd 2000w"
+    },
+    {
+      "tag": "h3",
+      "html": "Why do we like Shopify?"
+    },
+    {
+      "tag": "p",
+      "html": "Although there are limitations, I think Shopify is a great solution for specific projects. If you're on the hunt for a simple eCommerce website that has no complications when it comes to product ordering, customisation etc then Shopify is a good solution. Templates are limiting, they are OK - but we would recommend using these as a base to add and evolve. Which is exactly what we have done for Riley Studio. We decided to go with a template and customised fonts, layout, features and functionality, design and built in custom pages, integrated third party plugins like instagram, discounts, stock&nbsp;etc to improve the performance of the website."
+    }
+  ],
+  "shopify-vs-woocommerce": [
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/the-benefits-of-using-shopify/\"></a>I’m going to be straight with you. WordPress isn't <a href=\"https://madebyshape.co.uk/craft-cms/\">our favourite CMS</a>. It’s not the popular opinion, but if you know MadeByShape, you know <a href=\"https://madebyshape.co.uk/web-design-blog/reasons-not-to-use-wordpress/\">we don’t recommend WordPress</a> for some good reasons."
+    },
+    {
+      "tag": "p",
+      "html": "That said, we like to give our clients all the facts and let them come to their own conclusions. It’s not uncommon that businesses approach us asking for a WordPress website, sometimes that’s simply because it’s the only CMS they’ve heard of."
+    },
+    {
+      "tag": "p",
+      "html": "If a business needs an online store to be built they have several options to choose from, namely <a href=\"https://madebyshape.co.uk/shopify/\">Shopify</a>, WooCommerce, or <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a>. While our co-founder Jason gives a breakdown of <a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-craft-commerce/\">Shopify vs Craft Commerce</a>, this article looks at the comparison between Shopify and WooCommerce, the WordPress eCommerce platform."
+    },
+    {
+      "tag": "h2",
+      "html": "The Platforms"
+    },
+    {
+      "tag": "h3",
+      "html": "Shopify"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify is a hosted platform and acts as a comprehensive solution for creating an online store. Shopify websites are essentially created by selecting a template and theme which can then be tweaked and customised by a developer."
+    },
+    {
+      "tag": "p",
+      "html": "In a nutshell, Shopify is ideal for fast turnaround, budget-conscious individuals, for those who want a simple solution, and for smaller businesses that don’t have a very complicated stock. <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-use-shopify/\">We favour Shopify</a> for clients who fit this profile because they don’t get bombarded with complicated information in the CMS, and can keep good control over their online store’s functionality and aesthetic."
+    },
+    {
+      "tag": "h3",
+      "html": "WooCommerce"
+    },
+    {
+      "tag": "p",
+      "html": "WooCommerce is an open-source plugin made for WordPress CMS. WordPress is the most used eCommerce platform, likely due to the fact that WordPress is the most widely used CMS (although, as I said, perhaps due to lack of knowledge about other options)."
+    },
+    {
+      "tag": "p",
+      "html": "As a plugin, WooCommerce has its limitations. It acts as an extension of an existing website, not a website built-for-purpose in the way Shopify or Craft Commerce would allow. But, it is an easily customisable extension and one that many people opt for rather than switching their entire website over to a new platform."
+    },
+    {
+      "tag": "h2",
+      "html": "Shopify vs WooCommerce: at a Glance"
+    },
+    {
+      "tag": "p",
+      "html": "So, how do Shopify and WooCommerce size up against one another? Here’s a quick overview of their differences:<br>"
+    },
+    {
+      "tag": "table",
+      "html": "<table><tbody><tr><td><strong>Shopify</strong></td><td><strong>WooCommerce</strong></td></tr><tr><td>Create a website in as little as one week.</td><td>Create a website in anywhere from a couple of weeks to several months.</td></tr><tr><td>$29/month for a basic package.</td><td>$13.99/month for a starter package.</td></tr><tr><td>Free SSL certificate.</td><td>Free SSL certificate.</td></tr><tr><td>Hosted on its own server.</td><td>No hosting is provided.</td></tr><tr><td>24-hour customer support.</td><td>Ticket-based support system.</td></tr><tr><td>Shopify Community provides additional support.</td><td>WooCommerce forum offers support.</td></tr></tbody></table>"
+    },
+    {
+      "tag": "h2",
+      "html": "A Breakdown of Shopify and WooCommerce"
+    },
+    {
+      "tag": "h3",
+      "html": "1. Budget"
+    },
+    {
+      "tag": "p",
+      "html": "Budget is one of the first things on a clients mind when they approach anyone for a website build and with good reason. Knowing your limitations within budget is really important because it helps us figure out where we can pool our energies to deliver exactly what you have in mind."
+    },
+    {
+      "tag": "p",
+      "html": "When client’s approach us looking for a cost-effective option, Shopify is a good solution. Although Craft Commerce is our eCommerce platform of choice, its highly bespoke approach means we spend more time building unique elements, specially designed for your business. This is great but it’s not always necessary, For smaller online stores and those looking for an eCommerce website on a smaller budget, Shopify is a great option."
+    },
+    {
+      "tag": "p",
+      "html": "As you can see, WooCommerce is even cheaper than Shopify. That’s good, but if we look a bit closer having a WooCommerce website risks racking up bills in other areas, for example<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Premium plugins often need to be purchased in other to reach the client's desired functionality. Features such as bookings, subscriptions, and customising product listings can require premium plugin licenses, sometimes amounting to $500 per year.",
+        "Shopify is a hosted platform, meaning you don’t need to worry about additional server costs. This is not the case with WooCommerce which can eat up valuable space on a separately paid-for server."
+      ]
+    },
+    {
+      "tag": "table",
+      "html": "<table><tbody><tr><td><strong>Shopify</strong></td><td><strong>WooCommerce</strong></td></tr><tr><td>Basic: $29/month</td><td>Starter: $13.99/month</td></tr><tr><td>Shopify: $79/month</td><td>Plus: $17.99/month</td></tr><tr><td>Advanced: $299/month</td><td>Pro: $31.99/month</td></tr></tbody></table>"
+    },
+    {
+      "tag": "h3",
+      "html": "2. Usability"
+    },
+    {
+      "tag": "p",
+      "html": "Usability is important on two levels:<br>"
+    },
+    {
+      "tag": "ol",
+      "items": [
+        "To help developers build your website swiftly and allow freedom of customisation where needed.",
+        "To make it easy for business owners to navigate, and make changes to, their own website."
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "One of <a href=\"https://madebyshape.co.uk/web-design-blog/the-benefits-of-using-shopify/\">Shopify's benefits</a> is that it’s built for ease of use. The user interface of the CMS is intuitive and naturally picked up even by those who don’t use the computer very much. Choosing from a selection of themes and templates makes it easy to decide how you want your website to look. We can tweak these elements, but having a menu of looks to choose from stops the task from becoming overwhelming for some, especially people who aren’t visual thinkers.<br>"
+    },
+    {
+      "tag": "iframe",
+      "src": "https://www.youtube.com/embed/5X2m2sXtEig",
+      "title": "YouTube video player"
+    },
+    {
+      "tag": "p",
+      "html": "For non-developers, the drag-and-drop interface makes it super easy to add content and customise elements, but it also means you’re faced with a level of limitation. That’s why it's best to enlist the help of a developer who can tweak your template in the backend. Our developers like Shopify because it’s easy to use even when we’re making our own edits to your website."
+    },
+    {
+      "tag": "p",
+      "html": "While WooCommerce mirrors Shopify’s freedom of customisation, it sometimes feels like you’re drowning in options. WooCommerce requires much more hands-on management, plus there are other aspects that need to be addressed. Hosting, updates, security, and backups are left up to the individual or the developer to handle. All of this extra legwork makes WooCommerce a more stressful option for clients and a more time-consuming platform for devs."
+    },
+    {
+      "tag": "h3",
+      "html": "3. Integrations"
+    },
+    {
+      "tag": "p",
+      "html": "Plugins are great. They allow us to quickly inject a new feature or functionality into a website. There are plugins like <a href=\"https://apps.shopify.com/shipstation\">Shipstation</a> which virtually every website benefits from, but it prevents us from needing to individually code that feature into the website each time, saving time and money for the client."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify makes plugins (or apps) easy. They can be bought through Shopify’s app store and its powerful API makes its apps robust and responsive. There are free and paid apps available through an app store, with some created by Shopify itself and others built by third-party developers."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify’s plugins are backed by a fantastic customer service offering. 24-hour support through live chat, emails, and callbacks means that there’s always someone ready to help if an app goes south for whatever reason, or we need a question answered. For third-party apps, it’s a different story but customers are somewhat protected by user ratings, detailed support material to download, and the fact that <a href=\"https://shopify.dev/apps/store/requirements\">getting a plugin approved by Shopify</a> is no easy feat. <br>"
+    },
+    {
+      "tag": "p",
+      "html": "WooCommerce on the other hand has a much lower standard of approval for plugins. This means that users have access to a lot more plugins, but whether they are all of the same quality is debatable. Furthermore, two independently created plugins can clash when combined on one website."
+    },
+    {
+      "tag": "p",
+      "html": "The larger selection of plugins leads some to believe that WooCommerce is more customisable, but this really depends on who is customising the site. If it’s up to a professionally trained developer, plugins aren’t always necessary, just more convenient in some cases."
+    },
+    {
+      "tag": "p",
+      "html": "I took a closer look at <a href=\"https://madebyshape.co.uk/web-design-blog/the-best-shopify-plugins/\">our favourite Shopify plugins</a> in my article, and Tom covered Shopify plugins in a bit more detail in his article <a href=\"https://madebyshape.co.uk/web-design-blog/a-look-at-shopify/\">A Look at Shopify</a>."
+    },
+    {
+      "tag": "h3",
+      "html": "4. Scalability"
+    },
+    {
+      "tag": "p",
+      "html": "Both Shopify and WooCommerce can be scaled but they are not equal. To scale up a Shopify store you just need to upgrade your plan to <a href=\"https://www.shopify.co.uk/plus\">Shopify Plus</a>. Shopify handles all the security as you go so there’s no need to worry about this. But Shopify can only really scale to an extent as it relies on plugins to handle multiple aspects that become necessary as the business and store grow."
+    },
+    {
+      "tag": "p",
+      "html": "While scaling up your WooCommerce website, your starter hosting plan wouldn’t be able to handle traffic after a certain point. The self-hosted platform means it’s the user's responsibility to handle back-ups, updates, and security while scaling up and this can become a headache."
+    },
+    {
+      "tag": "p",
+      "html": "When clients approach us because their Shopify or WooCommerce stores have outgrown the platform, this is when we start to look at <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> for the next step. With Craft Commerce, we can set a business up with multiple stores having different regional languages under one easy to manage control panel. This is something that comes with Craft Commerce as standard."
+    },
+    {
+      "tag": "p",
+      "html": "In conclusion, we recommend Shopify over WooCommerce. It’s a simplified, efficient, cost-effective option that doesn’t scrimp on quality and supports for users of all levels and abilities. If you’re curious, here’s <a href=\"https://madebyshape.co.uk/web-design-blog/starting-a-shopify-website-with-us-a-step-by-step-guide/\">how we build a Shopify website, step-by-step</a>."
+    },
+    {
+      "tag": "p",
+      "html": "Or you could just make your mind up now and <a href=\"https://madebyshape.co.uk/contact/\">give us a ring</a>. <br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=2d6e6dd3110596299f3a8a4f6679a4b4",
+      "alt": "Woocommerce plugins",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=bbe2d4191fcfff548f9edab7bd0a6450 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=0cf235f818085a65ae8e7069d0d6ef98 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=2e7e9cfe59af0c569c2998e6719ffee0 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=91870095432aa5a8cad9468d26130974 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=79b737c00e7af88775787793582b27e5 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=07c959f96c90fefe29dc3dcee39e5ccf 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/woocommerce-plugins.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115190&s=7874fb9b88ed3849de32b4a63f95dccf 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Woocommerce plugins at a glance"
+    }
+  ],
+  "the-benefits-of-using-shopify": [
+    {
+      "tag": "p",
+      "html": "Today, the world is more entrepreneurial than it ever has been. With more and more people realising the avenues of business available to them online, companies have met the challenge by creating platforms and tools to help everyone and anyone set up a digital business."
+    },
+    {
+      "tag": "p",
+      "html": "One such platform is <a href=\"https://madebyshape.co.uk/shopify/\">Shopify</a>, the cloud-based software that allows of all shapes and sizes to set up online stores to sell products and services. Shopify is designed to be accessible to anyone and focuses on giving its clients a hassle-free experience."
+    },
+    {
+      "tag": "p",
+      "html": "When we work with eCommerce businesses, we want them to feel empowered by their website and have complete control over how it looks and works. Shopify’s balance of simplicity and flexibility allows us to give our clients the full scope of their online shop."
+    },
+    {
+      "tag": "p",
+      "html": "I talked to our web developer <a href=\"https://madebyshape.co.uk/about/tom-pickering/\">Tom</a> to round up the top eight benefits of Shopify for businesses online."
+    },
+    {
+      "tag": "h2",
+      "html": "1. Fast and Easy to Use"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify is built for ease of use and efficiency. You can get an online shop set up and running within a week of creating an account. If you’re in a rush to launch your business online or make your products or services more accessible for online shoppers, Shopify can get you in front of your audience in no time."
+    },
+    {
+      "tag": "p",
+      "html": "For business owners who want their online shop to be easy to use and control, Shopify is an excellent option. The platform is engineered to be accessible even for people who aren’t tech-savvy. Here are some benefits that make Shopify super easy to use:<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "The CMS is intuitive and logically laid out so that even if you don’t know where something is, it’s easy to find.",
+        "If you want or need to use a template, Shopify has a huge range to choose from that are professional-looking and responsive.",
+        "Most fundamental SEO features are built-in making it easier to track metrics and optimise your website."
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "If you need more convincing that Shopify is your way to a stress-free project, read Tom’s article <a href=\"https://madebyshape.co.uk/web-design-blog/starting-a-shopify-website-with-us-a-step-by-step-guide/\">Starting a Shopify website with us - A step by step guide</a>."
+    },
+    {
+      "tag": "h2",
+      "html": "2. An Extensive Library of Plugins"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=63973eff593ab108fe3952c6c2ab30cb",
+      "alt": "Shopify app store",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=fdfd61cc9430e716322634bef14dd0e9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=0b914a680b37a5e66063e53c7d71c42a 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=5bc7df0773ba00f13c007600e0a7fc4c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=9c4ade63a621859d1e8e2f3d19377a6f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=b5be6e9f469ef337dc30233fe0d160fd 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=677c0b9596acabbf22c73836db41da08 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-app-store.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115855&s=ad1d9744131060d4296517f7cf565dca 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify plugin library"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify has a huge library of plugins (or apps) via the <a href=\"https://apps.shopify.com/\">Shopify App Store</a>. This means that if you don’t find a built-in feature for what you want to add to your online shop, there will be one just a click away."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify offers a massive 4,000 plugins, over 1,500 of them being totally free to install. It’s one of the reasons clients approach us with the desire to switch over to Shopify, as explained in Tom’s article <a href=\"https://madebyshape.co.uk/web-design-blog/a-look-at-shopify/\">A Look at Shopify</a>. For store owners, particularly those of businesses on the smaller side where budgets are tight, this means you can automate many of your processes without incurring any extra cost."
+    },
+    {
+      "tag": "p",
+      "html": "Though, be aware that many plugins will offer premium benefits under a paid package, and adding too many plugins to your website can slow it down. It’s useful to consult a <a href=\"https://madebyshape.co.uk/web-development/\">web developer</a> to make sure your website won’t be negatively impacted. I took a closer look at the Shopify plugins we find most useful in my article <a href=\"https://madebyshape.co.uk/web-design-blog/the-best-shopify-plugins\">The Best Shopify Plugins</a>."
+    },
+    {
+      "tag": "h2",
+      "html": "3. A Wide Selection of Themes"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=cb6bf446539cbff52b90089f02acab84",
+      "alt": "Shopify themes 2",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=b7a83a49810dd6be58f23780c0d18900 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=026f81fb3d9d9794cc2099f11ee12cab 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=39fdd07234fd55f0c9971a306124e943 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=7190e5f465a9758604790a19c035be5e 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=af201adb0f7a690998dea70743ffd83e 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=0c7774e45ef45bc02d94b743a300d529 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-themes-2.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115868&s=a83b13b426ae34aed6a072bbc5f82292 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify has a wide selection of themes to choose from"
+    },
+    {
+      "tag": "p",
+      "html": "A theme encompasses the look and feel of your website. Fonts, colours, shapes, layout, animations, and features all come together in a good theme that makes a website feel unified and presents a clear brand."
+    },
+    {
+      "tag": "p",
+      "html": "A strong theme will help you build rapport with your customers, and if you choose to set up your online shop with Shopify there’s an array of themes to choose from. Shopify offers a range of free and paid-for themes."
+    },
+    {
+      "tag": "p",
+      "html": "These are ready to be used and customised out of the box. For our clients that means the grief is taken out of trying to verbalise what they want visually because they can choose from a menu of ‘looks. Then we can dive into customising it exactly how you like."
+    },
+    {
+      "tag": "p",
+      "html": "Virtually all of Shopify’s themes are mobile responsive which is a must in today’s world. Using a theme also means you automatically get to take advantage of a selection of benefits that don’t need to be built in, including:<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Child themes: themes that automatically inherit features from the parent theme.",
+        "Lazy loading: a loading technique that improved page speed.",
+        "Product image zoom: to help your customers check out your products before buying.",
+        "Colour swatches: to allow customers to see products in different colours.",
+        "Marketing email pop-ups: to encourage customers to sign up to your marketing list."
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "Our designer Mike rounded up some of the <a href=\"https://madebyshape.co.uk/web-design-blog/best-fashion-ecommerce-shopify-websites/\">best fashion eCommerce Shopify websites</a>, take a look."
+    },
+    {
+      "tag": "h2",
+      "html": "4. Streamlined Checkout Process"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify is built for selling online, so having a checkout process that is intuitive, smooth, clear, and stress-free is probably one of the highest priorities of any business using the platform. Shopify is known for its streamlined checkout process which is consistently used across all of their websites. Why is this important? Because it creates a sense of familiarity for the user."
+    },
+    {
+      "tag": "p",
+      "html": "When a person is making payments across several different websites, having a recognisable checkout process not only makes it easier for customers to complete a sale but gives them a comforting sense of knowing what to expect, having likely been in a similar checkout process before."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify also offers checkout options and features that help to make selling as easy as possible on both seller and buyer sides:<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Multiple payment options, including all major cards, PayPal, and even Bitcoin.",
+        "SSL encryption for customer security.",
+        "Redeemable vouchers and coupon codes.",
+        "Shipping and tax cost settings.",
+        "Dropshipping functionality."
+      ]
+    },
+    {
+      "tag": "h2",
+      "html": "5. No Additional Server Costs"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=d82fc7bc5ba907230042cf8928a2b37c",
+      "alt": "Shopify pricing",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=bdf7ace960c7d22e048223b99c571da0 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=8329321479abb92c2fe592765b383e4c 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=59a554a1d1915bada46d71acf4126564 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=e30998955cc6df3c9803ae080f58de48 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=00cfb1eda38bd5b7a68ba16d374233c0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=c5f807d3e7f4c8bb6bc0e24ead76c8e0 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-pricing.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645115884&s=5daad14998817934923b0e36e9d2daca 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.shopify.co.uk/pricing\">Shopify’s pricing structure</a> breaks down what you get for each payment package, with the cheapest at £20 per month which is ideal for small businesses that handle relatively low sales volume, to the advanced £211 which includes custom report building to track trends and facilitates third party shipping integration."
+    },
+    {
+      "tag": "p",
+      "html": "But there are no hidden additional server costs added to your bill at the end of the month. Everything is included in your payment plan with Shopify, so you can rest easy knowing how much you’ll be paying."
+    },
+    {
+      "tag": "h2",
+      "html": "6. Free SSL Certificate"
+    },
+    {
+      "tag": "p",
+      "html": "With all that sensitive information, names, addresses, card details, and so on stored on your website having an SSL certificate is essential to make sure your loyal customers are protected."
+    },
+    {
+      "tag": "p",
+      "html": "More to the point, if you don’t have one, potential customers will be frightened away by warning signs from their own computer’s security system (and with good reason!) Lacking an SSL will also lead Google to downrank your website or even penalise it, evidenced on their <a href=\"https://developers.google.com/search/blog/2014/08/https-as-ranking-signal\">HTTP as a Ranking Signal</a> page."
+    },
+    {
+      "tag": "p",
+      "html": "So it’s a good thing your Shopify site comes with a free SSL certificate."
+    },
+    {
+      "tag": "h2",
+      "html": "7. Great Customer Support"
+    },
+    {
+      "tag": "p",
+      "html": "Shopify can’t be faulted for their customer support—something of high importance for a platform accessible to users of all abilities. Unlike other popular eCommerce platforms like WooCommerce and Craft Commerce, Shopify offers 24-hour support via live chat, email, and callback as well as self-help articles and their <a href=\"https://community.shopify.com/c/shopify-community/ct-p/en\">community</a> of help forums and discussions."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify also offers webinars and video tutorials to help beginner level users to developers. This not only means that developers like ours have the resources to always stay on top of Shopify updates, but it’s easy to direct our clients to helpful videos to support the training we provide (that’s if we’re not busy making our own <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-love-loom-video-recorder/\">Loom videos</a>)."
+    },
+    {
+      "tag": "h2",
+      "html": "8. Built-In Reporting"
+    },
+    {
+      "tag": "p",
+      "html": "Having a good scope of your sales and revenue metrics can give invaluable insight. Observing these trends can clue you into patterns that maximise your sales like best times of the day and year for selling, granular information on your ideal type of customer, and when your website visitors are dropping off and abandoning carts."
+    },
+    {
+      "tag": "p",
+      "html": "Shopify’s built-in reporting system gives an overview of all sorts that help you become a more savvy business owner, such as<br>"
+    },
+    {
+      "tag": "ul",
+      "items": [
+        "Product Analytics",
+        "Acquisition reports",
+        "Inventory reports",
+        "Customer behaviour",
+        "Profit reports"
+      ]
+    },
+    {
+      "tag": "p",
+      "html": "You can even create custom reports depending on the metrics you want to monitor."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/why-we-use-shopify\">Why do we at Shape use Spotify?</a> Click the link to find out."
+    },
+    {
+      "tag": "h2",
+      "html": "Is there an alternative to Shopify?"
+    },
+    {
+      "tag": "p",
+      "html": "Of course, Shopify is just one option when it comes to building your dream website. We’re big fans of <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> too, a powerful platform build specially to be used with <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a>, our CMS of choice. There’s also WooCommerce, the feature-rich eCommerce solution built for WordPress."
+    },
+    {
+      "tag": "p",
+      "html": "Here’s a comparison at a glance to give you an idea of how the three differ."
+    },
+    {
+      "tag": "table",
+      "html": "<table><tbody><tr><td><strong>Platform</strong><strong>Summary</strong><strong>Features</strong><strong>3rd Party Integrations</strong><strong>Scalability</strong>ShopifyA hosted platform with themes and templates. Easy for tech novices to use.Excellent pre-installed SEO and analytics options.Lots of ‘one-click’ plugins are available through the app store.Available under the Shopify Plus package, but generally supports smaller businesses, start-ups, and independent businesses better.<a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-craft-commerce/\">Craft Commerce</a>Requires more technical knowledge but offers a far more bespoke end product.Flexibility to create all sorts of types of content without the need for hard coding.Comes with many features that would cost extra on Shopify.Possible to create multiple stores under one control panel with multiple languages for different regions.<a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-woocommerce\">WooCommerce</a>A WordPress plugin that gives a website eCommerce capabilities.Can allow WordPress users to add store functionality to their website. Leaves a lot of hands-on management to the user.An almost overwhelming number of add-ons and extensions are available. Guidance on priorities and hero features can be diluted.Plugins and hosting issues can slow down the website making it difficult to scale up smoothly.</td><td></td></tr></tbody></table>"
+    },
+    {
+      "tag": "p",
+      "html": "MadeByShape co-founder, Jason, knows a bit more about the differences between these. Read a more in-depth comparison in his article <a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-craft-commerce/\">Shopify vs Craft Commerce</a>. Or, read my article on <a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-woocommerce/\">Shopify vs WooCommerce</a> to see how they stack up."
+    },
+    {
+      "tag": "p",
+      "html": "If this has given you a taste for Shopify and you think it sounds like an ideal fit for your business, <a href=\"https://madebyshape.co.uk/contact/\">let us know</a>. We can turn your ideas into a phenomenal website.<br>"
+    }
+  ],
+  "the-best-sites-for-web-design-inspiration": [
+    {
+      "tag": "p",
+      "html": "In this article we are going to talk about some of the major <a href=\"https://madebyshape.co.uk/web-design/\">web design</a> inspiration sites we frequently use to keep our creative tanks filled up so we can carry on producing fresh, creative and interesting work that our clients love."
+    },
+    {
+      "tag": "h2",
+      "html": "Awwwards"
+    },
+    {
+      "tag": "p",
+      "html": "We love Awwards and have been using it for a long time. It still remains at the forefront and spotlights designs that push boundaries.&nbsp;Countless incredibly creative and dynamic sites are submitted every single day which keeps us coming back for more. We especially like their community rating system (sites are rated based on design, usability, creativity, and content). This ensures that the very best sites are surfaced to the top and as a result, the calibre of sites you see on <a href=\"http://www.awwwards.com/\">Awwwards</a> are usually a cut above most other web design inspiration sites.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.awwwards.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=ede8f8258149c52a48eda3437bac75b7",
+      "alt": "Best web design inspo sites Awwwards",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=d0f6e02044bebe2a825dc1425a1d1681 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=3bdcadd3e21c38a753f4c07f6c585d05 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=2933c097689aee5091b445c5e3841569 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=14a1bb3e8a94a409743a17759d6eeff2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=5f3a576325fe599da26c0d9abf392747 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=27c9133260378ba9a1b8ee5519741f7a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Awwwards.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556806&s=a44de29cf590d09febc36b78d280811c 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "SiteInspire"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.siteinspire.com/\">SiteInspire</a> is super cool. On a number of occasions, we’ve come across designs on this site that has sparked inspiration and have gotten us through the occasional creative drought. What we particularly love about SiteInspire is the incredibly in-depth category filter system. You can filter sites by “styles”, “types”, “subject” or “platform”, or you can filter with a combination of these. For example, you can set the criteria to; sites with the style “colourful”, with the type “bar and restaurant”. &nbsp;So this platform stands out massively for its curated selection of websites, offering filters to narrow down choices by style, types, and subjects."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.siteinspire.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=fdc77d790cc3452a311796e784579dab",
+      "alt": "Best web design inspo sites Site Inspire",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=98336a46aa945a7bd92ab86ed81d1459 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=8f27503f917e78a71d152db1842324ef 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=b00f969b5fe4de6575ffc1c16c39fe24 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=eb976fd89e75cd878ab0bc539b06563a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=29b55da558de8e1f0d8db3b4c09d4743 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=4a66fb36dcebfaba8055c0e14d1b3249 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-SiteInspire.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556867&s=1eed0fcde37739f2f114d5c3068c31de 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Godly"
+    },
+    {
+      "tag": "p",
+      "html": "Godly is a relatively new inspiration which promises 'Astronomically good web design inspiration every single day'. We love the mix of animated and still thumbnails which help when we've got a spare afternoon to just scroll through. It's updated regularly and offers a vast variety of styles of design which is simply refreshing.&nbsp;Godly has&nbsp;carved out a niche in the web design inspiration space and&nbsp;has established itself as a staple resource for designers seeking to push the boundaries of creativity and functionality. Its user-friendly interface continues to attract those&nbsp;looking to discover innovative and unique&nbsp;design trends and techniques."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://godly.website/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=b9b169209ec9c7bb14c5a295d0f9dc83",
+      "alt": "Best web design inspo sites Godly",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=3f7ca739e776b363c513ff4d60d26267 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=739ad10f30d79dc82864b5c9940cd911 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=dfa25d15381a4cd8900c2c6e6cb87b0f 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=8fc551740139852d9e8679620d957367 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=da585deffd9130d5596dfec217b8b804 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=4ac4629ac3ea3ad1f7568de6b1e09612 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Godly.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556847&s=0e3ad4c1c7606f29b34d87f0df28ee5c 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "AdmireTheWeb.com"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://www.admiretheweb.com/\">Admiretheweb</a> has a more minimalistic and stripped-back look. But sometimes that really works for our needs. Over the years, AdmireTheWeb has solidified its reputation as a premier source for web design inspiration.&nbsp;You can spend ages just clicking “next page” and scrolling through the seemingly endless pages of amazingly creative and unique websites. You never know what you might find that could trigger an idea.&nbsp;Its focused curation helps designers find specific styles and solutions, making it an essential tool for those aiming to stay at the forefront of web design trends."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.admiretheweb.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=04a379c11d5ffe9c1a86bee9e96b3a27",
+      "alt": "Best web design inspo sites Admire The Web",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=55fe4e84fe29ad751a29a45bbece0859 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=f48e5c7e75680a4703bcbdc4ad664242 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=a93a010cec19298fca4f66ac994efa3e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=de98732d70c08cdf2ed7cfcc3fbefd71 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=fce2be4a1082ace583e32e9431dc055e 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=5c53ced36469e5b4da4cc63eeafd1cd0 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-AdmireTheWeb.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556801&s=164a602423a120f46f3825dc692c1452 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Dribbble.com"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://dribbble.com/\">Dribbble</a> is amazing. Designers (web designers, UX/UI designers, animators, print designers) submit their finished work or works in progress and often in a matter of mere hours receive streams of really constructive criticism and/or praise from the huge and very active Dribbble community. We have come across some incredible work on Dribbble that has really helped inspire us on the projects we are working on.&nbsp;This site is mega for those looking for a real-time exchange of feedback and ideas.&nbsp;<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://dribbble.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=9b3b3dfff888dd5c4a8b8c803b35ff56",
+      "alt": "Best web design inspo sites Dribbble",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=b166a033fbe6f0ed50a37d872924169b 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=854a86d5ff10b26aeb1395a0f46d27f7 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=8998c5993f39da2ccea1cfe47fcb2cee 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=fa5909fd7a0482c16168ceba358b4352 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=230c82ba6183a6d3a72d645fe40b956f 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=a4a9bc956519a9c654f73ed306995d72 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Dribbble.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556841&s=e9ca1955ff7ddd567bd3858c743bd6c7 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Httpster"
+    },
+    {
+      "tag": "p",
+      "html": "What we love about Httpster is the ability to filter designs by style &amp; type, this is including both by industry and visually. We have seen some incredible work being submitted and shown on Httpster and the ability to quickly visit the live site in 1 click&nbsp;speeds up the research process for us here at Shape. There are some really creative designs that tend to push the boundaries of templated web design.&nbsp;Httpster has evolved from a trendy newcomer to a respected staple in the web design community. Known for showcasing a wide variety of inspirational websites, it emphasises unique, creative, and sometimes unconventional web designs. As of 2024, it continues to be a favoured destination for designers who are eager to push creative boundaries and explore new aesthetic possibilities.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://httpster.net/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=489e6e1d52c60828f0cfadb1592d99c6",
+      "alt": "Best web design inspo sites Httpster",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=e9264ea167c29ee925b872a87eb6e619 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=6f6b6f08193215c89fd17b761972eedf 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=9b8ff7c9c360f511e7dc4c1573a7a6e8 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=c8ce9f8e6cab9e69cd146e8badb62fb0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=176faed992e81475e35b03a8785e2ac8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=bc8276ee43b7d16231b6d6de0a6f8c8f 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Httpster.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556851&s=47eb68def5c056f6f0b9b55437fa93ed 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Instagram"
+    },
+    {
+      "tag": "p",
+      "html": "Although commonly associated with the App, Instagram is a great source of web design inspiration with thousands of dedicated accounts showcasing digital designs as well as studio, agency, and personal accounts. It has it all.&nbsp;With over 2.4 billion&nbsp;daily active users, there is endless visual inspiration for your design projects. With the ability to follow users, this means you can have a curated feed with specific designers you like to see!&nbsp;<br>"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://Instagram.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=5a9b8540753f4603af7a9d3c69d82994",
+      "alt": "Best web design inspo sites Instagram",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=090e2533fd4bf713753b0b074013ec02 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=3eb732debf2cf8684be6edd6c721b1b1 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=dfec653ecc4850c649af38b9e1c19e38 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=efa049d2dd8f1698661b43110c545bc2 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=e2dd6c7985ba2647b789fd41c18bf453 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=bcd4d82ed59a22230959164aa3e1b309 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Instagram.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556855&s=eecba5757f6f606e2d67fee2d1d2d764 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Best Website Gallery"
+    },
+    {
+      "tag": "p",
+      "html": "Ran by designer &amp; developer David Hellmann from 2008, this site has a massive backlog of inspirational site designs. What is handy about this site is that it&nbsp;uses a tagging system so you can filter down sites based on their style, look &amp; feel, functionality, and much more. A great site for inspiration for your next web deign project.&nbsp;By 2024, it remains a favourite among designers looking to explore current design trends and gather fresh ideas. Its consistent updates and selective curation ensure it remains relevant and valuable to professionals aiming to stay updated with the latest in web design."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://bestwebsite.gallery/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=55cedbf10b4c514ed635f98f6ce11e15",
+      "alt": "Best web design inspo sites Best Website Gallery",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=14bf57f6557e978ca42c9e48213d4edc 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=1a255ed99c09bbe6fbc1a31a0500f50d 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=cfccbbbf8700d9b04f9fab64d57877dd 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=aa937b90925c07744183d76c41295cd5 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=b5e86af3300730ef43b319d337be9a90 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=84df54ed12aed05f13f0813a6d2b73bd 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Website-Gallery.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556833&s=f34b6f6bee12cb8dee7682ac4a8e9fed 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Behance"
+    },
+    {
+      "tag": "p",
+      "html": "Behance is a great place to find web design inspiration from top web designers and agencies across the globe. With its ability to showcase thousands of portfolios on one site, you can get lost in the vast amount of content, with it not being specialised for web design, you sometimes get the odd unrelated project thrown in on your hunt for inspiration. However, being able to search for specific elements or industries is extremely useful to narrow down exactly what you're looking for.&nbsp;As of 2024, it’s where designers show off their latest projects and bounce ideas off each other. It's super interactive, making it easy to connect, get feedback, and spark collaborations. Behance keeps pulling in a mix of pros and up-and-comers, all keen to share what they’ve got and check out the latest trends."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.behance.net/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=410a8a63ee61891c0b96772b3c7aaea4",
+      "alt": "Best web design inspo sites Behance",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=2dd1e2a4c7854f51058770f45aba737d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=e8fd227d888ee8c8c6f95723811d7695 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=b7d3fd946ccab0bad52196183c87678a 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=4a92ce466f72c64229ad5538f0af6f1c 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=39b3eeeeaa6d5fdb10d43b5d62f6f8d8 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=0ce9fab9d3e8485b7da417eea932dc0a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Behance.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556811&s=191b3542ba70aba352d1cdb2e8bf551b 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Brutalist Websites"
+    },
+    {
+      "tag": "p",
+      "html": "This is a great site if you're looking specifically for sites that take it that extra mile in terms of experimental design (maybe too much experimental creativity&nbsp;and too little functionality?!) which is becoming increasingly popular, particularly with portfolio sites. With brutalism sometimes being described as ugly &amp; raw, there's no surprise there is a love-hate relationship with brutalism in web design - but if you're a fan, this site will be your best friend!&nbsp;It's the go-to for anyone into the raw, gritty design that breaks all the usual rules. In 2024, it’s still pulling in designers who are tired of sleek, polished looks and want something that stands out. It’s all about bold, in-your-face creativity here, and that’s exactly why people keep coming back. If you're looking to shake things up or need a dose of hardcore design inspiration, this is the place."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://brutalistwebsites.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=15a45f2bdfaebafe28bdba7bdecfe133",
+      "alt": "Best web design inspo sites Brutalist",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=730e657a0de8fb34353608c26ed9afe9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=d477b7486ab90e4e81022931fab54d0e 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=5752a3f2110779be64a59b523d2acc8c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=038131a22174b04d057e24b4702062d3 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=87c0cc1efedf7618f2c1dcc6f90b8440 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=a3de8b1c45ada048ea060f06c04ce4eb 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Brutalist.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556838&s=8750db7ce62938200dcb93b6176aad94 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Pinterest&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "Similar to Instagram, you can find some hidden gems on Pinterest.&nbsp;It is a great design inspiration source to spark web design ideas, as well as typography, colour,&nbsp;and everything in between. What's great about Pinterest is the ability to pin (Clues in the name hey!)&nbsp;your favourite images and top picks and put these onto specifically curated 'mood boards' so all of your inspiration is in one place, rather than a load of links saved or screenshots on your desktop.&nbsp;With its algorithm-driven collections, Pinterest serves as a personalised source of inspiration, adapting to show trends that align with your past interests."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.pinterest.co.uk/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=1f8d86963428c0effa16c77108c8c224",
+      "alt": "Best web design inspo sites Pinterest",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=3d981d1fb687f0bff7a6aebb94926832 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=384f10b900ab9ab9b829bdbedad2e9d2 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=bd07a37d12af21420c8f80ef24510889 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=64717bc4b387d9bd8eb0249a6b7274db 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=07a79dab02de56d70816ac6a81a39015 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=53500f70750cc340e123bfbf2b8b4ef2 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Pinterest.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556862&s=0cf02dcb7c02002dc80e71e14aab9629 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Best Product Sites"
+    },
+    {
+      "tag": "p",
+      "html": "If you're looking for e-commerce or product showcase sites,&nbsp;Best Products Sites is an independent website that recognise the best web designers, web developers, and agencies in the world, brought to you by yours truly, MadeByShape.&nbsp;Best Product Sites&nbsp;aim to showcase only the best product websites and apps to inspire, motivate and push designers in their design workflow.&nbsp;By 2024, Best Product Sites has become a top pick for designers looking for e-commerce inspiration. It's a favourite for anyone diving into the world of e-commerce design, providing endless examples of how to make products pop on the screen. Whether you’re refreshing an existing shop or launching a new one, this site has the inspo you need."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://bestproductsites.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=c2767a2f68263f41c0c6f26bad5397e0",
+      "alt": "Best web design inspo sites Best Product",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=28ec26953be06a73f9dbf91ea8332ce9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=074c41fc6a67b180f321f52f50bd05e9 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=3235244e0f845b981953af6a032c593e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=9d03989550c15b620ea12ce315bdb4b3 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=995ed900eb2b839356efee6d9eac05b1 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=842582dff35cbf853498dfdb5fc5f2b9 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Product.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556823&s=1a541fe84acd1dfc6812565a47141942 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Best Agency Sites"
+    },
+    {
+      "tag": "p",
+      "html": "When it comes to designing a digital agency website, you want to show your capabilities and understanding of design perfectly. Having exclusively agency/studio sites all in one place makes your life easier, and that's exactly what Best Agency Sites does. It's packed with profiles of agencies leading the way in design and innovation, making it super easy for businesses to find the right match for their projects. Designers also hit up this site to keep tabs on industry leaders and up-and-comers, picking up tips and inspiration for their own work.&nbsp;Design Agencies all in one place, what more could you want?"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://bestagencysites.com/\">View Live Site</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=3e4065329f9620f40fb44c4ac15c17c7",
+      "alt": "Best web design inspo sites Best Agency",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=320&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=1a7e7f127280224b07fcb182c33b2b0d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=4484602ed1db9bd5573b957ffd963f6b 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=800&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=c575cd0eee00ad97f038f78d7ab8f682 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=1000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=4f5273d905ac125e3d9e38ef501011bb 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=1200&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=f4e4d512e4dc01b252dcdc63d2612a21 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=1600&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=c37d4916f913facfa1054cd628dcfb6d 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-web-design-inspo-sites-Best-Agency.png?w=2000&q=100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1641556817&s=ffc18443013d3b874e260ed8e9dda623 2000w"
+    }
+  ],
+  "top-craft-cms-plugins": [
+    {
+      "tag": "p",
+      "html": "One of the many things we love about <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a> is the community based around this framework. It is ever-growing, highly active and full of wonderful people who like to regularly create <a href=\"https://theovoby.com/a-full-list-of-craft-cms-plugins-plus-what-they-do\">plugins</a> to enhance the performance of this system."
+    },
+    {
+      "tag": "p",
+      "html": "We all have our go-to plugins, and I am going to run through some of the <a href=\"https://plugins.craftcms.com/\">Craft CMS Plugins</a> I find myself installing into most of my projects here at <a href=\"https://madebyshape.co.uk\">MadeByShape.</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/plugin-store.png?w=1800&h=1193&q=100&auto=format&fit=crop&dm=1604316641&s=b3ac5d3b8f36addb60742558f80019fd",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Feed Me"
+    },
+    {
+      "tag": "h3",
+      "html": "The king of migration tools"
+    },
+    {
+      "tag": "p",
+      "html": "A big concern with clients who already have existing websites is carrying across their current content to the new website. Sometimes this isn’t an issue when there are only a few pages involved."
+    },
+    {
+      "tag": "p",
+      "html": "But when the client already has a highly active online presence, this can have implications.  Whether it’s an eCommerce site with an extensive product library, or a blogging site which has frequent, daily posts. These types of projects can run into exponential complications when migrating content from the old site to the new site. This is where Feed Me comes into play..."
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://github.com/craftcms/feed-me\">Feed Me</a> is a <a href=\"https://theovoby.com/a-user-guide-for-the-craft-cms-feed-me-plugin\">Craft CMS plugin</a> which allows you to import data from XML, ATOM or JSON feeds into your new Craft CMS&nbsp;website. We have used this on a number of projects now and have really been able to take advantage of this plugins powerful functionality."
+    },
+    {
+      "tag": "p",
+      "html": "You are able to setup individual feeds to pull through data into different entry types at different times. This is great for breaking down the migration into smaller chunks, importing one section of content at a time."
+    },
+    {
+      "tag": "p",
+      "html": "The compatibility of field types this plugin offers is what makes it stand out in my eyes. It gives you the freedom to build your new site without having to worry about structuring it in a similar manor to the old site. When you come to import the data, you cater the feed to fit around your new sites structure. And Feed Me allows you to do this with great ease, and gives you the flexibility to use any field type available in Craft, and a number of the essential third-part field type plugins that are available to Craft. These include Super Table, Commerce, LinkIt, Simple Map. All of which we use in pretty much all of our projects.<br>"
+    },
+    {
+      "tag": "h2",
+      "html": "ColourIt"
+    },
+    {
+      "tag": "h3",
+      "html": "Control the users ability to edit colours"
+    },
+    {
+      "tag": "p",
+      "html": "Giving users the option to change colours within sites content can always be a bit of a risky from a developers point of view. Especially when we have taken the time to design a web presence around a specific colour palette. All that effort of finding a lovely complementary colour-way, and then the client goes and sticks a dirty 0,0,255 blue in the middle of a text block for a link. Not good!"
+    },
+    {
+      "tag": "p",
+      "html": "Luckily <a href=\"https://plugins.craftcms.com/colorit\">ColourIt</a> is here to save the day. A field type allowing users to pick colours for certain areas of content. A great feature with this plugin is the ability to create different colour palettes for the user to choose from. So you can give them the option to only use colours that have been signed off within the design. No more nasty blue links appearing in the middle of their beautiful website. Marvellous.<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/colourit.png?w=1180&h=292&q=100&auto=format&fit=crop&dm=1604483301&s=e0740e9f2cce539dfd999ae3d9df7b18",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Spoon"
+    },
+    {
+      "tag": "h3",
+      "html": "Keep them matrix blocks organised!"
+    },
+    {
+      "tag": "p",
+      "html": "A nice and simple plugin that you find yourself unable to go without once you have used it! Matrix blocks allow for dynamic page layout and structured."
+    },
+    {
+      "tag": "p",
+      "html": "When you have a lot of blocks in one field though, the option for adding a new block can become overwhelming. One big list of block types, all with labels you have seen across the site...but when you come it is in a list of options, you haven't a clue what it's for!"
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://github.com/angell-co/Spoon\">Spoon</a> resolves this issue. It allows you to organise your matrix blocks into groups and tabs. Keep all your text blocks under one tab, and your images under another. Nice, simple, perfect!<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/spoon.jpg?w=1224&h=766&q=100&auto=format&fit=crop&dm=1604332260&s=2f295dbb2af9b78c544397e99af4ba3c",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Commerce Widgets"
+    },
+    {
+      "tag": "h3",
+      "html": "Powerful add-on for Commerce by our very own ByMayo"
+    },
+    {
+      "tag": "p",
+      "html": "The Dashboard of Craft CMS websites can be utilised by custom plugins to show overviews and snippets of information which is stored on your website. As a lot of the sites we build at Shape are eCommerce, <a href=\"https://madebyshape.co.uk/about/jason-mayo/\">Jason</a> saw an opportunity and took it up on himself to develop a plugin which helped to give our clients insights on their stores performance via the dashboard. And thus <a href=\"https://github.com/bymayo/craft-commerce-widgets\">Commerce Widgets</a> was born!"
+    },
+    {
+      "tag": "p",
+      "html": "This plugin is a bundle of different widgets to choose from and include on Crafts dashboard. To name a few widgets included, you have access to a range-specific revenue chart, top product listings, cart abandonment statistics and customisable periodic goals."
+    },
+    {
+      "tag": "p",
+      "html": "This really brings all of your eCommerce data to the forefront of your website and helps give you an overview of your system as soon as you login. I can tell you now <em>(inside knowledge)</em> that there is a lovely list of upcoming features so be sure to keep an eye out for updates on this one!<br>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/screenshot.jpg?w=3104&h=2340&q=100&auto=format&fit=crop&dm=1604323975&s=35bdfc3f6f79df6559eef2ec55078b3a",
+      "alt": ""
+    },
+    {
+      "tag": "h2",
+      "html": "Country Select"
+    },
+    {
+      "tag": "h3",
+      "html": "Simple, but essential"
+    },
+    {
+      "tag": "p",
+      "html": "This is a ‘does what it says on the tin’ kind of plugin, but one that I find myself using a lot. Whenever I come to building a registration form, 80% of the time there is a ‘Country’ select field. Now I have done my fair share of laborious content jobs over the years <em>(as have all web developers I’m sure!)</em> but creating a dropdown field with every single country field is something I am <strong>NOT</strong> willing to do!"
+    },
+    {
+      "tag": "p",
+      "html": "Thankfully, Luke Youell has come to the rescue with his simple but essential <a href=\"https://github.com/lukeyouell/craft-countryselect\">Country Select</a> field type plugin. Cheers Luke!<br>"
+    },
+    {
+      "tag": "h2",
+      "html": "Summary"
+    },
+    {
+      "tag": "p",
+      "html": "Obviously this is just a drop in the ocean for Craft CMS plugins, but I hope you can take away something from this article and try some of these great plugins for yourself. Be sure to <a href=\"https://theovoby.com/how-to-update-craft-cms-plugins-and-why-this-is-important\">keep up-to-date with all the latest plugin additions</a> at the plugin store."
+    }
+  ],
+  "typography-in-webdesign": [
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=215753cf215ba820a3f333c4201f27fa",
+      "alt": "Blog Type 2",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=d1c0c955da08baf920a9de7c3f629945 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=1376fee034a3ade056bca5ab44c12755 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=160a89ff67f7c96ce0c05f03c885e634 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=273af9006557b5f9c27da8acdb816f52 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=0d0ec33cc105f50a8c9b936cfb932027 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=65d86ed4dc91d2378a40370ae087675d 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-2.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=45875f55a7819e4d9ac1d7af448278c7 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Choosing your Type</strong></u><br><br>\nThere are literally hundreds of thousands of fonts, but how do you pick the right one? First off you should narrow it down. Do you need a font that represents Elegance? Yes? Choose a good Serif, Do you need a font that portrays your creativeness and your own hand crafted products? Then choose a script style font. Once you have that nailed down you can then look at how these will look on your website, one thing I wish to make clear is there are no right or wrong ways of using type only people with opinions on what they think is write or wrong."
+    },
+    {
+      "tag": "p",
+      "html": "There are though a few pointers I can give that will help you come to a better decision."
+    },
+    {
+      "tag": "p",
+      "html": "- Choose at a minimum 2 and maximum on 3 unless otherwise. This will help keep your site looking consistent throughout.<br>\n- Delegate roles for each font, Circular will be used for the headers and Volkorn will be used for subheaders etc.<br>- Headers should stand out from the rest of the page, bold, big (Hierarchy, I go though that later).<br>\n- Body copy (paragraphs of text) should be something easy to read nothing too busy a nice and simple.<br><br><br>\nThe image below is a example of bad body copy as it's hard to read as the font isn't simple."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=2c3f4455b2c736938379bdb1514f6f65",
+      "alt": "Blog Type 3",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=0a8a30d5f3c94583dc0bd13a3f41052d 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=73c731c3677a581e87cf3539dfdb6c09 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=f191ae9b93010faf0fabe861632b83af 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=cb54d0d62d3c9eb0798438585a58732d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=a7ad47c751b69becef7428e974af0cc5 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=7bdb1ce7ffd29c0d08f8d611ccc91638 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-3.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=7298363f65a3b3dac721c1fd9694fe90 2000w"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=ff3251485edc962e3bbf388cfcbfec84",
+      "alt": "Blog Type 4",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=e7ad06b87e913f899092e20d076e9286 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=b9fdd75db87bf7e6d808e1938d24d102 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=7ee40e96bc887ead23d6ffc4424a195f 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=e22fcb44369074d8dbdc4b55a1f6db2f 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=fe09c127fb4ac6ed7973175ba6480e96 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=a149f886987d2ccee1344bc503b8c656 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-4.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=860313f343d689d016f6137406ed8643 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Font Sizes</strong></u><br><br>\nFor font sizes there is no set value of what size should be for what but there are a few things to consider when faced with picking the right one.<br><br>- 12px Might seem to be legible on desktop but what if someone is viewing it on a Mobile or Tablet device?<br>- Dont use too many font sizes, you should stick to a set and to relate sizes to specific tags, for example your &lt;h4&gt; tag might be 30px and &lt;p&gt; tag might be 16px.<br>\n- At <a href=\"https://madebyshape.co.uk/\">Shape</a> we now tend to now stick to 14-16px for body copy that way it ensures that it will be legible.<br>\n- You have to consider who will be looking at your site aswell, will it be a younger audiance who will find it easy to read text thats a little on the smaller side or the older generation who may find it hard to read 12px sized font."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=5143ae63b3a079172de2164a535c8b89",
+      "alt": "Blog Type 5",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=a00fac499dea26bb672d74be58622b9e 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=3370afff8501cc8d68850a8b05fed69f 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=3fe5e9ae91530486131342b28e406bba 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=6e50f532ff9480c340ccd728cc886168 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=78e3b98e8b517a782ca917da5b26a7c7 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=4735b2f5c669d4d8239bf579a7da0ab2 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-5.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=7fb0a0ccb9a66a1d0f5e1b3de0d089ab 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Hierachy</strong></u>"
+    },
+    {
+      "tag": "p",
+      "html": "Hierachy is the way in wich elements are positioned on the page. Why is this important? Whenever someone goes to a website they immidiately scan the page,they look for anything that stands out above the rest of the page. so if you have a website where all the font is the exact same your eyes wont be drawn to one perticular element and instead they will just drift off."
+    },
+    {
+      "tag": "p",
+      "html": "Bigger things attract more attention, thats the key. Most websites will place all of there headers and titles in a bolder text so that your drawn to it to start reading it. The image above is an example of this, see how immidiatly you was drawn to the title. You have to think of a way to structure your page so important information is seen first and from there it moves down slowly getting to the less important stuff."
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Key Points</strong></u>"
+    },
+    {
+      "tag": "p",
+      "html": "We all view webpages from top to bottom so keep that in mind when thinking of the content."
+    },
+    {
+      "tag": "p",
+      "html": "Keep things simple, dont go crazy trying to make everything on the page stand out otherwise youll do the opposite and nothing will."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=47542402e9acb6f899038f0e39bcc553",
+      "alt": "Blog Type 6",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=47bf1af1c4edd5e55e4c7a362a0bffc1 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=27025f218640ff2e8241d9fb98ef80fb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=e72d28a39b88494612576fddc423e132 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=cd186ee068b7c26e2ae6697b274abbd8 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=e8de605f325ca02ebf5d77d0f76a24e9 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=7a1f253408e1aa94d47526d2a81fb1de 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-6.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=6f7b75864cdb13f0acfbe42f79f08a5a 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Legibility</strong></u>"
+    },
+    {
+      "tag": "p",
+      "html": "Any user who comes on to your site will decide within the first few seconds whether or not they are going to stay or not. So its your job to make them stay, improper kerning and a tight line height will immediately dissuade anyone who comes to your site, if the information isn't clear enough they wont waste their time trying to understand it. One thing to note as well is the length of the line, this doesn't directly effect the legibility of the paragraph but it can be just as important, if your lines too long the user may loose track of where they are as they are reading and may not bother to carry on.<br><br><u><strong>Things for you to check</strong></u>"
+    },
+    {
+      "tag": "p",
+      "html": "Is there enough spacing in between the lines of text?<br>\nDo the words look tight and squashed?<br>\nCan you understand it clear enough?<br>Is the line too long?<br><br>\nThe main point though is can you read it? If you can't then you should go back and take a look at it."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=6140ab54834a0962a26d1267b0df26f6",
+      "alt": "Blog Type 7",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=674031bb02ea83d4db265b66dc2ae844 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=ca5841c413fd10839990a6afd095a295 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=2c87161ab3352d432ead19b60ac4bc2b 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=5212f718c86cd0e2ecff893addd54fe7 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=4282d7cc3bc102244271141b134001e0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=4e18eebd75f63cb0f077cc83fd2ed914 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-7.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751708&s=06698059c000cd15f88189a51ce37fc0 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Alignment</strong></u><br><br>\nConsistency is key, having all your content aligned in the same way shows that your design has had some thought to it and makes your design look a lot cleaner, not only this but as a user they will find it easy to follow the hierarchy of the page itself when everything is aligned."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=e46a232daf2ee4df35fe69bd52657541",
+      "alt": "Blog Type 9",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=2c3e8fbaad07b8dd197b30758be4d0d9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=215df137c0da43b7f1c00f12ad191c0f 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=68e219363e38bdba03bb577b163cfa24 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=1a6b1b0349b869702ca140a1568dc140 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=7fa1c738fab02eaf1f9c3403faf6a863 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=2418d942a6f5ba72eff1cb9ce5f1f0d8 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-9.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751709&s=2e6a4b5cb94113086646da84d19f6bb5 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Colour Schemes</strong></u>"
+    },
+    {
+      "tag": "p",
+      "html": "Colour can play an important part in how your type is displayed, you want your text to stand out above the background of your site not to be apart of it and for it to be easy to read and this suggests using colour that doesn't directly conflict or fade into the background, I have put some examples of colours that work well together and some that are harder to read and conflict."
+    },
+    {
+      "tag": "p",
+      "html": "Colour not only can be used to add more of a design aspect to your site but can also be used to create points of interest, more people are likely to be drawn to a certain point on a page if there's a coloured piece of text surrounded by black and white."
+    },
+    {
+      "tag": "p",
+      "html": "<br><br>\nThe image below is a example of colour gone wrong, using a colour scheme like this will make it hard for anyone to read which we dont want."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=ae84a87b0c495f44b40bcd7af9fb4091",
+      "alt": "Blog Type 8",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=1365615cb2a438e29a3a42ddb6b93bb0 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=6c5288d19daf32ab2e94594f196097de 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=e9616bbf112a9371bd014987111ea81b 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=5364557d2755970e98512d79e647aa5d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=446458bf3772ff6d04c73acba3beee35 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=b544fa4ebe1f916df6efe7d39da4e200 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/blog-type-8.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751710&s=e6d620a5f50f100864e751e56a56970f 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<u><strong>Relevent Info</strong></u><br><br>\nFonts used in the images are,   Heading: <a href=\"http://lineto.com/The+Fonts/Font+Categories/Text+Fonts/Circular\">Circular</a>   -   Sub Header: <a href=\"https://www.google.com/fonts/specimen/Vollkorn\">Volkorn</a>   -   Body Copy: <a href=\"https://www.google.com/fonts/specimen/Lato\">Lato</a><br><br><u><strong>A few links to other sites to take a look at</strong></u>"
+    },
+    {
+      "tag": "p",
+      "html": "The Golden Ratio of Typography - http://www.pearsonified.com/typography/<br>\nHave a spare hour? Test your type with the Kerning Game - http://type.method.ac/<br>\nTake a look at some of the best example of websites that use typography to their advantage - <a href=\"http://www.awwwards.com/websites/typography/\">http://www.awwwards.com/websites/typography/</a><br>\nTypewolf showcasing some of the best webfonts - <a href=\"http://www.typewolf.com/\">http://www.typewolf.com/</a><br>\nA site designed to showcase the best free google fonts - <a href=\"http://femmebot.github.io/google-type/\">http://femmebot.github.io/google-type/</a><br>"
+    }
+  ],
+  "we-love-craft-cms": [
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=8043e3f7cca1a128148345ad27c0a385",
+      "alt": "We Love Craft Cms Header",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=3df5864a2103bfaa30a4b4eb85eb9ca7 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=a0d26e76815e4528bbd0245afad60958 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=8b21461fc24a2561f5b8d332beeb9e76 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=f44c63664bb3901b471e353a2b5edd48 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=eed5611aef0fb46838db7294ffd5d4b9 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=564745a9ed02edb6bb2f23de7460f884 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-header.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=8be6191a0cb0d9a8ae88f43e347ba00b 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "When potential clients enquire about a website, and require the ability to update their website (via a Content Management System - CMS) 90% of the time they ask “Do you work with WordPress?” or “I need a WordPress website, can you help?”. When we are asked this we happily say “No”, but then explain that we can offer a better system - In the form of&nbsp;<strong>Craft&nbsp;CMS</strong>."
+    },
+    {
+      "tag": "p",
+      "html": "It’s sometimes quite difficult to convince a potential client to use a less popular CMS, especially one that requires to be purchased, over a free - seemingly more popular product."
+    },
+    {
+      "tag": "p",
+      "html": "At Shape we’ve used commercial content management systems since Shape was born. We’ve done this because they feel more robust, the support is better, development time is reduced and the community create amazing add-ons that don’t feel amateur or buggy."
+    },
+    {
+      "tag": "p",
+      "html": "The latest commercial CMS we’ve been super impressed by is - <a href=\"https://craftcms.com/\">Craft CMS</a>. But why do we love it? What benefits does this have over other commercial CMS products? (Or even Open Source CMS) So we thought it would be good to outline some of the <a href=\"https://theovoby.com/the-main-features-of-craft-cms\">main features</a> and benefits of&nbsp;<a href=\"https://theovoby.com/what-is-craft-cms-the-ultimate-guide\">Craft CMS</a>&nbsp;that we love!&nbsp;"
+    },
+    {
+      "tag": "h2",
+      "html": "Responsive Control Panel"
+    },
+    {
+      "tag": "p",
+      "html": "Straight away - A CMS with a <a href=\"https://craftcms.com/features\">responsive control panel</a> wins. For a client this is a major benefit because they can update their website on any device without any problems. The interface is super clean which also makes it really easy to use and work as a responsive control panel."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=ac0d24c4410e209dbb47ff10b32cda24",
+      "alt": "We Love Craft Cms Responsive",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=91f54cfee1cdefb3b307ed3ae7eecc41 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=49ace4e95d6432229eacb61dae759ceb 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=d3b4231a8840daed45d35ef1ea26ce17 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=9e69f941820dc6c7b3a5449d56e684a0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=f182297c7d0e8948a264fa9b4f28267a 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=4f1a130b75c318e7c5282791ab000d8a 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-responsive.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=9f5e221f3fd75e1986d7806939aaa1c1 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Custom Fields"
+    },
+    {
+      "tag": "p",
+      "html": "One of the major gripes when developing a website using a CMS is the ability to split content up and put it in multiple fields. The ability to do this either has been a plugin, or is built in to the core, but a nightmare to maintain and scale. Craft CMS makes splitting content up a breeze, mainly because you can also assign the same <a href=\"https://craftcms.com/features/all#custom-fields\">custom field</a> to multiple sections!&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "There are also a wide range of fields available to use (Not to mention lots of amazing 3rd party plugins such as&nbsp;<a href=\"https://verbb.io/craft-plugins/super-table\">Super Table</a>, <a href=\"https://github.com/spicywebau/craft-neo\">Neo</a> and&nbsp;<a href=\"https://github.com/fruitstudios/craft-linkit\">LinkIt</a> and&nbsp;) which means you never have to find a *<em>hacky</em>* way to add your content, which in turn would compromise the simplicity of adding content and in turn confusing the user!"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=7ac278ba3f4b71ab0d06a04b15d8510b",
+      "alt": "We Love Craft Cms Custom Fields",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=e6ec7f0f9f6342ae6038330915c2423f 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=9a485a4ccaba361ed374cd74b5844810 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=67a6974c97f3dabbd950c581a92f9aa6 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=68d4b7d3c3a1922b1d2373467b05692a 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=14dd62c7151cb47a3ab92f29608fe0cc 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=b40d6f4338eac53d324e0bfc74ae588d 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-custom-fields.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=137e96f39022c2cc91f61d217adb864b 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Matrix"
+    },
+    {
+      "tag": "p",
+      "html": "For me, the best custom field available is <a href=\"https://craftcms.com/features/all#matrix\">Matrix</a>. You can create *<em>blocks</em>*, which in theory could be features or elements in your website and allow your client pick and choose which blocks they want on the page. With also the ability to reorder these blocks, so your website becomes 99.9% customisable via the client without causing any styling issues and the need for multiple templates."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=43766a1130be7bc4bc808b4feb4d8a94",
+      "alt": "We Love Craft Cms Matrix",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=e5453838beba91958b0e69d6fc110c4a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=a18851cc65146eed756fb96cda5698d0 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=4a98a81683d5fc272445ab1d6b5e9147 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=8c0f0af31a055728775e342f61104c1b 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=d5158d2dbcb803322d2bec4b4de0b3b4 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=e2d0599664b56c8a4c3d66fb59bf9da1 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-matrix.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=f717a3713c13a5b1a1b9e15384485486 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "TWIG&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "One major benefit of Craft is that it comes with its own templating engine - <a href=\"http://twig.sensiolabs.org/\">Twig</a>. I’d never used <a href=\"https://theovoby.com/understanding-the-craft-cms-twig-filters\">Twig</a> before, but the learning curve of this was really short and I picked it up really quick. It also impressed me as to how powerful Twig combined with Craft actually is!"
+    },
+    {
+      "tag": "p",
+      "html": "For example - A recent job consisted of creating a filter menu, to filter entries by categories, limit per page, sorting by date order etc. Lots of functions! Normally - We’d run straight to “we need an add-on to do this”. But after doing a bit of reading I realised this could easily be done within Twig / Craft! &nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "The speed, ability and how well this actually worked really impressed me and now I try to create everything in Twig before running off to find an add-on."
+    },
+    {
+      "tag": "p",
+      "html": "Twig also comes with the ability to do Math within the template (Really helpful!). You can also create variables within the template, and then manipulate these with filters. Personally, my favourite filter has to be <a href=\"https://buildwithcraft.com/docs/templating/filters#kebab\">Kebab</a>!"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=ce20c49073c84f1602a8a0c8d6ae777c",
+      "alt": "We Love Craft Cms Twig",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=9b9612bf44326a9eff2bafac8d009ce4 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=bd4916392c0846e01c0ff973075902a8 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=d96c56a09ef3f23299b974a64992dcf4 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=b7942e6c04f25bf8ef1632156095f747 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=218bb817bcafae58079e20da84dac0ee 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=b605fe6b642cc6e6c52c21c89266c8d6 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-twig.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=026089fd243627bf561a2f3d692ff977 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Image Editor"
+    },
+    {
+      "tag": "p",
+      "html": "As of Craft 3, you can now edit your images within Craft using the <a href=\"https://craftcms.com/features/all#image-editor\">Image Editor</a>. Uploaded at the wrong size? Or ratio?&nbsp;Need to crop that person out? No problem - You can do this direct in Craft. It also comes with a handy 'Focal Point' option, that allows you to set where the main focal point of the image should be. So making images work responsively is a breeze, by ensuring the most important part of the image is always in view."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=4f6cef42798e273819cfd1eb995b2a5b",
+      "alt": "We Love Craft Cms Image Editor",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=250a440fc29599439799a74a63660921 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=25804abeeadaf01a374e7c121f6b7177 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=a1f65c9d860af9a138b8bf7943863562 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=49d0b1353cfab3f355d1f4b1ff92bfc1 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=8b4190d7e2ac8c3a890dbd7347f83e87 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=759953751078981e810c6657a33e9eac 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-image-editor.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=4ff85350ba9c31574640a01b129dedd9 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Multi-site and&nbsp;Locales"
+    },
+    {
+      "tag": "p",
+      "html": "Although not every client requires a website that needs to be <a href=\"https://craftcms.com/features/all#localization\">multi-regional or multi-lingual</a>, or have <a href=\"https://theovoby.com/managing-multiple-sites-with-craft-cms-multisite\">multi-site capabilities</a> from the same CMS.&nbsp;But if they do, Craft&nbsp;CMS comes with this ability at it’s core, and it’s extremely powerful. You can create multiple entries, globals, assets, pages etc per location and either have these completely different or share pages across the different websites.<br>"
+    },
+    {
+      "tag": "h2",
+      "html": "Live Preview"
+    },
+    {
+      "tag": "p",
+      "html": "Another feature that clients ask for is to be able to <a href=\"https://craftcms.com/features/all#live-preview\">live&nbsp;preview</a> the page / entry they are editing before they commit this to the live website. This means they can view and tweak the entry before the public see it. As well, Craft CMS saves revisions of the entries so if there is a mistake, you can always roll back to a previous version of an entry."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=3bafceae3e15bca6a4c39e97397e14f6",
+      "alt": "We Love Craft Cms Live Preview",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=85780932062347779a4cf52795098d13 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=597577bd5ed6f3455945c037424f0764 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=994228d498d2b7207ae45c2a0403ca03 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=bde00a5d021ea815968517ffa8f4b06d 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=2a7a6bb6b168564290c32f3e32adca86 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=2db3da810941a43f18335fa98ae14364 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-live-preview.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=9015a98b5bf2afdc9aa747bba8733c39 2000w"
+    },
+    {
+      "tag": "h2",
+      "html": "Updating, Backup &amp; Rolling Back"
+    },
+    {
+      "tag": "p",
+      "html": "Updating a CMS (Or add-on) on other systems has sometimes been either a long complicated task or your so nervous to do it, because it might break your website. With Craft it comes with a one click update. When you do this is saves a backup of your database &amp; files, runs the update and if there is an issue it will roll back to the backup version! Extremely clever and helpful."
+    },
+    {
+      "tag": "h2",
+      "html": "Community"
+    },
+    {
+      "tag": "p",
+      "html": "A major worry when using a new platform is whether theres anyone else out there to help you out in times of coding-need. We've found the Craft CMS community to be the most helpful we've ever been involved in. If you have a problem, you can join the <a href=\"https://craftcms.com/community\">Craft CMS Slack</a> and someone is sure to help you out, or even post on <a href=\"https://craftcms.stackexchange.com/\">Craft CMS Stack Exchange</a>.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "There is also an annual conference that we attend called <a href=\"http://www.dotall.com\">DotAll</a>, as well as a <a href=\"http://www.meetup.com/craftcmsmanchester/\">meetup in Manchester</a> that we attend regularly (+ Give talks)"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=e1b6a6f4d044b2e3e9e44548ddf9ff72",
+      "alt": "We Love Craft Cms Meetup Manchester",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=cec1abaee42007dd3419961f15e65c7a 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=86667684029cb7cdf34d9709780ef3f7 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=5165ec4b92435e8ee62e78add33b14ba 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=3d1867abfeb193840ce86a349861cee9 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=f9d4312c403ba07a5c8c2cd51dfb7cc0 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=d27b71b30bea3074f9cf5f0a29fca7cb 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/we-love-craft-cms-meetup-manchester.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751442&s=52e6b928f3e2eeab1bce07b23bd7e6ce 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>To summarise, all these features not only speed up content management via your clients, but it also speeds up development time. In turn, keeping initial costs down for the client and also freeing up more time to work on other projects. This doesn’t mean it’s still a super easy job to do, but it certainly helps.</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "What I also love about Craft is the continuous updates and the communication from the developers of the product themselves. They seem really involved with the people using their product and taking on their advise.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "So if you haven’t already, certainly give <a href=\"https://craftcms.com\">Craft CMS</a>&nbsp;a try. Happy coding!&nbsp;"
+    }
+  ],
+  "web-development-trends-of-2023": [
+    {
+      "tag": "p",
+      "html": "As we begin to close out the year, it's a good time to review changes and trends that have come about throughout the year within web development. It is also worth reviewing&nbsp;some of the new technologies&nbsp;that we have introduced to our workflow and how they have affected our builds. Our industry is always pushing forwards so it is important to embrace change."
+    },
+    {
+      "tag": "h2",
+      "html": "Tailwind CSS"
+    },
+    {
+      "tag": "p",
+      "html": "It was around this time in 2018 when me and Jason were at the <a href=\"https://dotall.com/2018\">2018 Dot All </a>conference and we were introduced to <a href=\"https://tailwindcss.com/\">Tailwind CSS</a> in one of the talks there. This is a utility first CSS framework which is very customisable yet super lightweight. 2019 wass the first&nbsp;year we have used a utility first system for our front end development, and it has been a pretty damn good change if I say so myself!"
+    },
+    {
+      "tag": "p",
+      "html": "The beauty of Tailwind is that it helps you transition from component-heavy frameworks by still allowing you to create components. This allows us to still be able to build lovely, unique designs and bring them to life with custom layouts, animations, transitions etc."
+    },
+    {
+      "tag": "p",
+      "html": "I think the major advantage of converting our framework to Tailwind has been making it much easier to jump onto projects that someone else has worked on. Now, there is zero confusion between classes if I need to jump onto someone else's project. Whereas before, we all had our own go-to component class names, and it can pretty hard work to get your head around someone else's work. This is valuable time that doesn't need to be lost.&nbsp;Tailwind CSS absolutely has helped in reducing the time for doing all those 'titbit' jobs  that no dev enjoys and juggling multiple projects throughout the day."
+    },
+    {
+      "tag": "p",
+      "html": "Thanks Tailwind, you're the best!"
+    },
+    {
+      "tag": "h2",
+      "html": "Web GL"
+    },
+    {
+      "tag": "p",
+      "html": "If there is one development trend that stands out from the rest this year, it is the use of Web GL technologies across sites. This is a javascript API which helps enable rendering of 2D and 3D graphics in the browser, and bringing them to life with interactivity."
+    },
+    {
+      "tag": "p",
+      "html": "You just have to go onto <a href=\"https://www.awwwards.com/\">Awwwards</a>, filter down the <a href=\"https://www.awwwards.com/websites/\">winners from this year</a>&nbsp;and I can guarantee that the majority of them will include some beautiful, experimental functionality that has been built in Web GL."
+    },
+    {
+      "tag": "p",
+      "html": "This is something that I have been dipping my feet into in my spare time over the last couple of months. One of the most popular technologies which harnesses the power of WebGL is <a href=\"http://threejs.org/\">ThreeJS</a>. I believe the use and popularity of these technologies is just going to keep increasing over the next couple of years. I hope it&nbsp;is something - client/project dependent,&nbsp;that we hopefully can begin introducing into some of our work."
+    },
+    {
+      "tag": "p",
+      "html": "Below are some of my favourite examples of sites that are utilising this powerful technology to create something rather lush."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-02.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1597751371&s=7543e2ab885ab4bfe2383f85ab2627e1",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://experiments.p5aholic.me/\">https://experiments.p5aholic.me/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-06.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604318201&s=fc17f0800115afdc82e525f7ee84f67a",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://dopper.com/our-mission\">https://dopper.com/our-mission</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-07.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604315062&s=4103bac254f0977b589333fabe8d32e6",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.wecargo.be/\">https://www.wecargo.be/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-03.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604317232&s=c5e406723e0796f0f20386bbc511a3da",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://loveiko.com/\">https://loveiko.com/</a>"
+    },
+    {
+      "tag": "h2",
+      "html": "Interactions and Gestures"
+    },
+    {
+      "tag": "p",
+      "html": "Something that sits alongside Web GL technologies is the interaction that has become present in the development of websites. With the ever-increasing popularity of mobile and tablet devices, touch gestures have become a great way to help engage the user. From Click-and-hold buttons and multi-directional scrolling planes, to mini games with keyboard controls, this is a vast area of web development that is only just beginning to be played with.&nbsp;"
+    },
+    {
+      "tag": "p",
+      "html": "My favourite example of on-site interaction&nbsp;has to be <a href=\"https://bruno-simon.com/\">Bruno Simons</a> personal portfolio mini game. Take a look and have a 'play' yourself. It. Is. Amazing!"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-052.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604326684&s=73f3b8d5197a17a916bfd8c93baee2fc",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "ALSO...be sure to look out for our upcoming side project complete with some tasty swiping interactions. Let's just say, get learning your colours..."
+    },
+    {
+      "tag": "h2",
+      "html": "Variable Fonts"
+    },
+    {
+      "tag": "p",
+      "html": "The final topic I think is worth mentioning is the new technology that is being put into typefaces. Now all typefaces come with different weights, but what if you want to change the width of characters, adjust the size of ligatures or even add block drop shadows?"
+    },
+    {
+      "tag": "p",
+      "html": "Well the answer comes in the form of <a href=\"https://v-fonts.com/\">Variable Fonts</a>. These are still in pretty early development, but I predict them taking off in web design and development over the next couple of years. A lot of these fonts have been brought to life with the <a href=\"https://uijar.com/websites?categories=167\">brutalism</a> design trend that has come about this year. Big, wide and simply 'brutal' typefaces have become a pretty big deal. I am a big fan myself and can't wait to get using variable fonts in projects."
+    },
+    {
+      "tag": "p",
+      "html": "Here are a few places you can see variable fonts in action."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-042.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604326652&s=7e6ace48ed044b9813bcf0cf3b2203f0",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"https://www.variable-fonts.com/\">https://www.variable-fonts.com/</a>"
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-08.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604412762&s=c64005285ce86ce25095046a5d549870",
+      "alt": ""
+    },
+    {
+      "tag": "p",
+      "html": "<a href=\"http://plastic-typeface.com/\">http://plastic-typeface.com/</a>"
     }
   ]
 };

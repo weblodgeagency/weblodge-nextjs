@@ -125,9 +125,23 @@ export function CareersStyles() {
       .car-job-title{font-size:18px;flex:1 1 auto}
       .car-job-type{font-weight:300;flex-shrink:0}
       .car-job-arrow{width:40px;height:40px;border-radius:50%;background:#4b5563;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-      .car-notyou{background:var(--panel);border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:32px}
-      @media(min-width:768px){.car-notyou{flex-direction:row;padding:32px;border-radius:32px}}
+      /* Round 39 (item 5): "Meet the Boss" is a GRID, not a flex row —
+      the DOM order must be image, heading, Follow link (as on live)
+      while the visual order stays heading left, name + Follow pill
+      middle, image right. Grid areas place the three DOM-ordered
+      children visually; the 1fr spacer column absorbs the free space
+      exactly like the old space-between row. Desktop follow↔image gap
+      is 24px (the old inner-group gap): the 32px column gap minus the
+      image's -8px left margin. Mobile stacks the heading over the
+      follow + image row (24px gap), as the old column + inline-flex
+      group did. The heading carries justify-self:center so that on
+      mobile — where its cell spans both columns — it shrink-to-fits
+      and centres exactly like the old centred flex item (on desktop
+      its auto column is already content-width, so this is a no-op). */
+      .car-notyou{background:var(--panel);border-radius:24px;padding:20px;display:grid;grid-template-areas:"heading heading" "follow image";grid-template-columns:auto auto;column-gap:24px;row-gap:32px;justify-content:center;align-items:center}
+      @media(min-width:768px){.car-notyou{padding:32px;border-radius:32px;grid-template-areas:"heading . follow image";grid-template-columns:auto 1fr auto auto;column-gap:32px;row-gap:0;justify-content:stretch}}
       .car-notyou-img{width:112px;height:112px;border-radius:16px;overflow:hidden;flex-shrink:0}
+      @media(min-width:768px){.car-notyou-img{margin-left:-8px}}
       @media(min-width:1024px){.car-notyou-img{width:176px;height:176px;border-radius:24px}}
       .car-notyou-img img{width:100%;height:100%;object-fit:cover;display:block}
       .car-benefit-grid{display:flex;flex-wrap:wrap;margin:0 -8px -48px}
@@ -205,6 +219,11 @@ export function CareersStyles() {
       .car-job-join-h{margin:0 0 20px;font-size:20px;line-height:1;letter-spacing:-.02em;font-weight:700;color:#010202;width:100%}
       @media(min-width:1280px){.car-job-join-h{font-size:32px}}
       @media(min-width:2100px){.car-job-join-h{font-size:40px}}
+      /* Round 39 (check 38, item 2): the "Join us!" card close link —
+      live's absolute top-0 right-0 w-10 h-10 flex-centered X (w-3
+      h-3), first child of the card. No text, no accessible name. */
+      .car-job-join-close{position:absolute;top:0;right:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:inherit;z-index:1}
+      .car-job-join-close svg{width:12px;height:12px}
       .car-job-toc{width:100%;border-radius:16px;background:var(--panel);overflow:hidden}
       .car-job-toc-label{font-size:14px;font-weight:300;color:#676767;margin:20px 0 12px;padding:0 20px}
       .car-job-toc-list{padding:0 20px 20px}
@@ -485,37 +504,46 @@ export function TeamCarouselSection() {
 // "Not for you?" block, under the "Meet the Boss" heading.
 // Round 38: live puts the Andy image BEFORE the heading in DOM order
 // (fresh live /careers/content-writer/ HTML: image card, then <h2>),
-// so the image group is first in the DOM here and the heading is
-// pulled back to first place visually with flex `order` — the visual
-// layout is unchanged, only the accessibility-tree order changes.
+// so the image group is first in the DOM here — the visual layout
+// is unchanged, only the accessibility-tree order changes.
+// Round 39 (check 38, item 5): the Follow link was still BEFORE the
+// image in the replica's DOM (inside the image group, ahead of the
+// <img>), while live's DOM order is image, heading, Follow link
+// (fresh live /careers/content-writer/ + /careers/content-strategist/
+// HTML, 2026-12-10: image bytes 376678/383521, h2 378501/385344,
+// "Follow Andy on" 379546/386389). The three parts are now three
+// direct grid children in live's DOM order — image, heading, name +
+// Follow pill — and the .car-notyou grid areas place them visually
+// exactly as before (heading left, name + pill middle, image right;
+// follow bottom-aligned with the image, heading vertically centred).
+// The "Andy / Co-Founder" text has no live counterpart in this card;
+// it stays with the Follow pill, as before.
 export function MeetTheBoss() {
   return (
     <section>
       <div className="container">
         <div className="car-notyou">
-          <div style={{ display: "inline-flex", alignItems: "flex-end", gap: 24, flexShrink: 0, order: 2 }}>
-            <div>
-              <div style={{ marginBottom: 20 }}>
-                <div style={{ fontSize: 20, lineHeight: 1.25 }}>Andy</div>
-                <div style={{ fontWeight: 300, lineHeight: 1.25, color: "var(--muted)" }}>Co-Founder</div>
-              </div>
-              <GooeyPill href="https://www.linkedin.com/in/andygolpys/" external>
-                Follow Andy on
-                <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style={{ marginLeft: 8 }}>
-                  <path d={LINKEDIN_PATH} />
-                </svg>
-              </GooeyPill>
-            </div>
-            <div className="car-notyou-img">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ANDY_IMG} alt="Andy Close up Square" loading="lazy" />
-            </div>
+          <div className="car-notyou-img" style={{ gridArea: "image" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={ANDY_IMG} alt="Andy Close up Square" loading="lazy" />
           </div>
-          <div style={{ maxWidth: 560, order: 1 }}>
+          <div style={{ maxWidth: 560, gridArea: "heading", justifySelf: "center" }}>
             <span className="section-label">
               <span className="dot" /> Meet the Boss
             </span>
             <h2 className="section-title" style={{ margin: 0 }}>Meet the Boss</h2>
+          </div>
+          <div style={{ gridArea: "follow", alignSelf: "end" }}>
+            <div style={{ marginBottom: 20 }}>
+              <div style={{ fontSize: 20, lineHeight: 1.25 }}>Andy</div>
+              <div style={{ fontWeight: 300, lineHeight: 1.25, color: "var(--muted)" }}>Co-Founder</div>
+            </div>
+            <GooeyPill href="https://www.linkedin.com/in/andygolpys/" external>
+              Follow Andy on
+              <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style={{ marginLeft: 8 }}>
+                <path d={LINKEDIN_PATH} />
+              </svg>
+            </GooeyPill>
           </div>
         </div>
       </div>
@@ -552,6 +580,19 @@ export function CareersScript() {
           <script dangerouslySetInnerHTML={{ __html: `
     (function () {
       var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+      // Round 39 (check 38, item 2): the "Join us!" card close link
+      // ([data-join-close], all 9 job pages) hides its card — live's
+      // Alpine x-on:click.prevent="active = false". Delegated on
+      // document, so it survives the #418 hydration re-render that
+      // wipes element-level listeners (unlike the TOC/share wiring
+      // below, which is deferred until after 'load' for that reason).
+      document.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-join-close]') : null;
+        if (!t) return;
+        e.preventDefault();
+        var card = t.closest('.car-job-join');
+        if (card) card.style.display = 'none';
+      });
       all('[data-quote-btn]').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.preventDefault();
