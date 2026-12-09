@@ -189,7 +189,7 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // images on live (root /production/uploads/images/, no per-member
 // folder) — the check-16/round-17 "Tom has ZERO hover images" claim
 // does not reproduce; they are in team.ts now.
-export function TeamCard({ member }: { member: TeamMember }) {
+export function TeamCard({ member, duplicate, order }: { member: TeamMember; duplicate?: boolean; order?: number }) {
   const fun = member.hoverImages ?? [];
   const [funIndex, setFunIndex] = useState(0);
   const cycleRef = useRef<number | null>(null);
@@ -219,8 +219,20 @@ export function TeamCard({ member }: { member: TeamMember }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
+  // R31 (check 30): `duplicate` marks a Swiper loop clone and `order`
+  // re-orders it visually — live's mates carousels are Swiper loop with
+  // loopedSlides=4, so the browser DOM holds prepended clones of the
+  // last 4 slides + originals + appended clones of the first 4. The
+  // clones keep live's DOM order here, while flex `order` keeps the
+  // visible start on the first original (live's Swiper likewise starts
+  // on slide 0 despite the prepended clones). No visual change.
   return (
-    <div className="r8-team-card" onMouseEnter={startCycle} onMouseLeave={stopCycle}>
+    <div
+      className={"r8-team-card" + (duplicate ? " swiper-slide-duplicate" : "")}
+      {...(order !== undefined ? { style: { order } } : {})}
+      onMouseEnter={startCycle}
+      onMouseLeave={stopCycle}
+    >
       <a href={member.profile} className="r8-team-card-link">
         <span className="sr-only">{member.short}'s profile</span>
       </a>

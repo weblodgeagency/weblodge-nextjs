@@ -949,13 +949,30 @@ export default async function BlogPostPage({
       />
       <section className="sharing">
         <div className="container post-layout">
-          {hasContents && (
+          {/* Round 31 (item 5a): live repeats the read time under the
+              hero on EVERY post — fresh live wrapped.html shows the
+              clock + "5 min read" row as a SIBLING of the Contents box
+              inside the sticky left column (progress bar + read time),
+              not inside the Contents box. The replica gated the WHOLE
+              aside on hasContents, so the 15 no-TOC posts (incl.
+              PHP2Shell, "2 min read") showed the read time only in
+              the hero eyebrow. The aside now renders whenever there is
+              a read time to repeat; the Contents box itself stays
+              gated on hasContents. Same row markup as before, so
+              hasContents posts render byte-identically. NOTE: live's
+              row also carries the reading-progress bar above it and is
+              hidden below lg — neither is added here (the bar needs
+              scroll JS; the visibility is a pre-existing deviation on
+              hasContents posts too). Live must confirm the article
+              x-position on PHP2Shell now matches. */}
+          {(hasContents || readTime) && (
             <aside className="post-toc">
               {/* Round 30 (Worker D): the aside itself is sticky (see the
                   .post-toc rule above) — the old sticky style on this inner
                   div could never move, its parent being exactly its own
                   height. Plain wrapper now; Contents content unchanged. */}
               <div>
+                {hasContents && (
                 <div style={{ background: "var(--panel)", borderRadius: 16, padding: 20 }}>
                   <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 12 }}>Contents</div>
                   <nav>
@@ -970,6 +987,7 @@ export default async function BlogPostPage({
                     </ul>
                   </nav>
                 </div>
+                )}
                 {readTime && (
                   <div style={{ marginTop: 12, display: "flex", justifyContent: "center", alignItems: "center", fontSize: 14, color: "var(--muted)" }}>
                     {CLOCK_ICON}

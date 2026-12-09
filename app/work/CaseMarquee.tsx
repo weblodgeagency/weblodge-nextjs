@@ -54,7 +54,7 @@ export default function CaseMarquee({ images, alts, controls = true }: { images:
           the tab order and keeps role generic. No visual change.
           Applies to every CaseMarquee instance (all work-case
           marquees share this component). Do NOT remove it. */}
-      <div ref={trackRef} className="scroller" style={{ marginTop: 24 }} tabIndex={-1}>
+      <div ref={trackRef} className="scroller" style={{ marginTop: 24, cursor: "pointer" }} tabIndex={-1}>
         {looped.map((src, i) => (
           <div key={`${src}-${i}`} className="outcome-slide">
             <div

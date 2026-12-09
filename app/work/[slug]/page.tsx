@@ -447,7 +447,7 @@ export default async function CaseStudyPage({
                 Beanie 123001, Coffee 125362, "Brand Identity" 127971),
                 then the labelled sections. The strip used to render
                 before the video. */}
-            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} darkBackdrop={slug === "rise-at-seven"} />}
+            {detail.vimeo && <CaseVideo vimeo={detail.vimeo} title={project.client} />}
             {/* R24-C: section 0's ordered media (images, marquees, stats
                 carousel) as on live — replaces the plain images grid. */}
             {detail.sections[0]?.media ? (
@@ -511,6 +511,16 @@ export default async function CaseStudyPage({
         {moreProjects.length > 0 && (
           <MoreGoodStuff projects={moreProjects} />
         )}
+
+        {/* Round 31 (item 4): same marquee-clickability wiring as the
+            archive path below — this featured-case return is a separate
+            JSX tree, so the script must be present here too. See the
+            note there for the mechanism. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function wire(){var all=document.querySelectorAll('.scroller[tabindex="-1"]');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){var el=this;el.scrollBy({left:el.clientWidth*0.6,behavior:'smooth'});});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
+          }}
+        />
 
         <CaseFooter />
       </>
@@ -582,6 +592,29 @@ export default async function CaseStudyPage({
           </div>
         </section>
       )}
+
+      {/* Round 31 (item 4): AX [clickable] on the case marquees.
+          Check 30 found live marks the Gary / Natterjack / Rise iPad
+          marquees [clickable] (its Swiper containers carry the drag
+          handlers) while the replica did not. Same mechanism as the
+          round-30 culture-quotes fix, proven live by check 30: a real
+          DOM click listener attached DIRECTLY to the track element
+          (React onClick would sit on the root, not the track, and
+          hydration is broken anyway, #418), plus cursor:pointer on
+          the track. The click advances one step — the same 0.6x
+          scrollBy the Next Slide link uses — the carousel's natural
+          action. The selector is scoped to .scroller[tabindex="-1"],
+          which is exactly the CaseMarquee + OutcomeCarousel tracks:
+          the CaseStats / MoreGoodStuff scrollers carry no tabindex
+          and are NOT wired. Polls like the stats script (fresh nodes
+          after a #418 hydration replacement are re-wired;
+          data-r31-click marks wired tracks). No layout, content or
+          drag change. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){function wire(){var all=document.querySelectorAll('.scroller[tabindex="-1"]');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){var el=this;el.scrollBy({left:el.clientWidth*0.6,behavior:'smooth'});});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
+        }}
+      />
 
       <CaseFooter />
     </>

@@ -89,7 +89,7 @@ const REVIEW_LAYOUT_CSS = `
 @media(min-width:2100px){.r20-reviews-carousel{width:81.25%}}
 .r20-reviews-fade{position:absolute;top:0;left:0;width:80px;height:100%;z-index:20;background:linear-gradient(to right,#fff,rgba(255,255,255,0));pointer-events:none;display:none}
 @media(min-width:1024px){.r20-reviews-fade{display:block}}
-.r20-reviews-track{display:flex;overflow-x:auto;scrollbar-width:none}
+.r20-reviews-track{display:flex;overflow-x:auto;scrollbar-width:none;cursor:pointer}
 .r20-reviews-track::-webkit-scrollbar{display:none}
 .r20-review-slide{flex:0 0 83.333%;padding:0 8px;display:flex;height:auto}
 @media(min-width:640px){.r20-review-slide{flex-basis:71.429%}}
@@ -176,7 +176,13 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         </div>
         <div className="r20-reviews-carousel">
           <div className="r20-reviews-fade" aria-hidden="true" />
-          <div ref={trackRef} className="r20-reviews-track">
+          {/* Round 31 (item 4): tabindex="-1" forces this track into
+              the AX tree as one shared generic (same mechanism as the
+              stats wrapper / culture quotes track), so the R31 click
+              listener (inline script at the end of app/about/page.tsx)
+              can report it [clickable] like live's Swiper container.
+              No visual change. */}
+          <div ref={trackRef} className="r20-reviews-track" tabIndex={-1}>
             {reviews.map((r, i) => (
               <div key={i} data-review-slide className="r20-review-slide">
                 <div data-review-card className="r20-review-card">

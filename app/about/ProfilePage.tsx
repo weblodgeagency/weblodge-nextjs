@@ -684,10 +684,17 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
               <span className="profile-next-chip">
                 <span className="dot" /> Who next?
               </span>
-              <span className="profile-next-name">
+              {/* Round 31 (item 5b): live's "Who next?" name is a
+                  HEADING inside the link (fresh r29 live HTML:
+                  andy-golpys / jason-mayo /
+                  want-to-work-at-madebyshape — <h2> holding the name
+                  span + the role div), not a plain span. The class
+                  already sets display / margin / font-size, so the
+                  h2 renders identically; only the AX role changes. */}
+              <h2 className="profile-next-name">
                 {profile.nextName}
                 {nextRole && <span className="profile-next-role">{nextRole}</span>}
-              </span>
+              </h2>
               {/* Round 30: live's "Learn more about <First>" gooey button
                   in a white corner box at the card's bottom-right (fresh
                   r29 live HTML). A <span>, not a link — live nests this

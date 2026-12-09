@@ -3,7 +3,9 @@
 // footer and the page-local style/script are copied verbatim from
 // app/careers/page.tsx (fresh live /careers HTML, round 23) — the
 // live job pages carry the same sections as /careers, with the
-// gallery and team carousel repeated x2 as on live.
+// gallery repeated x2 as on live. (R31: the team carousel is NOT x2 —
+// live's Swiper loop gives 17 on /careers and 14 on job pages; see
+// TeamCarouselSection and app/careers/page.tsx.)
 import GooeyButton from "../components/GooeyButton";
 import PhotoStrip from "../components/PhotoStrip";
 import { TeamCard } from "../meet-the-team/page";
@@ -432,20 +434,26 @@ export function TeamCarouselSection() {
               </span>
               <h2 className="section-title">Meet your future<br />mates (colleagues)</h2>
               <div className="car-team-track" id="car-team-track">
-                {/* R27 item 5c: live's JOB pages show 6 carousel profiles
-                    — Jason, Tom, Jo, Nick, Ella, Joe, in that order
-                    (fresh live HTML 2026-12-09, all 9 job pages) — while
-                    /careers shows 9 (TEAM_CAROUSEL: Andy, Jason, Tom,
-                    Mike, Ella, Jo, Nick, Joe, Chris). This shared section
-                    is the job-pages one, so it renders the 6-member
-                    subset in live's job-page order; /careers keeps its
-                    own 9-member copy in app/careers/page.tsx. Round 30
-                    (check 29): live's job-page carousel holds 18 entries
-                    in the browser (6 members x3 — live server HTML holds
-                    6, Swiper loop clones add 12 client-side), so the
-                    track renders the 6 members three times, not twice. */}
-                {[...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL].map((m, i) => (
-                  <TeamCard key={`${m.slug}-${i}`} member={m} />
+                {/* R31 (check 30): live's JOB-page carousel is Swiper
+                    loop with loopedSlides=4 — fresh live job HTML (r25)
+                    holds 6 slides (Jason, Tom, Jo, Nick, Ella, Joe)
+                    and Swiper prepends clones of the LAST 4 and
+                    appends clones of the FIRST 4, so the browser DOM
+                    holds 14: Jo x3, Nick x3, Jason/Tom/Ella/Joe x2
+                    (check 30's DOM count). The round-30 "6 members x3
+                    = 18" reading was WRONG — live has 8 clones, not
+                    12. Same mechanism as /careers (17 there: Ella x1,
+                    others x2) — see app/careers/page.tsx. Clones are
+                    rendered in live's exact DOM order with
+                    .swiper-slide-duplicate; flex `order` keeps the
+                    visible start on the first original (Jason). */}
+                {[...JOB_TEAM_CAROUSEL.slice(-4), ...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL.slice(0, 4)].map((m, i) => (
+                  <TeamCard
+                    key={`${m.slug}-${i}`}
+                    member={m}
+                    duplicate={i < 4 || i >= 10}
+                    order={i < 4 ? 1 : i >= 10 ? 2 : undefined}
+                  />
                 ))}
               </div>
               <div style={{ marginTop: 32 }}>

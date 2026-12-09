@@ -390,7 +390,7 @@ section.page-hero.about-hero{padding-top:80px}
    restore the grouping). Slide gutters match live px-2 | lg:px-3 |
    xl:px-4. The animated text counters (StatNumber) are untouched. */
 .about-stats-block .swiper{position:relative;overflow:hidden;margin-left:auto;margin-right:auto;list-style:none;padding:0;z-index:1}
-.about-stats-block .swiper-wrapper{position:relative;width:100%;height:100%;z-index:1;display:flex;transition-property:transform;box-sizing:content-box;transform:translateZ(0)}
+.about-stats-block .swiper-wrapper{position:relative;width:100%;height:100%;z-index:1;display:flex;transition-property:transform;box-sizing:content-box;transform:translateZ(0);cursor:pointer}
 .about-stats-block .swiper-slide{flex-shrink:0;width:100%;height:100%;position:relative;transition-property:transform;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media(min-width:768px){.about-stats-block .swiper-slide{width:50%}}
 @media(min-width:1024px){.about-stats-block .swiper-slide{width:33.3333%}}
@@ -415,7 +415,7 @@ section.page-hero.about-hero{padding-top:80px}
    inline script next to the marquee once its images load (the 0 /
    -50% fallbacks apply until then). 36s keeps the old linear speed
    (26 images in 36s). */
-.logo-marquee-track{animation:r20-marquee 36s linear infinite}
+.logo-marquee-track{animation:r20-marquee 36s linear infinite;cursor:pointer}
 @keyframes r20-marquee{from{transform:translateX(var(--r20-from,0px))}to{transform:translateX(var(--r20-to,-50%))}}
 /* R24-A: about stats/carousel/shameful-plug (2026-12-09, fresh live
    /about/ render @1920x1000) */
@@ -659,7 +659,7 @@ section.page-hero.about-hero{padding-top:80px}
 @media(min-width:1024px){.about-sp-logos{margin-top:64px}}
 .about-sp-logos + .about-sp-logos{margin-top:24px}
 @media(min-width:1024px){.about-sp-logos + .about-sp-logos{margin-top:32px}}
-.about-sp-logos-track{display:flex;width:200%;animation:about-sp-marquee 80s linear infinite}
+.about-sp-logos-track{display:flex;width:200%;animation:about-sp-marquee 80s linear infinite;cursor:pointer}
 .about-sp-logos--reverse .about-sp-logos-track{animation-direction:reverse}
 @keyframes about-sp-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .about-sp-logo-slide{flex-shrink:0;flex-basis:25%;padding:0 8px}
@@ -1241,7 +1241,12 @@ section.page-hero.about-hero{padding-top:80px}
                   width, 1568px at 1920px), NOT inside .about-sp-inner,
                   as on live. */}
               <div className="about-sp-logos">
-                <div className="about-sp-logos-track">
+                {/* Round 31 (item 4): tabindex="-1" forces this track
+                    into the AX tree as one shared generic (same mechanism
+                    as the stats wrapper / culture quotes track), so the
+                    R31 click listener below can report it [clickable]
+                    like live's Swiper container. No visual change. */}
+                <div className="about-sp-logos-track" tabIndex={-1}>
                   {[...PLUG_ROW_1, ...PLUG_ROW_1].map((logo, i) => (
                     <div key={`${logo.name}-${i}`} className="about-sp-logo-slide">
                       <div className="about-sp-logo-card">
@@ -1257,7 +1262,8 @@ section.page-hero.about-hero{padding-top:80px}
                 </div>
               </div>
               <div className="about-sp-logos about-sp-logos--reverse">
-                <div className="about-sp-logos-track">
+                {/* Round 31 (item 4): tabindex="-1", as on row 1 above. */}
+                <div className="about-sp-logos-track" tabIndex={-1}>
                   {[...PLUG_ROW_2, ...PLUG_ROW_2].map((logo, i) => (
                     <div key={`${logo.name}-${i}`} className="about-sp-logo-slide">
                       <div className="about-sp-logo-card">
@@ -1421,7 +1427,13 @@ section.page-hero.about-hero{padding-top:80px}
             <GooeyButton href="/contact/">You could be next</GooeyButton>
           </div>
           <div className="logo-marquee">
-            <div className="logo-marquee-track">
+            {/* Round 31 (item 4): tabindex="-1" forces this track — the
+                deepest shared ancestor of the 42 certificate images —
+                into the AX tree as one shared generic (same mechanism as
+                the stats wrapper / culture quotes track), so the R31
+                click listener below can report it [clickable] like
+                live's Swiper container. No visual change. */}
+            <div className="logo-marquee-track" tabIndex={-1}>
               {/* Live /about/ awards marquee (round 21, fresh live /about/
                   HTML 2026-12-09, js-carousel-260625): the live SERVER
                   HTML holds exactly the 26 unique certificates in live
@@ -1495,6 +1507,44 @@ section.page-hero.about-hero{padding-top:80px}
               note above AI_LINKS. */}
         </div>
       </section>
+
+      {/* Round 31 (item 4): AX [clickable] on the carousel tracks.
+          Check 30 found live marks these tracks [clickable] in the
+          accessibility tree (its Swiper containers carry the drag
+          handlers) while the replica did not: the stats counter track
+          (.swiper-wrapper), the testimonials track
+          (.r20-reviews-track), the certificates marquee track
+          (.logo-marquee-track) and the two Shameful Plug logo tracks
+          (.about-sp-logos-track). The culture quotes track already
+          matches (round 30) and is NOT touched here. The mechanism is
+          the round-30 culture-quotes one, proven live by check 30: a
+          real DOM click listener attached DIRECTLY to the track element
+          (a React onClick would sit on the root, not the track, and
+          would not flip the flag — and React hydration is broken
+          anyway, #418), plus cursor:pointer in the page <style>.
+          - Stats / testimonials: the click advances one slide, the
+            carousel's natural action (same step as the nav buttons);
+            on the stats track the wrapper is not a scroll container
+            (live's .swiper clips it), so the scroll attempt is a
+            visible no-op — live's plain click advances nothing
+            either, its clickability is incidental to the drag
+            handlers.
+          - Certificates + Shameful Plug rows: pure CSS-animation
+            loops with no controls — there is NO genuine advance
+            action, and pausing/jumping the loop would visibly change
+            behaviour, so the listener is intentionally empty; the
+            flag comes from the listener's presence alone (Blink
+            reports an element with a click listener as clickable).
+            Live must confirm this flips the flag for these two.
+          Polls like the stats script (fresh nodes after a #418
+          hydration replacement are re-wired; data-r31-click marks
+          wired tracks so a re-wire never double-attaches). No layout,
+          content or drag change. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){function wire(){var s=document.querySelector('.about-stats-block .swiper-wrapper');if(s&&!s.getAttribute('data-r31-click')){s.setAttribute('data-r31-click','1');s.addEventListener('click',function(){var sl=s.querySelector('.swiper-slide');var st=sl?sl.offsetWidth:0;s.scrollBy({left:st,behavior:'smooth'});});}var r=document.querySelector('.r20-reviews-track');if(r&&!r.getAttribute('data-r31-click')){r.setAttribute('data-r31-click','1');r.addEventListener('click',function(){var sl=r.querySelector('[data-review-slide]');var st=sl?sl.offsetWidth:444;r.scrollBy({left:st,behavior:'smooth'});});}var all=document.querySelectorAll('.logo-marquee-track,.about-sp-logos-track');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
+        }}
+      />
 
     </>
   );

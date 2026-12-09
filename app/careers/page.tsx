@@ -454,11 +454,24 @@ export default function CareersPage() {
           </span>
           <h2 className="section-title">Meet your future<br />mates (colleagues)</h2>
           <div className="car-team-track" id="car-team-track">
-            {/* R24-C, item 6b: live renders the team carousel x2 (Swiper
-                loop clones — verified in the rendered live DOM 2026-12-09:
-                the 69 team hover images appear 2x). */}
-            {[...TEAM_CAROUSEL, ...TEAM_CAROUSEL].map((m, i) => (
-              <TeamCard key={`${m.slug}-${i}`} member={m} />
+            {/* R31 (check 30): live's index carousel is Swiper loop with
+                loopedSlides=4 — fresh live /careers HTML (r25) holds 9
+                slides (Andy, Jason, Tom, Mike, Ella, Jo, Nick, Joe,
+                Chris) and Swiper prepends clones of the LAST 4 and
+                appends clones of the FIRST 4, so the browser DOM holds
+                17: Ella x1, every other member x2 (check 30's DOM
+                count). The R24-C "x2" note it replaces was WRONG — 18 would
+                need 9 clones, live has 8. Clones are rendered in live's
+                exact DOM order with .swiper-slide-duplicate; flex
+                `order` keeps the visible start on the first original
+                (Andy), as live's Swiper starts on slide 0. */}
+            {[...TEAM_CAROUSEL.slice(-4), ...TEAM_CAROUSEL, ...TEAM_CAROUSEL.slice(0, 4)].map((m, i) => (
+              <TeamCard
+                key={`${m.slug}-${i}`}
+                member={m}
+                duplicate={i < 4 || i >= 13}
+                order={i < 4 ? 1 : i >= 13 ? 2 : undefined}
+              />
             ))}
           </div>
           <div style={{ marginTop: 32 }}>
