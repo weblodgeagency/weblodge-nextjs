@@ -694,6 +694,24 @@ section.page-hero.about-hero{padding-top:80px}
 @media(min-width:1280px){.about-sp-heading{font-size:36px}}
 @media(min-width:1800px){.about-sp-heading{font-size:48px}}
 .about-sp-btn{margin-top:20px}
+/* Round 37 (coordinator extension): live /about/ "My vision" quote is
+   the lime Craft quote box (fresh live HTML worker-c-about.html) —
+   quote-mark SVG top-left, indented text, footer with the person's
+   36px | 48px image + name/role, white page-background notch
+   bottom-right. Same motif as the article .post-quote boxes (round 37
+   worker A), sized to live's /about/ classes: text 18px | 20px at md,
+   mark 20px, image 36px | 48px at lg. */
+.r37-about-quote{position:relative;background:var(--lime);border-radius:16px;margin-top:24px;overflow:hidden}
+.r37-about-quote-mark{position:absolute;top:0;left:0;width:20px;height:20px;margin:24px;color:#1a1b1e}
+.r37-about-quote-text{padding:24px;font-size:18px;line-height:1.25;text-indent:56px;letter-spacing:-0.025em;color:#1a1b1e}
+.r37-about-quote-foot{display:flex;align-items:flex-end;justify-content:space-between}
+.r37-about-quote-author{display:flex;align-items:flex-end;gap:8px;padding:0 24px 16px;flex:1 1 auto;min-width:0}
+.r37-about-quote-author img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:0 0 auto}
+.r37-about-quote-name{font-size:16px;line-height:1.25;color:#1a1b1e}
+.r37-about-quote-role{font-size:12px;line-height:1.4;color:#5a5a5a;font-weight:300}
+.r37-about-quote-notch{flex:0 0 auto;width:96px;padding-top:40px;margin-top:-32px;background:var(--bg);border-radius:16px 0 0 0}
+@media(min-width:768px){.r37-about-quote-text{font-size:20px}}
+@media(min-width:1024px){.r37-about-quote-author{gap:12px}.r37-about-quote-author img{width:48px;height:48px;border-radius:8px}.r37-about-quote-role{font-size:14px}.r37-about-quote-notch{width:160px;padding-top:56px;margin-top:0}}
 `,
         }}
       />
@@ -1385,22 +1403,35 @@ section.page-hero.about-hero{padding-top:80px}
             return will bring more work our way, whether that's via
             recommendation or further work from that client.
           </p>
-          <blockquote style={{ fontSize: 20, marginTop: 24 }}>
-            &ldquo;My vision has always been to look after the clients we work
-            with, but to also look after the staff just as much. That will get
-            the best results for everyone.&rdquo;
-          </blockquote>
-          <div className="testimonial-author" style={{ marginTop: 16 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${CDN}/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9`}
-              alt="Andy Golpys"
-              loading="lazy"
-              style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
-            />
-            <div>
-              <strong>Andy Golpys</strong>
-              <span>Co-Founder</span>
+          {/* Round 37 (coordinator extension): live /about/ renders
+              "My vision…" as the lime Craft quote box (fresh live HTML
+              worker-c-about.html) — quote-mark SVG, indented text, Andy
+              footer (36px image, alt "Andy", name + Co-Founder), white
+              notch bottom-right. The plain blockquote + separate author
+              row was replica-only. */}
+          <div className="r37-about-quote">
+            <svg className="r37-about-quote-mark" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true">
+              <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+            </svg>
+            <div className="r37-about-quote-text">
+              My vision has always been to look after the clients we work
+              with, but to also look after the staff just as much. That will get
+              the best results for everyone.
+            </div>
+            <div className="r37-about-quote-foot">
+              <div className="r37-about-quote-author">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${CDN}/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9`}
+                  alt="Andy"
+                  loading="lazy"
+                />
+                <div>
+                  <div className="r37-about-quote-name">Andy Golpys</div>
+                  <div className="r37-about-quote-role">Co-Founder</div>
+                </div>
+              </div>
+              <div className="r37-about-quote-notch" aria-hidden="true" />
             </div>
           </div>
           <div style={{ marginTop: 24 }}>

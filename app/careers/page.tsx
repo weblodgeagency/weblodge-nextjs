@@ -145,7 +145,7 @@ export default function CareersPage() {
 .r17-thumb-active{border-color:#010202}
 .r17-team-quote{font-size:clamp(22px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px}
 .r18-quotes{overflow:hidden}
-.r18-quotes-track{display:flex;transition:transform .5s ease}
+.r18-quotes-track{display:flex;transition:transform .5s ease;cursor:pointer} /* R37: cursor:pointer — live marks the careers-INDEX quotes track [clickable]; the empty listener is wired in the page script below (same r31/r32 pattern as the job pages). */
 .r18-quote-slide{flex:0 0 100%;min-width:0}
 .r18-vid-thumb{position:absolute;inset:0;z-index:20;transition:opacity 1s}
 .r18-vid-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -548,6 +548,39 @@ export default function CareersPage() {
     r33tries++;
     wireCollageClickable();
     if (r33tries > 120) clearInterval(r33timer);
+  }, 500);
+  // Round 37 (check 36, item 8): AX [clickable] on the careers-INDEX
+  // quotes track (#car-quotes-track). Live marks it [clickable]; the
+  // replica did not — the known-open "careers index quotes track
+  // data-r32 null" item. Same round-31/32 mechanism as the job-page
+  // track (CareersScript) and the r33 collage above: a real DOM click
+  // listener attached DIRECTLY to the track via a polling inline
+  // script (a React onClick would delegate to the root and hydration
+  // is broken anyway, #418), plus cursor:pointer on
+  // .r18-quotes-track and the tabIndex={-1} already on the track.
+  // The listener is INTENTIONALLY EMPTY: live's plain click on such
+  // tracks advances nothing (check 31/32 proved click-advance is
+  // nothing on both), and the flag comes from the listener's presence
+  // alone (proven by the certificates track). Polls so #418 node
+  // replacement gets re-wired; data-r37-click marks the wired track
+  // so a re-wire never double-attaches. This script runs ONLY on the
+  // careers index page, so the job pages' own #car-quotes-track
+  // (wired by CareersScript with data-r32-click) is untouched.
+  // No visual/behaviour change. NOTE: local CDP cannot observe the
+  // [clickable] flag itself — live check 37 must adjudicate it.
+  var wireQuotesClickable = function () {
+    var t = document.getElementById('car-quotes-track');
+    if (!t) return;
+    if (t.getAttribute('data-r37-click')) return;
+    t.setAttribute('data-r37-click', '1');
+    t.addEventListener('click', function () {});
+  };
+  wireQuotesClickable();
+  var r37tries = 0;
+  var r37timer = setInterval(function () {
+    r37tries++;
+    wireQuotesClickable();
+    if (r37tries > 120) clearInterval(r37timer);
   }, 500);
   all('[data-quote-btn]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {

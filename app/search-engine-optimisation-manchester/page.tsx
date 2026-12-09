@@ -90,9 +90,13 @@ export default function SeoPage() {
           <span className="section-label">
             <span className="dot" /> Testimonial
           </span>
+          {/* Round 37 (item 7): NO quote marks — fresh live SEO-page HTML
+              (r37/worker-c-search-engine-optimisation-manchester.html)
+              renders "Our website just blows…" bare (the “ glyph on live
+              is a decorative SVG, not text); &ldquo;/&rdquo; was replica-only. */}
           <p className="testimonial-quote">
-            &ldquo;Our website just blows our competitors out the
-            water.&rdquo;
+            Our website just blows our competitors out the
+            water.
           </p>
           <p className="testimonial-author">
             Lisa Cluer — Inside Out Contracts

@@ -10,6 +10,15 @@
 // space). Do NOT remove the "&nbsp;": the live heading renders WITH a space.
 export type BlogPostBlock =
   | { tag: "h2" | "h3" | "h4" | "p" | "blockquote"; html: string }
+  | {
+      tag: "quote";
+      html: string;
+      quoteImg?: string;
+      quoteImgAlt?: string;
+      quoteName?: string;
+      quoteRole?: string;
+      quoteAttribution?: string;
+    }
   | { tag: "ul" | "ol"; items: string[] }
   | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string }
   | { tag: "video"; src: string; poster?: string }
@@ -4685,6 +4694,14 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "html": "Rise at Seven are the best in the business at what they do, and they need visuals and digital that perfectly sums up what they do, who they are and who they're targeting. MadeByShape have delivered on it all and we're really close to launching soon."
     },
     {
+      "tag": "quote",
+      "html": "I think by having a better shop front, it helps us convert leads better, gives those signals of trust from day one. If I'm gonna do it once, I'm gonna do it right - that's why I chose MadeByShape.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/carrie-rose-thumb.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752044442&s=616b3b6b88334e70d6a971e5cdb2699b",
+      "quoteImgAlt": "Carrie rose thumb",
+      "quoteName": "Carrie Rose",
+      "quoteRole": "Founder"
+    },
+    {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/carrie-rose-thumb.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752044442&s=616b3b6b88334e70d6a971e5cdb2699b",
       "alt": "Carrie rose thumb",
@@ -4697,6 +4714,14 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "p",
       "html": "Not really, I've never changed - I give my honest opinion always - some people listen, some don’t. I met Carrie at a networking event and approached her, I said she deserves a better website. She trusted me, we got on from a personal level. It’s no deeper than that. If somebody trusts you, they will listen. It also was nice to hear that Carrie has been following MadeByShape for years behind the scenes too, something I didn't know.<br><br>Rise online, on social media, smash it big time. But going to their current website doesn't reflect that. It doesn't show their amazing culture they've created, the visuals are below par (sorry), and they've neglected it. A website (and brand) should be your 24/7 sales tool that represents your business, period. No corners should be cut. Think of how many clients will have decided to go elsewhere with a bad first impression."
+    },
+    {
+      "tag": "quote",
+      "html": "This is the biggest agency relaunch we've done, from an effort level point of view. It's going to win lots of awards this one.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9",
+      "quoteImgAlt": "Andy",
+      "quoteName": "Andy Golpys",
+      "quoteRole": "Co-Founder"
     },
     {
       "tag": "img",
@@ -9328,9 +9353,10 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
         "Project specifications"
       ]
     },
-    {
-      "tag": "blockquote",
-      "html": "A brand brief ensures both parties are on the same page from the get go, and a great brief leads to great things. — Ella Dawson, Brand Designer at MadeByShape"
+        {
+      "tag": "quote",
+      "html": "A brand brief ensures both parties are on the same page from the get go, and a great brief leads to great things.",
+      "quoteAttribution": "— Ella Dawson, Brand Designer at MadeByShape"
     },
     {
       "tag": "h3",
@@ -13197,17 +13223,25 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "Andy has always been clear that our clients come first.<br>"
     },
-    {
-      "tag": "blockquote",
-      "html": "As long as their deadlines don't get missed and their clients are informed, I think it's a nice benefit of working at MadeByShape. Andy Golpys, Co-Founder"
+        {
+      "tag": "quote",
+      "html": "As long as their deadlines don't get missed and their clients are informed, I think it's a nice benefit of working at MadeByShape.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9",
+      "quoteImgAlt": "Andy",
+      "quoteName": "Andy Golpys",
+      "quoteRole": "Co-Founder"
     },
     {
       "tag": "p",
       "html": "And it's not just the football fans who benefit.<br>"
     },
-    {
-      "tag": "blockquote",
-      "html": "The people who don't want to watch the game can also have the day off with the same rules. It's only one day, so it wouldn't disrupt the business that much. Andy Golpys, Co-Founder"
+        {
+      "tag": "quote",
+      "html": "The people who don't want to watch the game can also have the day off with the same rules. It's only one day, so it wouldn't disrupt the business that much.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9",
+      "quoteImgAlt": "Andy",
+      "quoteName": "Andy Golpys",
+      "quoteRole": "Co-Founder"
     },
     {
       "tag": "p",
@@ -13366,9 +13400,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "At MadeByShape, we think businesses can embrace that too.<br><br>"
     },
-    {
-      "tag": "blockquote",
-      "html": "I think businesses can be flexible when it comes to little staff benefits like this. Andy Golpys, Co-Founder"
+        {
+      "tag": "quote",
+      "html": "I think businesses can be flexible when it comes to little staff benefits like this.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9",
+      "quoteImgAlt": "Andy",
+      "quoteName": "Andy Golpys",
+      "quoteRole": "Co-Founder"
     },
     {
       "tag": "p",
@@ -15936,9 +15974,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=9a2b6a028e2a51bf3f19dc440f4c1a58 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=0ff3b1864ed6fcb1f815b113c3278c01 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=aaa57a749b37bdd900021bacefc42e01 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=32ffede4b4e93267a2122ad15d0b9d03 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=506e621c9b6d9f74b3098b01edf89c96 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=db663c92241bab1f6a4f2393cb568844 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=1bb2bd8d7f3889b07909c3c5568ae327 2000w",
       "alt": "Staff Quote 2"
     },
-    {
-      "tag": "blockquote",
-      "html": "I'm so gutted I missed it, hate being ill me - looks like a belting time. Tom, Web Developer"
+        {
+      "tag": "quote",
+      "html": "I'm so gutted I missed it, hate being ill me - looks like a belting time.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886519&s=aca58984154096a6dd4288455f6d76da",
+      "quoteImgAlt": "Tom",
+      "quoteName": "Tom",
+      "quoteRole": "Web Developer"
     },
     {
       "tag": "h2",
@@ -16095,9 +16137,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "So here’s to the team, to another fantastic year, and to many more nights like this. And if you’re reading this wondering whether to go big for your next office do? Do it. Trust me, it’s worth every penny.<br>"
     },
-    {
-      "tag": "blockquote",
-      "html": "We got together, and celebrated the hard graft we’ve all put in over the year. What better way to do it in a mansion – class. Andy Golpys, Co-Founder"
+        {
+      "tag": "quote",
+      "html": "We got together, and celebrated the hard graft we’ve all put in over the year. What better way to do it in a mansion – class.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886233&s=ab1df0fc40d6b7fe24aef5df134baec9",
+      "quoteImgAlt": "Andy",
+      "quoteName": "Andy Golpys",
+      "quoteRole": "Co-Founder"
     }
   ],
   "shape-take-on-the-yorkshire-three-peaks-challenge-for-the-christie": [
@@ -16173,9 +16219,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "With The Christie being a charity particularly close to my heart, and having directly supported some of our team members’ families, we wanted to raise as much money as we could for such an important cause.<br>"
     },
-    {
-      "tag": "blockquote",
-      "html": "The day brought many challenges but was a lot of fun, who knew there was two 5's in a day. Mike Ashurst, Designer"
+        {
+      "tag": "quote",
+      "html": "The day brought many challenges but was a lot of fun, who knew there was two 5's in a day.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886309&s=ca6c6b3a7b6fea04f991d71eb6cc6b14",
+      "quoteImgAlt": "Mike",
+      "quoteName": "Mike Ashurst",
+      "quoteRole": "Designer"
     },
     {
       "tag": "h2",
@@ -16279,9 +16329,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=3f26fdd4b7e76d35578a080da5d963f7 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=0b9e31fc00454cdc6bc589d4eae3d591 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=0d19ca31044b719e9e2a1191167d4b5c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=32a5df1a867b9c95c0a82b6b55ad1bd0 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=ba62f2ee32cc7a201b17c2ebb635deac 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=062fc47a94de4d947a4b6f8fb776cbc0 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=c3929591bac39a3fcac368c553b0a1e0 2000w",
       "alt": "4 B5 A083 A AA11 4443 9 E5 E 49 B2 B127 C43 B"
     },
-    {
-      "tag": "blockquote",
-      "html": "The team put in blood sweat and tears (of joy at the finish line) to complete the challenge. It was a great laugh with a class team. Would i do it again? Hell yeah! We raised a lot of money for a great cause Joe Buckley, Developer"
+        {
+      "tag": "quote",
+      "html": "The team put in blood sweat and tears (of joy at the finish line) to complete the challenge. It was a great laugh with a class team. Would i do it again? Hell yeah! We raised a lot of money for a great cause",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886394&s=1e11c753e9bfeaac02ad42d6520b558f",
+      "quoteImgAlt": "IMG 1344",
+      "quoteName": "Joe Buckley",
+      "quoteRole": "Developer"
     },
     {
       "tag": "h2",
@@ -16532,9 +16586,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "At around 11 pm, some of the group vanished, all because they’d been craving something called a “spice bag” since we landed. Ella had been banging on about getting a proper Dublin <strong>spice bag</strong> all week, so when the moment came, she wasn’t missing out. Here’s how she describes it 👇<br>"
     },
-    {
-      "tag": "blockquote",
-      "html": "The perfect mix of salty, crispy, absolutely delicious chicken and chip goodness. Exactly what you need to hit the spot after a day of drinking. Sensational. 10/10, no notes. Ella Dawson, Brand Designer"
+        {
+      "tag": "quote",
+      "html": "The perfect mix of salty, crispy, absolutely delicious chicken and chip goodness. Exactly what you need to hit the spot after a day of drinking. Sensational. 10/10, no notes.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-460.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050197&s=1b2d6fa4b0a091071d791e30ae3ad35e",
+      "quoteImgAlt": "Ella portrait madebyshape",
+      "quoteName": "Ella Dawson",
+      "quoteRole": "Brand Designer"
     },
     {
       "tag": "img",
@@ -20275,9 +20333,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "This unrest has left many WordPress users feeling uncertain about the platform's future and considering alternatives. While WordPress remains a powerful and versatile CMS, recent events have highlighted the potential risks of relying too heavily on a single ecosystem, prompting many to explore other options like <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a>."
     },
-    {
-      "tag": "blockquote",
-      "html": "The changing landscape of content management systems has opened the door for robust alternatives like Craft CMS. Joe Buckley"
+        {
+      "tag": "quote",
+      "html": "The changing landscape of content management systems has opened the door for robust alternatives like Craft CMS.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+      "quoteImgAlt": "Joe Made By Shape",
+      "quoteName": "Joe Buckley",
+      "quoteRole": ""
     },
     {
       "tag": "h2",
@@ -20468,9 +20530,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "Craft CMS's content modelling capabilities are second to none. Whether you're building a simple blog or a complex e-commerce platform, Craft allows you to structure your content exactly as you need it. As your business evolves, Craft's flexibility ensures your website can adapt without major overhauls."
     },
-    {
-      "tag": "blockquote",
-      "html": "Craft CMS's content modeling capabilities allow you to structure your content exactly as you need it, adapting as your business evolves. Joe Buckley, Web developer"
+        {
+      "tag": "quote",
+      "html": "Craft CMS's content modeling capabilities allow you to structure your content exactly as you need it, adapting as your business evolves.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+      "quoteImgAlt": "Joe Made By Shape",
+      "quoteName": "Joe Buckley",
+      "quoteRole": "Web developer"
     },
     {
       "tag": "h3",
@@ -20548,9 +20614,13 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "tag": "p",
       "html": "Making the switch to a new CMS is a significant decision, and it's natural to have concerns. However, the long-term benefits of Craft CMS – in terms of flexibility, performance, security, and developer satisfaction – often outweigh the initial transition efforts."
     },
-    {
-      "tag": "blockquote",
-      "html": "The long-term benefits of Craft CMS – in terms of flexibility, performance, security, and developer satisfaction – often outweigh the initial transition efforts. Joe Buckley, Web developer"
+        {
+      "tag": "quote",
+      "html": "The long-term benefits of Craft CMS – in terms of flexibility, performance, security, and developer satisfaction – often outweigh the initial transition efforts.",
+      "quoteImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+      "quoteImgAlt": "Joe Made By Shape",
+      "quoteName": "Joe Buckley",
+      "quoteRole": "Web developer"
     },
     {
       "tag": "p",

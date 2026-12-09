@@ -1301,6 +1301,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
       "our-culture-our-value-our-studio",
       "why-i-chose-to-work-for-a-small-design-agency",
       "why-havent-we-upscaled-our-web-design-business",
+      "showcasing-what-we-can-do-branding-projects-before-and-after",
       "types-of-clients-we-want-to-work-with"
     ],
     "inlineImages": [
@@ -1927,16 +1928,19 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
 // Keyed by author name; every author in BLOG_POST_META is covered.
 export const AUTHOR_BIOS: Record<string, string> = {
   "Andy Golpys": "Co-Founder of MadeByShape. Most of my blogs are about business related aspects, not just web design.",
-  "Ella Dawson": "Hiya, I’m Ella. Brand designer and serial burrito consumer at MadeByShape. My blogs are mainly about design-related things.",
+  "Chris Golpys": "I handle the accounts and finances here at MadeByShape.",
+  "Dipper": "I’m Dipper, Client Relations at Shape - I'm a miniature bull terrier. I love cuddles and going on long walks.",
+  "Ella Dawson": "Hiya, I'm Ella. Brand designer and serial burrito consumer at MadeByShape. My blogs are mainly about design-related things.",
   "Jason Mayo": "I’m Jason, Co-Founder, Lead Developer, and full-time human to Sully (My pooch) When he’s not walking me, I’m off cycling or trying not to break something during DIY.",
-  "Jo Edwards": "I’m Jo, a Web Developer at Shape - I love baking, gardening and I am obsessed with Bull Terriers.",
+  "Jo Edwards": "I'm Jo, a Web Developer at Shape - I love baking, gardening and I am obsessed with Bull Terriers.",
   "Joe Buckley": "Web Developer at Shape – if I’m not watching football with a pint in hand, I’m building Craft CMS websites with my dog Dave (who mostly ‘helps’ by stealing my seat).",
   "Kerry Hounslea": "I'm Kerry. Content Writer at Shape – if you don't find me at my desk, I'm probably on holiday again 🌎✈️",
-  "Mike Ashurst": "Hiya, I’m Mike - Web designer at Shape. My articles usually consist of design related stuff.",
-  "Natasia Rubin": "Hello, I’m Natasia, and I’m a content writer for Shape.",
-  "Nick Kingan": "Hi, I'm Nick. Developer at MadeByShape. When I’m not building bad ass websites you’ll usually find me wrestling with my daughter, fixing my house up or clangin’ n bangin’ at the gym!",
+  "Mark Hayes": "I live just outside of Manchester but I wasn't born here. I do love the city though.",
+  "Mike Ashurst": "Hiya, I'm Mike - Web designer at Shape. My articles usually consist of design related stuff.",
+  "Natasia Rubin": "Hello, I'm Natasia, and I'm a content writer for Shape.",
+  "Nick Kingan": "Hi, I’m Nick. Developer at MadeByShape. When I’m not building bad ass websites you’ll usually find me wrestling with my daughter, fixing my house up or clangin’ n bangin’ at the gym!",
   "Steph Farrow": "Helloooooo. I am the content writer and strategist for Shape. Oh, and I also love dogs.",
-  "Tom Pickering": "I’m Tom, a Web Developer at Shape - when I’m not making slick Craft CMS or Shopify websites, I’m usually feeding my sourdough starter or baking a loaf.",
+  "Tom Pickering": "I'm Tom, a Web Developer at Shape - when I'm not making slick Craft CMS or Shopify websites, I'm usually feeding my sourdough starter or baking a loaf.",
 };
 
 // Live alt text of each blog card's post photo, extracted from the live
@@ -2438,6 +2442,41 @@ export function blogImageAlt(slug: string, image: string): string {
   const stem = m[1].replace(/[-_]+/g, " ").trim();
   return stem ? stem.charAt(0).toUpperCase() + stem.slice(1) : "";
 }
+
+// Live alt text of each article page's HERO image, extracted from the fresh
+// live article pages (2026-12-09, r37). Only the 7 articles below differ
+// from their blog-index card alt: on live the article hero is usually the
+// same photo as the index card (same file, same alt), but these 7 articles
+// use a different hero photo whose Craft alt differs from the card alt
+// (e.g. 20-years: hero "Shape April 2022 HR 32" vs card "20 years in the
+// industry"; Yasmine: hero "Parcel bag header" vs card "Clothing tag").
+// blogHeroAlt falls back to the card alt, so the other 94 articles are
+// unaffected. Use ONLY for the article hero <img> — cards keep
+// blogImageAlt. The proven-strategies alt is stored decoded: live serves
+// it as the entity "Kirsty&#039;s desk", which renders as "Kirsty's desk".
+export const BLOG_HERO_ALTS: Record<string, string> = {
+  "20-years-in-the-industry": "Shape April 2022 HR 32",
+  "6-months-at-shape-what-ive-learnt": "Ella Intro",
+  "career-as-a-female-web-developer": "Female coding",
+  "how-to-migrate-your-website-from-magento-2-to-shopify": "Shape April 2022 HR 191",
+  "proven-strategies-to-stay-on-top-of-google-search-rankings": "A view from the back of Kirsty's desk",
+  "why-your-websites-logo-doesnt-need-to-be-bigger": "Shape April 2022 HR 221",
+  "work-experience-at-shape-yasmine": "Parcel bag header",
+};
+
+export function blogHeroAlt(slug: string, image: string): string {
+  return BLOG_HERO_ALTS[slug] ?? blogImageAlt(slug, image);
+}
+
+// Live heading of the related-articles section per article, from the fresh
+// live article pages (2026-12-09, r37). Default is "You might also like"
+// (98 articles); only these 3 differ — workation + craft-commerce use
+// "Related Blogs", upscaled uses "Related Articles".
+export const RELATED_HEADINGS: Record<string, string> = {
+  "our-workation-to-whalley-via-airbnb": "Related Blogs",
+  "why-havent-we-upscaled-our-web-design-business": "Related Articles",
+  "why-we-love-craft-commerce": "Related Blogs",
+};
 
 // Live alt text of an author avatar. The live alt is a property of the
 // AVATAR ASSET, not of the author name (verified in fresh r35 live

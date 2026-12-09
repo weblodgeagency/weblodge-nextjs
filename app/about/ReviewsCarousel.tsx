@@ -198,7 +198,12 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
                         </svg>
                       ))}
                     </div>
-                    <p className="r20-review-quote">&ldquo;{r.quote}&rdquo;</p>
+                    {/* Round 37 (item 7): NO quote marks — fresh live /about/
+                        HTML (r37/worker-c-about.html) renders the review
+                        text bare (" I’ve been working with Andy…", no
+                        opening “ or closing ”); the &ldquo;/&rdquo; pair
+                        here was replica-only. */}
+                    <p className="r20-review-quote">{r.quote}</p>
                   </div>
                   {/* Live: lime initial-letter avatar + name/company in plain
                       divs (no heading) — see the note above. No aria-hidden:

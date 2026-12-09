@@ -1,9 +1,11 @@
 // Blog index grid, shared by /web-design-blog/ (page 1) and the
 // /web-design-blog/p2/ … /p27/ pages. The live index shows 18 posts per
-// page, a newsletter block after the 12th post, and pagination
-// "1, 2, 3 … 27, Next page". Cards show the post image, read time and
-// title, with the author's avatar overlaid on the image (no author name
-// text, like the live cards).
+// page and pagination "1, 2, 3 … 27, Next page". Fresh live p1–p27 HTML
+// (r37, 2026-12-09): the newsletter block appears ONLY on page 1, after
+// the 12th card — p2–p27 have no newsletter markup at all (not even in
+// scripts). Cards show the post image, read time and title, with the
+// author's avatar overlaid on the image (no author name text, like the
+// live cards).
 "use client";
 
 import { useState } from "react";
@@ -165,7 +167,10 @@ export default function BlogIndex({
 
       <div className="blog-grid">{firstTwelve.map(renderCard)}</div>
 
-      {/* Newsletter block after the 12th post, like the live index */}
+      {/* Newsletter block after the 12th post, PAGE 1 ONLY. Fresh live
+          p1–p27 HTML (r37, 2026-12-09): the block sits between card 12
+          and 13 on p1 and does not exist on p2–p27 at all. */}
+      {page === 1 && (
       <div className="faq-item" style={{ margin: "48px 0", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={MAILING_LIST_IMAGE} alt="Mailing list" loading="lazy" style={{ width: 120, height: "auto" }} />
@@ -185,6 +190,7 @@ export default function BlogIndex({
           </form>
         </div>
       </div>
+      )}
 
       <div className="blog-grid">{rest.map(renderCard)}</div>
 
@@ -200,8 +206,13 @@ export default function BlogIndex({
           "27" after it ONLY when the window ends at 24 or earlier (up to
           p22 — live omits the trailing "…" + "27" on p23, where the window
           ends at 25). "Previous page" when not on page 1, "Next page"
-          when not on 27. */}
-      <nav aria-label="Blog pagination" style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
+          when not on 27. Round 37 (item 10): live has NO <nav> wrapper
+          and NO aria-label on the pagination — it is plain divs
+          (flex justify-center > inline-flex rounded-full pill) — and the
+          current page is a plain <div>, not a link and with no
+          aria-current. The replica's <nav aria-label="Blog pagination">
+          and aria-current are removed here. */}
+      <div style={{ marginTop: 48, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
         {page > 1 && (
           <a className="work-filter" href={pageHref(page - 1)} aria-label="Previous page">
             {/* Live pagination "Previous page" link: an SVG long arrow (flipped), not a "←" character. */}
@@ -228,7 +239,26 @@ export default function BlogIndex({
                 <div>…</div>
               </div>
             ) : item === page ? (
-              <span key={item} className="work-filter active" aria-current="page">
+              // Round 37 (item 10): live's current page is plain text in
+              // a <div> — no link, no aria-current. The replica used
+              // <span class="work-filter active" aria-current="page">;
+              // .work-filter carries `cursor: pointer`, which is why the
+              // current page read as [clickable] in the AX tree. Plain
+              // span now, with the same .work-filter.active typography
+              // inlined so the look is unchanged.
+              <span
+                key={item}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "flex-end",
+                  fontSize: "clamp(28px, 3.2vw, 44px)",
+                  lineHeight: 1.1,
+                  fontWeight: 700,
+                  letterSpacing: "-0.025em",
+                  color: "var(--text)",
+                  opacity: 1,
+                }}
+              >
                 <span>{item}</span>
               </span>
             ) : (
@@ -244,7 +274,7 @@ export default function BlogIndex({
             <LongArrowIcon />
           </a>
         )}
-      </nav>
+      </div>
     </>
   );
 }

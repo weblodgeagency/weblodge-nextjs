@@ -7,7 +7,7 @@ import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
 import { BLOG_NEWER_3 } from "../../data/blog-newer-3";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
-import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogAvatarAlt } from "../../data/blog-post-meta";
+import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogHeroAlt, blogAvatarAlt, RELATED_HEADINGS } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
 import { BLOG_INDEX_POSTS, HOME_BLOG_POSTS, RELATED_EXCERPTS } from "../../data/site";
 
@@ -343,19 +343,48 @@ function renderBlock(b: BlogPostBlock, i: number) {
     case "p":
       return <p key={i} dangerouslySetInnerHTML={{ __html: b.html }} />;
     case "blockquote":
+      // Live plain blockquote (verified on why-we-prefer-to-use-figma-
+      // instead-of-sketch): relative, not-italic, my-6, leading-tight,
+      // text-lg | lg:text-xl, NO left border and NO muted colour — the
+      // old bordered 22px rendering was wrong. The green quote boxes
+      // with author images are the separate "quote" case below.
       return (
         <blockquote
           key={i}
-          style={{
-            fontSize: 22,
-            lineHeight: 1.5,
-            margin: "32px 0",
-            paddingLeft: 24,
-            borderLeft: "4px solid var(--border)",
-            color: "var(--muted)",
-          }}
+          className="post-blockquote"
           dangerouslySetInnerHTML={{ __html: b.html }}
         />
+      );
+    case "quote":
+      // Live green quote box (Craft quote block, verified on 7 articles,
+      // 14 blocks, fresh live HTML 2026-12-09): lime rounded-2xl box with
+      // the quote-mark SVG top-left, large indented quote text, and a
+      // footer row — the quoted person's image + name + role, or a plain
+      // "— Name, Role" attribution where live has no image (brand-brief).
+      // The white notch bottom-right is the page background showing
+      // through (same motif as the blog-card avatar notch).
+      return (
+        <div key={i} className="post-quote">
+          <svg className="post-quote-mark" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true">
+            <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+          </svg>
+          <div className="post-quote-text">{b.html}</div>
+          <div className="post-quote-foot">
+            {b.quoteImg ? (
+              <div className="post-quote-author">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={b.quoteImg} alt={b.quoteImgAlt ?? ""} loading="lazy" />
+                <div>
+                  <div className="post-quote-name">{b.quoteName}</div>
+                  {b.quoteRole ? <div className="post-quote-role">{b.quoteRole}</div> : null}
+                </div>
+              </div>
+            ) : (
+              <div className="post-quote-attribution">{b.quoteAttribution}</div>
+            )}
+            <div className="post-quote-notch" aria-hidden="true" />
+          </div>
+        </div>
       );
     case "ul":
       return (
@@ -699,8 +728,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const pageMatch = /^p(\d+)$/.exec(slug);
   if (pageMatch && BLOG_PAGE_POSTS[Number(pageMatch[1])]) {
+    // Round 37 (item 11): fresh live p1–p27 HTML (r37, 2026-12-09) —
+    // EVERY paginated index page carries <title>Web Design Blog |
+    // MadeByShape</title>, exactly like p1. The old "— Page N" title
+    // was an invention; drop it.
     return {
-      title: `Web Design Blog — Page ${pageMatch[1]} | MadeByShape`,
+      title: "Web Design Blog | MadeByShape",
       description:
         "News, views and digital insights around the topics of Branding, Web Design and Digital Agency from MadeByShape, a Brand and Web Agency in Manchester, UK.",
     };
@@ -792,34 +825,15 @@ export default async function BlogPostPage({
     "";
   const heroImage = meta?.heroImage ?? indexImage;
 
-  // Related articles: the live post's own related slugs where we have the
-  // post locally, topped up to 6 with the most recent other posts.
-  const allSlugs = Object.keys(ALL_POSTS);
-  const liveRelated = (meta?.related ?? []).filter((s) => ALL_POSTS[s] && s !== slug);
-  const relatedSlugs = [...liveRelated];
-  const recentOrder = [
-    ...BLOG_INDEX_POSTS.map((p) => p.slug),
-    ...Object.values(BLOG_PAGE_POSTS)
-      .flat()
-      .map((p) => p.slug),
-  ];
-  const seen = new Set([slug, ...relatedSlugs]);
-  for (const s of recentOrder) {
-    if (relatedSlugs.length >= 6) break;
-    if (!seen.has(s) && ALL_POSTS[s]) {
-      relatedSlugs.push(s);
-      seen.add(s);
-    }
-  }
-  if (relatedSlugs.length < 6) {
-    for (const s of allSlugs) {
-      if (relatedSlugs.length >= 6) break;
-      if (!seen.has(s)) {
-        relatedSlugs.push(s);
-        seen.add(s);
-      }
-    }
-  }
+  // Related articles (round 37): EXACTLY the live post's own related slugs
+  // where we have the post locally — NO top-up to 6. Live serves 6 cards
+  // on 96 articles but genuinely 5 on five articles (workation, rise,
+  // upscaled, work-experience, craft-commerce); the old top-up invented a
+  // 6th card (e.g. Shape Wrapped on workation) that live does not show.
+  // Slugs with no article body in the replica are omitted (they would
+  // 404): on craft-commerce all 5 live targets are missing, so the
+  // section does not render there at all.
+  const relatedSlugs = (meta?.related ?? []).filter((s) => ALL_POSTS[s] && s !== slug);
   const relatedPosts = relatedSlugs
     .map((s) => {
       const p = ALL_POSTS[s];
@@ -961,7 +975,7 @@ export default async function BlogPostPage({
               <div className="post-hero-photo">
                 <div className="post-hero-photo-inner">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={heroImage} alt={blogImageAlt(slug, heroImage)} loading="eager" />
+                  <img src={heroImage} alt={blogHeroAlt(slug, heroImage)} loading="eager" />
                 </div>
               </div>
             )}
@@ -975,7 +989,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap;gap:32px}.post-toc{flex:0 0 352px;position:sticky;top:112px}.post-article{flex:0 1 808px}.post-share-rail{display:block;flex:0 0 34px;position:sticky;top:112px}}/* Round 30 (Worker D): Contents now sticks - the old inner sticky div could never move (its parent .post-toc was exactly its own 205.6px height, zero travel room). Live stretches the TOC column to full row height (lg:items-stretch) and sticks the inner div at top-28 (112px); the replica keeps align-items:flex-start (stretching would also stretch the share rail to full height and break ITS stick) and instead makes the .post-toc aside itself the sticky element, exactly like the working share rail (sticky aside, containing block = full-height .post-layout), same top:112px. Inner div is now a plain wrapper; Contents content unchanged. *//* Round 20: live column geometry (measured 2026-12-09, 1440x900) — TOC panel 352 wide, article 808 wide starting x=448, share-rail content at x=1288 (34 wide). The old 300px TOC + 40px gaps + flex:1 article gave a 893.7px article, so the inline video rendered 893.7x502.7 instead of live's 808x454.5. The article is flex:0 1 808px (808 at desktop, shrinking below it on narrower screens) so it cannot grow past live's width. */.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}@media(min-width:1800px){.bv-modal-stack{max-width:1280px}}@media(min-width:2100px){.bv-modal-stack{max-width:1536px}}/* Round 25 (Worker B): live's stack is max-w-6xl (1152px) | 3xl:max-w-7xl (1280px @>=1800px) | 4xl:max-w-9xl (1536px @>=2100px) — the replica was missing the 4xl step, so at >=2100px the panel stayed 1200px instead of live's 1440px. No effect at the 1920px check viewport (1280px stack, 1200px panel). [Round 29 Worker B: the Round 26 rule below is DELETED — live settles at 1200x675 centred (see ~/workspace/r29/verify/worker-b-blogmodal.md); the class-derived stack governs again.] */.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}.bv-cursor{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:999px;background:var(--lime);color:#010202;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:200}.bv-cursor-on{display:flex}@media(max-width:1279px){.bv-cursor.bv-cursor-on{display:none}}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap;gap:32px}.post-toc{flex:0 0 352px;position:sticky;top:112px}.post-article{flex:0 1 808px}.post-share-rail{display:block;flex:0 0 34px;position:sticky;top:112px}}/* Round 30 (Worker D): Contents now sticks - the old inner sticky div could never move (its parent .post-toc was exactly its own 205.6px height, zero travel room). Live stretches the TOC column to full row height (lg:items-stretch) and sticks the inner div at top-28 (112px); the replica keeps align-items:flex-start (stretching would also stretch the share rail to full height and break ITS stick) and instead makes the .post-toc aside itself the sticky element, exactly like the working share rail (sticky aside, containing block = full-height .post-layout), same top:112px. Inner div is now a plain wrapper; Contents content unchanged. *//* Round 20: live column geometry (measured 2026-12-09, 1440x900) — TOC panel 352 wide, article 808 wide starting x=448, share-rail content at x=1288 (34 wide). The old 300px TOC + 40px gaps + flex:1 article gave a 893.7px article, so the inline video rendered 893.7x502.7 instead of live's 808x454.5. The article is flex:0 1 808px (808 at desktop, shrinking below it on narrower screens) so it cannot grow past live's width. */.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}@media(min-width:1800px){.bv-modal-stack{max-width:1280px}}@media(min-width:2100px){.bv-modal-stack{max-width:1536px}}/* Round 25 (Worker B): live's stack is max-w-6xl (1152px) | 3xl:max-w-7xl (1280px @>=1800px) | 4xl:max-w-9xl (1536px @>=2100px) — the replica was missing the 4xl step, so at >=2100px the panel stayed 1200px instead of live's 1440px. No effect at the 1920px check viewport (1280px stack, 1200px panel). [Round 29 Worker B: the Round 26 rule below is DELETED — live settles at 1200x675 centred (see ~/workspace/r29/verify/worker-b-blogmodal.md); the class-derived stack governs again.] */.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}.bv-cursor{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:999px;background:var(--lime);color:#010202;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:200}.bv-cursor-on{display:flex}@media(max-width:1279px){.bv-cursor.bv-cursor-on{display:none}}/* Round 37 (Worker A): live green quote box (Craft quote block) + plain blockquote. Live quote box: lime rounded-2xl, quote-mark SVG absolute top-left (20px | 40px at lg, m-6 | m-10), quote text indent-14 (56px) | lg:indent-32 (128px), p-6 | lg:p-10, text-1xl (20px) | lg:text-3xl (30px) | xl:text-4xl (36px), leading-none, dark text; footer row with the quoted person's 36px | 48px image + name/role, and the white page-background notch bottom-right (w-24 | lg:w-40, pt-10 | lg:pt-14, -mt-8 | lg:mt-0). Live plain blockquote (figma): my-6, leading-tight, text-lg (18px) | lg:text-xl (20px), no border. */.post-quote{position:relative;background:var(--lime);border-radius:16px;margin-top:32px;overflow:hidden}.post-quote-mark{position:absolute;top:0;left:0;width:20px;height:20px;margin:24px;color:#1a1b1e}.post-quote-text{padding:24px;font-size:20px;line-height:1;text-indent:56px;letter-spacing:-0.025em;color:#1a1b1e}.post-quote-foot{display:flex;align-items:flex-end;justify-content:space-between}.post-quote-author{display:flex;align-items:flex-end;gap:8px;padding:0 24px 16px;flex:1 1 auto;min-width:0}.post-quote-author img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:0 0 auto}.post-quote-name{font-size:16px;line-height:1.25;color:#1a1b1e}.post-quote-role{font-size:12px;line-height:1.4;color:#5a5a5a;font-weight:300}.post-quote-attribution{padding:0 40px 16px;flex:1 1 auto;font-size:16px;line-height:1.4;color:#1a1b1e}.post-quote-notch{flex:0 0 auto;width:96px;padding-top:40px;margin-top:-32px;background:var(--bg);border-radius:16px 0 0 0}@media(min-width:1024px){.post-quote-mark{width:40px;height:40px;margin:40px}.post-quote-text{padding:40px;font-size:30px;text-indent:128px}.post-quote-author{gap:12px}.post-quote-author img{width:48px;height:48px;border-radius:8px}.post-quote-role{font-size:14px}.post-quote-notch{width:160px;padding-top:56px;margin-top:0}}@media(min-width:1280px){.post-quote-text{font-size:36px}}.post-blockquote{margin:24px 0;font-size:18px;line-height:1.25}@media(min-width:1024px){.post-blockquote{font-size:20px}}",
         }}
       />
       <section className="sharing">
@@ -1196,7 +1210,7 @@ export default async function BlogPostPage({
             <span className="section-label">
               <span className="dot" /> The Blog
             </span>
-            <h2 className="section-title">You might also like</h2>
+            <h2 className="section-title">{RELATED_HEADINGS[slug] ?? "You might also like"}</h2>
             <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap", alignItems: "center" }}>
               <a href="/web-design-blog/" className="btn btn-primary">
                 View our Blog
