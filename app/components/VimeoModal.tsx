@@ -330,8 +330,10 @@ export default function VimeoModal({
            Live's HTML gives every modal the identical stack, so the
            base rules above (stack 1280px, panel 93.75% = 1200x675
            centred) are correct for showreel, andy, testimonial and
-           workation alike. The blog bv modals keep their own 944px
-           rule in [slug]/page.tsx and do NOT use VimeoModal. */
+           workation alike. The blog bv modals do NOT use VimeoModal;
+           their own 944px rule in [slug]/page.tsx was deleted in
+           Round 29 (Worker B: live settles at 1200x675 centred) and
+           they now use the same class-derived stack. */
         @media (min-width: 1024px) { .vimeo-modal-panel { border-radius: 24px; } }
       `}</style>
       <div
@@ -344,15 +346,17 @@ export default function VimeoModal({
           is NOT a lone max-width:960px box. It is w-15/16 of a w-15/16
           stack capped at max-w-6xl (1152px) | 3xl:max-w-7xl (1280px at
           >=1800px) | 4xl:max-w-9xl (1536px at >=2100px), so the panel is
-          1200x675 at 1920x1000 (1080x608 at 1440x900), centred — but
-          Round 26: that 1920 figure is class-derived and WRONG per live
-          checks 24+25 for the BLOG modals (live browser: panel ~944
-          wide, top cut off, bottom ~511); the blog keeps its own 944px
-          rule in [slug]/page.tsx. Round 28: the Round 27 per-variant
-          band rules (andy/workation) are removed (see the <style>
-          above) — check 27 established live is 1200x675 centred for
-          both, and the 1190/1090 "live" widths were the replica's own
-          sizes. The old
+          1200x675 at 1920x1000 (1080x608 at 1440x900), centred — the
+          same 1200x675-centred geometry now governs the BLOG modals
+          too (Round 29 Worker B deleted their 944px rule in
+          [slug]/page.tsx: the ~944 live readings were a ~1074px
+          viewport artefact; check 28 live measured 1196 wide at x362
+          and the round-19 live render at 1440 measured 1080x608
+          centred, both exactly class-derived). Round 28: the Round 27
+          per-variant band rules (andy/workation) are removed (see the
+          <style> above) — check 27 established live is 1200x675
+          centred for both, and the 1190/1090 "live" widths were the
+          replica's own sizes. The old
           lone .showreel-modal-inner relied on the globals.css cap
           (max-width:960px) and rendered the panel 960x540 — check 24
           item 9 saw the work dialogs at ~900px vs live's lightbox.
