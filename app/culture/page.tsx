@@ -463,6 +463,29 @@ export default function CulturePage() {
 .r25-videos-col{padding-bottom:0}
 .r24-team-head .section-label{line-height:24px}
 
+/* Round 27 (Worker C — gallery vertical offset; fresh live /culture
+   HTML + live app.css, local headless render 1920x1000).
+   Intro wrapper: live's intro row sits DIRECTLY in the outer px-scale
+   wrapper (px-2 | sm:px-6 | xl:px-12 | 2xl:px-20 | 3xl:px-40 |
+   4xl:px-60 = 8/24/48/80/160/240), NOT in a max-width container —
+   live row is 1600 wide at 1920, replica's .container gave 1568.
+   The 32px narrower row put the replica's intro label/H2 16px right
+   of live (label x 192 vs 176, H2 text x 384 vs 368, H2 w 786 vs 804,
+   p x 1074 vs 1076, p w 614 vs 628). Scoped to the intro section
+   only: the split/team sections match live's x by construction
+   (grid gap / centred inner compensate), so they keep .container.
+   HEIGHT EFFECT: none — intro p1 still wraps to 4 lines in Inter at
+   628px (min width for 3 lines measured 646px; live's
+   OldschoolGrotesk Light needs only 599px), so the intro stays 476
+   vs live's 448 and the gallery stays +27 locally. The p1 wrap is
+   the font-width item the task says not to chase. */
+.r25-intro-sec>.container{padding-left:8px;padding-right:8px}
+@media(min-width:640px){.r25-intro-sec>.container{padding-left:24px;padding-right:24px}}
+@media(min-width:1280px){.r25-intro-sec>.container{padding-left:48px;padding-right:48px}}
+@media(min-width:1450px){.r25-intro-sec>.container{padding-left:80px;padding-right:80px}}
+@media(min-width:1800px){.r25-intro-sec>.container{padding-left:160px;padding-right:160px}}
+@media(min-width:2100px){.r25-intro-sec>.container{padding-left:240px;padding-right:240px}}
+
 ` }} />
       <section className="page-hero r17-culture-hero">
         <div className="r17-hero-collage">

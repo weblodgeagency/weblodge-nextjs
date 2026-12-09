@@ -411,8 +411,17 @@ export default async function CareerJobPage({ params }: { params: Promise<{ slug
               </svg>
             </div>
             <h2 className="car-job-h2">
+              {/* R27 item 5b: live's hero H2 first span is "We're looking
+                  for a &nbsp;&nbsp;" (regular space + 2 nbsp) on 8 jobs,
+                  but "a&nbsp;&nbsp;" (no regular space) on
+                  freelance-illustrators (fresh live HTML 2026-12-09, all
+                  9 job pages). The replica had a&nbsp;&nbsp; on all 9;
+                  the missing space is the double-space diff check 26
+                  saw on the live headings. The string form is deliberate
+                  — JSX would collapse the bare space before &nbsp;. */}
               <span className="car-job-h2-line" style={{ zIndex: 1 }}>
-                We’re looking for a&nbsp;&nbsp;<br />
+                We’re looking for a{slug === "freelance-illustrators" ? "\u00A0\u00A0" : " \u00A0\u00A0"}
+                <br />
               </span>
               <span className="car-job-h2-line" style={{ zIndex: 0 }}>
                 {title}&nbsp;&nbsp;<br />
@@ -582,7 +591,7 @@ export default async function CareerJobPage({ params }: { params: Promise<{ slug
           <div style={{ fontWeight: 300, fontSize: 14, marginBottom: 8 }}>Think you fit the bill?</div>
           <h2 className="section-title" style={{ maxWidth: 560 }}>Apply for this position</h2>
           <div style={{ maxWidth: 960, marginTop: 32 }}>
-            <JobApplicationForm fields={job.fields} />
+            <JobApplicationForm fields={job.fields} jobSlug={slug} />
           </div>
         </div>
       </section>

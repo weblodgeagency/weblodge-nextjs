@@ -375,7 +375,7 @@ export default function Home() {
           430895 ~line 895, AI section ~line 3379); rendering the three
           page modals after the AI section put their iframes in the AI
           section's region. */}
-      <VimeoModal videoId="822986690" onClose={() => setAndyOpen(false)} visible={andyOpen} />
+      <VimeoModal videoId="822986690" variant="andy" onClose={() => setAndyOpen(false)} visible={andyOpen} />
 
       {/* ---------- STATEMENT ---------- */}
       <section className="statement">
@@ -623,7 +623,7 @@ export default function Home() {
           modals, exactly as on live. Round 17: sits right after its
           trigger section, before the AI section (see the hero modal
           note above). */}
-      <VimeoModal videoId="822986690" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
+      <VimeoModal videoId="822986690" variant="andy" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
 
       {/* ---------- TESTIMONIAL FEATURE BLOCK ---------- */}
       {/* Live homepage: the Stoneletters testimonial is a full-width

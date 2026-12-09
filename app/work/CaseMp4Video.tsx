@@ -69,14 +69,44 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
   // of the modal mirrors the blog modal's #bv-cursor pattern; its position
   // is set from the mouse by moveCursor (ref, no re-render).
   const cursorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [cursorOn, setCursorOn] = useState(false);
-  const moveCursor = (e: { clientX: number; clientY: number }) => {
+  // R27 — same fix as CaseVideo: the R26 cursor only appeared on
+  // mousemove over the panel, and opening the dialog fires no
+  // mousemove, so check 26 saw 0 lime pixels with the mouse left on
+  // the "Play video" pill. Track the mouse globally (ref only) and,
+  // on open, hit-test the last known pointer position against the
+  // panel — inside => show the lime X there at once.
+  const lastMouse = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const onDocMove = (e: MouseEvent) => {
+      lastMouse.current = { x: e.clientX, y: e.clientY };
+    };
+    document.addEventListener("mousemove", onDocMove);
+    return () => document.removeEventListener("mousemove", onDocMove);
+  }, []);
+  const showCursorAt = (x: number, y: number) => {
     const c = cursorRef.current;
     if (c) {
-      c.style.left = `${e.clientX}px`;
-      c.style.top = `${e.clientY}px`;
+      c.style.left = `${x}px`;
+      c.style.top = `${y}px`;
     }
     if (!cursorOn) setCursorOn(true);
+  };
+  useEffect(() => {
+    if (!open) return;
+    const m = lastMouse.current;
+    const p = panelRef.current;
+    if (m && p) {
+      const r = p.getBoundingClientRect();
+      if (m.x >= r.left && m.x <= r.right && m.y >= r.top && m.y <= r.bottom) {
+        showCursorAt(m.x, m.y);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open ]);
+  const moveCursor = (e: { clientX: number; clientY: number }) => {
+    showCursorAt(e.clientX, e.clientY);
   };
   const hideCursor = () => {
     if (cursorOn) setCursorOn(false);
@@ -211,11 +241,24 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
               and the full-area close layer + lime X cursor were added; see
               inside .showreel-modal-inner below. */}
           <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
+          {/* R27: live's .modal-background layer (transparent + blur(10px)
+              at >=1280px, rgba(245,245,245,0.9) at 768-1279px — see
+              globals.css). The old dark root background is gone; this
+              layer is the backdrop now, exactly as on live. z-10, so the
+              panel below needs z-20. */}
           <div
+            className="absolute top-0 left-0 w-full h-full z-10 modal-background"
+            onClick={close}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
+          />
+          <div
+            ref={panelRef}
             className="showreel-modal-inner"
             onClick={(e) => e.stopPropagation()}
+            onMouseEnter={moveCursor}
             onMouseMove={moveCursor}
             onMouseLeave={hideCursor}
+            style={{ zIndex: 20 }}
           >
             <video
               ref={videoRef}

@@ -87,14 +87,51 @@ export default function CaseVideo({
   // end of the modal mirrors the blog modal's #bv-cursor pattern; its
   // position is set from the mouse by moveCursor (ref, no re-render).
   const cursorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [cursorOn, setCursorOn] = useState(false);
-  const moveCursor = (e: { clientX: number; clientY: number }) => {
+  // R27 — WHY check 26 saw 0 lime pixels although this mechanism
+  // exists: moveCursor only runs on mousemove OVER the panel, and a
+  // click that opens the dialog fires no mousemove — so with the mouse
+  // left sitting on the "Play video" pill, the cursor stayed
+  // display:none (verified locally: gary-nomove.png has 0 lime pixels;
+  // after mouse.move the 96px circle appears centred on the pointer).
+  // Live's cursor is site-wide and follows the mouse everywhere, and
+  // opening the modal under a stationary mouse fires mouseover on the
+  // close layer, so live shows the lime X immediately. Fix: track the
+  // mouse globally (ref only, no re-render) and, on open, hit-test the
+  // last known pointer position against the panel — if it is inside,
+  // show the cursor there at once, with no pointer movement needed.
+  // onMouseEnter below covers the pointer entering the panel later.
+  const lastMouse = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const onDocMove = (e: MouseEvent) => {
+      lastMouse.current = { x: e.clientX, y: e.clientY };
+    };
+    document.addEventListener("mousemove", onDocMove);
+    return () => document.removeEventListener("mousemove", onDocMove);
+  }, []);
+  const showCursorAt = (x: number, y: number) => {
     const c = cursorRef.current;
     if (c) {
-      c.style.left = `${e.clientX}px`;
-      c.style.top = `${e.clientY}px`;
+      c.style.left = `${x}px`;
+      c.style.top = `${y}px`;
     }
     if (!cursorOn) setCursorOn(true);
+  };
+  useEffect(() => {
+    if (!open) return;
+    const m = lastMouse.current;
+    const p = panelRef.current;
+    if (m && p) {
+      const r = p.getBoundingClientRect();
+      if (m.x >= r.left && m.x <= r.right && m.y >= r.top && m.y <= r.bottom) {
+        showCursorAt(m.x, m.y);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open ]);
+  const moveCursor = (e: { clientX: number; clientY: number }) => {
+    showCursorAt(e.clientX, e.clientY);
   };
   const hideCursor = () => {
     if (cursorOn) setCursorOn(false);
@@ -253,11 +290,24 @@ export default function CaseVideo({
               and the full-area close layer + lime X cursor were added; see
               inside .showreel-modal-inner below. */}
           <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
+          {/* R27: live's .modal-background layer (transparent + blur(10px)
+              at >=1280px, rgba(245,245,245,0.9) at 768-1279px — see
+              globals.css). The old dark root background is gone; this
+              layer is the backdrop now, exactly as on live (gary.html
+              modal 409204). z-10, so the panel below needs z-20. */}
           <div
+            className="absolute top-0 left-0 w-full h-full z-10 modal-background"
+            onClick={close}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
+          />
+          <div
+            ref={panelRef}
             className="showreel-modal-inner"
             onClick={(e) => e.stopPropagation()}
+            onMouseEnter={moveCursor}
             onMouseMove={moveCursor}
             onMouseLeave={hideCursor}
+            style={{ zIndex: 20 }}
           >
             <iframe
               ref={iframeRef}

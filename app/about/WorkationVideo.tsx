@@ -40,6 +40,7 @@ export default function WorkationVideo() {
       <VimeoModal
         videoId="822986690"
         title="Our team workation"
+        variant="workation"
         onClose={() => setOpen(false)}
         visible={open}
       />

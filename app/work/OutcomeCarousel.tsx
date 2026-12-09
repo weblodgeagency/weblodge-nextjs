@@ -80,7 +80,20 @@ export default function OutcomeCarousel({ images, alts }: { images: string[]; al
 
       {looped.length > 0 && (
         <>
-          <div ref={trackRef} className="scroller" style={{ marginTop: 24 }}>
+          {/* R27 item 6: tabindex="-1" on this track — the deepest shared
+              ancestor of the marquee's 15 images — forces it into the
+              live browser's AX tree as one shared generic (same mechanism
+              as round 26 Worker A on CaseMarquee /about stats /culture
+              quotes: a focusable element is exposed as a generic in every
+              Chrome version and every AX-dump method; tabindex -1 keeps
+              it out of the tab order and keeps role generic. Round 26's
+              CaseMarquee fix does NOT cover this marquee: Rise's Outcome
+              carousel renders here (OutcomeCarousel), not via CaseMarquee
+              — the 5 slides x3 = 15 images matched live on count/order,
+              but the track was still a plain div, so the images listed
+              top-level in the AX tree. No visual change. Do NOT remove
+              it. */}
+          <div ref={trackRef} className="scroller" style={{ marginTop: 24 }} tabIndex={-1}>
             {looped.map((src, i) => (
               <div key={`${src}-${i}`} className="outcome-slide">
                 <div

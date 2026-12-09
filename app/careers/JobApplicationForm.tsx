@@ -15,7 +15,7 @@ const CFIELD_CSS = `.cfield{position:relative;margin-bottom:18px}.cfield input,.
 const DATA_NOTE =
   "Your CV and the personal details contained in it are used solely by MadeByShape to help recruit the right candidate for a specific role. These details will never be shared with any third parties and will be deleted either three months after you apply for a position, or when the role is filled, whichever is sooner. If you’d like us to delete your details before then, please see our privacy policy for information on how to contact us about this.";
 
-function Field({ field, selectValue, onSelect }: { field: JobFormField; selectValue?: string; onSelect: (name: string, value: string) => void }) {
+function Field({ field, selectValue, onSelect, jobSlug }: { field: JobFormField; selectValue?: string; onSelect: (name: string, value: string) => void; jobSlug?: string }) {
   const id = `job-${field.name}`;
   if (field.kind === "file") {
     return (
@@ -75,7 +75,13 @@ function Field({ field, selectValue, onSelect }: { field: JobFormField; selectVa
         // R26 item 10d: live requires Salary Expectations on all 9 job
         // forms (and Part-Time, Full-Time or Contract? on the
         // account-manager form); name/email were already required.
-        required={field.name === "name" || field.name === "emailAddress" || field.name === "salaryExpectations" || field.name === "parttimefulltimeorcontract"}
+        // R27 item 5a: live requires "How did you hear about this role?"
+        // ONLY on the content-writer form (text input, required — fresh
+        // live HTML 2026-12-09; the other 7 jobs that have the field
+        // are not required, and account-manager has no such field at
+        // all), so the rule is keyed on the job slug, not the field
+        // name — a name-based rule would wrongly require it elsewhere.
+        required={field.name === "name" || field.name === "emailAddress" || field.name === "salaryExpectations" || field.name === "parttimefulltimeorcontract" || (jobSlug === "content-writer" && field.name === "howDidYouFindOutAboutThisRole")}
         placeholder=" "
         aria-label={field.label ?? field.name}
       />
@@ -84,7 +90,7 @@ function Field({ field, selectValue, onSelect }: { field: JobFormField; selectVa
   );
 }
 
-export default function JobApplicationForm({ fields }: { fields: JobFormField[] }) {
+export default function JobApplicationForm({ fields, jobSlug }: { fields: JobFormField[]; jobSlug?: string }) {
   const [sent, setSent] = useState(false);
   const [selectValues, setSelectValues] = useState<Record<string, string>>({});
 
@@ -118,6 +124,7 @@ export default function JobApplicationForm({ fields }: { fields: JobFormField[] 
             <div key={f.name} style={{ flex: 1, minWidth: 0 }}>
               <Field
                 field={f}
+                jobSlug={jobSlug}
                 selectValue={selectValues[f.name]}
                 onSelect={(name, value) => setSelectValues((s) => ({ ...s, [name]: value }))}
               />

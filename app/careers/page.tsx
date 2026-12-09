@@ -277,7 +277,7 @@ export default function CareersPage() {
               ))}
             </div>
             <div className="r18-quotes">
-              <div className="r18-quotes-track" id="car-quotes-track">
+              <div className="r18-quotes-track" id="car-quotes-track" tabIndex={-1}>
                 {TEAM_QUOTES.map((q) => (
                   <div key={q.name} className="r18-quote-slide">
                     <h2 className="r17-team-quote">{q.quote}</h2>

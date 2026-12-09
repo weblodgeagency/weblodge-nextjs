@@ -314,7 +314,17 @@ export function TeamPanel() {
             ))}
           </div>
           <div className="r18-quotes">
-            <div className="r18-quotes-track" id="car-quotes-track">
+            {/* R27 item 5d: tabindex="-1" on this track — the deepest
+                shared ancestor of the five team-quote h2s — forces it
+                into the live browser's AX tree as one shared generic
+                (same mechanism as round 26 Worker A on /about stats
+                and /culture quotes: a focusable element is exposed as
+                a generic in every Chrome version and every AX-dump
+                method; tabindex -1 keeps it out of the tab order and
+                keeps role generic. Live groups the five quote headings
+                in one generic; the replica had five top-level headings.
+                No visual change. Do NOT remove it. */}
+            <div className="r18-quotes-track" id="car-quotes-track" tabIndex={-1}>
               {TEAM_QUOTES.map((q) => (
                 <div key={q.name} className="r18-quote-slide">
                   <h2 className="r17-team-quote">{q.quote}</h2>
@@ -405,6 +415,15 @@ export function AtmosphereGallery() {
   );
 }
 
+// R27 item 5c: the job-pages "Meet your future mates" carousel —
+// live's job pages carry 6 profiles (Jason, Tom, Jo, Nick, Ella, Joe,
+// in that order), not the 9 of /careers (see the note in
+// TeamCarouselSection below). Derived from the shared 9-member
+// TEAM_CAROUSEL so the member data stays single-sourced.
+const JOB_TEAM_CAROUSEL = ["jason-mayo", "tom-pickering", "jo-edwards", "nick-kingan", "ella-dawson", "joe-buckley"]
+  .map((slug) => TEAM_CAROUSEL.find((m) => m.slug === slug)!)
+  .filter(Boolean);
+
 export function TeamCarouselSection() {
   return (
           <section>
@@ -414,10 +433,16 @@ export function TeamCarouselSection() {
               </span>
               <h2 className="section-title">Meet your future<br />mates (colleagues)</h2>
               <div className="car-team-track" id="car-team-track">
-                {/* R24-C, item 6b: live renders the team carousel x2 (Swiper
-                    loop clones — verified in the rendered live DOM 2026-12-09:
-                    the 69 team hover images appear 2x). */}
-                {[...TEAM_CAROUSEL, ...TEAM_CAROUSEL].map((m, i) => (
+                {/* R27 item 5c: live's JOB pages show 6 carousel profiles
+                    — Jason, Tom, Jo, Nick, Ella, Joe, in that order
+                    (fresh live HTML 2026-12-09, all 9 job pages) — while
+                    /careers shows 9 (TEAM_CAROUSEL: Andy, Jason, Tom,
+                    Mike, Ella, Jo, Nick, Joe, Chris). This shared section
+                    is the job-pages one, so it renders the 6-member
+                    subset in live's job-page order; /careers keeps its
+                    own 9-member copy in app/careers/page.tsx. The x2
+                    loop duplication is kept (live Swiper loop clones). */}
+                {[...JOB_TEAM_CAROUSEL, ...JOB_TEAM_CAROUSEL].map((m, i) => (
                   <TeamCard key={`${m.slug}-${i}`} member={m} />
                 ))}
               </div>

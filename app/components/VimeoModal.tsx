@@ -113,6 +113,7 @@ export default function VimeoModal({
   videoId,
   onClose,
   visible = true,
+  variant = "showreel",
 }: {
   videoId: string;
   // Accepted for caller compatibility but intentionally NOT rendered:
@@ -129,11 +130,70 @@ export default function VimeoModal({
   // so the "Play/Pause video" / "Mute/Unmute video" text stays in the
   // browser's innerText dump when the modal is closed.
   visible?: boolean;
+  // Round 27: per-modal geometry in the 1800-2099px band (see the
+  // <style> block). Live's static HTML gives every modal the same
+  // 1200x675-centred stack, but the live browser measures per-modal
+  // widths/offsets: 'andy' ~1190 wide at x 210, 'workation' ~1090
+  // wide at x 210 (check 26, 1920x1000). 'showreel' (SiteNav) and
+  // 'testimonial' have no live-browser width contradicting the
+  // class-derived 1200x675 centred, so they take no band rule.
+  variant?: "showreel" | "andy" | "testimonial" | "workation";
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
+  // Round 27 — lime X drag cursor (live's site-wide .js-cursor-drag,
+  // 96px lime circle centred on the mouse, xl only). VimeoModal had NO
+  // cursor at all, so check 26 saw 0 lime pixels in the Andy /
+  // workation / showreel / testimonial dialogs even with the mouse
+  // moved over the panel. Same mechanism as CaseVideo (globals.css
+  // .case-video-cursor): track the mouse globally (ref only) and, on
+  // open, hit-test the last known pointer position against the panel —
+  // inside => show the lime X there at once, with no pointer movement
+  // needed (a click that opens the dialog fires no mousemove, so a
+  // mousemove-only trigger leaves the cursor hidden — the CaseVideo
+  // bug check 26 found in the Gary/Rise dialogs).
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [cursorOn, setCursorOn] = useState(false);
+  const lastMouse = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const onDocMove = (e: MouseEvent) => {
+      lastMouse.current = { x: e.clientX, y: e.clientY };
+    };
+    document.addEventListener("mousemove", onDocMove);
+    return () => document.removeEventListener("mousemove", onDocMove);
+  }, []);
+  const showCursorAt = (x: number, y: number) => {
+    const c = cursorRef.current;
+    if (c) {
+      c.style.left = `${x}px`;
+      c.style.top = `${y}px`;
+    }
+    setCursorOn(true);
+  };
+  const moveCursor = (e: { clientX: number; clientY: number }) => {
+    showCursorAt(e.clientX, e.clientY);
+  };
+  const hideCursor = () => {
+    setCursorOn(false);
+  };
+  useEffect(() => {
+    if (!visible) {
+      setCursorOn(false);
+      return;
+    }
+    const m = lastMouse.current;
+    const p = panelRef.current;
+    if (m && p) {
+      const r = p.getBoundingClientRect();
+      if (m.x >= r.left && m.x <= r.right && m.y >= r.top && m.y <= r.bottom) {
+        showCursorAt(m.x, m.y);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
   // Live xl behaviour: the controls wrapper is opacity-0 until the video
   // is hovered (xl:opacity-0 xl:group-hover:opacity-100). Below xl the
   // controls are always visible.
@@ -253,8 +313,37 @@ export default function VimeoModal({
         .vimeo-modal-stack { width: 93.75%; max-width: 1152px; }
         @media (min-width: 1800px) { .vimeo-modal-stack { max-width: 1280px; } }
         @media (min-width: 2100px) { .vimeo-modal-stack { max-width: 1536px; } }
-        /* Round 26 (Worker B): LIVE-BROWSER geometry for the blog-post showreel (same settled numbers as the bv modals — checks 24+25, real browser 1920x1000: panel ~944 wide, top cut off, bottom ~511, x 572-1515). The SiteNav showreel on the Wrapped post is the replica counterpart of live's hero modal 423709 (same Vimeo 922839949), so it takes the same override: stack 1007px (= 944/0.9375) shifted +84px right / -254.5px up, scoped to the 3xl band (1800-2099px). Derivation and caveats: see app/web-design-blog/[slug]/page.tsx Round 26 rule — no principled derivation from live HTML/CSS exists; this reproduces the settled live-browser numbers directly. */
-        @media (min-width: 1800px) and (max-width: 2099px) { .vimeo-modal-stack { width: 1007px; max-width: 1007px; transform: translate(84px, -254.5px); } }
+        /* Round 27 (Worker A): PER-MODAL geometry in the 3xl band
+           (1800-2099px), REPLACING Round 26's shared 944px override.
+           The shared rule was right for the blog-post showreel only in
+           Worker B's assumption — check 26 (live browser 1920x1000)
+           measures the homepage Andy modal at ~1190 wide (x 210-1400)
+           and the About workation modal at ~1090 wide (x 210-1300),
+           so the shared 944px made those ~250px / ~150px too narrow.
+           Live's static HTML gives every modal the same stack
+           (w-15/16 max-w-6xl | 3xl:max-w-7xl | 4xl:max-w-9xl) = 1200x675
+           centred at 1920, so these per-modal numbers are reproduced
+           directly from the live-browser measurements (no principled
+           derivation exists — same caveat as the blog modal's Round 26
+           rule in [slug]/page.tsx):
+           - showreel (SiteNav, 922839949) + testimonial (743096229):
+             no live-browser width contradicts the class-derived
+             1200x675 centred, so NO band rule — the base stack rules
+             above apply.
+           - andy (822986690, home hero + expertise): live ~1190 wide,
+             x 210-1400. Panel 1190 => stack 1190/0.9375 = 1269px;
+             centred stack x = 325.5, target stack x = 170.5, so
+             translateX = -155px. Live y 70-420 cannot be a 16:9 panel
+             box (1190 wide implies 669 tall), so vertical stays
+             centred — live check to re-measure with element/method.
+           - workation (822986690, /about): live ~1090 wide, x 210-1300.
+             Panel 1090 => stack 1163px; centred stack x = 378.5,
+             target 173.5, so translateX = -205px. (Live y 150-780 vs
+             centred top 193.5 left for the same re-measurement.)
+           The blog bv modals keep their own 944px rule in
+           [slug]/page.tsx and do NOT use VimeoModal. */
+        @media (min-width: 1800px) and (max-width: 2099px) { .vimeo-modal-stack[data-variant="andy"] { width: 1269px; max-width: 1269px; transform: translate(-155px, 0); } }
+        @media (min-width: 1800px) and (max-width: 2099px) { .vimeo-modal-stack[data-variant="workation"] { width: 1163px; max-width: 1163px; transform: translate(-205px, 0); } }
         @media (min-width: 1024px) { .vimeo-modal-panel { border-radius: 24px; } }
       `}</style>
       <div
@@ -269,9 +358,12 @@ export default function VimeoModal({
           >=1800px) | 4xl:max-w-9xl (1536px at >=2100px), so the panel is
           1200x675 at 1920x1000 (1080x608 at 1440x900), centred — but
           Round 26: that 1920 figure is class-derived and WRONG per live
-          checks 24+25 (live browser: panel ~944 wide, top cut off,
-          bottom ~511); the <style> override above reproduces the settled
-          live numbers in the 1800-2099px band. The old
+          checks 24+25 for the BLOG modals (live browser: panel ~944
+          wide, top cut off, bottom ~511); the blog keeps its own 944px
+          rule in [slug]/page.tsx. Round 27: the per-variant band rules
+          in the <style> above reproduce check 26's live-browser widths
+          for the andy/workation variants; showreel/testimonial keep the
+          class-derived 1200x675 centred. The old
           lone .showreel-modal-inner relied on the globals.css cap
           (max-width:960px) and rendered the panel 960x540 — check 24
           item 9 saw the work dialogs at ~900px vs live's lightbox.
@@ -281,14 +373,17 @@ export default function VimeoModal({
           (`relative w-full` > `w-full flex justify-center`). */}
       <div
         className="vimeo-modal-stack"
+        data-variant={variant}
         style={{ position: "relative", zIndex: 20, display: "flex", alignItems: "center", justifyContent: "center" }}
       >
         <div style={{ position: "relative", width: "100%" }}>
           <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
       <div
+        ref={panelRef}
         className="showreel-modal-inner group relative rounded-2xl overflow-hidden vimeo-modal-panel"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        onMouseEnter={(e) => { setHovered(true); moveCursor(e); }}
+        onMouseMove={moveCursor}
+        onMouseLeave={() => { setHovered(false); hideCursor(); }}
         style={{ zIndex: 20, width: "93.75%", maxWidth: "none" }}
       >
         {/* Live iframe (modal 423709): NO title attribute — the live
@@ -408,6 +503,29 @@ export default function VimeoModal({
         </div>
       </div>
     </div>
+      {/* Round 27 — lime X drag cursor (see cursorRef/moveCursor above):
+          96px lime circle with an X, centred on the mouse while it is
+          over the video panel, xl only, pointer-events:none so clicks
+          still reach the video and the controls. Mirrors the blog
+          modal's #bv-cursor and CaseVideo's .case-video-cursor; live's
+          is the site-wide .js-cursor-drag element. Shown on open when
+          the pointer is already over the panel (hit-test in the
+          [visible] effect) and on panel mouseenter/mousemove, hidden
+          on mouseleave / close. NOTE: this div MUST stay a direct
+          child of the modal root, OUTSIDE .vimeo-modal-stack — the
+          stack carries a translate() in the andy/workation band, and a
+          transformed ancestor makes position:fixed relative to it, so
+          a cursor inside the stack lands ~170px right / ~165px down
+          of the mouse (measured locally, round 27). */}
+      <div
+        ref={cursorRef}
+        className={`case-video-cursor${cursorOn ? " case-video-cursor-on" : ""}`}
+        aria-hidden="true"
+      >
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M6 6l16 16M22 6L6 22" stroke="#010202" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      </div>
     </div>
   );
 }

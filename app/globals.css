@@ -2667,11 +2667,62 @@ section {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(1, 2, 2, 0.8);
+  /* R27 (Worker A): live's modal root carries NO background — the
+     backdrop is the separate .modal-background layer below (live
+     gary.html modal 409204 / home.html 423709: root is a plain fixed
+     flex div; .modal-background is transparent + blur(10px) at
+     >=1280px, rgba(245,245,245,0.9) at 768-1279px). The old dark
+     rgba(1,2,2,0.8) root made every work/showreel dialog sit on a
+     dark overlay where live shows the (blurred) white page — check 26
+     item 3. The blog bv modals override the root themselves in
+     [slug]/page.tsx and carry no .modal-background child, so they are
+     unaffected by this change. */
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+}
+
+/* R27 (Worker A) — live's .modal-background layer (live app.css,
+   r26/live-render): base transparent + blur(10px); >=768px
+   rgba(245,245,245,0.9) with blur(0); >=1280px transparent again
+   with blur(10px). Dark mode: rgba(38,40,44,0.9) at >=768px,
+   transparent + blur(10px) at >=1280px. VimeoModal already renders
+   this div; CaseVideo/CaseMp4Video gained one this round. */
+.modal-background {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+@media (min-width: 768px) {
+  .modal-background {
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    background-color: rgba(245, 245, 245, 0.9);
+  }
+}
+@media (min-width: 1280px) {
+  .modal-background {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background-color: rgba(245, 245, 245, 0);
+  }
+}
+.dark .modal-background,
+[data-theme="dark"] .modal-background {
+  background-color: rgba(245, 245, 245, 0);
+}
+@media (min-width: 768px) {
+  .dark .modal-background,
+  [data-theme="dark"] .modal-background {
+    background-color: rgba(38, 40, 44, 0.9);
+  }
+}
+@media (min-width: 1280px) {
+  .dark .modal-background,
+  [data-theme="dark"] .modal-background {
+    background-color: rgba(38, 40, 44, 0);
+  }
 }
 
 /* R25 item 9-geometry (fold): live's work-dialog panel is w-15/16 of the
@@ -2737,7 +2788,10 @@ section {
    and below 1280px, as on live — same pattern as the blog modal's
    #bv-cursor). pointer-events:none, so clicks still reach the video and
    the controls beneath it. Position is set from the mouse by the dialog
-   components (cursorRef). */
+   components (cursorRef). R27 (Worker A): the same class now serves the
+   VimeoModal dialogs too (showreel / Andy / testimonial / workation),
+   which had NO cursor at all — check 26 saw 0 lime pixels there even
+   with the mouse moved over the panel. */
 .case-video-cursor {
   position: fixed;
   left: 0;
