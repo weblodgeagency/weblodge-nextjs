@@ -3363,13 +3363,35 @@ section {
   margin-bottom: 8px;
 }
 
+/* R41-A: live's AI H1 scale, from fresh live HTML/CSS 2026-12-10
+   (home, /about/, /services/, a case page, a blog article — identical
+   on all five: `text-2-5xl | md:text-7vw | lg:text-5vw ... leading-0.9`,
+   rendered 96px / 86.4px line-height at 1920 in live's own render).
+   Was clamp(32px, 4vw, 56px) / line-height 1.05 (56px at 1920).
+   Weight stays 700 (replica headings) — live's is 400, but size is the
+   assigned fix; the <br> after "has" (R40-B) keeps the break
+   "See what AI has / to say about us" on every page. */
 .ai-section h1,
 .ai-section h2 {
-  font-size: clamp(32px, 4vw, 56px);
-  line-height: 1.05;
+  font-size: 36px;
+  line-height: 0.9;
   letter-spacing: -0.025em;
   font-weight: 700;
   margin: 0 0 32px;
+}
+
+@media (min-width: 768px) {
+  .ai-section h1,
+  .ai-section h2 {
+    font-size: 7vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-section h1,
+  .ai-section h2 {
+    font-size: 5vw;
+  }
 }
 
 .ai-buttons {
@@ -4398,6 +4420,29 @@ section {
 @media (min-width: 1024px) {
   .case-hero-card h1 {
     font-size: 4vw;
+  }
+}
+
+/* R41-A: .case-h1-tight — the four case H1s (flashmasters, area,
+   sferacare, time) whose live 2-line break overflows the 900px container
+   in Space Grotesk 700 at live's 76.8px / -0.025em (live line overflows
+   +24 to +38px; SG 500 is only ~7px narrower, so weight is not a lever).
+   3.85vw = 73.9px at 1920 with -0.035em fits every long line with
+   >=15px margin (computed from canvas-measured SG widths, verified in a
+   local 1920x1000 render). Scoped to >=1024px so smaller widths keep
+   live's values; at >=2100px it takes live's own 3.5vw (fit still holds
+   there: SG long line ~879px vs the 900px container). Paired with
+   titleBreakAfter, which pins live's break point. */
+@media (min-width: 1024px) {
+  .case-hero-card h1.case-h1-tight {
+    font-size: 3.85vw;
+    letter-spacing: -0.035em;
+  }
+}
+
+@media (min-width: 2100px) {
+  .case-hero-card h1.case-h1-tight {
+    font-size: 3.5vw;
   }
 }
 

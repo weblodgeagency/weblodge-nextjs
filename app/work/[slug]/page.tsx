@@ -417,7 +417,11 @@ export default async function CaseStudyPage({
                     (see CaseStudyDetail) — Space Grotesk balances these
                     two titles onto the wrong word; the <br> reproduces
                     live's break with identical AX text. */}
-                <h1>
+                {/* R41-A: titleTight adds .case-h1-tight (see globals.css)
+                    — the four titles whose live 2-line break overflows in
+                    Space Grotesk at live's size/tracking. Gary/Natterjack
+                    keep the base rule untouched. */}
+                <h1 className={detail.titleTight ? "case-h1-tight" : undefined}>
                   {detail.titleBreakAfter
                     ? (() => {
                         const i = detail.title.indexOf(detail.titleBreakAfter);

@@ -370,6 +370,39 @@ export const RELATED_EXCERPTS: Record<string, string> = {
     "Every student in our time admittedly uses an innovative gadget in some way or the other. It could be for pure entertainment whereas others have de...",
   "web-design-trends-2017":
     "A grid, but not a gridNow we saw this towards the end of 2016 with more and more websites breaking the conventional grid system, abandoning the gr...",
+  // Round 41: verbatim live related-card excerpt for "Why We Use Shopify"
+  // (read from the the-benefits-of-using-shopify live carousel, 2026-12-10).
+  // The first-paragraph fallback rendered the wrong words ("At MadeByShape,
+  // no two projects are the same..."); live's card text is the article's
+  // meta description, 139 chars, no truncation marker.
+  "why-we-use-shopify":
+    "Here at MadeByShape we explain the reasons why we choose to work with Shopify as an award winning web design agency on eCommerce projects.",
+  "cool-websites-redesign":
+    "Whenever I start a new project, I like to get a start point by looking for inspiration. Whether that be from past project I have done, client comp...",
+  "events-to-attend-in-2019":
+    "As a full service studio, we are constantly trying to evolve as individuals to build on our skill set to keep up with the latest trends and give o...",
+  "festive-website":
+    "Festive Website After various clients have requested for a festive twinkle on their websites until january, I started to research other sites that...",
+  "green-screen":
+    "Green Screen Shape were commissioned to produce a promo video for Active Synergy's Legacy Event Series. With concepts generated and developed by S...",
+  "john-barone-website":
+    "John Barone Website We'd like to share a site with you that Shape created in 2010. A nice little portfolio site for John Barone, a talented chap f...",
+  "keeping-content-authors-happy-with-craft-cms-and-atomic-design":
+    "Nowadays, content authors want to have the flexibility over their content. Whether this is where text &amp; images are positioned, how certain par...",
+  "new-google-fonts-website":
+    "Google Fonts is a very useful website for Graphic Designers, Web Designers, Illustrators, Creatives and Developers to visit when working on digita...",
+  "simple-steps-to-improve-your-existing-website-without-redesign":
+    "If you feel like your website needs a bit of an oomph adding to it but you don’t quite want the costs that come with that then we’ve put together ...",
+  "the-evolution-of-web-pages":
+    "Whether you’re a designer or developer we’re guessing you can still remember when websites took up to three minutes to load (we’re looking at you ...",
+  "the-importance-of-healthy-eating-at-work":
+    "...",
+  "tom-pickering-why-i-love-working-at-madebyshape":
+    "It was my Shape Anniversary in December last year. Happy Shape Anniversary to me! I have been here 8 years now. I really can’t believe it has been...",
+  "website-design-manchester":
+    "For those of you who don't know who we are, or what we do. Hopefully this little blog post will introduce our agency, and outline our most popular...",
+  "what-is-a-cms-content-management-system":
+    "“Content Management System” or “CMS” is one of those unfortunate phrases that has a slightly different definition depending on which industry you’...",
 };
 
 // Blog index page 1 (18 posts, live order, from the live blog index).

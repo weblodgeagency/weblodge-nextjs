@@ -10,6 +10,7 @@ import { BLOG_NEWER_3 } from "../../data/blog-newer-3";
 import { BLOG_NEWER_4 } from "../../data/blog-newer-4";
 import { BLOG_NEWER_5 } from "../../data/blog-newer-5";
 import { BLOG_NEWER_6 } from "../../data/blog-newer-6";
+import { BLOG_NEWER_7 } from "../../data/blog-newer-7";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogHeroAlt, blogAvatarAlt, RELATED_HEADINGS } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
@@ -54,7 +55,10 @@ function authorHref(author: string): string {
   // Round 39: same for Adam Ascroft (typography-in-webdesign) — his
   // live byline anchor is also an empty href; /about/adam-ascroft/
   // 301s to /meet-the-team/.
-  if (author.trim() === "Jo Molloy" || author.trim() === "Adam Ascroft") return "";
+  // Round 41: same for Abbie Johnson (simple-steps-to-improve-your-
+  // existing-website-without-redesign) — her live byline anchor is a bare
+  // <a href=> (fresh live HTML); /about/abbie-johnson/ 404s on live.
+  if (author.trim() === "Jo Molloy" || author.trim() === "Adam Ascroft" || author.trim() === "Abbie Johnson") return "";
   const slug = author.trim().toLowerCase().replace(/\s+/g, "-");
   return `https://madebyshape.co.uk/about/${slug}/`;
 }
@@ -74,6 +78,23 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_NEWER_4,
   ...BLOG_NEWER_5,
   ...BLOG_NEWER_6,
+  ...BLOG_NEWER_7,
+};
+
+// R41-A: per-article hero-H1 overrides, keyed by slug. The data files are
+// typed Records, so the override lives here, not in the post entry.
+// 6-months-at-shape-what-ive-learnt: live renders "6 Months at / Shape:
+// What I've Learnt" (2 lines, 72px Oldschool Grotesk 400 in a 746px card
+// — measured in live's own render 2026-12-10). In Space Grotesk 700 the
+// second line needs 780.6px, so the replica renders 3 lines (check 40).
+// A <br> alone cannot help (the long line still re-wraps); 68px +
+// -0.035em fits it with ~9px margin (local 1920x1000 render: the line
+// measures 739px at 69px against 738px available — the H1 carries
+// md:pl-2, so the 746px card leaves 738px for text). Scoped to >=1450px in
+// the <style> block below, where the 72px rule applies; smaller widths
+// keep live's values. breakAfter = the token the break follows.
+const HERO_TITLE_OVERRIDES: Record<string, { breakAfter: string; tight?: boolean }> = {
+  "6-months-at-shape-what-ive-learnt": { breakAfter: "Months at", tight: true },
 };
 
 // Escape plain text for the legacy-blocks fallback (the full bodies in
@@ -1039,7 +1060,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0 8px}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}@media (min-width:1800px){.post-hero-photo{padding-left:25%}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}/* Round 21 item 4: live hero (fresh live HTML + local render, 2026-12-09, 1920x1000) — outer wrapper pt-20 (80px) | lg:pt-32 (128px) | xl:pt-40 (160px); flex container md:min-h-140 (560px) | xl:min-h-160 (640px) | 4xl:min-h-200 (800px); photo absolute top:0 h-full. Live photo: y=160, 1320x640. Replica .page-hero gave 64px top padding + 560px min-height, so the photo sat at y=141 local (64 with the header overlaid) / 560 tall. These overrides put it at y=237 local (160 final) and 640 tall at >=1280px. */section.page-hero.post-hero{padding-top:80px}@media (min-width:1024px){section.page-hero.post-hero{padding-top:128px}}@media (min-width:1280px){section.page-hero.post-hero{padding-top:160px}.post-hero-inner{min-height:640px}}@media (min-width:2100px){.post-hero-inner{min-height:800px}}/* Round 23 fold: live hero geometry (fresh live HTML + renders 2026-12-09) — copy wrapper mt-5/mb-5 | md:mt-28 (112px), card mt-2 (8px) | md:-mt-7 (-28px), eyebrow lg:absolute lg:left-3 lg:top-10, inner space-y-3 (12px) | lg:space-y-5 (20px) on the H1, H1 72px at >=1450px (live 48px @1440, 72px @1500-1920). The wrap is display:flex so the card's negative margin cannot collapse with the wrap's margin. */.post-hero-card-wrap{position:relative;display:flex;flex-direction:column;margin-top:20px;margin-bottom:20px}.post-hero-card{margin-top:8px}.post-hero-card h1{margin:12px 0 0;font-size:clamp(32px,3.4vw,60px)}@media (min-width:768px){.post-hero-card-wrap{margin-top:112px}.post-hero-card{margin-top:-28px}}@media (min-width:1024px){.post-hero-card .section-label{position:absolute;top:40px;left:12px;margin-bottom:0}.post-hero-card h1{margin-top:20px}}@media (min-width:1450px){.post-hero-card h1{font-size:72px}}",
+            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0 8px}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}@media (min-width:1800px){.post-hero-photo{padding-left:25%}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}/* Round 21 item 4: live hero (fresh live HTML + local render, 2026-12-09, 1920x1000) — outer wrapper pt-20 (80px) | lg:pt-32 (128px) | xl:pt-40 (160px); flex container md:min-h-140 (560px) | xl:min-h-160 (640px) | 4xl:min-h-200 (800px); photo absolute top:0 h-full. Live photo: y=160, 1320x640. Replica .page-hero gave 64px top padding + 560px min-height, so the photo sat at y=141 local (64 with the header overlaid) / 560 tall. These overrides put it at y=237 local (160 final) and 640 tall at >=1280px. */section.page-hero.post-hero{padding-top:80px}@media (min-width:1024px){section.page-hero.post-hero{padding-top:128px}}@media (min-width:1280px){section.page-hero.post-hero{padding-top:160px}.post-hero-inner{min-height:640px}}@media (min-width:2100px){.post-hero-inner{min-height:800px}}/* Round 23 fold: live hero geometry (fresh live HTML + renders 2026-12-09) — copy wrapper mt-5/mb-5 | md:mt-28 (112px), card mt-2 (8px) | md:-mt-7 (-28px), eyebrow lg:absolute lg:left-3 lg:top-10, inner space-y-3 (12px) | lg:space-y-5 (20px) on the H1, H1 72px at >=1450px (live 48px @1440, 72px @1500-1920). The wrap is display:flex so the card's negative margin cannot collapse with the wrap's margin. */.post-hero-card-wrap{position:relative;display:flex;flex-direction:column;margin-top:20px;margin-bottom:20px}.post-hero-card{margin-top:8px}.post-hero-card h1{margin:12px 0 0;font-size:clamp(32px,3.4vw,60px)}@media (min-width:768px){.post-hero-card-wrap{margin-top:112px}.post-hero-card{margin-top:-28px}}@media (min-width:1024px){.post-hero-card .section-label{position:absolute;top:40px;left:12px;margin-bottom:0}.post-hero-card h1{margin-top:20px}}@media (min-width:1450px){.post-hero-card h1{font-size:72px}}/* R41-A: .post-hero-tight — 6-months-at-shape-what-ive-learnt only (see HERO_TITLE_OVERRIDES): live's 2-line break needs 780.6px in Space Grotesk 700 at 72px/-0.025em in the 746px card (738px after md:pl-2); 68px/-0.035em fits with ~9px margin (739px at 69px). Scoped to >=1450px, where the 72px rule applies. */@media (min-width:1450px){.post-hero-card h1.post-hero-tight{font-size:68px;letter-spacing:-0.035em}}",
         }}
       />
       <section className="page-hero post-hero">
@@ -1054,14 +1075,34 @@ export default async function BlogPostPage({
                   </span>
                 )}
                 <h1
+                  className={HERO_TITLE_OVERRIDES[slug]?.tight ? "post-hero-tight" : undefined}
                   style={{
                     color: "#1a1b1e",
                     lineHeight: 1,
-                    letterSpacing: "-0.025em",
+                    // R41-A: the tight override sets its own letter-spacing
+                    // in the <style> block below; an inline value here would
+                    // beat the class, so it is omitted for tight titles.
+                    letterSpacing: HERO_TITLE_OVERRIDES[slug]?.tight ? undefined : "-0.025em",
                     fontWeight: 700,
                   }}
                 >
-                  {post.title}
+                  {(() => {
+                    // R41-A: HERO_TITLE_OVERRIDES inserts live's rendered
+                    // break (same pattern as the case pages' titleBreakAfter).
+                    const o = HERO_TITLE_OVERRIDES[slug];
+                    if (!o) return post.title;
+                    const i = post.title.indexOf(o.breakAfter);
+                    if (i < 0) return post.title;
+                    const before = post.title.slice(0, i + o.breakAfter.length);
+                    const after = post.title.slice(i + o.breakAfter.length);
+                    return (
+                      <>
+                        {before}
+                        <br />
+                        {after.trimStart()}
+                      </>
+                    );
+                  })()}
                 </h1>
               </div>
               </div>
@@ -1364,20 +1405,6 @@ export default async function BlogPostPage({
               <a href="/web-design-blog/" className="btn btn-primary">
                 View our Blog
               </a>
-              {/* Live: the carousel controls are <a href="#"> links with a
-                  sr-only label and an arrow icon, not <button>s. */}
-              <a href="#" id="related-prev" className="carousel-nav-btn" aria-label="Previous Slide">
-                <span className="sr-only">Previous Slide</span>
-                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-                  <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
-                </svg>
-              </a>
-              <a href="#" id="related-next" className="carousel-nav-btn" aria-label="Next Slide">
-                <span className="sr-only">Next Slide</span>
-                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-                  <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6 22.6 144-144z" />
-                </svg>
-              </a>
             </div>
             <div className="scroller" id="related-scroller">
               {relatedPosts.map((p) => (
@@ -1422,9 +1449,32 @@ export default async function BlogPostPage({
                 </a>
               ))}
             </div>
+            {/* Round 41 (check 40): live's carousel controls sit below the
+                cards — on live they are the bottom row of the related
+                section's left column, aligned with the card row (arrows
+                x~197/244, y~359 at 1920x1000) — not in a row with the
+                "View our Blog" pill under the heading (replica was
+                y~571, arrows x~371/422). Live: the controls are
+                <a href="#"> links with a sr-only label and an arrow
+                icon, not <button>s. Card size, scroll step and visible
+                count are unchanged. */}
+            <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
+              <a href="#" id="related-prev" className="carousel-nav-btn" aria-label="Previous Slide">
+                <span className="sr-only">Previous Slide</span>
+                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                  <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
+                </svg>
+              </a>
+              <a href="#" id="related-next" className="carousel-nav-btn" aria-label="Next Slide">
+                <span className="sr-only">Next Slide</span>
+                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                  <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6 22.6 144-144z" />
+                </svg>
+              </a>
+            </div>
             <script
               dangerouslySetInnerHTML={{
-                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');return c?c.getBoundingClientRect().width+16:336;}function upd(){p.style.opacity=s.scrollLeft<=4?'0.3':'1';n.style.opacity=s.scrollLeft+s.clientWidth>=s.scrollWidth-4?'0.3':'1';}p.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
+                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');return c?c.getBoundingClientRect().width+16:336;}function upd(){var a=s.scrollLeft<=4;var b=s.scrollLeft+s.clientWidth>=s.scrollWidth-4;p.style.opacity=a?'0.3':'1';p.style.pointerEvents=a?'none':'auto';n.style.opacity=b?'0.3':'1';n.style.pointerEvents=b?'none':'auto';}p.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
               }}
             />
           </div>

@@ -61,6 +61,18 @@ export type CaseStudyDetail = {
   // agency". AX text is unchanged (a <br> is not text). Only the two
   // check-39 headings carry this; every other case H1 balances correctly.
   titleBreakAfter?: string;
+  // R41-A: tight hero-H1 sizing for the four titles whose LIVE 2-line
+  // break physically does not fit in Space Grotesk 700 at live's values
+  // (76.8px / -0.025em, 900px container) — live line 2/1 overflows by
+  // 24–38px, so the replica renders 3 lines (check 40). A <br> alone
+  // cannot help (the long line still re-wraps), and no container-width
+  // window exists (live's own container is 888px, narrower than the
+  // replica's 900px). The fix pairs titleBreakAfter (live's break) with
+  // .case-h1-tight (3.85vw ≈ 73.9px @1920 + -0.035em — the smallest
+  // adjustment that fits every long line with ≥15px margin; SG 500 is
+  // only ~7px narrower than SG 700, so weight is not a lever). Only
+  // these four carry it; Gary/Natterjack keep live's exact size/tracking.
+  titleTight?: boolean;
   intro: string;
   visitLabel?: string;
   visitUrl?: string;
@@ -408,6 +420,8 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "flashmasters": {
     title: "A photography community built to inspire",
+    titleBreakAfter: "photography",
+    titleTight: true,
     intro: "Educating, celebrating & inspiring the flash photography community",
     visitLabel: "View Live Site",
     visitUrl: "https://flashmasters.co/",
@@ -930,6 +944,8 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "area": {
     title: "Showcasing a common passion for the workplace",
+    titleBreakAfter: "common",
+    titleTight: true,
     intro: "Pioneers in sustainability, Area are office design, refurb, and workplace specialists",
     visitLabel: "View Live Site",
     visitUrl: "https://area.co.uk/",
@@ -970,6 +986,8 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "sferacare": {
     title: "Embrace the next chapter of life with SferaCare",
+    titleBreakAfter: "chapter",
+    titleTight: true,
     intro: "A care home group dedicated to providing personalised care across the country",
     visitLabel: "Visit Live Site",
     visitUrl: "https://sferacare.co.uk/",
@@ -1916,6 +1934,8 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "time": {
     title: "A fitness and nutrition start-up driven by science",
+    titleBreakAfter: "nutrition",
+    titleTight: true,
     intro: "Brand Identity, Strategy, Tone of Voice, Website Design, and Build for a Fitness and Nutrition Start-up",
     visitLabel: "Visit Live Site",
     visitUrl: "https://timeandfitness.co.uk/",

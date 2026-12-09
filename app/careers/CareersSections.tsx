@@ -407,6 +407,23 @@ export function TeamPanel() {
   );
 }
 
+
+// Round 41: live's gallery captions carry a <br/> in two of them
+// ("We rented a mansion<br/>to work from",
+// "Team trip to Dublin<br/>(it was a heavy one)" — fresh live /careers/
+// HTML, offsets 152244 and 166476; the only two <p> with <br/> in live's
+// gallery). Captions store the break as "\n"; render it as a real <br/>
+// so the two lines match live. Other captions have no "\n" and render
+// exactly as before.
+function captionLines(caption: string) {
+  return caption.split("\n").map((line, i) => (
+    <span key={i}>
+      {i > 0 && <br />}
+      {line}
+    </span>
+  ));
+}
+
 export function AtmosphereGallery() {
   return (
     <section>
@@ -436,7 +453,7 @@ export function AtmosphereGallery() {
                     <figure key={im.src} className="r17-gal-cell" style={{ margin: 0 }}>
                       {im.caption && im.arrow === "☝️" ? (
                         <figcaption className="r17-gal-cap r17-gal-cap-up">
-                          <span>{im.caption}</span>
+                          <span>{captionLines(im.caption)}</span>
                           <span className="r17-gal-arrow">☝️</span>
                         </figcaption>
                       ) : null}
@@ -445,7 +462,7 @@ export function AtmosphereGallery() {
                       {im.caption && im.arrow === "👇" ? (
                         <figcaption className="r17-gal-cap r17-gal-cap-down">
                           <span className="r17-gal-arrow">👇</span>
-                          <span>{im.caption}</span>
+                          <span>{captionLines(im.caption)}</span>
                         </figcaption>
                       ) : null}
                     </figure>
