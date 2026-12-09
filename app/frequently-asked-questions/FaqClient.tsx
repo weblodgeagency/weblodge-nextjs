@@ -37,7 +37,7 @@ const GROUPS: FaqGroup[] = [
         id: "421001",
         q: "How long does a website project usually take to complete?",
         a: [
-          <>Timelines depend on the spec of the website project, but here&rsquo;s some guidelines...</>,
+          <>Timelines depend on the spec of the website project, but here's some guidelines...</>,
           <>- <strong>Shopify</strong> projects usually take around 4 weeks.</>,
           <>- <strong>Craft CMS</strong> projects usually take a minimum of 5 weeks.</>,
           <>- <strong>Craft Commerce</strong> projects usually take a minimum of 8 weeks.</>,

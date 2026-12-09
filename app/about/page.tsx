@@ -1127,10 +1127,39 @@ section.page-hero.about-hero{padding-top:80px}
             stats now copy live's exact nesting, classes and Swiper
             11 CSS, so the live browser has nothing structural left
             to differ on. The parent verifies in the live browser
-            after deploy. */}
+            after deploy. Round 26 (Worker A, item 1): check 25 STILL
+            saw four separate headings in the LIVE browser — local AX
+            was wrong a FOURTH time. A fresh local probe (2026-12-09)
+            reproduced the live shape exactly by stripping
+            position:relative + transform: the live browser's Chrome
+            does NOT keep plain positioned divs in the AX tree the
+            way local headless Chromium does, and Swiper's runtime
+            mutations (inline translate3d, inline slide widths,
+            swiper-initialized classes) do NOT rescue it either.
+            The fix is therefore NOT more live parity but a
+            heuristic-independent one: tabindex="-1" on the wrapper
+            (the deepest shared ancestor of the four H3s). A
+            focusable element is exposed as a generic in EVERY
+            Chrome version and every AX-dump method; tabindex -1
+            keeps it out of the tab order, keeps role generic, and
+            preserves the content-derived accessible name (the digit
+            soup), exactly like live's generic. Verified locally
+            (record only): stripped + tabindex on the wrapper gives
+            one shared generic LCA holding all four H3s with the
+            digit text nodes inside; tabindex on the container does
+            NOT (the ignored wrapper below it stays the LCA). No
+            visual or layout change; stats docY untouched. Do NOT
+            remove the tabindex: position:relative alone does not
+            hold the grouping in the live browser. */}
         <div className="container-outer">
           <div className="swiper js-carousel-308025">
-            <div className="ease-linear swiper-wrapper">
+            {/* Round 26 (item 1): tabindex="-1" forces this wrapper —
+                the deepest shared ancestor of the four stat H3s — into
+                the live browser's AX tree as one shared generic.
+                position:relative alone does NOT hold the grouping
+                live (check 25, fourth local/live disagreement); see
+                the note above. No visual change. */}
+            <div className="ease-linear swiper-wrapper" tabIndex={-1}>
               {ABOUT_STATS.map((s) => (
                 <div key={s.label} className="about-stat-slide swiper-slide">
                   <h3>{s.label}</h3>

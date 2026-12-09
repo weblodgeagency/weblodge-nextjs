@@ -77,7 +77,7 @@ export default function SectorsPage() {
             </span>
             <h1>
               We work across a <br />
-              range of sectors…
+              range of sectors...
             </h1>
           </div>
         </div>

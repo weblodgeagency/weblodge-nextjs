@@ -2212,12 +2212,17 @@ section {
   margin-bottom: 2px;
 }
 
+/* Round 26 (coordinator fold, Worker C finding): live's /contact/ form has NO
+   card — the <form id="form-421077"> sits directly in the column with no
+   background/border/radius/padding (fresh live contact.html). The grey card
+   below added 74px (72px padding + 2px border) to the form section and put
+   the replica FAQ ~85px too low vs the live render. Card stripped. */
 .contact-form {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 36px 32px;
-  box-shadow: var(--shadow);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 
 .form-row {
@@ -2720,6 +2725,44 @@ section {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* R26 item 6 — live's work-dialog "lime X" is the custom drag cursor, not
+   a fixed button: live gary.html modal 409204 carries a full-area
+   .js-cursor-trigger-drag layer (data-icon="xmark", click closes) and the
+   site-wide .js-cursor-drag element is a 96px lime circle centred on the
+   mouse (xl only). The replica work dialogs had neither, so the open Gary
+   dialog showed no lime X at all (check 25). This modal-scoped follower
+   reproduces it while the mouse is over the video panel (hidden otherwise,
+   and below 1280px, as on live — same pattern as the blog modal's
+   #bv-cursor). pointer-events:none, so clicks still reach the video and
+   the controls beneath it. Position is set from the mouse by the dialog
+   components (cursorRef). */
+.case-video-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #010202;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.case-video-cursor-on {
+  display: flex;
+}
+
+@media (max-width: 1279px) {
+  .case-video-cursor.case-video-cursor-on {
+    display: none;
+  }
 }
 
 /* ---------- Client logo marquee ---------- */

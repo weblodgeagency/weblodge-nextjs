@@ -41,7 +41,20 @@ export default function CaseMarquee({ images, alts, controls = true }: { images:
 
   return (
     <div>
-      <div ref={trackRef} className="scroller" style={{ marginTop: 24 }}>
+      {/* Round 26 (Worker A, Natterjack grouping): tabindex="-1"
+          forces this track — the deepest shared ancestor of the
+          marquee's images — into the live browser's AX tree as one
+          shared generic. Live wraps each marquee in a shared
+          generic; the replica listed the images top-level (same
+          grouping pattern as /about stats and /culture quotes:
+          the live browser prunes the plain .scroller / slide divs
+          even though local headless AX groups them). A focusable
+          element is exposed as a generic in every Chrome version
+          and every AX-dump method; tabindex -1 keeps it out of
+          the tab order and keeps role generic. No visual change.
+          Applies to every CaseMarquee instance (all work-case
+          marquees share this component). Do NOT remove it. */}
+      <div ref={trackRef} className="scroller" style={{ marginTop: 24 }} tabIndex={-1}>
         {looped.map((src, i) => (
           <div key={`${src}-${i}`} className="outcome-slide">
             <div

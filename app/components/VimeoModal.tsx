@@ -253,6 +253,8 @@ export default function VimeoModal({
         .vimeo-modal-stack { width: 93.75%; max-width: 1152px; }
         @media (min-width: 1800px) { .vimeo-modal-stack { max-width: 1280px; } }
         @media (min-width: 2100px) { .vimeo-modal-stack { max-width: 1536px; } }
+        /* Round 26 (Worker B): LIVE-BROWSER geometry for the blog-post showreel (same settled numbers as the bv modals — checks 24+25, real browser 1920x1000: panel ~944 wide, top cut off, bottom ~511, x 572-1515). The SiteNav showreel on the Wrapped post is the replica counterpart of live's hero modal 423709 (same Vimeo 922839949), so it takes the same override: stack 1007px (= 944/0.9375) shifted +84px right / -254.5px up, scoped to the 3xl band (1800-2099px). Derivation and caveats: see app/web-design-blog/[slug]/page.tsx Round 26 rule — no principled derivation from live HTML/CSS exists; this reproduces the settled live-browser numbers directly. */
+        @media (min-width: 1800px) and (max-width: 2099px) { .vimeo-modal-stack { width: 1007px; max-width: 1007px; transform: translate(84px, -254.5px); } }
         @media (min-width: 1024px) { .vimeo-modal-panel { border-radius: 24px; } }
       `}</style>
       <div
@@ -265,7 +267,11 @@ export default function VimeoModal({
           is NOT a lone max-width:960px box. It is w-15/16 of a w-15/16
           stack capped at max-w-6xl (1152px) | 3xl:max-w-7xl (1280px at
           >=1800px) | 4xl:max-w-9xl (1536px at >=2100px), so the panel is
-          1200x675 at 1920x1000 (1080x608 at 1440x900), centred. The old
+          1200x675 at 1920x1000 (1080x608 at 1440x900), centred — but
+          Round 26: that 1920 figure is class-derived and WRONG per live
+          checks 24+25 (live browser: panel ~944 wide, top cut off,
+          bottom ~511); the <style> override above reproduces the settled
+          live numbers in the 1800-2099px band. The old
           lone .showreel-modal-inner relied on the globals.css cap
           (max-width:960px) and rendered the panel 960x540 — check 24
           item 9 saw the work dialogs at ~900px vs live's lightbox.

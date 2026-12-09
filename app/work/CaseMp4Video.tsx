@@ -61,9 +61,31 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
   const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  // R26 item 6 — live's work-dialog "lime X" is the custom drag cursor
+  // (gary.html modal 409204: full-area .js-cursor-trigger-drag layer with
+  // data-icon="xmark", and the site-wide .js-cursor-drag 96px lime circle
+  // centred on the mouse, xl only). The replica had neither, so the open
+  // dialog showed no lime X at all (check 25). The cursor div at the end
+  // of the modal mirrors the blog modal's #bv-cursor pattern; its position
+  // is set from the mouse by moveCursor (ref, no re-render).
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const [cursorOn, setCursorOn] = useState(false);
+  const moveCursor = (e: { clientX: number; clientY: number }) => {
+    const c = cursorRef.current;
+    if (c) {
+      c.style.left = `${e.clientX}px`;
+      c.style.top = `${e.clientY}px`;
+    }
+    if (!cursorOn) setCursorOn(true);
+  };
+  const hideCursor = () => {
+    if (cursorOn) setCursorOn(false);
+  };
+
   const close = () => {
     videoRef.current?.pause();
     setPlaying(false);
+    setCursorOn(false);
     setOpen(false);
   };
 
@@ -184,43 +206,17 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
         onClick={close}
         style={{ display: "flex", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity 0.3s ease" }}
       >
-          {/* Live close link: <a href="#">, 40px dark-grey circle
-              top-right, sr-only "Close modal", xmark SVG, xl:hidden
-              (hidden at >=1280px, as on live — via the <style> rule, same
-              as VimeoModal's showreel modal). NOT a "Close ✕" button. */}
+          {/* R26: the close link moved INSIDE the panel (absolute top-4
+              right-4, as on live — it was position:fixed outside the panel)
+              and the full-area close layer + lime X cursor were added; see
+              inside .showreel-modal-inner below. */}
           <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
-          <a
-            href="#"
-            className="vimeo-modal-close-link"
-            style={{
-              position: "fixed",
-              top: 16,
-              right: 16,
-              zIndex: 1002,
-              width: 40,
-              height: 40,
-              background: "rgba(1, 2, 2, 0.7)",
-              color: "#fff",
-              borderRadius: 999,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              textDecoration: "none",
-              pointerEvents: open ? "auto" : "none",
-            }}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              close();
-            }}
+          <div
+            className="showreel-modal-inner"
+            onClick={(e) => e.stopPropagation()}
+            onMouseMove={moveCursor}
+            onMouseLeave={hideCursor}
           >
-            <span className="sr-only">Close modal</span>
-            <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
-            </svg>
-          </a>
-          <div className="showreel-modal-inner" onClick={(e) => e.stopPropagation()}>
             <video
               ref={videoRef}
               src={mp4}
@@ -228,6 +224,53 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
               loop
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
+            {/* Live full-area close layer (gary.html modal 409204): absolute
+                top-0 left-0 w-full h-full z-20, js-cursor-trigger-drag,
+                data-icon="xmark", click closes. It sits above the video
+                and below the control links (same z-20, later in the DOM),
+                so the Play/Pause + Mute links stay clickable. */}
+            <div
+              className="absolute top-0 left-0 w-full h-full z-20 js-cursor-trigger-drag"
+              data-icon="xmark"
+              onClick={close}
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 20 }}
+            />
+            {/* Live close link: <a href="#">, absolute top-4 right-4 IN the
+                panel, 40px dark-grey circle, sr-only "Close modal", xmark
+                SVG, xl:hidden (hidden at >=1280px, as on live — via the
+                <style> rule, same as VimeoModal's showreel modal). NOT a
+                "Close ✕" button. */}
+            <a
+              href="#"
+              className="vimeo-modal-close-link"
+              style={{
+                position: "absolute",
+                top: 16,
+                right: 16,
+                zIndex: 20,
+                width: 40,
+                height: 40,
+                background: "rgba(1, 2, 2, 0.7)",
+                color: "#fff",
+                borderRadius: 999,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                textDecoration: "none",
+                pointerEvents: open ? "auto" : "none",
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                close();
+              }}
+            >
+              <span className="sr-only">Close modal</span>
+              <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                <path d="M326.6 166.6l22.7-22.6L304 98.7l-22.6 22.6-89.4 89.4-89.4-89.4L80 98.7 34.7 144l22.6 22.6 89.4 89.4-89.3 89.4L34.7 368 80 413.3l22.6-22.6 89.4-89.4 89.4 89.4 22.6 22.6 45.3-45.3-22.6-22.6-89.4-89.4 89.4-89.4z" />
+              </svg>
+            </a>
             <a
               href="#"
               style={{ ...ROUND_BTN, left: 16 }}
@@ -272,6 +315,21 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
                 }}
               />
             </div>
+          </div>
+          {/* R26 item 6 — lime X drag cursor (see cursorRef/moveCursor
+              above): 96px lime circle with an X, centred on the mouse
+              while it is over the video panel, xl only,
+              pointer-events:none so clicks still reach the video and the
+              controls. Mirrors the blog modal's #bv-cursor; live's is the
+              site-wide .js-cursor-drag element (gary.html ~line 241). */}
+          <div
+            ref={cursorRef}
+            className={`case-video-cursor${cursorOn ? " case-video-cursor-on" : ""}`}
+            aria-hidden="true"
+          >
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M6 6l16 16M22 6L6 22" stroke="#010202" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
           </div>
         </div>
     </>

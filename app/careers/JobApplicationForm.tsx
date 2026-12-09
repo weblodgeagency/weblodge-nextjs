@@ -30,7 +30,7 @@ function Field({ field, selectValue, onSelect }: { field: JobFormField; selectVa
             alignItems: "center",
           }}
         >
-          <input id={id} name={field.name} type="file" aria-label="Upload CV" style={{ width: "100%" }} />
+          <input id={id} name={field.name} type="file" aria-label="Choose File" style={{ width: "100%" }} />
         </div>
         <div style={{ fontSize: 14, marginTop: 8 }}>File size PDF max. 10 MB</div>
       </div>
@@ -72,7 +72,10 @@ function Field({ field, selectValue, onSelect }: { field: JobFormField; selectVa
         id={id}
         name={field.name}
         type={field.kind === "email" ? "email" : "text"}
-        required={field.name === "name" || field.name === "emailAddress"}
+        // R26 item 10d: live requires Salary Expectations on all 9 job
+        // forms (and Part-Time, Full-Time or Contract? on the
+        // account-manager form); name/email were already required.
+        required={field.name === "name" || field.name === "emailAddress" || field.name === "salaryExpectations" || field.name === "parttimefulltimeorcontract"}
         placeholder=" "
         aria-label={field.label ?? field.name}
       />
@@ -122,15 +125,17 @@ export default function JobApplicationForm({ fields }: { fields: JobFormField[] 
           ))}
         </div>
       ))}
+      {/* R26 item 10d: live order is Privacy text, then the CV-use note,
+          then Submit — the replica had Submit first. */}
+      <div style={{ fontSize: 14, marginTop: 24 }}>
+        By submitting this form I accept the <a href="/privacy-policy" className="underline">Privacy Policy</a> of this site.
+      </div>
+      <div style={{ fontSize: 12, marginTop: 40 }}>{DATA_NOTE}</div>
       <div style={{ marginTop: 8 }}>
         <button type="submit" className="btn btn-dark">
           Submit your application
         </button>
       </div>
-      <div style={{ fontSize: 14, marginTop: 24 }}>
-        By submitting this form I accept the <a href="/privacy-policy" className="underline">Privacy Policy</a> of this site.
-      </div>
-      <div style={{ fontSize: 12, marginTop: 40 }}>{DATA_NOTE}</div>
     </form>
   );
 }

@@ -143,7 +143,10 @@ export function CareersStyles() {
       .car-team-track>*{flex:0 0 min(320px,80%);scroll-snap-align:start}
       /* R25 item 10: live job-page hero — full-bleed photo 60vh | lg 70vh,
          top gradient, dark pill in the bottom-right white notch box. */
-      .car-job-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:#f5f5f5;height:60vh}
+      .car-job-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:#f5f5f5;height:60vh;padding:0}
+      /* (padding:0 — the global section rule is 96px 0, which would
+         lift the in-flow title block 96px off the hero bottom; live's
+         hero div has no padding, title margin-box flush at 70vh.) */
       @media(min-width:1024px){.car-job-hero{height:70vh}}
       .car-job-hero-grad{position:absolute;top:0;left:0;width:100%;height:240px;opacity:.8;z-index:20;background:linear-gradient(to bottom,#010202,transparent);pointer-events:none}
       .car-job-hero-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:10}
@@ -182,12 +185,12 @@ export function CareersStyles() {
       @media(min-width:1024px){.car-job-layout{flex-direction:row;align-items:stretch;gap:24px}}
       @media(min-width:1280px){.car-job-layout{gap:32px}}
       .car-job-side{width:100%;padding:0 8px;margin-bottom:40px}
-      @media(min-width:1024px){.car-job-side{flex:0 0 384px;padding:0 12px;margin-bottom:0}}
+      @media(min-width:1024px){.car-job-side{flex:0 1 384px;padding:0 12px;margin-bottom:0}}
       @media(min-width:1280px){.car-job-side{padding:0 16px}}
       @media(min-width:2100px){.car-job-side{flex-basis:512px}}
       .car-job-sticky{position:sticky;top:112px;display:flex;flex-direction:column;gap:20px}
       .car-job-content{width:100%;min-width:0;padding:0 8px}
-      @media(min-width:1024px){.car-job-content{flex:0 0 62.5%;padding:0 12px}}
+      @media(min-width:1024px){.car-job-content{flex:0 1 62.5%;padding:0 12px}}
       @media(min-width:1280px){.car-job-content{padding:0 16px}}
       @media(min-width:2100px){.car-job-content{flex-basis:56.25%}}
       .car-job-join{position:relative;display:none;width:100%;margin-top:16px;overflow:hidden;border-radius:16px;background:var(--lime)}
@@ -223,6 +226,64 @@ export function CareersStyles() {
       .car-job-p{font-size:16px;line-height:28px;font-weight:300;color:#010202;margin:0 0 24px;max-width:720px}
       @media(min-width:1280px){.car-job-p{font-size:18px}}
       .car-job-toc-anchor{position:relative;padding-top:112px;margin-top:-112px}
+      /* R26 item 10c: inline description images — live's rounded image
+         block (rounded-2xl | lg:rounded-3xl, 66.5625% aspect, lazy). */
+      .car-job-inline-img{position:relative;overflow:hidden;border-radius:16px;background:#f5f5f5;aspect-ratio:2000/1333}
+      @media(min-width:1024px){.car-job-inline-img{border-radius:24px}}
+      .car-job-inline-img>img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+      /* R26 item 10c: "Our Studio in Manchester" block — image with
+         white corner cutouts (top-left + bottom-right, with the live
+         quarter-circle notch svgs) and the lime caption card overlaid
+         bottom-left on desktop, stacked below the image on mobile. */
+      .car-job-studio{margin-top:40px;margin-bottom:40px}
+      @media(min-width:1024px){.car-job-studio{margin-top:80px;margin-bottom:80px}}
+      .car-job-studio-imgwrap{position:relative;overflow:hidden;border-radius:16px;background:#f5f5f5;aspect-ratio:2000/1333}
+      @media(min-width:1024px){.car-job-studio-imgwrap{border-radius:24px}}
+      .car-job-studio-imgwrap>img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+      .car-job-studio-corner{position:absolute;z-index:20;width:80px;height:56px;background:#fff;color:#fff}
+      @media(min-width:1024px){.car-job-studio-corner{width:128px;height:80px}}
+      .car-job-studio-corner-tl{top:0;left:0;border-bottom-right-radius:16px}
+      @media(min-width:1024px){.car-job-studio-corner-tl{border-bottom-right-radius:24px}}
+      .car-job-studio-corner-br{bottom:0;right:0;border-top-left-radius:16px}
+      @media(min-width:1024px){.car-job-studio-corner-br{border-top-left-radius:24px}}
+      .car-job-studio-notch{position:absolute;width:40px;height:40px}
+      @media(min-width:1024px){.car-job-studio-notch{width:48px;height:48px}}
+      .car-job-studio-notch-bl{bottom:-1px;left:-1px;transform:translateY(100%)}
+      .car-job-studio-notch-tr{top:-1px;right:1px;transform:translateX(100%)}
+      .car-job-studio-notch-tl{top:1px;right:-1px;transform:translateY(-100%) rotate(180deg)}
+      .car-job-studio-notch-br{bottom:-1px;left:1px;transform:translateX(-100%) rotate(180deg)}
+      .car-job-studio-cap{position:absolute;bottom:0;left:0;z-index:30;display:none;width:100%;padding:20px 144px 20px 20px}
+      @media(min-width:1024px){.car-job-studio-cap{display:block}}
+      .car-job-studio-capm{margin-top:20px}
+      @media(min-width:1024px){.car-job-studio-capm{display:none}}
+      .car-job-studio-card{width:100%;max-width:576px;background:var(--lime);border-radius:16px;padding:24px 40px 24px 24px}
+      .car-job-studio-h{font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;color:#010202;margin:0 0 8px;text-wrap:balance}
+      @media(min-width:1280px){.car-job-studio-h{font-size:24px}}
+      @media(min-width:2100px){.car-job-studio-h{font-size:32px}}
+      .car-job-studio-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+      @media(min-width:1024px){.car-job-studio-row{flex-direction:row;align-items:center}}
+      .car-job-studio-addr{display:inline-flex;gap:12px;padding-right:32px;max-width:320px}
+      .car-job-studio-pin{width:12px;height:16px;flex-shrink:0;margin-top:4px}
+      .car-job-studio-addr-p{font-size:16px;line-height:28px;font-weight:300;color:#010202;margin:0 0 24px}
+      @media(min-width:1280px){.car-job-studio-addr-p{font-size:18px}}
+      .car-job-studio-btn{flex-shrink:0;width:100%;margin-top:12px}
+      @media(min-width:1024px){.car-job-studio-btn{width:auto;margin-top:0}}
+      /* R26 item 10c: sticky Share rail — live's third flex child of
+         the row (hidden below lg). R26 item 10a note: .car-job-side /
+         .car-job-content are now shrinkable (flex 0 1 …) so the rail
+         fits below ~1750px, as on live (live's columns shrink too). */
+      .car-job-share{display:none}
+      @media(min-width:1024px){.car-job-share{display:block;flex-shrink:0;padding:0 12px}}
+      @media(min-width:1280px){.car-job-share{padding:0 16px}}
+      .car-job-share-sticky{position:sticky;top:112px}
+      .car-job-share-label{font-size:14px;font-weight:300;color:#676767;margin-bottom:8px}
+      .car-job-share-btns{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+      .car-job-share-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--lime);color:#010202;text-decoration:none}
+      @media(min-width:1280px){.car-job-share-btn:hover{background:#010202;color:#fff}}
+      .car-job-share-ic{width:14px;height:14px}
+      .car-job-share-copywrap{position:relative;display:inline-flex}
+      .car-job-share-copied{position:absolute;bottom:0;left:50%;transform:translate(-50%,40px);padding-top:12px;font-size:12px;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;color:var(--text)}
+      .car-job-share-copied.on{opacity:1;transform:translate(-50%,24px)}
       ` }} />
             <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
               <defs>
@@ -513,9 +574,49 @@ export function CareersScript() {
         });
         return true;
       };
+      // R26 item 10c: Share rail — social links open live's 600x400
+      // popup; the copy-link button copies the page URL and shows the
+      // "Copied!" tooltip. Same post-load wiring as the TOC above.
+      var wireCarShare = function () {
+        if (window.__carShareWired) return;
+        var pops = all('[data-share-popup]');
+        var copies = all('[data-share-copy]');
+        if (!pops.length && !copies.length) return;
+        window.__carShareWired = true;
+        pops.forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.open(a.getAttribute('href'), 'Share', 'width=600,height=400');
+          });
+        });
+        copies.forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = a.getAttribute('data-share-copy') || window.location.href;
+            var done = function () {
+              var tip = a.parentElement && a.parentElement.querySelector('[data-share-copied]');
+              if (!tip) return;
+              tip.classList.add('on');
+              setTimeout(function () { tip.classList.remove('on'); }, 2000);
+            };
+            var fallbackCopy = function (text) {
+              try {
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); document.body.removeChild(ta);
+              } catch (err) { /* clipboard unavailable; tooltip still shows */ }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url); done(); });
+            } else { fallbackCopy(url); done(); }
+          });
+        });
+      };
       var scheduleCarJobWire = function () {
+        wireCarShare();
         if (wireCarJob()) return;
-        setTimeout(function () { if (!wireCarJob()) setTimeout(wireCarJob, 1500); }, 500);
+        setTimeout(function () { wireCarShare(); if (!wireCarJob()) setTimeout(function () { wireCarShare(); wireCarJob(); }, 1500); }, 500);
       };
       if (document.readyState === 'complete') scheduleCarJobWire();
       else window.addEventListener('load', scheduleCarJobWire);

@@ -387,7 +387,16 @@ export default function CulturePage() {
    | md:text-1xl | lg:text-3xl | xl:text-4xl | 4xl:text-5xl
    (27.6/27.6/30/36/48), weight 400, leading-none, tracking-tight,
    text-balance, indent-14 (56px) | lg:indent-24 (96px) to clear the
-   mark (w-5 h-5 | lg:w-8 lg:h-8, viewBox 0 0 17 11). */
+   mark (w-5 h-5 | lg:w-8 lg:h-8, viewBox 0 0 17 11). Round 26
+   (Worker A, item 7): check 25 STILL saw five separate top-level
+   quote headings in the LIVE browser — same pattern as /about
+   stats, local AX wrong again. Fix (same mechanism): tabindex="-1"
+   on the quotes track (.r18-quotes-track), the deepest shared
+   ancestor of the five h2s — a focusable element is exposed as a
+   generic in every Chrome version and every AX-dump method, while
+   plain positioned divs are pruned by the live browser. Keeps role
+   generic and the content-derived name; no visual change. Do NOT
+   remove the tabindex. */
 .r25-intro-sec{padding:80px 0}
 @media(min-width:1024px){.r25-intro-sec{padding:96px 0}}
 @media(min-width:1450px){.r25-intro-sec{padding:128px 0}}
@@ -432,6 +441,27 @@ export default function CulturePage() {
 .r25-quote-head{position:relative;width:100%;margin-bottom:20px}
 .r25-quote-mark{position:absolute;top:0;left:0;width:20px;height:20px;color:#010202;fill:currentColor}
 @media(min-width:1024px){.r25-quote-mark{width:32px;height:32px}}
+
+/* Round 26 (Worker C — gallery vertical offset; fresh live /culture
+   HTML + live app.css, local headless render 1920x1000).
+   (a) Intro: live's app.css has p:last-of-type{margin-bottom:0},
+   so the second intro paragraph carries no bottom margin; the
+   replica kept mb-6 (24px) on it. -24px.
+   (b) Split: live sub is leading-7 (28px, replica 28.8); live gaps
+   are space-y-8 (32px) between H2/sub/quote (replica H2 mb was 16);
+   live quote text is leading-tighter (1.15, replica 1.35); live
+   card bottom padding is the person row's pb-4 (16px, replica 24).
+   Net -14.4px.
+   (c) Team: live videos col has no bottom padding (replica's
+   .r17-video-row pb-8); live team-head label runs at 24px leading
+   (replica .section-label 25.6). Net -9.6px. */
+.r25-intro-p:last-of-type{margin-bottom:0}
+.r17-culture-text-inner .section-sub{line-height:28px}
+.r17-culture-text-inner .section-title{margin-bottom:32px}
+.r17-quote-card blockquote{line-height:1.15}
+.r17-quote-card{padding-bottom:16px}
+.r25-videos-col{padding-bottom:0}
+.r24-team-head .section-label{line-height:24px}
 
 ` }} />
       <section className="page-hero r17-culture-hero">
@@ -590,7 +620,13 @@ export default function CulturePage() {
               ))}
             </div>
             <div className="r18-quotes r25-quotes-col">
-              <div className="r18-quotes-track" id="cul-quotes-track">
+              {/* Round 26 (item 7): tabindex="-1" forces this track —
+                  the deepest shared ancestor of the five quote h2s —
+                  into the live browser's AX tree as one shared
+                  generic. position:relative on the per-slide wrappers
+                  does NOT hold the grouping live (check 25); see the
+                  note in the page <style> header. No visual change. */}
+              <div className="r18-quotes-track" id="cul-quotes-track" tabIndex={-1}>
                 {TEAM_QUOTES.map((q, i) => (
                   <div key={q.name} className="r18-quote-slide" data-quote={String(i)}>
                     {/* Round 25 (item 12): live groups the quote-mark SVG

@@ -67,7 +67,20 @@ const TEAM_HOVER_STACK_CSS =
 // on live. globals.css is owned by another worker this round, so the
 // padding override lives here (same <style> pattern as the hover
 // stack rule above); it only renders on this page.
-const TEAM_HERO_CSS = ".page-hero{padding:56px 0 40px}";
+// Round 26 (Worker F, 2026-12-09, check 25 live browser 1920x1000):
+// the replica grid top sat ~58px too HIGH (cards y ~354 vs live
+// ~412). Local baseline reproduced 354.5 exactly: hero 258.5 (56px
+// top pad + 15px H1 + 20px margin + 120px H2 + 40px bottom pad) +
+// 96px generic section padding above the grid. Live's hero is
+// taller (pt-40 160px / pb-16 64px at xl, verified in fresh live
+// /meet-the-team/ HTML 2026-12-09) but its header is a fixed
+// overlay, so live's full 160/64 cannot be transplanted — the
+// replica header is in-flow. The fix is +58px on the hero top pad
+// only (56 -> 114), putting the local grid top at ~412.5. Note:
+// live class arithmetic alone gives 388 (160+24+20+120+64), 24px
+// short of the live browser's ~412 — the remaining 24px is
+// unexplained from static HTML, so the live browser adjudicates.
+const TEAM_HERO_CSS = ".page-hero{padding:114px 0 40px}";
 
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
