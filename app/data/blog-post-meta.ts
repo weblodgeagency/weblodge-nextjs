@@ -385,6 +385,1541 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     related: ["shape-wrapped-2026-a-year-at-madebyshape", "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing", "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio", "selling-off-plan-online-is-a-branding-job-not-a-listings-job", "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring", "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"],
     inlineImages: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-44.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143440&s=073adebbd4bec23d70318499111b3e52", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-HR-115.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333654&s=ef4670996c1e127e2d9c60d80fd4af27", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-188.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143459&s=58187874b3cd42095dd75277a89bb27d", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-157.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333884&s=906d034c36626074c286d2513a16a4d6"],
   },
+  "20-years-in-the-industry": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2024-11-13T10:00:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-32.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143423&s=bbc3048e1b224c0177142c8efc6fdd54",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-97.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143363&s=bc3d04849c20c58f25b783efa87df968",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-24.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142724&s=2a93afd93840f56bf60fe16cc2dfcecc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-68.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143322&s=0b6b363a7001e368ad65b02b02d50ea4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-201.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142747&s=25a3502e3a39e26f4d3e7e3eb4ef234c"
+    ]
+  },
+  "4-creative-ecommerce-websites": {
+    "author": "Dipper",
+    "authorRole": "Client Relations",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-451.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050202&s=84a6edd6fadb1964e0d137c21b2aa2d5",
+    "datePublished": "2016-06-19T23:28:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/creative_ecommerce/creative-ecommerce-header-2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597752091&s=13cbb42abfaf64be4224c2366bd0b26c",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-13.11.48.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625833976&s=8252fa38dc0b8321459d402129502a81",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-13.36.18.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625834653&s=6f7f4bcb7e1993774a85327fffc11c58",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-13.59.56.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625835691&s=ac767998bcc414f2dc678885ed153b15",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-14.15.45.png?w=3432&h=2198&q=100&auto=format&fit=crop&dm=1625837430&s=4f23b8dca3347d34e3cd0a871fb0196f"
+    ]
+  },
+  "5-of-the-most-inspiring-event-websites": {
+    "author": "Dipper",
+    "authorRole": "Client Relations",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-451.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050202&s=84a6edd6fadb1964e0d137c21b2aa2d5",
+    "datePublished": "2016-10-13T14:17:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/event-websites/inspiring-event-websites.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597752046&s=2b4abd52aeca6b15584dace7f83b0df0",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-09.37.31.png?w=3064&h=1820&q=100&auto=format&fit=crop&dm=1625819920&s=a250f89be4be946ecc1a15df5e17b1c7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/mutek.jpeg?w=1800&h=1125&q=100&auto=format&fit=crop&dm=1625821719&s=85c2cf1564e99ac7984d868543d34e50",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-10.20.10.png?w=3068&h=1820&q=100&auto=format&fit=crop&dm=1625822433&s=c4d71456835b9281c73b947a59c210b5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-11.46.03.png?w=3240&h=1840&q=100&auto=format&fit=crop&dm=1625827623&s=56684446cbc6bf4d40d855b71a16217d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Screenshot-2021-07-09-at-12.02.33.png?w=3168&h=1790&q=100&auto=format&fit=crop&dm=1625828799&s=038280443be81f43d81345124e5a9fd2"
+    ]
+  },
+  "6-months-at-shape-what-ive-learnt": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2021-01-06T08:30:00+00:00",
+    "bannerYears": 6,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella_Intro.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751380&s=a7c224ac1e2addf9dcadd506f20a01b3",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/coco/biz.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1603111893&s=27ebf1592336b267701ca050408f1763",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Njorun-Active/njorun_billboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751596&s=a07e095213d2a6434df97072c42531e0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Releve/Shop-Facade.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605697704&s=083e4c49ded7391348a0b2bbe39f5db1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Best-Day-Ever/Best_Day_Ever_Stickers_Orange.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751572&s=60ee9965078742b3bf75fec22864d101",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Moude/moude-brochure.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751619&s=8d3a468f927e625786098d4039b9c490",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Missie/MISSIE.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751621&s=bd35d6ddf60bbc5990111e02ace60745",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Leading-Energy-Profile/business-card-logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1605718957&s=89ae9e648f0db8c9d96ee3fbda6e6259",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Painters-World/painters-world-billboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1606754335&s=859cd053e39128e5b34e60ef7b377015",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/MiChild/Michild_Biz_Cards_1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1608119114&s=6fcd7741238e2ba1f1c96f06461ade36"
+    ]
+  },
+  "a-brief-look-into-our-making-an-awesome-website-routine": {
+    "author": "Mark Hayes",
+    "authorRole": "Search Engine Optimisation",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder-male.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050411&s=9fe03e6fb9d0cbf138721035c935e08a",
+    "datePublished": "2017-06-11T20:03:00+01:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/the-process-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751727&s=17cd481cb43e18b7f1a36f163ae544e5",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "alex-smith-my-time-working-on-placement-at-shape": {
+    "author": "Mark Hayes",
+    "authorRole": "Search Engine Optimisation",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder-male.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050411&s=9fe03e6fb9d0cbf138721035c935e08a",
+    "datePublished": "2018-08-29T12:41:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/alexsmith-shape-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751879&s=9722db26585913fd9f34e84f881c7f2f",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/alexsmith-shape.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751722&s=f60a8661f053350b8fde1050d455f59c"
+    ]
+  },
+  "all-staff-get-england-world-cup-matches-off-work": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2026-07-01T17:13:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/IMG_9016.jpeg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1782976553&s=a4bef2b232c1d50710ed656af20dc12c",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-112.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604312568&s=66d6195fe8106286a348a97bdab3c753",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/IMG_9020.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1782977847&s=ee78a76932f8f2e18c5c627c2df857c7"
+    ]
+  },
+  "avoiding-tutorial-hell-real-world-dev-practice": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2025-01-15T15:11:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-222.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143511&s=db3239a8837fc3c088fc6999420933e6",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-183.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011889&s=09755cfbf304e391ea94298ab1f7924b"
+    ]
+  },
+  "benefits-of-working-in-the-design-industry": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2017-08-25T13:19:00+01:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/madebyshape-design-manchester.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751859&s=23715b13634c6820517c858498330e2c",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Shape-Studio-Nov-16-LR-14.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751686&s=194ad07dc642e13a8da223c5c6c6dcf3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Shape-Studio-Nov-16-LR-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751686&s=5ccdecf2b0bff36092d32d41bb3335d9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Shape-Studio-Nov-16-LR-41.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751686&s=fc7c5fb5f790aca495ece7170d3f66aa"
+    ]
+  },
+  "best-sms-marketing-platform-for-ecommerce": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2025-11-14T10:00:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/man-sitting-on-bench-on-his-phone_2025-11-16-174824_hrlm.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1763315305&s=a284e22e9cc4679909ddbd8a4d7b1c0e",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/woman-looking-at-smart-phone.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1763315311&s=8cef836fb1ae825437f57a6781f34374"
+    ]
+  },
+  "best-websites-that-use-illustration-and-animation": {
+    "author": "Ruby Jayne",
+    "authorRole": "Design Intern",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-456.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050201&s=35cd534b09250c1ad78bc230955db19c",
+    "datePublished": "2017-02-07T01:21:00+00:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Best-websites-that-use-Illustration-and-Animation-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652713243&s=4c6a4c003291c71e9ee1f6028f104675",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Chewchoo-Your-Dogs-Treat.gif?dm=1666350046",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/The-Forgotten-Toys-Project.gif?dm=1666344108",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/ezgif.com-gif-maker.gif?dm=1603986115",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/illu-animation/Screen_Shot_2017-02-08_at_07.39.39.png",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/vertbase.gif?dm=1604401545",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Lavva.gif?dm=1603987331",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Memoria-Basetis.gif?dm=1666344002",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images-archive/Blog/squadeasy.gif?dm=1605783180",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/squadeasy-01.jpg?w=1200&h=740&q=100&auto=format&fit=crop&dm=1605783174&s=8ea70dc9ccacca3c3f32d45e5608ab5f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/goliath.png?w=1200&h=734&q=100&auto=format&fit=crop&dm=1605784305&s=30d6c874855b667b0836f4abd0c9e298",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images-archive/Blog/goliath.gif?dm=1605784333",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Vana.gif?dm=1666343881",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/future-living.gif?dm=1603987401",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/illu-animation/Screen_Shot_2017-02-08_at_07.45.19.png",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images-archive/Blog/paperplanes.gif?dm=1605718696",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Spotify-Astrology-Club.gif?dm=1666343642",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images-archive/Blog/sbs.gif?dm=1605718981",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/illu-animation/Screen_Shot_2017-02-08_at_07.49.07.png",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/The-Coffee-Miners.gif?dm=1666350109",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/proudandpunch.gif?dm=1603987433",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/bycyklen.gif?dm=1603987472",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/bycyklen-2.png?w=3580&h=1732&q=100&auto=format&fit=crop&dm=1604400317&s=6f0c4eb7504e978fddc95fd2bce6f9af",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Dial-it-down.gif?dm=1666343324",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/wannathis.gif?dm=1603987498",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Kuklakit-3.png?w=3580&h=1732&q=100&auto=format&fit=crop&dm=1604330728&s=6a3ab5892bd8b381e4dfd086fdcb2ba5",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images-archive/Blog/bluereceipt.gif?dm=1605719216",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blue-Receipt-3.png?w=3580&h=1732&q=100&auto=format&fit=crop&dm=1604327300&s=fcbecc9cc99faae74a01208fb3563f65",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images-archive/Blog/stramline.gif?dm=1605775499",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Strealine-3.png?w=3580&h=1732&q=100&auto=format&fit=crop&dm=1604413595&s=4ad0e31185188601b2f545ad7f9c00e5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/tubikstudio-01.png?w=1200&h=732&q=100&auto=format&fit=crop&dm=1605785887&s=485a081e74838ae654aa7f79e6045726",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Cool-Web-Design-References/Retro-devices-3d-illustrations.jpg?w=2000&h=1121&q=100&auto=format&fit=crop&dm=1652774080&s=06da2d5c564f35b4ec2e3b9e47875f83",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Panic-Studio.jpg?w=2000&h=1135&q=100&auto=format&fit=crop&dm=1652780058&s=39af9a9e8e3a7f75abd0fef39864948b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/Wild-Fox-Squad-NFT.jpg?w=2000&h=1135&q=100&auto=format&fit=crop&dm=1652781107&s=58834c9aec17759fbc7ad811c9f352ad",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/b24787e7-e9f5-4e27-bd53-fd2d51b58ca3.png?w=2162&h=1135&q=100&auto=format&fit=crop&dm=1719408049&s=636c3de73ded43dfa37ea9d6fa781d59",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/mbs-hero-2022.jpg?w=2000&h=1139&q=100&auto=format&fit=crop&dm=1652778792&s=ec77ec8e4f672c755671edb6b09f7930",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Best-websites-that-use-Illustration-and-Animation/mbs-footer-2022.png?w=2000&h=995&q=100&auto=format&fit=crop&dm=1652778794&s=42ffa5a4dc442b150707aecd4eb5c2df"
+    ]
+  },
+  "brand-brief-how-to-write-one-free-template": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2022-03-02T08:43:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-105.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604334449&s=62c150456a46e7ec21d7ba71fbb71138",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MiChild.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624051&s=811ac4c6a0dff7a837962e891aae6999",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Repentance-x-Smile.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624175&s=86c0e76cb22b0dcad2c8390eb573c9f4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Nordic-Moose.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624314&s=69b9bd4aad09b3d537918ef00f3a41f9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Stoneletters.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624447&s=e9c55e442f7fd46b00477bdfa0f120a7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/This-is-Digital.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624622&s=3d0aeb03d4a8c7e82cb08509c4c77106",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Releve.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645623306&s=f62bbf25e2b3de7216b132cbbfe31c0c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Studio-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645624774&s=78ba5ae1322e692ff2b5dc6bd12be853",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/iET.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645625036&s=b8c70fbb4193f3c639692439d4dee728",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Re.ver.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645627363&s=a5f861eb05ca3b2f5403bc469216db44",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Njorun.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645627592&s=838fb918bfbf969fe24d965ba4cc9491",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/The-invisible-orthodontist.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645628317&s=d8aa48b4e146b422911f5b39305f1401",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/coco.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645628510&s=57edc87e536054e55560ded683983c1d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Social-Shepherd.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1645711530&s=d190c286e96720fe4999b2943f118899",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Logos-before-after-shape.jpg?w=1920&h=3932&q=100&auto=format&fit=crop&dm=1645710374&s=128e1940832f2d2d25d2bddb227741d3"
+    ]
+  },
+  "career-as-a-female-web-developer": {
+    "author": "Jo Edwards",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887836&s=54f4f10120b232fed00a48967b08131f",
+    "datePublished": "2021-08-05T20:24:00+01:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/female-coding.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1628193890&s=0beb80c1cc84b7fba365f3a07a3ca6c5",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/tlw-code.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1628195653&s=36069f7595cebf66d93994419565dc3e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/tailwind-code.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1628196751&s=95bcaaf6cb8f3b72c1655f818fdc7f2f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/codecademy.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1628194224&s=00fdb762cdd45780f0fef8d09a0103e0"
+    ]
+  },
+  "charlie-seal-work-experience-at-madebyshape": {
+    "author": "Ruby Jayne",
+    "authorRole": "Design Intern",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-456.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050201&s=35cd534b09250c1ad78bc230955db19c",
+    "datePublished": "2023-03-15T08:55:00+00:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Charlie-Seal_-Work-Experience-Square.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681204341&s=d5bdc3589c00675a878d246e92499e15",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/JUNO-JUICE-01-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205260&s=da80013c06c567655b15345e2ef8b3ef",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/JUNO-JUICE-02.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205258&s=29b0da53126a2bbc45c39d78a80c01cf",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/JUNO-JUICE-03.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205256&s=8f3a27aba7a484c91d7079c3ac286669",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-logo-dev-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205254&s=e942fed5ddc1f4a8347369bbc071eccd",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-logo-dev-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205262&s=72a568af85129b602e10b4984fbeb930",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-Packaging-dev-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205265&s=1217d8fce2fc867854347771730f5a53",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-Packaging-dev-5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205273&s=c2f20ee5ce6b609134e2cbbbd6361197",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-Packaging-dev-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205267&s=fdf7c5b9b97e159b386b903009a39de0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-Packaging-dev-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205269&s=fd1d40b4c767a928321ae1394b81781e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/Juno-Packaging-dev-4.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681205271&s=52379612bd358e282a4fbb89742dcacf",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681201654&s=50d680a37bd76690b378d194531ee429",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/1a.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681201656&s=e711464c9238bfa86c171b912fd4094b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Charlie-Seal-Work-Experience/2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1681201658&s=a0a81979d89ab0226f346a6e47841929"
+    ]
+  },
+  "chorlton-fireworks-two-years-later": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2023-05-22T11:45:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Chorlton-Fireworks-logo.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652438931&s=ab7e9ce36c74a46480c481907dceeacd",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Chorlton-Fireworks-logo.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1652439838&s=bc18a62cdf86d39802a145e0ae0755c0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652439743&s=bf6e0d4d94a790713fab9ddd2a4cfb8c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652439743&s=3bbbe7b3f2c8085a3119f5cb74a5ea45",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652439743&s=bf6e0d4d94a790713fab9ddd2a4cfb8c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Chorlton-fireworks-website.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1652440058&s=7a2838b2c4a8954b8c3879d8e96ba64d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Organic-keywords_2023-05-23-150219_piep.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1684854139&s=06665e98fc791afba1097c184b138b0a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Referring-domains_2023-05-23-150243_vzws.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1684854163&s=dfcab632637205fafbb2b053cfd00d25"
+    ]
+  },
+  "craft-cms-vs-wordpress-a-comparative-study": {
+    "author": "Joe Buckley",
+    "authorRole": "Web developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+    "datePublished": "2024-01-18T09:51:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Shape-April-2022-HR-36.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651055885&s=328bae8addc96ae23fe21459d30b75f8",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/How-long-does-it-take-to-build-a-website-Meta_2022-04-27-104438_xijx.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651056279&s=b86fdb3e5168773c4cb1a4fc4cce6386",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-100.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333633&s=ac16665782a2e038a7845727e58f92ba",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Top-Tips-Setting-up-your-own-Branding-Portfolio-Website.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1664111197&s=2ccce62d93017695bc2de89ab7cff832"
+    ]
+  },
+  "debugging-your-brain-a-developers-mindset-guide": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2025-03-03T15:16:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-188.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143459&s=8df572dfc7c6f7ebf82d6d87ab43a25c",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Empty-Studio/Shape-April-2022-HR-25.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142726&s=d6335cba12e5d9ef06428b6cd3d43056",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-216.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143500&s=643a0c4088b9a7b8db157569eb2adc04"
+    ]
+  },
+  "designing-research-portals-how-to-make-academic-content-more-accessible": {
+    "author": "Jo Edwards",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887836&s=54f4f10120b232fed00a48967b08131f",
+    "datePublished": "2025-05-05T15:25:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/brooke-cagle-n1m25jvupEU-unsplash.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755071009&s=a77d22ac9f12ce699ffb047885a54127",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/dylan-ferreira-TT5HB9mF07U-unsplash.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1755071042&s=e69404fb8f64684c964a3b9f2d265aec"
+    ]
+  },
+  "flexible-meetings-and-business-travel": {
+    "author": "Dipper",
+    "authorRole": "Client Relations",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-451.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050202&s=84a6edd6fadb1964e0d137c21b2aa2d5",
+    "datePublished": "2018-07-27T10:34:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/sky-plane.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751870&s=093495ab35f8a72ae807a4ebe9869378",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/guy-at-airport.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751704&s=f241e80657399998e333db30ae3342ea"
+    ]
+  },
+  "google-chrome-now-has-a-new-built-in-ad-blocker": {
+    "author": "Dipper",
+    "authorRole": "Client Relations",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-451.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050202&s=84a6edd6fadb1964e0d137c21b2aa2d5",
+    "datePublished": "2018-03-19T11:03:00+00:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/google-chrome-ad-blocker.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751894&s=afcb1eddba25cee2ba7a6847a830e4cd",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "googles-chrome-browser-will-mark-non-https-sites-as-not-secure-and-will-be-effective-from-july-2018": {
+    "author": "Chris Golpys",
+    "authorRole": "Accounts & Finance",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-455.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050198&s=87c0f2e28809f10cfaca98fe5fe1f65e",
+    "datePublished": "2018-02-12T02:30:00+00:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/Google%E2%80%99s-Chrome-browser-will-mark-non-HTTPS-sites-as-%E2%80%98not-secure-and-will-be-effective-from-July-2018.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751889&s=6c738317244a99bbefe8a395430a6e47",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "how-a-data-integration-platform-eliminates-manual-reporting-chaos": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2025-06-12T10:00:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/chaos_testing.webp?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769511370&s=ca76a2969a02e4e2f1729d4379b0442d",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/optimising-enterprise-data-management-with-virtual-data-rooms-img-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769511375&s=ff3e6366b60f77db744ca8eedcae4c4b"
+    ]
+  },
+  "how-premium-haircare-brands-prove-a-claim-on-a-shopify-product-page": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2026-07-01T10:00:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/woman-in-green-dress-hairspray.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796208113&s=a674c142cc639147f492468a54d249e8",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-51.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143455&s=190099c087a9c259276405db46bcca9d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-216.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143500&s=643a0c4088b9a7b8db157569eb2adc04",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-34.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143425&s=65cadcb64f62781db71811e3e22e8f73",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-78.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143337&s=9966cafba3d092a06dea332931965945",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-222.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143511&s=c390c69d75455c1517b4deb86512370b"
+    ]
+  },
+  "how-to-develop-your-brand-on-social-media-and-draw-in-your-audience": {
+    "author": "Nick Kingan",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Nick-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887829&s=37034fd9eec8db8e3b8fe951ac127ce4",
+    "datePublished": "2025-02-14T10:00:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/social-media.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1776778225&s=e510a7246ed3e8e8d5af52e1cf083779",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/social-media-instagram.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1776778335&s=3711d67fce547de19485544d05d61276"
+    ]
+  },
+  "how-to-migrate-your-website-from-magento-2-to-shopify": {
+    "author": "Joe Buckley",
+    "authorRole": "Web developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+    "datePublished": "2022-07-21T08:08:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-191.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143465&s=480c1cf49a9bb7dd85a3336c8e584ab0",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shopify-price-plan.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1658364162&s=b8addb2e9746c6688a637946d3b79585",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/matrixify-price-plan.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1658364127&s=580e6b1645ef34ff43461eef131eddfd"
+    ]
+  },
+  "how-to-modernize-university-websites-for-a-new-generation-of-students": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2025-02-05T15:25:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/priscilla-du-preez-XkKCui44iM0-unsplash-copy.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1750688654&s=1e24070e93d8328692636083817cc79b",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/brooke-cagle-g1Kr4Ozfoac-unsplash.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1750688729&s=7411d84c8e1690f7e12bbead0a4e01ef"
+    ]
+  },
+  "how-web-development-teams-test-websites-across-different-locations": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2026-07-16T11:04:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-98.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706013023&s=41d502a38fda267c5ff0d1d2992d7ae7",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=040aa0e7024027cbcac1abbcc1691c9c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-195.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011997&s=5384d7c507f94320b585e0f51108031d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-216.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143500&s=643a0c4088b9a7b8db157569eb2adc04",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-34.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143425&s=65cadcb64f62781db71811e3e22e8f73",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-82.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143343&s=413242a15409e97628668f2bea21a5c9"
+    ]
+  },
+  "inside-the-madebyshape-studio-interior": {
+    "author": "Ruby Jayne",
+    "authorRole": "Design Intern",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-456.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050201&s=35cd534b09250c1ad78bc230955db19c",
+    "datePublished": "2016-12-01T09:49:00+00:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-121.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416646&s=da07574730c1222ec179805bc5d0bfa3",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-121.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-123.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-129.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-13.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-104.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-107.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-110.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-119.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-131.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-135.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-139.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-141.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-148.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-18.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-21.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-25.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-30.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-34.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-38.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-47.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-48.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-50.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-53.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-54.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-57.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-62.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-69.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-72.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-74.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-75.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-78.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-83.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-88.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-9.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-92.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-manchester-97.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/MadeByShape_Studio_Interior/web-design-studio-manchester.jpg"
+    ]
+  },
+  "interview-tips-for-becoming-a-brand-designer": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-10-03T16:10:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-April-2022-HR-7.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1658933214&s=b093a5d7bf1417233d014ce432d53e1d",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "interview-tips-for-becoming-a-web-designer": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-09-22T17:27:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/What-Qualifications-do-you-need-to-be-a-Web-Designer_2022-09-22-164016_tdth.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663864817&s=5ef64fa8bda6e7ccfe0f115bb02430b6",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-172.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333690&s=86716d54bee43bfe5cd0b8d88001817a"
+    ]
+  },
+  "interviewing-for-an-email-marketing-role-deliverability-questions-you-should-be-ready-to-answer": {
+    "author": "Mike Ashurst",
+    "authorRole": "Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Mike-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887833&s=2d6cfc9c140e08640639b25fcffb9cc3",
+    "datePublished": "2026-09-02T10:00:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/email-marketing-thumb.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796655611&s=285680c2c9b2b1d5dbfbf062a1510146",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-91.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143356&s=bc21c3c1996f8027d0a893ce33b98d3e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-32.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143423&s=8c08dbcc35cce5edfc2362b137da43f4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-222.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143511&s=c390c69d75455c1517b4deb86512370b"
+    ]
+  },
+  "is-it-coming-home-how-madebyshape-is-supporting-england-during-the-2026-world-cup": {
+    "author": "Kerry Hounslea",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=7d61d7b2d62392632757028ff68e1bdc",
+    "datePublished": "2026-07-02T15:45:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/IMG_9255.jpeg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1783002913&s=baed99747f5a4d74c57a2f9212caf7d4",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/team-darts-night.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778065025&s=abc6f80a12d6754d0892b7468208a657",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/Girls-darts-night.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778065004&s=9c5733735d90e090a0c024ff158d063e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/IMG_9256.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1783002923&s=ffff2e63e2bc0dca1c42529001d542e6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/IMG_9248.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1783002894&s=99e5593fd9bab0cbfdc8dc98506d6826",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/IMG_9267.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1783002940&s=882916dab119425a1dcdd702e05f1dc9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/IMG_9020.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1783002873&s=393ac367eb95b018a7854ca74078d636",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/IMG_1993.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062597&s=2236c7a3c8022203896db32ddb6a04ee",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/england.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1783003175&s=5d09b8819e261a61544bfa62dc701ff6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/IMG_8746.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062604&s=4b7aafdc0cb7d78ac713453cd811ac49",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/4O2A1347.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062570&s=dc080a36f3eb3b535fa673cc63b2eba7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/IMG_1968.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062573&s=eed725cf229d1ed1fc186bbcfef0e318"
+    ]
+  },
+  "joe-buckley-why-i-chose-shape": {
+    "author": "Joe Buckley",
+    "authorRole": "Web developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+    "datePublished": "2022-05-12T03:00:00+01:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-37.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341641&s=1697de68f6702e99183708270c2969d8",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-36.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341638&s=a60542975980d03221bcb5dde2121f9f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341624&s=296caf62f9b8a9716a9c11c0efe9354a"
+    ]
+  },
+  "jos-end-of-year-review-2021": {
+    "author": "Jo Edwards",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887836&s=54f4f10120b232fed00a48967b08131f",
+    "datePublished": "2021-12-09T08:51:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/lifestyleImages/Joanne-Edwards.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751457&s=7af77e30de70799509fd55c9fe6e4598",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/alpine-tailwind.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1639078347&s=4d743c7b4e911e66ebbda825381bfca6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/studio25-screen-phone.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1639074459&s=4358425276b5029ea8c915db466d4210",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/threelittlewords-phones.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1639074897&s=37c810d658277b42030c0cb7aff49937",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/TSS-screen-phone.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1639075759&s=449ee05ded2acb29fc47ee51d5fddd74",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/TSS-phones.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1639083854&s=02934e2767ebd7e2a85a6e27e6a47a36",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/dot-all-2021.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1639079161&s=f62bec443d24b63063f2327e947efa6a"
+    ]
+  },
+  "just-how-important-are-infographics-in-marketing": {
+    "author": "Mark Hayes",
+    "authorRole": "Search Engine Optimisation",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder-male.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050411&s=9fe03e6fb9d0cbf138721035c935e08a",
+    "datePublished": "2017-04-05T13:02:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/infographic-in-marketing-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751857&s=f0731cbb087c9d051b4f1c43f40cf905",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "kirstie-gilleade-studio-placement": {
+    "author": "Ruby Jayne",
+    "authorRole": "Design Intern",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-456.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050201&s=35cd534b09250c1ad78bc230955db19c",
+    "datePublished": "2016-11-16T11:31:00+00:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/kirstie-gilleade.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751861&s=edb5cfff54bc1bfd19eaab95b883e71d",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "meet-madebyshape-a-web-design-branding-agency-in-manchester": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2026-05-06T11:33:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-182.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143456&s=d83e606decd641645817dc3e1a72e6eb",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1969.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601702&s=b3cb15e681f147e4d1f44d63fdd695a8",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-97.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143363&s=bc3d04849c20c58f25b783efa87df968",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-32.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143423&s=8c08dbcc35cce5edfc2362b137da43f4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A7975.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190433&s=7634f90a91c54f4b61e8ab194bd357d1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Joe-Buckley-Studio/Shape.-May-2022-HR-36.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652341638&s=a60542975980d03221bcb5dde2121f9f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-50.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143453&s=d33fbf9649cccc334eda489fee3eb8f0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-193.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143469&s=54162762f18ed6f43f78e19854b1deb9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/team-sport.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778063533&s=371e0e4542089d362d502ea4b7321441",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/IMG_1993.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062597&s=2236c7a3c8022203896db32ddb6a04ee",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A7948.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190431&s=4a44160e2badea32a091c118c60231a1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/team-get-together.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778064414&s=32349c369fa83c55f8c6ab9945b2802d",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/go-ape.gif?dm=1778063530",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1985-2.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601712&s=d4c712aea77d0c999259d5664e78a636",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/Girls-darts-night.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778065004&s=9c5733735d90e090a0c024ff158d063e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/team-darts-night.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778065025&s=abc6f80a12d6754d0892b7468208a657",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1965.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601684&s=e7a5b060db4e7149cf1d7d3be5b07838",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1885.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602472&s=ea2c211aa02c49be6f4c23ae6b083f88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/4O2A1166.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062568&s=541bf9caea3ca4c3e0fa3fd0c658e888",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8466.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706190452&s=9a9d1b0c318b8df23fcb3e82c8ebabc7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Team-images/4O2A1347.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1778062570&s=dc080a36f3eb3b535fa673cc63b2eba7"
+    ]
+  },
+  "njorun-active-website-goes-live": {
+    "author": "Chris Golpys",
+    "authorRole": "Accounts & Finance",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-455.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050198&s=87c0f2e28809f10cfaca98fe5fe1f65e",
+    "datePublished": "2018-01-15T13:19:00+00:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Work/lifestyle-njorun-2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751806&s=ffbbff6ca7df141031ddd764d86f3b94",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/03.1-NJorun-imac.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751713&s=cf68d1ba0514b89063a73faae51fdeea",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/03.2-NJorun-imac.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=a2efe75915eac8289d7f4fbce21084eb"
+    ]
+  },
+  "one-year-working-from-home": {
+    "author": "Jo Edwards",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Jo-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887836&s=54f4f10120b232fed00a48967b08131f",
+    "datePublished": "2021-02-25T14:16:00+00:00",
+    "bannerYears": 6,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/lookbook-laptop.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1614265693&s=8b2136e1d9e267105ceeb0ed5992dab2",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/lookbook-laptop.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1614265693&s=33ffd4790642c350689c42b893c2075e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/laptop-pebble.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1614265695&s=aa26abfa4baf3a34208b11db89f14475"
+    ]
+  },
+  "our-workation-to-whalley-via-airbnb": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2023-05-02T08:36:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A8466.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683018512&s=0df55277e1c34e7fa622170eab3d02df",
+    "related": [
+      "our-culture-our-value-our-studio",
+      "why-i-chose-to-work-for-a-small-design-agency",
+      "why-havent-we-upscaled-our-web-design-business",
+      "types-of-clients-we-want-to-work-with"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8438.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683033122&s=f1f93f69b0542c37fa15d96d1f3105ba",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-T.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019360&s=7fc85bd522d10806116c7e975c1edc6a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Mike.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019357&s=f0812684a6ecc43ee632a8b1a01d4bd2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Tom.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019362&s=cec0f816da69a6e26f5b2c97598e9e8a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Ella.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019365&s=759e07e205eb56ad39a8cd6994caa891",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Jo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019373&s=4bf670662ff3a34f2508377fdbf1a86c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Joe.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019371&s=53a9a479e8cb2bab146443d2f39245f8",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Jay.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683019368&s=f342c13aa97d91b9093d442877b33ad9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/Landscape-Andy.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683114725&s=b3ea7c3b5af852e84b7a5fd94923302b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8628-blog.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683037730&s=dbd60277318070316573155f69fd1b1d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8545.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683035197&s=56a6c94a6b0dae0518835795a2f0f25c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Workation-Whalley/4O2A8454-blog.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1683037075&s=33ce4de31d5b3766fde1f8e35178f768"
+    ]
+  },
+  "personal-branding-for-founders-translating-vision-into-a-digital-identity": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2024-09-11T10:00:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/personal-branding-podcast.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1779274247&s=8066b3785317b1e19ef8c47b2d067014",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/20944034.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1779273914&s=7b8d778f5241eac593137000d834fc43",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/building-a-personal-brand.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1779274074&s=8a52ae09851b98a5d3530fca99dc43f4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/search-engine-optimisation.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1779274409&s=42cd63b8a209b9e1e39c187e10dd9486"
+    ]
+  },
+  "personal-branding-websites-why-your-brand-needs-more-than-just-linkedin": {
+    "author": "Kerry Hounslea",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=7d61d7b2d62392632757028ff68e1bdc",
+    "datePublished": "2026-06-24T17:13:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-100.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333633&s=a1d63c308961ab0a22b2dd13bdaa4390",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-221.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143509&s=663bbe1d3edd90a6b88594349989b0e2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-178.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142292&s=abaac4f62ab8f4a32dbcec577acb91c8",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-96.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707313843&s=197af39e734b05044677870b1120b60f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-81.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143341&s=9b7b78aa2a6b3d2605303ef4fc644c4e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-183.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706011889&s=09755cfbf304e391ea94298ab1f7924b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-53.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143306&s=1745897c2c384ce66ed29df9355e7b59",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/gary-neville-homepage.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737367531&s=fe2e38b0472e2573eb8cbe815e9d510e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/KOS/CleanShot-2024-12-11-at-10.37.51.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1733915293&s=48d248c80a91158a22b3878eedcb243e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Sacha-Lord/Rectangle-13.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706712734&s=83fba8d4fcad3a2fb957500f17376e14",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/KOS/CleanShot-2024-12-11-at-10.37.15.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1733915281&s=637dbe6f82eb8e8609ac4f461555c025",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Gary-Neville/Gary-Neville-socials.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1673883297&s=e25febbe4c2203da8d8f8eed553a3299",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Sacha-Lord/Rectangle-14.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706712739&s=3d8695036148b98dfccda8aa3322bdf3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-157.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333884&s=fb783260d1a74ded17eeb1b6a165f240",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-216.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143500&s=643a0c4088b9a7b8db157569eb2adc04",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-58.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143312&s=9c2728518492c741a4bbbc4084c4c66c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-160.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142272&s=f30c07ce32bcab1d69b1418cf3ccb12f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/personal-branding-coffee-shop.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1782317260&s=b0a3da80f790237c29a4d034cbfd1492"
+    ]
+  },
+  "shape-christmas-party-2024": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2025-01-20T10:00:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/4O2A1344-r.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737474214&s=48651c6f42372142ca32b59a2273875f",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542085&s=5eeeb1e8494ddc27e364015db01686b6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542089&s=9830d62f1192b696de4b8a1f19f71928",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-4.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542081&s=4167cdc9db681f461d910f10d27a989a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542087&s=c0d0c92f9fd80d285c5bc6e88261b38b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542075&s=5f65605309c0e79c6dee3effb7892449",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/4O2A1194.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737541863&s=a85d24ad9490af7241ea1599580b6cca",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542072&s=fa6558231a782ac70df33ed0608485ca",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/Staff-Quote-5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737542078&s=b9e9b93ddaf2a1ce522281f4a6a93559",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/4O2A1176.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737541860&s=3c4f2dd459c7aa7cc8d3aa4d2058c92d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/4O2A0999.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737541854&s=153f930a78fa815d08c6bf624ee21de2",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Xmas-Party-2024/4O2A1569.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1737541857&s=c4fd7fecbf2c50322d75385e80b09841"
+    ]
+  },
+  "shape-take-on-the-yorkshire-three-peaks-challenge-for-the-christie": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2024-01-30T10:30:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/5B115743-76B6-46F4-BE99-420D8B01DE77.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706613261&s=85a3ae83e6f3421a9734f3069219577b",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/A79AECB8-F486-425B-A523-89D1283077F6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706626662&s=cfc76456dfc3a6a789c82b85ed0bc322",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/FD3BC198-888B-4EE2-9A91-5631E11A4645.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706617012&s=c13ae24595fd3f96da1f29f9ea76a2e4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/FC1B74EC-4BAC-42EF-9CFC-F480E9AEE1B7.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706617003&s=f3e496eb89d590f2b4e5710fb2f770bb",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/037A15BF-AD62-4602-A95C-33AB224E18C5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706626710&s=8e47eb3da7e21b35590a74b161906539",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/908BC3C2-4499-4577-89ED-C0BA3BDA4431.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706626768&s=7d5047597c1a540d06dd4d8628895df4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/0E547AA7-32C9-41E8-A0FB-E54F3CF755FE.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706626580&s=c1d2774c4eaea96702778e377e047ba4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/31CEB7AA-CCA5-481D-BB5F-CA09E6411A09.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706617178&s=befd484920cc4033f9ac006bdf5fac85",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/5E1C7E33-CD58-46F9-A91F-4716ACCAF922.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706625252&s=7d1549b33037830480c2af8383e0391c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/0E76B926-0BE0-4F87-90E0-5FAD7B5D5D71.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706626941&s=d4b46e9290b9f188011ce7c04e5019e7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/7471493F-176A-451B-8BB4-3010006E83E4.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706626902&s=1bd7daef7043c5715fb3a932f06db469",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/4B5A083A-AA11-4443-9E5E-49B2B127C43B.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706627026&s=aa37c90ed119c8bdbf393eb336ae0776"
+    ]
+  },
+  "shapes-christmas-party-a-night-in-dublin": {
+    "author": "Kerry Hounslea",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Kerry-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887834&s=7d61d7b2d62392632757028ff68e1bdc",
+    "datePublished": "2026-01-28T10:00:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1965.jpeg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601684&s=217b04d1fcc7ae4feedfc3101ce97fff",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1885.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602472&s=ea2c211aa02c49be6f4c23ae6b083f88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1879.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602018&s=7782262de9583a2e2787b202ef76bfa5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1894.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601655&s=fb4f52b75a704582249ceb4eb221e2ab",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1893.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601634&s=f7a07b856b3fa6e533ca2c8337e3813b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1890.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601617&s=3cb10703d9452127702d755006a46d0a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/315a3f93-1e07-40d8-995b-7f634cc6793f_2026-01-28-120656_lkix.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602542&s=a7a9a78bac59a41c4800c56fd57daad6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1941.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602666&s=61809a42ab572b45adfb2b0ed408afd7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1944-2.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769605780&s=82070f158d812eaf09d9f13be0afae6d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1946.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769602604&s=cf0eb6f4a4235b0b070ad877561f1032",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/8a2ad24b-17e8-4d7b-bdc5-fd89b33959cb.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601584&s=3575382463c8b5bed4ba0b576079976e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/d13c2901-44de-4c92-a0c2-277e53f8d940.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601602&s=403f630d40713e8d75cb1e98b55d6d79",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/2dff3805-0fb7-4679-8965-b0274f0fb1b7.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601581&s=e9c70640c133c05df2d3258f1dd58945",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1986.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601719&s=f292dd2cf105bbfbf66f47515c07baed",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1985-2.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601712&s=d4c712aea77d0c999259d5664e78a636",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1965.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601684&s=e7a5b060db4e7149cf1d7d3be5b07838",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_1953.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601667&s=d6e97cf2fdc4f45f019f81657baa8f03",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/d0d036df-4e14-4e20-94e6-c45f6ba1f97a.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601600&s=53f7fc4271b088bef53b5ac5e3c5409c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/c6e0ac64-25cb-4dba-bd3c-9a6eb67147cf.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601599&s=59e00344df30eb77c0a5a89308423523",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/7108fa12-f9c3-47ab-8048-188eff463d49.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601594&s=6fc995a16c2734bbf90f0b01226060dc",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/207c3ceb-fcd7-4b6d-ada8-33f71d12720c.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601591&s=e9867bd0eb97c0a0a8c1ce2c45194a7f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/86c63e50-5438-4471-a68e-ffffacf5cc69.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601590&s=4890d0fb05382ef0a5f4e037d6a4d45d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/62f6b177-74fc-4f6a-8190-1274c8b4da82.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601588&s=c812a7bd1035dc08a174e0de51aa8f2c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/28a20b61-1501-4332-8c5c-36c57a1cc28e.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601587&s=93d2605ef66a7044b6bb06f487c4c847",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/9395e876-fc3a-46f2-a0e2-7f47fa75ea43.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769606773&s=1aa00d312bebe15f3de181eb92aae701",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/56187a45-59f0-428f-9225-f14dd5ae2a25.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769605957&s=3fb85d73d8bf7852e56d624d0d28e190",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/0ac82ddb-d801-4b27-899f-5314d0b9b271.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769605890&s=96921c4973c30e5d362369cd364d4ea5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_2022.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601738&s=2d84d8436f4c9dc9c8888081f7702bd1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/a1ed4214-f15a-4bfb-a574-95207e21df36.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601598&s=3adeca9265a7270d39bb2e4480b5e08c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/05bf2f1a-73cf-4b01-a565-6aa07ece5859.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769601582&s=d875e5a721e0ecd61c45987d354fdc9d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/e22d955c-8449-433e-9a8e-cd54f4fa285a.JPG?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769606372&s=625b66758664bd8bba95f964b6da583b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Dublin-Xmas/IMG_3690.heic?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1769607122&s=1d9d2401bf85c4514bf01c297a32d138"
+    ]
+  },
+  "springboard-supplies-a-fresh-new-brand-identity-shopify-store": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2022-03-11T09:00:00+00:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springboard-business-cards.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1646907684&s=bf8636b316457adc64151d6d33615490",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springboard-logo.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1646904146&s=c5e488206210dfc6878171c48b838525",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-New-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009335&s=b03c007b6913f7e75ae565918ae5f2a1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Springboard-Old-Logo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647009325&s=e965a4541631903f0101d5c2d4a77a88",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springbaord-typography_2022-03-10-104751_pmhj.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1646909272&s=5352f1686aec33ea292efa9d9fc2e45a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springboard-colour.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1646906922&s=6e9eb4175aa45abb836a535e11eda8ac",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Browser-new.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1646902089&s=40ba4ff6eb64ce917d46d505d5799263",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Browser-old.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1646902077&s=92fb10bd1a0b3909e5bebcca5bac24e7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Keywords-Chart.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1647008890&s=fe244b679376472ab0b91739b4f5cbe3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Backlinks-Chart.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1647008889&s=591a2691bd510dc0ac0bf1a5a346256f",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springboard-socials.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1646907445&s=0759fdacc8613fdf186ad8605f2d208b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springboard-business-cards.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1646907684&s=0259f96bb0fb041fae89e19d2e6f0ae6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/springboard-magazine.jpg?w=1920&h=1080&q=100&auto=format&fit=crop&dm=1646907825&s=5d0c6dbc7dc5870ee3ca591400dce01b"
+    ]
+  },
+  "the-best-social-media-agencies-in-the-uk": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2024-10-15T08:54:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/jeremy-bezanger-9k_gCYLoH2g-unsplash.jpeg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1642064169&s=d43fbc755c649399ad3a052fa1216779",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/robin-worrall-FPt10LXK0cg-unsplash.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1642064862&s=a842ea77d2b977355131f1285b1899c5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Social-media-agencies@2x.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1642069062&s=b5658a5e98b74e2a273b05b8e3561ded",
+      "https://lh5.googleusercontent.com/1TlwHNHCAEIQeB-wPh7AkbUrMIZPefCIprcisPzdwI606tSQ3MP906x_A7l0HF15n2z6VE-UT7frDXCCLynO77kFjrWm7r-cUoqynPsN1G_D5OVJqhodrtWt-TJl_m_X7PaeqAWE",
+      "https://lh3.googleusercontent.com/2pTaVPJrVXoH-rn5-AqQgWs6MQDECkxm6zysRcs_h_Y94belU8CDGebQtx4ABQyMwf1Uwp7eHalHpizaeClOlbyIjh0-NGRXsA_qZu2dYKgU6_pGELZ4F4_Rb_QPhSeW-Hf2tVh5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/the-tree.png?w=3174&h=1710&q=100&auto=format&fit=crop&dm=1642068052&s=9a546c788ef4bb48c67af8bbaa5347da",
+      "https://lh5.googleusercontent.com/5s_c7UKMlf4nvT4z0hOMKW4-1qn1U9fgBXzVsVJM4iFscRTiVKgXgFfXKE9xmk4DCYMpS226B98paX3ZVwxk4z_UT-Ol8MPzXPLORoAutRc8b0ZtCfjyuaM8l-CD5qXgTDoVGJyh",
+      "https://lh5.googleusercontent.com/zPDiR3vfmqnLja6_tOB3PAxXOnJBrsebz1v1O59sFf_VKr3FvXOQjuWRqM842awuHVII9RN3dtGC1_LREgoZrXLS_P284pyfZ3x2UB4KjY2AeQJIIjTQDJYyTW2INm70J0yKb0C0"
+    ]
+  },
+  "the-best-web-design-agencies-to-work-for-in-the-uk": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2024-10-01T15:59:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=55ba87bdc8b0b5c700732b4b8d0e37e7",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/MadeByShape.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663245641&s=c545a128d27997fab52a2d0ded4de267",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Screenshot-2026-08-11-at-10.40.22.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1786441279&s=92f9736b49e17c304145d4292241fd92",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Complex-Creative.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663245914&s=07e582e2ffe5e8d3452d750fcd9c9ef7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Bird.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663247004&s=a99c77527c7ca897e493d4f31f8dbab9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/bozboz.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1663247099&s=dcedca4fb32064f4b8ce532ada52c2a4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/Chillout-Area/Shape-April-2022-HR-174.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142289&s=faad9db9a102ceef6b0a7db5d4270658"
+    ]
+  },
+  "the-importance-of-a-website-budget": {
+    "author": "Chris Golpys",
+    "authorRole": "Accounts & Finance",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-455.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050198&s=87c0f2e28809f10cfaca98fe5fe1f65e",
+    "datePublished": "2016-02-19T10:01:00+00:00",
+    "bannerYears": 11,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/website-budget.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751864&s=a9ae0deac0372d839b30af3a8a145e30",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "top-7-generative-ai-search-engine-optimisation-geo-agencies-in-london": {
+    "author": "Tom Pickering",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Tom-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887830&s=efe125ff30bf157bc94bd09057eb350e",
+    "datePublished": "2026-07-22T14:26:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/SEO-Thumb.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784726698&s=50456bc49ccc1d0f4afb00849ccb420e",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/working-together-seo.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784726764&s=bb48dbd863853a390ceb123bdb4e3c97",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/prox-digital-agency.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784725400&s=e274c5e64ddea82e7d8df57ae3ad6368",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-98.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706013023&s=734e42ec579a1bce70f94031475d7f28",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/impression-digital.jpeg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784726940&s=d6b1edac8885a1cf6a7c69ba8acee8e0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Reboot-Online-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784727056&s=670ee8dcc41daf35aeec11f6bd396215",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/bluearray-og-img.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784726239&s=effe50a2391d0064a6e8884020c42ce3",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Builtvisible-364.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784726171&s=2081a8e4f3c84928bd87f567026d95be",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/category-leaders-rise-madebyshape.webp?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1784726084&s=f2bd8b904d0532189b24b4515532041d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=040aa0e7024027cbcac1abbcc1691c9c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-65.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143317&s=9156f17ef111c189fa6e61f17a8eac37"
+    ]
+  },
+  "vs-code-reviewed": {
+    "author": "Jason Mayo",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Jay-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.4724&fp-y=0.5&dm=1704886269&s=90df13b4df719032365bf31f13a3fd1a",
+    "datePublished": "2021-01-15T04:00:00+00:00",
+    "bannerYears": 6,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/vscode-reviewed-thumbnail_2020-12-21-123355.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1608554036&s=931607cc2f182bdd84107fb44711164d",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/vscode-review-jetbrains.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1610620865&s=580c6a578785d37bf38b4ee51370d9be",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/vscode-terminal.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1610621115&s=d3c7e61c120b635c33bc1202faf454e7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/vscode-review-version-control.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1610621705&s=95c7a04e8f1d5d456d19a149d603dc6b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/vscode-review-github.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1610621212&s=956316e689c3bdb3322f7f2fa066fde6"
+    ]
+  },
+  "we-are-expanding-our-team-june-2018": {
+    "author": "Chris Golpys",
+    "authorRole": "Accounts & Finance",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-455.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050198&s=87c0f2e28809f10cfaca98fe5fe1f65e",
+    "datePublished": "2018-05-30T07:51:00+01:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/shape-expansion.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751872&s=0961914da83537f1e43adb413c628a9a",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-121.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604416646&s=64161fbf69347acad68935a3d3324f66",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/web-design-manchester-107.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751727&s=bdbfdc00106483d119ccf14c2874da67"
+    ]
+  },
+  "website-trends-for-2019": {
+    "author": "Ruby Jayne",
+    "authorRole": "Design Intern",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-456.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050201&s=35cd534b09250c1ad78bc230955db19c",
+    "datePublished": "2018-09-28T08:30:00+01:00",
+    "bannerYears": 8,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Website-trends-for-2019.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751388&s=82e4add9ccdbb77658d9ff0ed9ca03bf",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Website-trends-for-2019.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415665&s=9d1b7d8c5d29f1420b95496a1f6f0a5b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/uber.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415806&s=30b8b94053576f47913534ab55d2160a",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/aristidebenoist.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415820&s=94948cd29a88c300f966b14674d1589d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/AirBNB.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415829&s=da288bcde3f57f28e010b9c1f3aea18c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/IBM.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415813&s=c832784f34bc28ef2883cf04838ae02e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Cornel-de-Vroed-@corneldevroed.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751697&s=abb8ca6a8858f6b2f0e238004808a394",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Cornel-de-Vroed-@corneldevroed-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751697&s=7ecbc68c65feb36dfe14f7012ff18ee1",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/dada-data.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415836&s=d713364d9f081fd62b0eacec94b89b5b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Dylan-Brouwer-@dylanbrouwer.design.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751697&s=dd2546e76b64c888ad11b2b6408eca38",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Beoplay.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415839&s=ddfeba563f26f82d0ccf0c77d0802a19",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Leo-Natsume-@leonatsume-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415784&s=2b417c3708d43b61eb63a503b0017516",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Leo-Natsume-@leonatsume-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415791&s=2e3b62d560f59255f660fc58da8ff334",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Leo-Natsume-@leonatsume-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415789&s=4d310536ea71665ee2370035cd0c62a4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/www.zingle.me.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415761&s=4eee2ea9b23d0305022ab95e38df6b57",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/heystack.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415771&s=444a4c241ecb83260f4bb38aa1ba9a36",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/flowmapp.com.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415779&s=45ad578078f16603867512478a0302a4",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/facebook.design.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415742&s=d4747e6e2716d63f2208e6ec7cfd1565",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/awwwards.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415749&s=7d245f7cd4dc7dd944845096828f3fe0",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Siteinspire.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415734&s=0fdb694bd395750f0218a21f5d88c2ab",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Abode.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415725&s=acefbe785b7e20073ceab178833dc0a6",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Foltica-@folticadigital.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415709&s=c0da0a02cbfa223976d5b8114bf57bb5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/by-Foltica-@folticadigital-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415713&s=b9d774e0d620346bedf647e3c2573213",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Egwineco.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415679&s=9090754e5c583a9a4a2f9d417121f36b",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Egwineco-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604415695&s=f4b9504490d4ba9cc58a120cb781128e"
+    ]
+  },
+  "what-a-salt-lake-city-law-firm-page-taught-us-about-local-landing-pages": {
+    "author": "Nick Kingan",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Nick-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887829&s=37034fd9eec8db8e3b8fe951ac127ce4",
+    "datePublished": "2026-07-03T10:30:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/salt-lake-city.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796208699&s=07377901a3ae801d97799ce127a7728f",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-216.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143500&s=643a0c4088b9a7b8db157569eb2adc04",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-194.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143471&s=252f2b5f8f7161dcb9e75edd6e06b397",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/remote-working-data-laptop.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1770641303&s=53796796aac01c725f2fa0752e682648",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/Writing-blogs.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1771504600&s=8d729a8f82a6a1e3f0d59380b9822199"
+    ]
+  },
+  "what-businesses-need-to-know-about-sustainable-websites": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-11-08T14:35:00+00:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-157.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604333884&s=659ffda77733c8edbe5931a2ca230e5c",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-ecograder-sustainability-results_2022-11-08-143648_pijv.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918209&s=a16c3f3fffc233ae63de5b52b9ede428",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-website-carbon-sustainability-rating_2022-11-08-143723_swfg.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918244&s=77b64881b8c6d7ea30bd168da289b099",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Nike-ecograder.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918305&s=755c400bc76087cccca83afddd55dd34",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/manutd_2022-11-08-144019_dyyn.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918419&s=8adaaf78a97df271b414ffc5f69ae90c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/adidas_2022-11-08-144046_fknt.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918447&s=82d3b7c99591e50e67182e236f471126",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/uniqlo_2022-11-08-144107_yzss.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918468&s=0889b7ec484e4bd811027283a69ac88d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/apple_2022-11-08-144134_dwlg.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918495&s=31465049d0335678a76f018c6cf3ec3c",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/the-green-web-foundation-map_2022-11-08-144214_gzks.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918535&s=986c7fbe6a4a53f1eb127a9e99ef985e",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/farfetch-low-energy-toggle-on-website_2022-11-08-144305_gkoh.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1667918586&s=b16f70845be0e236fd7d7119c491c48b"
+    ]
+  },
+  "what-is-a-branding-agency": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2022-08-03T09:08:00+01:00",
+    "bannerYears": 4,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/What-Is-a-Branding-Agency/What-Is-a-Branding-Agency_-Square_2022-08-03-083310_olse.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1659515590&s=b8d2fc04093eec77cbf77238a309e835",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/What-Is-a-Branding-Agency/Tropicana-Ad.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1659448138&s=4bf30f6f7974b2fd204593ceb55503f9",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/iET/iet-HEADER.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1621851549&s=1cf1281e1ce9f1db4e1907e844131fea",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-after.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323128&s=2e4ec47532952d85007312996dc8244d",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/MiChild-logo-before.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656337507&s=14eadfff0e62ae6caf574731f2d938a5",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Before-and-After-blog/Skew-brand-assets.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1656323939&s=9bafe7a145573838bf94263f3bb46fe3"
+    ]
+  },
+  "what-is-user-experience": {
+    "author": "Dipper",
+    "authorRole": "Client Relations",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/Group-451.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050202&s=84a6edd6fadb1964e0d137c21b2aa2d5",
+    "datePublished": "2018-03-01T09:16:00+00:00",
+    "bannerYears": 9,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/what-is-user-experience.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751865&s=670b60120be6a986d72d254698754a15",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "what-one-orlando-care-office-page-reveals-about-franchise-web-design": {
+    "author": "Joe Buckley",
+    "authorRole": "Web developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+    "datePublished": "2026-07-07T10:00:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/caregivers-speaking-to-residents.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796212597&s=7244fb8f583d800ddb7420b1fbb9fb6a",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-30.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143422&s=6e7f4c2666259254ee6b3cb5856ba8e7",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-189.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143461&s=60c4b62eea9a8cca5b528377fe740d05",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Blog-images/elder-man-working-on-laptop.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1796212783&s=f2e948d03a0c73821247f7ef80171d9b"
+    ]
+  },
+  "what-qualifications-do-you-need-to-work-in-seo": {
+    "author": "Natasia Rubin",
+    "authorRole": "Content Writer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    "datePublished": "2022-09-25T16:40:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/What-Qualifications-do-you-need-work-in-SEO.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1664120562&s=ddd888293ebb13b1842b01c144d88e24",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": []
+  },
+  "why-product-assets-matter-in-ecommerce-web-design": {
+    "author": "Nick Kingan",
+    "authorRole": "Web Developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Nick-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887829&s=37034fd9eec8db8e3b8fe951ac127ce4",
+    "datePublished": "2025-03-05T09:57:00+00:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-30.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143422&s=579e3f3b67877181b60d23589bfcdbd3",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Alexandra/Nick-Kingan/4O2A8933.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1687411647&s=47bcaa1cdda052e7004f58d57b70261f"
+    ]
+  },
+  "wordpress-alternatives-heres-why-craft-cms-is-the-perfect-fit": {
+    "author": "Joe Buckley",
+    "authorRole": "Web developer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Joe-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887835&s=904218bcb9e5773fa64f8c7fe6cb8b27",
+    "datePublished": "2024-10-08T00:00:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-office.webp?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1613417841&s=ffbc0765124ef826c3e821fff40d2059",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Wordpress-homepage.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939347&s=c0d9bc29fff98b8b6e5d6f474b0c03cf",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Craft-CMS-vs-Wordpress/Craft-cms-homepage.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1647939349&s=d53f84f3ece0ea14822601bff881aa65"
+    ]
+  },
+  "work-experience-at-shape-yasmine": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2021-10-21T15:41:00+01:00",
+    "bannerYears": 5,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/parcel-bag-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1632409395&s=9a3e90a7fc5297a19a27e0faecc4e121",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Yasmine-Shape.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1634289545&s=bb0ec362601a0dcaf6cd672c9647bf13",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Billboard.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1632469425&s=ba13114738fffcb67ed85fd9c4b02c53",
+      "https://made-byshape.files.svdcdn.com/production/uploads/images/blog/clothing.gif?dm=1632471558",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/parcel_bag.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1632411180&s=09064bbdab02a41f2239bbc0564402ee",
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/tag-clothing.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1632411198&s=7c21cd4dcc7c9d24d6843bcce358c563"
+    ]
+  },
+  "working-from-home-as-a-designer-at-shape": {
+    "author": "Ella Dawson",
+    "authorRole": "Brand Designer",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    "datePublished": "2022-05-11T10:50:00+01:00",
+    "bannerYears": null,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Ella-Brand-Designer-Working-From-Home.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652263051&s=3ced82b3e849b8231df373f685b7c502",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/Working-at-home-vs-working-at-the-office-01.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1652278346&s=8d4f3a6863d850ec68a2f2679aa1e6cf"
+    ]
+  },
+  "your-website-in-comic-sans": {
+    "author": "Mark Hayes",
+    "authorRole": "Search Engine Optimisation",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder-male.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050411&s=9fe03e6fb9d0cbf138721035c935e08a",
+    "datePublished": "2017-05-07T17:12:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/comic-sans/comic-sans-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597752097&s=3f20bbd08d65d90b9f747ae51a71a7f7",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/netflix.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/national-geographic.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/techstyle.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/eppicurence.jpg",
+      "https://d6f6d0kpz0gyr.cloudfront.net/uploads/images/blog/comic-sans/madebyshape.jpg"
+    ]
+  }
 };
 
 // Author bios, copied verbatim from the live post pages (2026-12-09):

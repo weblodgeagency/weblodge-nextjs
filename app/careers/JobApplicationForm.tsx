@@ -15,6 +15,29 @@ const CFIELD_CSS = `.cfield{position:relative;margin-bottom:18px}.cfield input,.
 const DATA_NOTE =
   "Your CV and the personal details contained in it are used solely by MadeByShape to help recruit the right candidate for a specific role. These details will never be shared with any third parties and will be deleted either three months after you apply for a position, or when the role is filled, whichever is sooner. If you’d like us to delete your details before then, please see our privacy policy for information on how to contact us about this.";
 
+// Round 36: live renders "(Optional)" as a separate <span> inside the
+// label — e.g. "Portfolio URL <span>(Optional)</span>" (fresh live
+// HTML ~/workspace/r35/live-html/job-content-writer.html; the same
+// pattern on all 8 job forms that carry the field, and on the
+// "Your Phone Number (Optional)" and "How did you hear about this
+// role? (Optional)" labels) — so the label's visible/AX text reads
+// "Portfolio URL(Optional)", with no space, while the input's
+// accessible name stays "Portfolio URL (Optional)" (live: from the
+// label's textContent; replica: from aria-label). The visible <label>
+// therefore drops the space before "(Optional)"; aria-label keeps
+// field.label verbatim. One helper covers every "(Optional)" label
+// on all 9 job forms.
+function VisibleLabel({ label }: { label: string }) {
+  const m = label.match(/^(.*) \(Optional\)$/);
+  if (!m) return label;
+  return (
+    <>
+      {m[1]}
+      <span>(Optional)</span>
+    </>
+  );
+}
+
 function Field({ field, selectValue, onSelect, jobSlug }: { field: JobFormField; selectValue?: string; onSelect: (name: string, value: string) => void; jobSlug?: string }) {
   const id = `job-${field.name}`;
   if (field.kind === "file") {
@@ -54,7 +77,11 @@ function Field({ field, selectValue, onSelect, jobSlug }: { field: JobFormField;
             </option>
           ))}
         </select>
-        {field.label && <label htmlFor={id}>{field.label}</label>}
+        {field.label && (
+          <label htmlFor={id}>
+            <VisibleLabel label={field.label} />
+          </label>
+        )}
       </div>
     );
   }
@@ -62,7 +89,11 @@ function Field({ field, selectValue, onSelect, jobSlug }: { field: JobFormField;
     return (
       <div className="cfield">
         <textarea id={id} name={field.name} required placeholder=" " aria-label={field.label ?? field.name} />
-        {field.label && <label htmlFor={id}>{field.label}</label>}
+        {field.label && (
+          <label htmlFor={id}>
+            <VisibleLabel label={field.label} />
+          </label>
+        )}
       </div>
     );
   }
@@ -85,7 +116,11 @@ function Field({ field, selectValue, onSelect, jobSlug }: { field: JobFormField;
         placeholder=" "
         aria-label={field.label ?? field.name}
       />
-      {field.label && <label htmlFor={id}>{field.label}</label>}
+      {field.label && (
+          <label htmlFor={id}>
+            <VisibleLabel label={field.label} />
+          </label>
+        )}
     </div>
   );
 }

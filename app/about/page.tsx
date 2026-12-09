@@ -1313,24 +1313,11 @@ section.page-hero.about-hero{padding-top:80px}
               modal (822986690) — no inline iframe (verified from the live
               HTML 2026-12-09, round 11). */}
           <WorkationVideo />
-          <div style={{ marginTop: 16 }}>
-          {/* Round 35: live /about/ (fresh live HTML 2026-12-09) has
-              exactly ONE "Follow" link — a dark gooey button reading
-              "Follow Andy on" with the LinkedIn icon inline (the word
-              "LinkedIn" is the icon, not text); the profile pages
-              already match. The old "Follow Andy on LinkedIn"
-              btn-secondary link also had no .btn-secondary rule in
-              globals.css, so it rendered unstyled. The LinkedIn path
-              below is live's own (also in meet-the-team/page.tsx).
-              Live's target is the literal "1" (a Craft quirk); the
-              replica keeps target="_blank" as before. */}
-          <GooeyButton dark href="https://www.linkedin.com/in/andygolpys/" target="_blank" rel="noopener noreferrer">
-            Follow Andy on
-            <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style={{ marginLeft: 8, verticalAlign: "-2px" }}>
-              <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" />
-            </svg>
-          </GooeyButton>
-          </div>
+          {/* Round 36: the dark "Follow Andy on" LinkedIn pill lives
+              inside WorkationVideo's bottom-right corner block, beside
+              the lime "Play video" pill — exactly as on live (see
+              WorkationVideo.tsx). It used to sit here, below the image
+              at the left end of the row. */}
         </div>
       </section>
 

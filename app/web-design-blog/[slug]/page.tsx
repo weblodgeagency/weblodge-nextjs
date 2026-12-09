@@ -5,6 +5,7 @@ import CaseVideo from "../../work/CaseVideo";
 import { BLOG_POSTS } from "../../data/blog-posts";
 import { BLOG_NEWER } from "../../data/blog-newer";
 import { BLOG_NEWER_2 } from "../../data/blog-newer-2";
+import { BLOG_NEWER_3 } from "../../data/blog-newer-3";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogAvatarAlt } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
@@ -58,6 +59,7 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_POSTS,
   ...BLOG_NEWER,
   ...BLOG_NEWER_2,
+  ...BLOG_NEWER_3,
 };
 
 // Escape plain text for the legacy-blocks fallback (the full bodies in
@@ -129,6 +131,35 @@ const HAS_CONTENTS = new Set([
   "why-we-love-loom-video-recorder",
   "why-we-prefer-to-use-figma-instead-of-sketch",
   "why-we-use-shopify",
+  "20-years-in-the-industry",
+  "4-creative-ecommerce-websites",
+  "5-of-the-most-inspiring-event-websites",
+  "all-staff-get-england-world-cup-matches-off-work",
+  "avoiding-tutorial-hell-real-world-dev-practice",
+  "best-sms-marketing-platform-for-ecommerce",
+  "best-websites-that-use-illustration-and-animation",
+  "brand-brief-how-to-write-one-free-template",
+  "chorlton-fireworks-two-years-later",
+  "craft-cms-vs-wordpress-a-comparative-study",
+  "debugging-your-brain-a-developers-mindset-guide",
+  "designing-research-portals-how-to-make-academic-content-more-accessible",
+  "how-to-migrate-your-website-from-magento-2-to-shopify",
+  "how-to-modernize-university-websites-for-a-new-generation-of-students",
+  "how-web-development-teams-test-websites-across-different-locations",
+  "interviewing-for-an-email-marketing-role-deliverability-questions-you-should-be-ready-to-answer",
+  "meet-madebyshape-a-web-design-branding-agency-in-manchester",
+  "personal-branding-websites-why-your-brand-needs-more-than-just-linkedin",
+  "shape-take-on-the-yorkshire-three-peaks-challenge-for-the-christie",
+  "shapes-christmas-party-a-night-in-dublin",
+  "springboard-supplies-a-fresh-new-brand-identity-shopify-store",
+  "the-best-social-media-agencies-in-the-uk",
+  "the-best-web-design-agencies-to-work-for-in-the-uk",
+  "the-importance-of-a-website-budget",
+  "top-7-generative-ai-search-engine-optimisation-geo-agencies-in-london",
+  "vs-code-reviewed",
+  "what-is-a-branding-agency",
+  "what-qualifications-do-you-need-to-work-in-seo",
+  "working-from-home-as-a-designer-at-shape",
 ]);
 
 // Round modal-player buttons (the live modal controls are <a href="">
