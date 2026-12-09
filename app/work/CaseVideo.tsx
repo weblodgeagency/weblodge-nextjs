@@ -214,78 +214,81 @@ export default function CaseVideo({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return (
+  // Round 44 (item 7, 2026-12-10, fresh live
+  // the-benefits-of-using-craft-cms HTML): live's video area lists the
+  // modal iframe FIRST, then the inline block (overlay link, poster
+  // image, "Play video" pill) — the modal div sits BEFORE the inline
+  // block in live's served HTML (modal 248343 at ~112k, inline block at
+  // ~116k). The replica rendered panel first, modal last, so its AX
+  // order was poster-before-iframe. When a poster is set, the modal is
+  // rendered before the panel and the overlay link before the poster
+  // image, exactly as on live. Non-poster (case-page) order is
+  // unchanged: inline iframe, overlay, pill, modal. Node count
+  // unchanged (7 in the video area). The overlay keeps z-index 20
+  // (.case-video-overlay), so painting/click order is unchanged when
+  // it precedes the poster <img> in the DOM.
+  const posterImg = poster ? (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        src={poster.src}
+        srcSet={poster.srcset}
+        sizes="100vw"
+        alt={poster.alt}
+        loading="lazy"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block", border: 0 }}
+      />
+  ) : null;
+  const inlineIframe = (
+      <iframe
+        src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+        allow="autoplay; fullscreen"
+      />
+  );
+  const overlayLink = (
     <>
-      <div className="hero-panel-video" style={{ marginTop: 32 }}>
-        {poster ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            src={poster.src}
-            srcSet={poster.srcset}
-            sizes="100vw"
-            alt={poster.alt}
-            loading="lazy"
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block", border: 0 }}
-          />
-        ) : (
-          <iframe
-            src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-            allow="autoplay; fullscreen"
-          />
-        )}
-        {/* Live (R24-C, item 18): the whole video is a "Play video" LINK
-            covering it (big lime play button bottom-left), and the pill
-            below is a LINK too — live uses <a href="#"> for both, no
-            <button>, and the modal has NO Close button and its iframes
-            carry NO title attribute. href="#" + preventDefault keeps the
-            page in place; the modal closes via backdrop click, Escape,
-            the video-area close layer, or the close link, as on live
-            (R26: the close layer + lime X drag cursor). */}
-        <a
-          href="#"
-          className="case-video-overlay"
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(true);
-          }}
-        >
-          {overlaySrOnly && <span className="case-video-sr-only">Play video</span>}
-          <span
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              left: 24,
-              bottom: 24,
-              width: 56,
-              height: 56,
-              borderRadius: 999,
-              background: "var(--lime)",
-              color: "var(--text)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M384 256L0 32v448l384-224z" />
-            </svg>
-          </span>
-        </a>
-      </div>
-      <div style={{ marginTop: 16 }}>
-        <a
-          href="#"
-          className="btn btn-secondary"
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(true);
-          }}
-        >
-          Play video
-        </a>
-      </div>
-
+    {/* Live (R24-C, item 18): the whole video is a "Play video" LINK
+        covering it (big lime play button bottom-left), and the pill
+        below is a LINK too — live uses <a href="#"> for both, no
+        <button>, and the modal has NO Close button and its iframes
+        carry NO title attribute. href="#" + preventDefault keeps the
+        page in place; the modal closes via backdrop click, Escape,
+        the video-area close layer, or the close link, as on live
+        (R26: the close layer + lime X drag cursor). */}
+    <a
+      href="#"
+      className="case-video-overlay"
+      onClick={(e) => {
+        e.preventDefault();
+        setOpen(true);
+      }}
+    >
+      {overlaySrOnly && <span className="case-video-sr-only">Play video</span>}
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: 24,
+          bottom: 24,
+          width: 56,
+          height: 56,
+          borderRadius: 999,
+          background: "var(--lime)",
+          color: "var(--text)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+          <path d="M384 256L0 32v448l384-224z" />
+        </svg>
+      </span>
+    </a>
+    </>
+  );
+  const modal = (
+    <>
       {/* Live case pages carry TWO iframes for the case video in the DOM at
           all times (inline background + modal) plus the site-wide showreel
           modal iframe: the modal stays mounted but hidden when closed (its
@@ -472,6 +475,38 @@ export default function CaseVideo({
             </svg>
           </div>
         </div>
+    </>
+  );
+
+  return (
+    <>
+      {poster ? modal : null}
+      <div className="hero-panel-video" style={{ marginTop: 32 }}>
+        {poster ? (
+          <>
+            {overlayLink}
+            {posterImg}
+          </>
+        ) : (
+          <>
+            {inlineIframe}
+            {overlayLink}
+          </>
+        )}
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <a
+          href="#"
+          className="btn btn-secondary"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
+        >
+          Play video
+        </a>
+      </div>
+      {poster ? null : modal}
     </>
   );
 }

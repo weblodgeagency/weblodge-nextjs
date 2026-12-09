@@ -10,7 +10,7 @@ import CaseStats from "../CaseStats";
 import type { CaseMediaBlock } from "../../data/case-studies-featured";
 import CaseVideo, { CaseVisitButton } from "../CaseVideo";
 import MoreGoodStuff from "../MoreGoodStuff";
-import { WorkFilters, FightLabel, TestimonialTile } from "../WorkGrid";
+import { WorkFilters, FightLabel, TestimonialTile, StillHereTile } from "../WorkGrid";
 import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
@@ -153,7 +153,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
                     : slug.charAt(0).toUpperCase() + slug.slice(1);
     return { title: `${label} | MadeByShape` };
   }
-  const project = WORK_PROJECTS.find((p) => p.slug === slug);
+  // R44-A: same archive-with-FEATURED resolution as CaseStudyPage below —
+  // unpolished's live title is "Unpolished | MadeByShape" (client name),
+  // not its H1 text; without this the metadata falls back to the H1.
+  const project = WORK_PROJECTS.find((p) => p.slug === slug) ?? (CASE_STUDIES_FEATURED[slug] ? ARCHIVE_PROJECTS.find((p) => p.slug === slug) : undefined);
   const detail = CASE_STUDIES_FEATURED[slug];
   const study = CASE_STUDIES[slug];
   // Live title (fresh live HTML 2026-12-09): "Natterjack Marketing |
@@ -222,7 +225,11 @@ export default async function CaseStudyPage({
             ? ("TESTIMONIAL_RILEY" as const)
             : s === "TESTIMONIAL_MICHILD"
               ? ("TESTIMONIAL_MICHILD" as const)
-              : findProject(s)
+              : s === "TESTIMONIAL_STACY"
+                ? ("TESTIMONIAL_STACY" as const)
+                : s === "STILL_HERE"
+                  ? ("STILL_HERE" as const)
+                  : findProject(s)
     ).filter((p): p is NonNullable<typeof p> => Boolean(p));
     return (
       <>
@@ -293,6 +300,28 @@ export default async function CaseStudyPage({
                       initial="A"
                     />
                   );
+                // R44: Stacy / Miller Metcalfe — 2nd on health, corporate,
+                // agency, shopify (fresh live HTML 2026-12-10, 2 loads
+                // each; the R43 "NONE" audit was wrong — see the
+                // FILTER_ORDER comment in app/data/site.ts). Same
+                // TestimonialTile as the other sector tiles: lime initial
+                // avatar, no photo. Quote apostrophe is straight (0x27)
+                // on live, as written here.
+                if (item === "TESTIMONIAL_STACY")
+                  return (
+                    <TestimonialTile
+                      key="testimonial-stacy"
+                      quote="Shape understands the client's concept & turns ideas into a reality"
+                      name="Stacy"
+                      company="Miller Metcalfe"
+                      initial="S"
+                    />
+                  );
+                // R44: "You're still here?!" interstitial — after the 10th
+                // grid cell on b2c, property, ecommerce, b2b, agency
+                // (fresh live HTML 2026-12-10). Same StillHereTile as the
+                // /work/ index (after YMU there).
+                if (item === "STILL_HERE") return <StillHereTile key="still-here" />;
                 return (
                   <div key={item.slug} className="work-grid-item">
                     <WorkCard project={item} />
@@ -351,7 +380,12 @@ export default async function CaseStudyPage({
     );
   }
 
-  const project = WORK_PROJECTS.find((p) => p.slug === slug);
+  // R44-A: unpolished is archive-only (ARCHIVE_PROJECTS) but carries a
+  // full FEATURED entry; without its project record the featured branch
+  // below is unreachable and the page falls back to the stripped legacy
+  // template. Only slugs with a FEATURED entry resolve to the archive
+  // list — every other archive slug keeps project undefined, as before.
+  const project = WORK_PROJECTS.find((p) => p.slug === slug) ?? (CASE_STUDIES_FEATURED[slug] ? ARCHIVE_PROJECTS.find((p) => p.slug === slug) : undefined);
   const detail = CASE_STUDIES_FEATURED[slug];
   const study = CASE_STUDIES[slug];
   if (!project && !study && !detail) notFound();
@@ -372,10 +406,25 @@ export default async function CaseStudyPage({
 
     return (
       <>
+        {/* Round 44 (item 8, 2026-12-10, fresh live HTML of Rise /
+            Flashmasters / Natterjack / Three Little Words / Gary): live's
+            "Visit Website" pill is a DIRECT child of <body>, immediately
+            after the header and BEFORE all page content (child #5 of the
+            body; the hero is child #6) — so in the AX tree it sits right
+            after the nav links and before the H1. The replica rendered it
+            after the hero section, so its AX order was later than live's.
+            Moved here (first child of the page, directly after SiteNav)
+            so its AX order matches live's. Visuals unchanged: the pill is
+            position:fixed bottom-centre (.case-visit-sticky). */}
+        {detail.visitUrl && (
+          <CaseVisitButton href={detail.visitUrl} label={detail.visitLabel ?? "Visit Website"} />
+        )}
+
         {/* Live hero composition: tags top-left; "2025 • Client" + title in a
             white card overlapping the top-right of the photo; the photo
             (laptop shot) pulled up under the card; "Visit Website" as a
-            fixed bottom-centre button (CaseVisitButton, below). No tagline
+            fixed bottom-centre button (CaseVisitButton, above — first child
+            of the page, matching live's body-level pill). No tagline
             in the hero — the live page does not render one. */}
         <section className="case-hero">
           <div className="container">
@@ -456,10 +505,6 @@ export default async function CaseStudyPage({
             </div>
           </div>
         </section>
-
-        {detail.visitUrl && (
-          <CaseVisitButton href={detail.visitUrl} label={detail.visitLabel ?? "Visit Website"} />
-        )}
 
         <section className="sharing">
           <div className="container">

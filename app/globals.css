@@ -1170,6 +1170,51 @@ section {
   }
 }
 
+/* R44 fold: "You're still here?!" tile restyled to live's exact tile
+   (fresh live /work/ HTML 2026-12-10). NOTE: this project has NO
+   Tailwind — Tailwind-looking classes in JSX are dead, so sizes must be
+   real CSS. Live's H2 is text-2xl / md:text-3xl / xl:text-4xl /
+   4xl:text-5xl (24/30/36/48px; live's 4xl breakpoint is 2100px),
+   leading-none, weight 400, lg:mb-3; wrapper mb-16 / lg:mb-28. */
+.still-here-tile {
+  margin-bottom: 64px;
+}
+
+.still-here-h2 {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .still-here-h2 {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .still-here-tile {
+    margin-bottom: 112px;
+  }
+
+  .still-here-h2 {
+    margin-bottom: 12px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .still-here-h2 {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .still-here-h2 {
+    font-size: 48px;
+  }
+}
+
 /* R25 item 11 (fold): work-grid testimonial interstitials as live's plain
    side column (fresh live /work/ + /work/fitness-sport/ HTML 2026-12-09) —
    hidden below lg; centred max-w-xl column; quote mark absolute top-left;

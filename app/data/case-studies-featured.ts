@@ -612,17 +612,17 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "natterjack": {
     title: "Overhauling a people-first marketing agency",
-    // R43: same fallback-font artefact as Gary (see its note): live's
-    // SETTLED break is "Overhauling a people-first / marketing agency"
-    // (local live render, OSG 400, 5/5 equivalent), while the old
-    // "people-" pin was the fallback break. Unlike Gary, the settled
-    // line does NOT fit at live's size in Space Grotesk 700:
-    // "Overhauling a people-first" is 922px at 76.8px/-0.025em vs the
-    // 900px container (live's OSG line is 880.6px in its 888px
-    // container), so this also gains titleTight (3.85vw/-0.035em,
-    // ~870px, same treatment as flashmasters/area/sferacare/time).
-    titleBreakAfter: "people-first",
-    titleTight: true,
+    // R44-A: live's SETTLED break is "Overhauling a people- / first
+    // marketing agency" — hyphen split, 3/3 fresh-live loads after
+    // document.fonts.ready (local render, OSG 400, 76.8px, 888px
+    // container, text-wrap: balance; also check 43, 2 loads). R43's
+    // "<br> after people-first + tight" was built on a WORD-level
+    // measurement, which is blind to hyphen splits: it records only
+    // the first rect of "people-first", so the split word misreads
+    // as whole on line 1. The <br> and the tight class are removed:
+    // at live's 76.8px/-0.025em in Space Grotesk 700 the line
+    // "Overhauling a people-first" is 922px in the 900px container,
+    // so the natural wrap (balance) can only break after "people-".
     intro: "Adding personality into a brand to represent their values",
     visitLabel: "View Live Site",
     visitUrl: "https://natterjackmarketing.co.uk/",
@@ -2090,6 +2090,45 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     ],
     overflow: "+ -2",
   },
+  // R44-A: archive case rebuilt from fresh live HTML
+  // (madebyshape.co.uk/work/unpolished/, fetched 2026-12-10).
+  // Live renders the full featured case page (hero image, meta,
+  // "View Live Site" pill, iPad/iPhone marquees, "More great
+  // stuff" / "What next?" carousel) — the replica served the
+  // stripped legacy template (refs 70 vs live 166) because the
+  // slug had no FEATURED entry and is archive-only.
+  "unpolished": {
+    title: "A Shopify site with a modern rural aesthetic",
+    intro: "Shopify website for gallery and homeware store based in the UK",
+    visitLabel: "View Live Site",
+    visitUrl: "https://www.unpolishedspace.com/",
+    client: "Unpolished",
+    industry: "eCommerce",
+    duration: "4 Weeks",
+    team: [{ name: "Ella", img: AV.ella, alt: "Ellaprofikle" }, { name: "Tom", img: AV.tom, alt: "Tom Made By Shape" }, { name: "Kerry", img: AV.kerry, alt: "Kerry Made By Shape" }, { name: "Joe", img: AV.joe, alt: "Joe Made By Shape" }],
+    vimeo: "937671608",
+    heroImage: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Hero-header.png?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675160934&s=888eb42e0df6c42e5c8cf6322c0d495e",
+    heroAlt: "Hero header",
+    sections: [
+  {
+    label: "",
+    heading: "",
+    text: "Founded by interior designers [[Nia|https://www.niamorris.co.uk/]] and [[Riley|https://rileybrooks.co.uk/]], Set in a picturesque 17th Century building in the Cotswold market town of Stow-in-the-Wold, Unpolished showcases the work of talented makers, artists and craftsmen selected for their individuality and originality of ideas.",
+    images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-6.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166104&s=093db358d6ccf332caa38a7686b2184f", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Portrait-Lifestyle-2.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675159778&s=123ad3361e2680a9b8f8d5a24441a900"],
+    imageAlts: ["Iphone 6", "Portrait Lifestyle 2"],
+    media: [{ kind: "images", images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-6.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166104&s=093db358d6ccf332caa38a7686b2184f", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Portrait-Lifestyle-2.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675159778&s=123ad3361e2680a9b8f8d5a24441a900"], alts: ["Iphone 6", "Portrait Lifestyle 2"] }],
+  },
+  {
+    label: "Vision",
+    heading: "Objects and furnishings with a modern rural aesthetic",
+    text: "Building this website on [[Shopify|https://madebyshape.co.uk/shopify/]] allowed us to give the unpolished website the necessary [[eCommerce|https://madebyshape.co.uk/ecommerce/]] functionality that this platform provides right out of the box, which allowed us to build the custom [[website|https://madebyshape.co.uk/web-development/]] which fits with their brand nicely. We created bespoke content blocks and sections within the Shopify theme, which allowed us to tailor the website exactly to their needs.",
+    images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Desktop-Hero-header-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675159656&s=737bbed36ac3673718418e049687ada1", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161329&s=25187fc54fc2cda644f0bde3286af53e", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161342&s=fc99982ddfbcbb9efbab27f7e42e8a6f", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-4.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161354&s=386f0cdbcfa25581b48f0e945c175d93", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161339&s=5fe76a97b88383d0099f607c9ac17072", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166055&s=9fd80111c28b0361a2553887a243a58e", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166064&s=bc615f582bb864b06bb1a880d753dc43", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-4.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166072&s=830fb7b9f327a7f3b5a8d0a60bd3ed72", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166064&s=bc615f582bb864b06bb1a880d753dc43", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Portrait-Lifestyle-1.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675159774&s=a36ff9206ccc6f39eadb781250a0a355", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-9.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161229&s=86932e4a463120a627e29f9b9ddd0352", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-8.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161228&s=051361f42a899dd1d6cba158dcb90a3c", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-7.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161226&s=720e70d47ce0d43ea89d61e7d5c547ac", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161225&s=9213fc1076acad392ad1e7bf8ea54729", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161223&s=d6bce03250290c543e64c9e7f1521759", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-4.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161222&s=564a333bcfa6b904e92d8c31534686c7", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161220&s=368fad914060759e410649232061ab8e", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161219&s=b27e87c51bc6d096d74577d0ff2b6aaa", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161217&s=3f0261410e3f9b8142ab17dd3ff0f40e"],
+    imageAlts: ["Desktop Hero header 1", "Ipad 1", "Ipad 3", "Ipad 4", "Ipad 2", "Iphone 2", "Iphone 3", "Iphone 4", "Iphone 3", "Portrait Lifestyle 1", "Square Lifestyle 9", "Square Lifestyle 8", "Square Lifestyle 7", "Square Lifestyle 6", "Square Lifestyle 5", "Square Lifestyle 4", "Square Lifestyle 3", "Square Lifestyle 2", "Square Lifestyle 1"],
+    media: [{ kind: "images", images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Desktop-Hero-header-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675159656&s=737bbed36ac3673718418e049687ada1"], alts: ["Desktop Hero header 1"] }, { kind: "marquee", images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-1.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161329&s=25187fc54fc2cda644f0bde3286af53e", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161342&s=fc99982ddfbcbb9efbab27f7e42e8a6f", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-4.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161354&s=386f0cdbcfa25581b48f0e945c175d93", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Ipad-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161339&s=5fe76a97b88383d0099f607c9ac17072"], alts: ["Ipad 1", "Ipad 3", "Ipad 4", "Ipad 2"] }, { kind: "marquee", controls: false, images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-2.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166055&s=9fd80111c28b0361a2553887a243a58e", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166064&s=bc615f582bb864b06bb1a880d753dc43", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-4.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166072&s=830fb7b9f327a7f3b5a8d0a60bd3ed72"], alts: ["Iphone 2", "Iphone 3", "Iphone 4"] }, { kind: "images", images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Iphone-3.png?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675166064&s=bc615f582bb864b06bb1a880d753dc43", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Portrait-Lifestyle-1.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675159774&s=a36ff9206ccc6f39eadb781250a0a355"], alts: ["Iphone 3", "Portrait Lifestyle 1"] }, { kind: "marquee", images: ["https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-9.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161229&s=86932e4a463120a627e29f9b9ddd0352", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-8.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161228&s=051361f42a899dd1d6cba158dcb90a3c", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-7.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161226&s=720e70d47ce0d43ea89d61e7d5c547ac", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-6.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161225&s=9213fc1076acad392ad1e7bf8ea54729", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-5.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161223&s=d6bce03250290c543e64c9e7f1521759", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-4.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161222&s=564a333bcfa6b904e92d8c31534686c7", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-3.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161220&s=368fad914060759e410649232061ab8e", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161219&s=b27e87c51bc6d096d74577d0ff2b6aaa", "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Projects/Unpolished/Square-Lifestyle-1.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1675161217&s=3f0261410e3f9b8142ab17dd3ff0f40e"], alts: ["Square Lifestyle 9", "Square Lifestyle 8", "Square Lifestyle 7", "Square Lifestyle 6", "Square Lifestyle 5", "Square Lifestyle 4", "Square Lifestyle 3", "Square Lifestyle 2", "Square Lifestyle 1"] }],
+  }
+    ],
+    caseTags: ["Shopify", "Website"],
+  },
 };
 
 // "More good stuff / What next?" carousel items per case page, from the
@@ -2142,4 +2181,5 @@ export const MORE_GOOD_STUFF: Record<string, string[]> = {
   "time": ["gary-neville", "monday-clicks", "area", "olgam-life", "natterjack", "linkbuilder", "studio-25"],
   "go2": ["area", "forma", "gary-neville", "natterjack", "sacha-lord"],
   "nufox": ["decor8-northern", "kent", "painters-world", "stoneletters", "tw-services"],
+  "unpolished": ["odolls-collection", "releve-clothing", "missie-swimwear", "charlie-horner", "idyll-home"],
 };

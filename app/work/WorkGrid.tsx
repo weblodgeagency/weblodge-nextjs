@@ -13,6 +13,7 @@
 "use client";
 
 import WorkCard from "../components/WorkCard";
+import { ArrowIcon } from "../components/GooeyButton";
 import {
   WORK_PROJECTS,
   ARCHIVE_PROJECTS,
@@ -117,28 +118,70 @@ export function TestimonialTile({
   );
 }
 
+// R44 fold: restyled to live's exact tile (fresh live /work/ HTML
+// 2026-12-10 — live's /work/ tile uses the SAME styling as the sector
+// tiles, so this shared component fixes all six): H2 24/30/36/48px by
+// breakpoint (.still-here-h2 in globals.css — this project has NO
+// Tailwind, so Tailwind classes in JSX are dead), leading-none, weight
+// 400, lg:mb-3; sub font-light leading-7 mb-6; wrapper mb-16 / lg:mb-28;
+// button is the gooey pill + 36px circle + arrow, the same pattern as
+// the case Visit pill (.case-visit-* classes) in normal flow. The filter
+// defs are included here because /work/ and sector pages do not render
+// CaseVisitButton (the only other #case-visit-filter source).
 export function StillHereTile() {
   return (
     <div
-      className="work-grid-item"
+      className="work-grid-item still-here-tile"
       style={{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
         justifyContent: "center",
-        marginBottom: 64,
       }}
     >
-      <h2 style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 700 }}>
-        You're still here?!
-      </h2>
-      <p style={{ marginTop: 12, color: "var(--muted)" }}>
+      <h2 className="still-here-h2">You're still here?!</h2>
+      <p
+        style={{
+          fontWeight: 300,
+          lineHeight: "28px",
+          marginBottom: 24,
+          color: "var(--muted)",
+        }}
+      >
         You must really like us...
       </p>
-      <a href="/contact/" className="btn btn-primary" style={{ marginTop: 20 }}>
-        Contact us
-      </a>
+      <div className="case-visit-group" style={{ marginTop: 20 }}>
+        <svg width="0" height="0" className="case-visit-filter-svg" aria-hidden="true">
+          <defs>
+            <filter id="case-visit-filter" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+              <feColorMatrix
+                in="blur"
+                mode="matrix"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                result="buttonFilter"
+              />
+              <feComposite in="SourceGraphic" in2="buttonFilter" operator="atop" />
+              <feBlend in="SourceGraphic" in2="buttonFilter" />
+            </filter>
+          </defs>
+        </svg>
+        <a href="/contact/" className="case-visit-link">
+          <span className="case-visit-pill">Contact us</span>
+          <span className="case-visit-circle" aria-hidden="true" />
+        </a>
+        <div className="case-visit-arrow" aria-hidden="true">
+          <span className="case-visit-arrow-icons">
+            <span className="case-visit-arrow-icon-primary">
+              <ArrowIcon />
+            </span>
+            <span className="case-visit-arrow-icon-secondary">
+              <ArrowIcon />
+            </span>
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
