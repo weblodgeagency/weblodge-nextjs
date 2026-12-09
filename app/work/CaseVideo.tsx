@@ -68,10 +68,18 @@ export default function CaseVideo({
   // their overlay (only the pill button below says it), while live case
   // pages do — so blog embeds pass false.
   overlaySrOnly = true,
+  // Round 43 (item 3b): poster-only blog video — live's
+  // the-benefits-of-using-craft-cms block shows a static poster image
+  // inline (no inline background iframe; the single iframe lives in
+  // the hidden modal). When set, the panel shows this poster image
+  // instead of the inline background iframe; overlay, pill and modal
+  // are unchanged. Other Vimeo blocks keep the inline iframe.
+  poster,
 }: {
   vimeo: string;
   title: string;
   overlaySrOnly?: boolean;
+  poster?: { src: string; srcset?: string; alt: string };
 }) {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -209,11 +217,23 @@ export default function CaseVideo({
   return (
     <>
       <div className="hero-panel-video" style={{ marginTop: 32 }}>
-        <iframe
-          src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-          allow="autoplay; fullscreen"
-        />
+        {poster ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={poster.src}
+            srcSet={poster.srcset}
+            sizes="100vw"
+            alt={poster.alt}
+            loading="lazy"
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block", border: 0 }}
+          />
+        ) : (
+          <iframe
+            src={`https://player.vimeo.com/video/${vimeo}?autoplay=1&loop=1&autopause=0&mute=1&controls=0&background=1`}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+            allow="autoplay; fullscreen"
+          />
+        )}
         {/* Live (R24-C, item 18): the whole video is a "Play video" LINK
             covering it (big lime play button bottom-left), and the pill
             below is a LINK too — live uses <a href="#"> for both, no
@@ -459,6 +479,30 @@ export default function CaseVideo({
 // Sticky "Visit Website" button at the bottom centre of the viewport, as
 // on the live case pages: visible while scrolling, hidden when the user
 // reaches the last 1000px of the page (near the footer).
+//
+// R43: live's pill is a TWO-PART control, not a single pill with an inline
+// arrow (fresh live Gary/Rise/Flashmasters/Natterjack HTML, 2026-12-10):
+//   <div class="relative group inline-flex items-center">
+//     <svg><defs><filter id="buttonFilter"> (feGaussianBlur 5 +
+//       feColorMatrix 19/-9 — the gooey merge) </defs></svg>
+//     <a style="filter: url(#buttonFilter)">
+//       <div pill: inline-flex, rounded-full, bg #010202, white,
+//         py-2 px-5, 16px/400> Visit Website </div>
+//       <div circle: bg #010202, -ml-1, rounded-full, w-9 h-9 (36px) />
+//     </a>
+//     <div arrow overlay: w-9 h-9, absolute top-0 right-0, z-20,
+//       two 12x12 SVGs (primary + secondary, the hover slide) />
+//   </div>
+// Measured in live's own render (1920x1000): text pill 131x36 at x879,
+// circle 36x36 at x1005, arrow SVG 12x12 at x1017, total 162x36.
+// This reproduces that structure exactly (filter id renamed
+// case-visit-filter; the link stays the fixed .case-visit-sticky
+// wrapper's child, so placement + hiding are unchanged). The arrow
+// overlay sits OUTSIDE the filtered <a> on live, so the gooey filter
+// never blurs it — same here. Hover (xl, as live): circle + arrow
+// translate +12px and rotate 45deg, and the primary arrow slides out
+// up-right while the secondary slides in from down-left (live drives
+// the icon swap with JS; this is the CSS equivalent).
 export function CaseVisitButton({ href, label }: { href: string; label: string }) {
   const [visible, setVisible] = useState(true);
 
@@ -475,9 +519,32 @@ export function CaseVisitButton({ href, label }: { href: string; label: string }
 
   return (
     <div className={`case-visit-sticky${visible ? "" : " case-visit-sticky-hidden"}`}>
-      <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-        {label} <ArrowIcon style={{ verticalAlign: "-1px", marginLeft: 4 }} />
-      </a>
+      <div className="case-visit-group">
+        <svg width="0" height="0" className="case-visit-filter-svg" aria-hidden="true">
+          <defs>
+            <filter id="case-visit-filter" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="buttonFilter" />
+              <feComposite in="SourceGraphic" in2="buttonFilter" operator="atop" />
+              <feBlend in="SourceGraphic" in2="buttonFilter" />
+            </filter>
+          </defs>
+        </svg>
+        <a href={href} target="_blank" rel="noopener noreferrer" className="case-visit-link">
+          <span className="case-visit-pill">{label}</span>
+          <span className="case-visit-circle" aria-hidden="true" />
+        </a>
+        <div className="case-visit-arrow" aria-hidden="true">
+          <span className="case-visit-arrow-icons">
+            <span className="case-visit-arrow-icon-primary">
+              <ArrowIcon />
+            </span>
+            <span className="case-visit-arrow-icon-secondary">
+              <ArrowIcon />
+            </span>
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

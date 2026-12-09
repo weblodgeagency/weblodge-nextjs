@@ -191,7 +191,19 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // does not reproduce; they are in team.ts now.
 export function TeamCard({ member, duplicate, order }: { member: TeamMember; duplicate?: boolean; order?: number }) {
   const fun = member.hoverImages ?? [];
-  const [funIndex, setFunIndex] = useState(0);
+  // R43-C (item 1): a Swiper loop clone is a FRESH Alpine component on
+  // live — its 200ms interval starts at Swiper-init, ~100–190ms after
+  // the originals' — so the clone's visible fun photo lags the
+  // original's by exactly one tick at (nearly) every snapshot (fresh
+  // live /careers/ render 2026-12-10: clone one index behind the
+  // original in 5/6 samples; check 42: Nick "Family birthday" vs
+  // "Betty"). The replica mounted every copy in one React commit, so
+  // all copies cycled in lockstep and NEVER differed (12/12 samples
+  // identical). Starting duplicates at the last pool index reproduces
+  // live's lag-by-one pattern deterministically: the clone always shows
+  // the image one step behind the original. (Pool of 1: start 0, else
+  // the stack would show nothing.)
+  const [funIndex, setFunIndex] = useState(duplicate && fun.length > 1 ? fun.length - 1 : 0);
   const cycleRef = useRef<number | null>(null);
   const stopCycle = () => {
     if (cycleRef.current !== null) {
@@ -490,7 +502,12 @@ export function TeamCarousel({
               clones count in the accessibility tree (24 cards, 14
               "MadeByShape" links). Round 21: the duplicate set is
               Nick, Roxie, Kerry, You, Andy, Jason, Tom, Jo — the
-              "You" card appears twice, as on live. */}
+              "You" card appears twice, as on live. Round 43-C: the
+              cloned TeamCards get `duplicate` — live's Swiper clones
+              carry .swiper-slide-duplicate, and their fun-photo cycle
+              lags the original's by one tick (see TeamCard), so the
+              two copies of a member differ instead of cycling in
+              lockstep. */}
           {mounted &&
             duplicateItems.map((item) =>
               item.kind === "you" ? (
@@ -499,7 +516,7 @@ export function TeamCarousel({
                 </div>
               ) : (
                 <div key={`b-${item.member.slug}`} className="r8-carousel-slide">
-                  <TeamCard member={item.member} />
+                  <TeamCard member={item.member} duplicate />
                 </div>
               )
             )}

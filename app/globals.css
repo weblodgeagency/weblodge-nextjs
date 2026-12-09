@@ -1232,15 +1232,29 @@ section {
   text-wrap: balance;
 }
 
+/* R43 (item 2d): live's /work/ Apple quote wraps in 2 lines ("Your
+   company shows great design / which is important for us at Apple"),
+   the replica in 3 — same container (576px), indent (80px), size
+   (32px), weight (400) and balance on both sides; only the font
+   differs. Live's line 1 is 484.2px in Oldschool Grotesk 400 at
+   32px/-0.025em (11.8px margin in the 496px first line); the same
+   line is 512.0px in Space Grotesk 400 at -0.025em, so tracking alone
+   cannot fit it (-0.03em still needs 507.2px). Split the deviation
+   as for the case H1s: 31px (-3.1%) + -0.035em gives 486.7px
+   (9.3px margin); line 2 is ~474px vs 576px. Scoped to >=1280px,
+   where the 32px rule applies; at >=2100 live's own 40px is kept
+   with live's -0.025em tracking (line 1 ~634px vs 688px available). */
 @media (min-width: 1280px) {
   .r25-testimonial-h {
-    font-size: 32px;
+    font-size: 31px;
+    letter-spacing: -0.035em;
   }
 }
 
 @media (min-width: 2100px) {
   .r25-testimonial-h {
     font-size: 40px;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -1753,35 +1767,198 @@ section {
   scroll-snap-align: start;
 }
 
-/* R42-B (item 3): related-carousel card width. Live's related carousel
-   is a Swiper with slidesPerView 1.2 / 1.7 @640 / 2.2 @1024 inside a
-   12/16-wide track (fresh live HTML 2026-12-10, benefits article) — the
-   cards render ~565px at 1920. The replica gave these cards no width
-   (inline flex:0 0 auto), so each sized to its max-content — the
-   unwrapped excerpt line — 859–1154px on the benefits article (local
-   1920x1000 render of the current build: 1121/1084/859/1110/320/1063/
-   1130/1154/1036; the 320px card is the one with a 3-char excerpt, the
-   widths track excerpt length exactly). The 84%/60%/36.5% bases mirror
-   live's slides-per-view against the replica's full-width scroller
-   (live 302px @390, ~422px @768, ~317px @1024, ~388px @1280, ~568px
-   @1920 → this rule gives ~301/422/339/412/564px). Scoped to
-   #related-scroller so the blog grid and the work-case scrollers
-   (OutcomeCarousel, CaseMarquee, MoreGoodStuff, CaseStats) are untouched;
-   the inline `flex:0 0 auto` on the card is removed in [slug]/page.tsx
-   so this rule is not overridden by the inline style. */
+/* R43-C (item 2): related-section layout + card width. Check 42 found
+   live's first related card resting at x~613 while the replica's rested
+   at x~177 — but the cause is NOT a scroll offset. Live's Swiper rests
+   at translate 0, activeIndex 0 (verified: fresh live benefits HTML
+   2026-12-10, the entriesBlog config has no loop / initialSlide /
+   autoplay, and a local render with live's own CSS + its exact Swiper
+   config rests at translate 0, slide 0 x=600, card 0 x=616 w=568).
+   The x-offset is LAYOUT: live's related section is a flex row — a 4/16
+   heading column (label, H2, View Blog pill, prev/next) beside a 12/16
+   carousel column — inside a left-padded-only outer (pl-2 | sm:pl-6 |
+   xl:pl-12 | 2xl:pl-20 | 3xl:pl-40 | 4xl:pl-60), so the carousel starts
+   at x=600 and bleeds to the viewport's right edge. The replica had the
+   heading stacked above a full-width scroller inside .container
+   (x=176). This block reproduces live's geometry: .related-outer (left
+   padding only), .related-row (flex-wrap), .related-head (full width
+   below lg with live's row layout — heading group left, arrows right —
+   4/16 at lg+ with live's px-2 | lg:px-3 | xl:px-4 inner padding and
+   justify-between so the arrows sit at the bottom, aligned with the
+   card row), .related-track (full width below lg, 12/16 at lg+).
+   Section vertical padding is live's py-20 | lg:py-24 | 2xl:py-32
+   (80/96/128; the global section rule gives 96). Card widths mirror
+   live's slidesPerView exactly: a live slide is track/SPV wide and the
+   card fills it minus the slide's px padding (8px each side below lg,
+   12 at lg, 16 at xl) — the track's padding-left + the scroller's gap
+   reproduce the slide padding and the slide pitch, so card =
+   (content + pad) / SPV - 2*pad: 302px @390, ~422 @768, ~317 @1024,
+   ~388 @1280, 568 @1920, first card x=616 at 1920. The pad lives on
+   .related-track, NOT on the scroller: the scroller is scroll-snap
+   (mandatory), and snap aligns the first card's start to the snapport's
+   start — padding inside the scroller would be scrolled away on load
+   (first card x=600, scrollLeft=16 instead of 616/0). With the pad on
+   the track, the scroller itself starts at 616 and resting scrollLeft
+   is 0. Scoped to .related-section / #related-scroller so the blog grid
+   and the work-case scrollers (OutcomeCarousel, CaseMarquee,
+   MoreGoodStuff, CaseStats) are untouched; the inline `flex:0 0 auto`
+   on the card is removed in [slug]/page.tsx so this rule is not
+   overridden by the inline style. */
+.related-section {
+  padding: 80px 0;
+}
+
+.related-outer {
+  padding-left: 8px;
+}
+
+.related-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.related-head {
+  width: 100%;
+  padding: 0 8px;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.related-head-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Live's related H2 is text-2xl | md:text-3xl | xl:text-4xl |
+   4xl:text-5xl with leading-none, max-w-xs and text-balance (fresh
+   live 6-months HTML 2026-12-10) — 48px at 1920, breaking "You might
+   also like" as "You might" / "also like". The shared .section-title
+   (clamp(36px, 4.8vw, 56px), line-height 1.08, no balance) broke it as
+   "You might also" / "like" in the narrow column, so the related H2
+   alone follows live's scale here. */
+.related-head .section-title {
+  font-size: 24px;
+  line-height: 1;
+  max-width: 320px;
+  text-wrap: balance;
+}
+
+.related-nav {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.related-track {
+  width: 100%;
+  padding-left: 8px;
+}
+
+#related-scroller {
+  gap: 16px;
+}
+
 #related-scroller .blog-card {
-  flex: 0 0 84%;
+  flex: 0 0 calc((100% + 8px) / 1.2 - 16px);
 }
 
 @media (min-width: 640px) {
+  .related-outer {
+    padding-left: 24px;
+  }
+
   #related-scroller .blog-card {
-    flex: 0 0 60%;
+    flex: 0 0 calc((100% + 8px) / 1.7 - 16px);
+  }
+}
+
+@media (min-width: 768px) {
+  .related-head .section-title {
+    font-size: 30px;
   }
 }
 
 @media (min-width: 1024px) {
+  .related-section {
+    padding: 96px 0;
+  }
+
+  .related-head {
+    width: 25%;
+    padding: 0 12px;
+    margin-bottom: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .related-track {
+    width: 75%;
+    padding-left: 12px;
+  }
+
+  #related-scroller {
+    gap: 24px;
+  }
+
   #related-scroller .blog-card {
-    flex: 0 0 calc(36.5% - 8px);
+    flex: 0 0 calc((100% + 12px) / 2.2 - 24px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .related-outer {
+    padding-left: 48px;
+  }
+
+  .related-head {
+    padding: 0 16px;
+  }
+
+  .related-head .section-title {
+    font-size: 36px;
+  }
+
+  .related-track {
+    padding-left: 16px;
+  }
+
+  #related-scroller {
+    gap: 32px;
+  }
+
+  #related-scroller .blog-card {
+    flex: 0 0 calc((100% + 16px) / 2.2 - 32px);
+  }
+}
+
+@media (min-width: 1536px) {
+  .related-outer {
+    padding-left: 80px;
+  }
+
+  .related-section {
+    padding: 128px 0;
+  }
+}
+
+@media (min-width: 1800px) {
+  .related-outer {
+    padding-left: 160px;
+  }
+
+  .related-head .section-title {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .related-outer {
+    padding-left: 240px;
   }
 }
 
@@ -4577,6 +4754,131 @@ section {
 
 .case-visit-sticky-hidden a {
   pointer-events: none;
+}
+
+/* ---------- Repair round 43: sticky "Visit Website" two-part pill ---------- */
+/* Live's case-page pill (fresh live HTML + live render, 1920x1000): a text
+   pill (131x36, py-2 px-5, 16px/400, #010202) plus a SEPARATE attached
+   36px black arrow circle (-ml-1 overlap, arrow 12x12 centred), the two
+   merged by the gooey SVG filter on the link; the arrow overlay sits
+   outside the filtered link so it stays crisp. Total 162x36. The old
+   replica pill was a single .btn (182x56) with the arrow inline. */
+.case-visit-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.case-visit-filter-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.case-visit-link {
+  display: inline-flex;
+  position: relative;
+  filter: url(#case-visit-filter);
+  text-decoration: none;
+  outline: none;
+}
+
+.case-visit-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  line-height: 1.25;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #010202;
+  color: #ffffff;
+  padding: 8px 20px;
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  /* R43 v2: Space Grotesk 400 is ~10% wider than live's Oldschool
+     Grotesk 400, so "Visit Website" measures 101px in the replica vs
+     91px on live (live pill 131px wide, replica 141px). -0.05em brings
+     the replica text to 90.6px, i.e. a 131px pill like live. */
+  letter-spacing: -0.05em;
+}
+
+.case-visit-circle {
+  background: #010202;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -4px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  transition: transform 0.3s ease;
+}
+
+.case-visit-arrow {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  color: #ffffff;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.case-visit-arrow-icons {
+  position: relative;
+  overflow: hidden;
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.case-visit-arrow-icon-primary,
+.case-visit-arrow-icon-secondary {
+  display: block;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s ease;
+}
+
+.case-visit-arrow-icon-primary svg,
+.case-visit-arrow-icon-secondary svg {
+  display: block;
+}
+
+.case-visit-arrow-icon-secondary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-100%, 100%);
+}
+
+/* Live hovers the circle + arrow (xl:group-hover:translate-x-3
+   rotate-45) and slides the arrow icons diagonally; the pill itself
+   does not lift (no translateY, unlike .btn). */
+@media (min-width: 1280px) {
+  .case-visit-group:hover .case-visit-circle,
+  .case-visit-group:hover .case-visit-arrow {
+    transform: translateX(12px) rotate(45deg);
+  }
+
+  .case-visit-group:hover .case-visit-arrow-icon-primary {
+    transform: translate(100%, -100%);
+  }
+
+  .case-visit-group:hover .case-visit-arrow-icon-secondary {
+    transform: translate(0, 0);
+  }
 }
 
 /* ---------- Repair round 8: case-video modal controls + overlay ---------- */

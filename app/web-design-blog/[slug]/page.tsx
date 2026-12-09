@@ -12,6 +12,7 @@ import { BLOG_NEWER_5 } from "../../data/blog-newer-5";
 import { BLOG_NEWER_6 } from "../../data/blog-newer-6";
 import { BLOG_NEWER_7 } from "../../data/blog-newer-7";
 import { BLOG_NEWER_8 } from "../../data/blog-newer-8";
+import { BLOG_NEWER_9 } from "../../data/blog-newer-9";
 import { BLOG_PAGE_POSTS } from "../../data/blog-pages";
 import { BLOG_POST_META, AUTHOR_BIOS, blogImageAlt, blogHeroAlt, blogAvatarAlt, RELATED_HEADINGS } from "../../data/blog-post-meta";
 import { BLOG_POST_BODIES, type BlogPostBlock } from "../../data/blog-post-bodies";
@@ -81,6 +82,7 @@ const ALL_POSTS: Record<string, Post> = {
   ...BLOG_NEWER_6,
   ...BLOG_NEWER_7,
   ...BLOG_NEWER_8,
+  ...BLOG_NEWER_9,
 };
 
 // R41-A: per-article hero-H1 overrides, keyed by slug. The data files are
@@ -95,8 +97,97 @@ const ALL_POSTS: Record<string, Post> = {
 // md:pl-2, so the 746px card leaves 738px for text). Scoped to >=1450px in
 // the <style> block below, where the 72px rule applies; smaller widths
 // keep live's values. breakAfter = the token the break follows.
-const HERO_TITLE_OVERRIDES: Record<string, { breakAfter: string; tight?: boolean }> = {
+const HERO_TITLE_OVERRIDES: Record<string, { breakAfter?: string; tight?: boolean; tightX?: boolean; size60?: boolean; size60Tight?: boolean; size56?: boolean }> = {
   "6-months-at-shape-what-ive-learnt": { breakAfter: "Months at", tight: true },
+  // R43: "A day in the life of / a Digital Designer" — live's settled
+  // break (local live render 2/2 loads, 72px OSG 400, 746px card, 160px
+  // indent, no <br>). In SG 700 the live line 1 needs 602.8px at 72px /
+  // -0.025em vs 578px available (746 - 8 pl-2 - 160 indent), so the
+  // tight treatment (68px / -0.035em, line 1 553.8px) is needed, as for
+  // 6-months. breakAfter "life of" (unambiguous; "of" alone would also
+  // match, but only here).
+  "a-day-in-the-life-of-a-digital-designer": { breakAfter: "life of", tight: true },
+  // R43: "Benefits of having / an office dog" — live's settled break
+  // (local live render 2/2 loads). NOTE the brief's "1 line on live" is
+  // wrong: live renders TWO lines (144px tall at 72px); the replica's
+  // break was "Benefits of / having an office dog". Same sizing story:
+  // live line 1 needs 608.4px in SG 700 at 72px vs 578px available, so
+  // tight (68px / -0.035em, line 1 562.5px).
+  "benefits-of-having-an-office-dog": { breakAfter: "having", tight: true },
+  // R43 (article sweep, live renders 2026-12-10, 1920x1000): 44 more
+  // articles whose replica H1 wraps earlier than live's. Live renders
+  // 25 articles at 60px (2xl:text-5xl, 4xl:text-6xl) and 103 at 72px
+  // (2xl:text-6xl, 4xl:text-7xl); the replica renders all at 72px.
+  // size60 = 60px/-0.025em; size60Tight = 60px/-0.035em; size56 =
+  // 56px/-0.035em (SG 700 is ~6% wider than live's Oldschool Grotesk
+  // 400, so the five size56 titles need the extra squeeze — canvas
+  // widths measured in the replica's own font, kerning included).
+  // breakAfter pins live's line 1; the rest wraps naturally. Decisions
+  // (canvas greedy vs live rendered lines) in
+  // ~/workspace/r43/b-build/article-decisions.json + decide-hard5.js.
+  // -- Scale 72, <br> only (live line 1 fits at 72px SG) --
+  // R43 v2 (after-pass 2026-12-10, 114/128): the 11 'br'-only Scale-72
+  // entries below need tight as well — a <br> pins the break point but
+  // cannot stop the pinned line itself wrapping when it is wider than
+  // the 578px first-line avail in SG 700 at 72px (v1 sim assumed the
+  // pinned line stays whole; the real render proved it does not).
+  // best-websites needs tightX (68px/-0.04em): its line 1 is 578.2px
+  // at -0.035em, 0.2px over — verified by live-DOM simulation.
+  "best-websites-that-use-illustration-and-animation": { breakAfter: "Best websites that", tightX: true },
+  "career-as-a-female-web-developer": { breakAfter: "Career as a female", tight: true },
+  "charlie-seal-work-experience-at-madebyshape": { breakAfter: "Charlie Seal: Work", tight: true },
+  "flexible-meetings-and-business-travel": { breakAfter: "Flexible Meetings", tight: true },
+  "joe-buckley-why-i-chose-shape": { breakAfter: "Joe Buckley, why I", tight: true },
+  "one-year-working-from-home": { breakAfter: "One year working", tight: true },
+  "website-trends-for-2019": { breakAfter: "Website trends for", tight: true },
+  "the-best-branding-agencies-for-small-businesses": { breakAfter: "The Best Branding", tight: true },
+  "craft-cms-tutorial-video": { breakAfter: "Craft CMS Tutorial", tight: true },
+  "do-you-need-to-be-on-all-social-media-channels": { breakAfter: "Do you need to be", tight: true },
+  "library-hours-and-early-finishes-at-work": { breakAfter: "Library Hours and", tight: true },
+  // -- Scale 72, tight (68px/-0.035em) + <br> --
+  "best-sms-marketing-platform-for-ecommerce": { breakAfter: "Best SMS", tight: true },
+  "the-ethos-behind-madebyshape-the-core-values-that-shape-us": { breakAfter: "The Ethos Behind", tight: true },
+  "the-best-sites-for-web-design-inspiration": { breakAfter: "The Best Sites For", tight: true },
+  "web-development-trends-of-2023": { breakAfter: "Web", tight: true },
+  "8-tips-for-boosting-your-websites-performance": { breakAfter: "8 Tips For", tight: true },
+  "shopify-developers": { breakAfter: "How using a", tight: true },
+  "starting-a-shopify-website-with-us-a-step-by-step-guide": { breakAfter: "Starting a Shopify", tight: true },
+  "what-is-a-cms-content-management-system": { breakAfter: "What Is A CMS", tight: true },
+  "do-you-want-some-work-experience-here-at-shape": { breakAfter: "Do you want", tight: true },
+  // -- Scale 60, size only (60px SG greedy matches live's 60px OSG lines) --
+  "brand-brief-how-to-write-one-free-template": { size60: true },
+  "designing-research-portals-how-to-make-academic-content-more-accessible": { size60: true },
+  "how-to-develop-your-brand-on-social-media-and-draw-in-your-audience": { size60: true },
+  "how-web-development-teams-test-websites-across-different-locations": { size60: true },
+  "meet-madebyshape-a-web-design-branding-agency-in-manchester": { size60: true },
+  "personal-branding-websites-why-your-brand-needs-more-than-just-linkedin": { size60: true },
+  "shape-take-on-the-yorkshire-three-peaks-challenge-for-the-christie": { size60: true },
+  "what-one-orlando-care-office-page-reveals-about-franchise-web-design": { size60: true },
+  "everything-you-need-to-know-about-hiring-a-branding-agency-in-2024": { size60: true },
+  "inspirational-design-quotes-for-web-designers-and-graphic-designers": { size60: true },
+  "life-after-university-on-the-other-side-of-the-fence-working-at-shape": { size60: true },
+  "keeping-content-authors-happy-with-craft-cms-and-atomic-design": { size60: true },
+  "simple-steps-to-improve-your-existing-website-without-redesign": { size60: true },
+  // -- Scale 60, size + <br> (v2: size60Tight — live line 1 is 568.2px
+  // at 60px/-0.035em vs 578 avail; at -0.025em it is 578+ and wraps) --
+  "showcasing-what-we-can-do-branding-projects-before-and-after": { breakAfter: "Showcasing what we", size60Tight: true },
+  // -- Scale 60, size60Tight (60px/-0.035em) + <br> --
+  "how-premium-haircare-brands-prove-a-claim-on-a-shopify-product-page": { breakAfter: "How Premium", size60Tight: true },
+  "is-it-coming-home-how-madebyshape-is-supporting-england-during-the-2026-world-cup": { breakAfter: "Is It Coming Home?", size60Tight: true },
+  "springboard-supplies-a-fresh-new-brand-identity-shopify-store": { breakAfter: "A Fresh New Brand Identity", size56: true },
+  "what-a-salt-lake-city-law-firm-page-taught-us-about-local-landing-pages": { breakAfter: "What a Salt Lake City", size60Tight: true },
+  "wordpress-alternatives-heres-why-craft-cms-is-the-perfect-fit": { breakAfter: "WordPress", size60Tight: true },
+  // -- Scale 60, size56 (56px/-0.035em) + <br> — only config matching live --
+  // v2: chrome-browser's <br> must sit after live line 3 ("sites as ‘not
+  // secure'"), NOT after line 1 — at 56px the natural wrap puts "and
+  // will" on line 3, so only a pin after line 3 reproduces live's 5
+  // lines. NOTE the closing quote after secure is ASCII ' (U+0027),
+  // not curly — verified against the stored title in blog-newer-3.ts.
+  "googles-chrome-browser-will-mark-non-https-sites-as-not-secure-and-will-be-effective-from-july-2018": { breakAfter: "secure'", size56: true },
+  "how-to-modernize-university-websites-for-a-new-generation-of-students": { breakAfter: "How to Modernise", size56: true },
+  "interviewing-for-an-email-marketing-role-deliverability-questions-you-should-be-ready-to-answer": { breakAfter: "Interviewing for an", size56: true },
+  "personal-branding-for-founders-translating-vision-into-a-digital-identity": { breakAfter: "Personal Branding for", size56: true },
+  "top-7-generative-ai-search-engine-optimisation-geo-agencies-in-london": { breakAfter: "Top 7 Generative AI", size56: true },
 };
 
 // Escape plain text for the legacy-blocks fallback (the full bodies in
@@ -832,7 +923,17 @@ function renderBlock(b: BlogPostBlock, i: number) {
       const m = /video\/(\d+)/.exec(b.src ?? "");
       if (m) {
         return (
-          <CaseVideo key={i} vimeo={m[1]} title={b.title ?? "Video"} overlaySrOnly={false} />
+          <CaseVideo
+            key={i}
+            vimeo={m[1]}
+            title={b.title ?? "Video"}
+            overlaySrOnly={false}
+            poster={
+              b.poster
+                ? { src: b.poster, srcset: b.posterSrcset, alt: b.posterAlt ?? "" }
+                : undefined
+            }
+          />
         );
       }
       return (
@@ -1105,7 +1206,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0 8px}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}@media (min-width:1800px){.post-hero-photo{padding-left:25%}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}/* Round 21 item 4: live hero (fresh live HTML + local render, 2026-12-09, 1920x1000) — outer wrapper pt-20 (80px) | lg:pt-32 (128px) | xl:pt-40 (160px); flex container md:min-h-140 (560px) | xl:min-h-160 (640px) | 4xl:min-h-200 (800px); photo absolute top:0 h-full. Live photo: y=160, 1320x640. Replica .page-hero gave 64px top padding + 560px min-height, so the photo sat at y=141 local (64 with the header overlaid) / 560 tall. These overrides put it at y=237 local (160 final) and 640 tall at >=1280px. */section.page-hero.post-hero{padding-top:80px}@media (min-width:1024px){section.page-hero.post-hero{padding-top:128px}}@media (min-width:1280px){section.page-hero.post-hero{padding-top:160px}.post-hero-inner{min-height:640px}}@media (min-width:2100px){.post-hero-inner{min-height:800px}}/* Round 23 fold: live hero geometry (fresh live HTML + renders 2026-12-09) — copy wrapper mt-5/mb-5 | md:mt-28 (112px), card mt-2 (8px) | md:-mt-7 (-28px), eyebrow lg:absolute lg:left-3 lg:top-10, inner space-y-3 (12px) | lg:space-y-5 (20px) on the H1, H1 72px at >=1450px (live 48px @1440, 72px @1500-1920). The wrap is display:flex so the card's negative margin cannot collapse with the wrap's margin. */.post-hero-card-wrap{position:relative;display:flex;flex-direction:column;margin-top:20px;margin-bottom:20px}.post-hero-card{margin-top:8px}.post-hero-card h1{margin:12px 0 0;font-size:clamp(32px,3.4vw,60px)}@media (min-width:768px){.post-hero-card-wrap{margin-top:112px}.post-hero-card{margin-top:-28px}}@media (min-width:1024px){.post-hero-card .section-label{position:absolute;top:40px;left:12px;margin-bottom:0}.post-hero-card h1{margin-top:20px}}@media (min-width:1450px){.post-hero-card h1{font-size:72px}}/* R41-A: .post-hero-tight — 6-months-at-shape-what-ive-learnt only (see HERO_TITLE_OVERRIDES): live's 2-line break needs 780.6px in Space Grotesk 700 at 72px/-0.025em in the 746px card (738px after md:pl-2); 68px/-0.035em fits with ~9px margin (739px at 69px). Scoped to >=1450px, where the 72px rule applies. */@media (min-width:1450px){.post-hero-card h1.post-hero-tight{font-size:68px;letter-spacing:-0.035em}}",
+            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0 8px}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}@media (min-width:1800px){.post-hero-photo{padding-left:25%}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}/* Round 21 item 4: live hero (fresh live HTML + local render, 2026-12-09, 1920x1000) — outer wrapper pt-20 (80px) | lg:pt-32 (128px) | xl:pt-40 (160px); flex container md:min-h-140 (560px) | xl:min-h-160 (640px) | 4xl:min-h-200 (800px); photo absolute top:0 h-full. Live photo: y=160, 1320x640. Replica .page-hero gave 64px top padding + 560px min-height, so the photo sat at y=141 local (64 with the header overlaid) / 560 tall. These overrides put it at y=237 local (160 final) and 640 tall at >=1280px. */section.page-hero.post-hero{padding-top:80px}@media (min-width:1024px){section.page-hero.post-hero{padding-top:128px}}@media (min-width:1280px){section.page-hero.post-hero{padding-top:160px}.post-hero-inner{min-height:640px}}@media (min-width:2100px){.post-hero-inner{min-height:800px}}/* Round 23 fold: live hero geometry (fresh live HTML + renders 2026-12-09) — copy wrapper mt-5/mb-5 | md:mt-28 (112px), card mt-2 (8px) | md:-mt-7 (-28px), eyebrow lg:absolute lg:left-3 lg:top-10, inner space-y-3 (12px) | lg:space-y-5 (20px) on the H1, H1 72px at >=1450px (live 48px @1440, 72px @1500-1920). The wrap is display:flex so the card's negative margin cannot collapse with the wrap's margin. */.post-hero-card-wrap{position:relative;display:flex;flex-direction:column;margin-top:20px;margin-bottom:20px}.post-hero-card{margin-top:8px}.post-hero-card h1{margin:12px 0 0;font-size:clamp(32px,3.4vw,60px)}@media (min-width:768px){.post-hero-card-wrap{margin-top:112px}.post-hero-card{margin-top:-28px}}@media (min-width:1024px){.post-hero-card .section-label{position:absolute;top:40px;left:12px;margin-bottom:0}.post-hero-card h1{margin-top:20px}}@media (min-width:1450px){.post-hero-card h1{font-size:72px}}/* R41-A: .post-hero-tight — 6-months-at-shape-what-ive-learnt only (see HERO_TITLE_OVERRIDES): live's 2-line break needs 780.6px in Space Grotesk 700 at 72px/-0.025em in the 746px card (738px after md:pl-2); 68px/-0.035em fits with ~9px margin (739px at 69px). Scoped to >=1450px, where the 72px rule applies. */@media (min-width:1450px){.post-hero-card h1.post-hero-tight{font-size:68px;letter-spacing:-0.035em}}/* R43 v2: .post-hero-tight-x — 68px/-0.04em, for best-websites-that-use-illustration-and-animation only: its live line 1 ('Best websites that') is 578.2px at -0.035em vs 578px available, so the plain tight class cannot pin it; -0.04em brings it to ~572px (live-DOM simulation verified). */@media (min-width:1450px){.post-hero-card h1.post-hero-tight-x{font-size:68px;letter-spacing:-0.04em}}/* R43: .post-hero-60 / .post-hero-60-tight / .post-hero-56 — live renders 25 articles at the 60px scale (2xl:text-5xl, 4xl:text-6xl) vs 72px for the rest; the replica renders all at 72px. size60 = 60px/-0.025em (live's values); size60Tight = 60px/-0.035em and size56 = 56px/-0.035em for the titles where SG 700 (~6% wider than OSG 400) needs the extra squeeze to reproduce live's breaks. At >=2100px live's 60px scale is 72px (4xl:text-6xl), so all three revert to 72px/-0.025em there. */@media (min-width:1450px){.post-hero-card h1.post-hero-60{font-size:60px}}@media (min-width:1450px){.post-hero-card h1.post-hero-60-tight{font-size:60px;letter-spacing:-0.035em}}@media (min-width:1450px){.post-hero-card h1.post-hero-56{font-size:56px;letter-spacing:-0.035em}}@media (min-width:2100px){.post-hero-card h1.post-hero-60,.post-hero-card h1.post-hero-60-tight,.post-hero-card h1.post-hero-56{font-size:72px;letter-spacing:-0.025em}}",
         }}
       />
       <section className="page-hero post-hero">
@@ -1120,14 +1221,35 @@ export default async function BlogPostPage({
                   </span>
                 )}
                 <h1
-                  className={HERO_TITLE_OVERRIDES[slug]?.tight ? "post-hero-tight" : undefined}
+                  className={(() => {
+                    // R43: build the hero-size class from the override flags
+                    // (tight = 68px/-0.035em, size60 = 60px, size60Tight =
+                    // 60px/-0.035em, size56 = 56px/-0.035em — see the
+                    // <style> block below).
+                    const o = HERO_TITLE_OVERRIDES[slug];
+                    if (!o) return undefined;
+                    const cls = [
+                      o.tight ? "post-hero-tight" : "",
+                      o.tightX ? "post-hero-tight-x" : "",
+                      o.size60 ? "post-hero-60" : "",
+                      o.size60Tight ? "post-hero-60-tight" : "",
+                      o.size56 ? "post-hero-56" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ");
+                    return cls || undefined;
+                  })()}
                   style={{
                     color: "#1a1b1e",
                     lineHeight: 1,
-                    // R41-A: the tight override sets its own letter-spacing
-                    // in the <style> block below; an inline value here would
-                    // beat the class, so it is omitted for tight titles.
-                    letterSpacing: HERO_TITLE_OVERRIDES[slug]?.tight ? undefined : "-0.025em",
+                    // R41-A/R43: a tight override sets its own
+                    // letter-spacing in the <style> block below; an inline
+                    // value here would beat the class, so it is omitted
+                    // for tight titles. size60-only keeps live's -0.025em.
+                    letterSpacing: (() => {
+                      const o = HERO_TITLE_OVERRIDES[slug];
+                      return o && (o.tight || o.tightX || o.size60Tight || o.size56) ? undefined : "-0.025em";
+                    })(),
                     fontWeight: 700,
                   }}
                 >
@@ -1135,7 +1257,7 @@ export default async function BlogPostPage({
                     // R41-A: HERO_TITLE_OVERRIDES inserts live's rendered
                     // break (same pattern as the case pages' titleBreakAfter).
                     const o = HERO_TITLE_OVERRIDES[slug];
-                    if (!o) return post.title;
+                    if (!o?.breakAfter) return post.title;
                     const i = post.title.indexOf(o.breakAfter);
                     if (i < 0) return post.title;
                     const before = post.title.slice(0, i + o.breakAfter.length);
@@ -1316,7 +1438,20 @@ export default async function BlogPostPage({
             {/* Live: the body starts with text. The byline lives in the
                 hero above; the author card is NOT repeated here — it sits
                 at the END of the article (below). */}
-            {bodyBlocks.map((b, i) => renderBlock(b, i))}
+            {bodyBlocks.map((b, i) => {
+              // Round 43 (item 3b): a poster-carrying iframe block renders
+              // its poster inside the CaseVideo panel — the standalone img
+              // block right after it is the SAME poster image (live serves
+              // it once, inside the video block), so skip it here to avoid
+              // rendering the poster twice.
+              if (b.tag === "img" && i > 0) {
+                const prev = bodyBlocks[i - 1];
+                if (prev.tag === "iframe" && prev.poster) {
+                  return null;
+                }
+              }
+              return renderBlock(b, i);
+            })}
             {/* Live: the author card sits at the END of the article (byline
                 + bio, copied verbatim), just before the Share rail — the
                 body itself starts with text. */}
@@ -1440,24 +1575,52 @@ export default async function BlogPostPage({
       </section>
 
       {relatedPosts.length > 0 && (
-        <section>
-          <div className="container">
-            <span className="section-label">
-              <span className="dot" /> The Blog
-            </span>
-            <h2 className="section-title">{RELATED_HEADINGS[slug] ?? "You might also like"}</h2>
-            <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap", alignItems: "center" }}>
-              <a href="/web-design-blog/" className="btn btn-primary">
-                View our Blog
-              </a>
-            </div>
+        <section className="related-section">
+          <div className="related-outer">
+            <div className="related-row">
+              {/* R43-C (item 2): live's related section is a flex row —
+                  a 4/16 heading column beside a 12/16 carousel column
+                  (fresh live benefits HTML 2026-12-10, entriesBlog
+                  block) — not a heading stacked above a full-width
+                  scroller. The old stacked layout put live's first card
+                  at x~616 and the replica's at x~177; the two-column
+                  layout is what puts the replica's first card at x=616
+                  too. The prev/next controls are the bottom row of the
+                  left column on live (not below the cards, as the
+                  round-41 comment had it). */}
+              <div className="related-head">
+                <div className="related-head-top">
+                  <span className="section-label">
+                    <span className="dot" /> The Blog
+                  </span>
+                  <h2 className="section-title">{RELATED_HEADINGS[slug] ?? "You might also like"}</h2>
+                  <a href="/web-design-blog/" className="btn btn-primary">
+                    View our Blog
+                  </a>
+                </div>
+                <div className="related-nav">
+                  <a href="#" id="related-prev" className="carousel-nav-btn" aria-label="Previous Slide">
+                    <span className="sr-only">Previous Slide</span>
+                    <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                      <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
+                    </svg>
+                  </a>
+                  <a href="#" id="related-next" className="carousel-nav-btn" aria-label="Next Slide">
+                    <span className="sr-only">Next Slide</span>
+                    <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                      <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6 22.6 144-144z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div className="related-track">
             <div className="scroller" id="related-scroller">
               {relatedPosts.map((p) => (
                 <a
                   key={p.slug}
                   href={`/web-design-blog/${p.slug}/`}
                   className="blog-card"
-                  style={{ minWidth: 320, textDecoration: "none", color: "inherit" }}
+                  style={{ textDecoration: "none", color: "inherit" }}
                 >
                   {p.image ? (
                     <div className="blog-card-media">
@@ -1498,36 +1661,19 @@ export default async function BlogPostPage({
                   </div>
                 </a>
               ))}
-            </div>
-            {/* Round 41 (check 40): live's carousel controls sit below the
-                cards — on live they are the bottom row of the related
-                section's left column, aligned with the card row (arrows
-                x~197/244, y~359 at 1920x1000) — not in a row with the
-                "View our Blog" pill under the heading (replica was
-                y~571, arrows x~371/422). Live: the controls are
-                <a href="#"> links with a sr-only label and an arrow
-                icon, not <button>s. Card size, scroll step and visible
-                count are unchanged. */}
-            <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
-              <a href="#" id="related-prev" className="carousel-nav-btn" aria-label="Previous Slide">
-                <span className="sr-only">Previous Slide</span>
-                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-                  <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
-                </svg>
-              </a>
-              <a href="#" id="related-next" className="carousel-nav-btn" aria-label="Next Slide">
-                <span className="sr-only">Next Slide</span>
-                <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-                  <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6 22.6 144-144z" />
-                </svg>
-              </a>
-            </div>
+              </div>
+          </div>
+          </div>
+          </div>
+            {/* R43-C: the scroll step is one card + the scroller's gap
+                (live's slide pitch; the gap is 16/24/32px by breakpoint
+                in globals.css), read from the computed style so the
+                step stays exact if the gap changes. */}
             <script
               dangerouslySetInnerHTML={{
-                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');return c?c.getBoundingClientRect().width+16:336;}function upd(){var a=s.scrollLeft<=4;var b=s.scrollLeft+s.clientWidth>=s.scrollWidth-4;p.style.opacity=a?'0.3':'1';p.style.pointerEvents=a?'none':'auto';n.style.opacity=b?'0.3':'1';n.style.pointerEvents=b?'none':'auto';}p.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
+                __html: `(function(){var s=document.getElementById('related-scroller');var p=document.getElementById('related-prev');var n=document.getElementById('related-next');if(!s||!p||!n)return;function step(){var c=s.querySelector('.blog-card');var g=parseFloat(getComputedStyle(s).columnGap)||16;return c?c.getBoundingClientRect().width+g:336;}function upd(){var a=s.scrollLeft<=4;var b=s.scrollLeft+s.clientWidth>=s.scrollWidth-4;p.style.opacity=a?'0.3':'1';p.style.pointerEvents=a?'none':'auto';n.style.opacity=b?'0.3':'1';n.style.pointerEvents=b?'none':'auto';}p.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'});});n.addEventListener('click',function(e){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'});});s.addEventListener('scroll',upd);upd();})();`,
               }}
             />
-          </div>
         </section>
       )}
 

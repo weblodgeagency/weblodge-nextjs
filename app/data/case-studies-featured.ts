@@ -61,8 +61,8 @@ export type CaseStudyDetail = {
   // agency". AX text is unchanged (a <br> is not text). Only the two
   // check-39 headings carry this; every other case H1 balances correctly.
   titleBreakAfter?: string;
-  // R41-A: tight hero-H1 sizing for the four titles whose LIVE 2-line
-  // break physically does not fit in Space Grotesk 700 at live's values
+  // R41-A: tight hero-H1 sizing for the titles whose LIVE 2-line break
+  // physically does not fit in Space Grotesk 700 at live's values
   // (76.8px / -0.025em, 900px container) — live line 2/1 overflows by
   // 24–38px, so the replica renders 3 lines (check 40). A <br> alone
   // cannot help (the long line still re-wraps), and no container-width
@@ -70,8 +70,10 @@ export type CaseStudyDetail = {
   // replica's 900px). The fix pairs titleBreakAfter (live's break) with
   // .case-h1-tight (3.85vw ≈ 73.9px @1920 + -0.035em — the smallest
   // adjustment that fits every long line with ≥15px margin; SG 500 is
-  // only ~7px narrower than SG 700, so weight is not a lever). Only
-  // these four carry it; Gary/Natterjack keep live's exact size/tracking.
+  // only ~7px narrower than SG 700, so weight is not a lever). R43:
+  // natterjack joined this set (its settled live line needs 922px at
+  // 76.8px); Gary keeps live's exact size/tracking (its settled line
+  // needs only 872.9px).
   titleTight?: boolean;
   intro: string;
   visitLabel?: string;
@@ -106,7 +108,17 @@ export type CaseStudyDetail = {
 export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   "gary-neville": {
     title: "Refreshing Gary Neville's digital presence",
-    titleBreakAfter: "Gary",
+    // R43: live's settled break is after "Neville's" — verified 5/5 fresh
+    // loads of live's own HTML+CSS+font (local render, 1920x1000):
+    // "Refreshing Gary Neville's / digital presence", 76.8px OSG 400,
+    // no <br>, text-balance, 888px container. The old "Gary" pin was the
+    // FALLBACK-font break: with the webfont blocked the same live page
+    // breaks "Refreshing Gary / Neville's digital presence" (2/2 loads) —
+    // checks 40/41 measured live before its font arrived; check 42
+    // measured the settled break. The replica keeps live's exact size
+    // (76.8px, no tight): "Refreshing Gary Neville's" is 872.9px in SG
+    // 700 at -0.025em vs the 900px container, so the <br> alone suffices.
+    titleBreakAfter: "Neville's",
     intro: "A new personal brand identity, bespoke site and build",
     visitLabel: "Visit Website",
     visitUrl: "https://garyneville.com/",
@@ -600,7 +612,17 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   },
   "natterjack": {
     title: "Overhauling a people-first marketing agency",
-    titleBreakAfter: "people-",
+    // R43: same fallback-font artefact as Gary (see its note): live's
+    // SETTLED break is "Overhauling a people-first / marketing agency"
+    // (local live render, OSG 400, 5/5 equivalent), while the old
+    // "people-" pin was the fallback break. Unlike Gary, the settled
+    // line does NOT fit at live's size in Space Grotesk 700:
+    // "Overhauling a people-first" is 922px at 76.8px/-0.025em vs the
+    // 900px container (live's OSG line is 880.6px in its 888px
+    // container), so this also gains titleTight (3.85vw/-0.035em,
+    // ~870px, same treatment as flashmasters/area/sferacare/time).
+    titleBreakAfter: "people-first",
+    titleTight: true,
     intro: "Adding personality into a brand to represent their values",
     visitLabel: "View Live Site",
     visitUrl: "https://natterjackmarketing.co.uk/",

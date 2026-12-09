@@ -127,20 +127,25 @@ export const ARCHIVE_PROJECTS: WorkProject[] = [
 // interstitial; "TESTIMONIAL_APPLE" is Daniel Morrison / Apple,
 // "TESTIMONIAL_RILEY" is Olivia Dowie / Riley Studio and
 // "TESTIMONIAL_MICHILD" is Adam Sage / MiChild Nurseries — the live site
-// shows a different testimonial per filter page, always 2nd in the grid.
+// shows a testimonial 2nd in the grid on 8 of the 12 filter pages.
+// R43 fold audit (fresh live HTML 2026-12-10, 2 loads each, all stable):
+// fashion=RILEY, fitness-sport=MICHILD, education=APPLE, food-drink=MICHILD,
+// b2c=TESTIMONIAL, property=MICHILD, ecommerce=RILEY, b2b=APPLE — and
+// health, corporate, agency, shopify have NO testimonial tile at all.
+// The 2026-12-08 sourcing had 11 of 12 wrong; do not restore it.
 export const FILTER_ORDER: Record<string, string[]> = {
-  fashion: ["a-game", "TESTIMONIAL", "releve-clothing", "enibas", "odolls-collection", "njorun-active", "boys-by-girls", "riley-studio", "missie-swimwear"],
-  "fitness-sport": ["time", "TESTIMONIAL_APPLE", "studio-25", "a-game"],
-  education: ["flashmasters", "TESTIMONIAL", "heard", "michild", "sacha-lord"],
-  health: ["heard", "TESTIMONIAL_APPLE", "sferacare", "ssp-health", "millennium-care", "olgam-life"],
-  property: ["sketch-studios", "TESTIMONIAL_RILEY", "enabl", "forma", "found", "alliance-city-living", "charlie-horner", "area", "alliance-investments", "loop-interiors", "inside-out-contracts"],
-  corporate: ["sacha-lord", "TESTIMONIAL", "forma", "nufox", "kent", "iet", "manchester-confidential"],
-  "food-drink": ["three-little-words", "TESTIMONIAL", "the-blonde-hedghehog", "prestige-drinks", "pale-fox", "the-plough-at-lupton", "rosebud-preserves"],
-  agency: ["rise-at-seven", "TESTIMONIAL_APPLE", "forma", "monday-clicks", "genesis-creative", "k.os-visuals", "natterjack", "linkbuilder", "skew-studio", "this-is-digital", "social-shepherd"],
-  ecommerce: ["nth-degree", "TESTIMONIAL_MICHILD", "enibas", "a-game", "unpolished", "odolls-collection", "pale-fox", "idyll-home", "prestige-drinks", "painters-world", "riley-studio", "gee-hair", "decor8-northern", "tw-services", "njorun-active", "anna-eshwood", "rosebud-preserves", "missie-swimwear", "moude"],
-  b2b: ["sketch-studios", "TESTIMONIAL_RILEY", "forma", "ymu", "go2", "enabl", "this-is-digital", "gary-neville", "area", "skew-studio", "the-invisible-orthodontist", "linkbuilder", "decor8-northern", "nufox", "painters-world", "anna-eshwood", "monday-clicks", "natterjack", "kent", "social-shepherd", "alliance-investments", "charlie-horner", "inside-out-contracts", "coandco"],
+  fashion: ["a-game", "TESTIMONIAL_RILEY", "releve-clothing", "enibas", "odolls-collection", "njorun-active", "boys-by-girls", "riley-studio", "missie-swimwear"],
+  "fitness-sport": ["time", "TESTIMONIAL_MICHILD", "studio-25", "a-game"],
+  education: ["flashmasters", "TESTIMONIAL_APPLE", "heard", "michild", "sacha-lord"],
+  health: ["heard", "sferacare", "ssp-health", "millennium-care", "olgam-life"],
+  property: ["sketch-studios", "TESTIMONIAL_MICHILD", "enabl", "forma", "found", "alliance-city-living", "charlie-horner", "area", "alliance-investments", "loop-interiors", "inside-out-contracts"],
+  corporate: ["sacha-lord", "forma", "nufox", "kent", "iet", "manchester-confidential"],
+  "food-drink": ["three-little-words", "TESTIMONIAL_MICHILD", "the-blonde-hedghehog", "prestige-drinks", "pale-fox", "the-plough-at-lupton", "rosebud-preserves"],
+  agency: ["rise-at-seven", "forma", "monday-clicks", "genesis-creative", "k.os-visuals", "natterjack", "linkbuilder", "skew-studio", "this-is-digital", "social-shepherd"],
+  ecommerce: ["nth-degree", "TESTIMONIAL_RILEY", "enibas", "a-game", "unpolished", "odolls-collection", "pale-fox", "idyll-home", "prestige-drinks", "painters-world", "riley-studio", "gee-hair", "decor8-northern", "tw-services", "njorun-active", "anna-eshwood", "rosebud-preserves", "missie-swimwear", "moude"],
+  b2b: ["sketch-studios", "TESTIMONIAL_APPLE", "forma", "ymu", "go2", "enabl", "this-is-digital", "gary-neville", "area", "skew-studio", "the-invisible-orthodontist", "linkbuilder", "decor8-northern", "nufox", "painters-world", "anna-eshwood", "monday-clicks", "natterjack", "kent", "social-shepherd", "alliance-investments", "charlie-horner", "inside-out-contracts", "coandco"],
   b2c: ["unpolished", "TESTIMONIAL", "stoneletters", "idyll-home", "hartington-hills", "the-national-wedding-show", "the-invisible-orthodontist", "painters-world", "mysa-skincare", "gee-hair", "anna-eshwood", "henry-jacques", "decor8-northern", "tw-services", "moude"],
-  shopify: ["odolls-collection", "TESTIMONIAL_RILEY", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
+  shopify: ["odolls-collection", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
   archive: ["riley-studio", "TESTIMONIAL", "enibas", "linkbuilder", "coandco", "decor8-northern", "alliance-investments", "anna-eshwood", "shape-christmas", "moude", "tw-services", "henry-jacques", "the-plough-at-lupton", "gee-hair", "social-shepherd", "manchester-confidential", "unpolished", "the-blonde-hedghehog", "olgam-life", "heard"],
 };
 

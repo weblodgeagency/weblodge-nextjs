@@ -776,6 +776,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- "LET'S WORK TOGETHER" TICKER ---------- */}
+      {/* R43: live homepage order is ticker → blog → photo strip → AI
+          → footer (fresh live home HTML 2026-12-10: ticker links
+          @287122, Blog H2 @289300; settled render at 1920x1000:
+          ticker y=6452, first blog card y=7022). The ticker sits
+          BEFORE the Blog heading in live's DOM and renders above
+          the blog cards — the old "blog → ticker" order (and the
+          comment that claimed it) was wrong on both axes, so the
+          block moves here with no other change. (Round 21 note: the live
+          homepage ticker is plain <div>s (a ticker
+          with x-data="ticker", no <section>, no aria-label) — it exposes
+          NO "Let's work together" region/landmark (the real blog page
+          does expose that region). The shared WorkTogetherMarquee
+          renders a <section aria-label="Let's work together">, which is
+          correct for the blog page but wrong here, so the homepage
+          inlines the same six links as a plain div. Do not reintroduce
+          the component here. */}
+      <div className="work-together">
+        <div className="work-together-track">
+          {[0, 1, 2, 0, 1, 2].map((n, i) => (
+            <a key={i} href="/contact/" className="work-together-item">
+              <span className="work-together-text">Let&apos;s work together.</span>
+              <span className="work-together-arrow" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                  <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+
       {/* ---------- BLOG ---------- */}
       <section id="blog">
         <div className="container">
@@ -869,31 +902,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ---------- "LET'S WORK TOGETHER" TICKER + PHOTO STRIP ---------- */}
-      {/* Live homepage order: blog → ticker → photo strip → AI → footer.
-          Round 21: the live homepage ticker is plain <div>s (a ticker
-          with x-data="ticker", no <section>, no aria-label) — it exposes
-          NO "Let's work together" region/landmark (the real blog page
-          does expose that region). The shared WorkTogetherMarquee
-          renders a <section aria-label="Let's work together">, which is
-          correct for the blog page but wrong here, so the homepage
-          inlines the same six links as a plain div. Do not reintroduce
-          the component here. */}
-      <div className="work-together">
-        <div className="work-together-track">
-          {[0, 1, 2, 0, 1, 2].map((n, i) => (
-            <a key={i} href="/contact/" className="work-together-item">
-              <span className="work-together-text">Let&apos;s work together.</span>
-              <span className="work-together-arrow" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                  <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
-                </svg>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
 
       <PhotoStrip />
 

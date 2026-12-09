@@ -31,7 +31,16 @@ export type BlogPostBlock =
   // DOM parity).
   | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string; link?: string; emptyLinkBefore?: boolean }
   | { tag: "video"; src: string; poster?: string }
-  | { tag: "iframe"; src: string; title?: string }
+  // Round 43 (item 3b): the-benefits-of-using-craft-cms's Vimeo block
+  // is a poster-only video on live — the inline area is a static poster
+  // image, and the single iframe lives in the hidden modal. The other
+  // blog Vimeo blocks have an inline background iframe (verified on
+  // why-we-love-craft-commerce, 2 iframes in the live wrapper), so the
+  // poster variant is per-block: `poster` (+srcset/alt) carries the
+  // following img block's image, rendered inside the CaseVideo panel
+  // instead of the inline iframe; the standalone img block right after
+  // is skipped at render (see [slug]/page.tsx).
+  | { tag: "iframe"; src: string; title?: string; poster?: string; posterSrcset?: string; posterAlt?: string }
   | { tag: "table"; html: string }
   // Round 38: code sample — live <pre class="code py-6"><code> with
   // highlight.js dracula theme; html holds the escaped code text with
@@ -23930,7 +23939,10 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "iframe",
-      "src": "https://player.vimeo.com/video/547838747?autoplay=0&loop=1&autopause=0&mute=1&controls=0"
+      "src": "https://player.vimeo.com/video/547838747?autoplay=0&loop=1&autopause=0&mute=1&controls=0",
+      "poster": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=94d413c8b32b9dca564900aba611a989",
+      "posterSrcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=400&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=06c142ffd8c89f010b5e242b23db7af5 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=b25f702bdd064aacb43c82b2cc5ddea8 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=b98b9d9c601b26c945abde55aeffc4f2 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/shape-home-screenshot.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1623783712&s=4895eaaf3df8b905f257b590ae7508cb 1600w",
+      "posterAlt": "Shape home screenshot"
     },
     {
       "tag": "img",
@@ -24175,7 +24187,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "html": "Let's go through a couple of simple snippets of code to give a teaser of twig and what it offers..."
     },
     {
-      "tag": "h4",
+      "tag": "h5",
       "html": "Looping through entries"
     },
     {
@@ -24195,7 +24207,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "html": "We can take that for loop a bit further now, by introducing a search query into the entries variable. Then we can wrap a conditional around our results to either show any results in a list, or let the user know there were no results.&nbsp;"
     },
     {
-      "tag": "h4",
+      "tag": "h5",
       "html": "Using Components"
     },
     {
@@ -26439,14 +26451,24 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "html": "Shopify’s built-in reporting system gives an overview of all sorts that help you become a more savvy business owner, such as<br>"
     },
     {
-      "tag": "ul",
-      "items": [
-        "Product Analytics",
-        "Acquisition reports",
-        "Inventory reports",
-        "Customer behaviour",
-        "Profit reports"
-      ]
+      "tag": "p",
+      "html": "Product Analytics"
+    },
+    {
+      "tag": "p",
+      "html": "Acquisition reports"
+    },
+    {
+      "tag": "p",
+      "html": "Inventory reports"
+    },
+    {
+      "tag": "p",
+      "html": "Customer behaviour"
+    },
+    {
+      "tag": "p",
+      "html": "Profit reports"
     },
     {
       "tag": "p",
@@ -31244,6 +31266,98 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "p",
       "html": "From research and feedback, our new site now gives the end user a connection to our designers through the bespoke character illustrations, web statistics, results and updated testimonials. We hope you enjoy our new website, the work we produce and if so - get in touch, we'd love to hear from you."
+    }
+  ],
+  "do-you-want-some-work-experience-here-at-shape": [
+    {
+      "tag": "p",
+      "html": "<strong>A brief introduction into what we’re looking for</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "An individual to come into the studio and work on our very popular studio project ‘<a href=\"https://itsashapechristmas.co.uk/\">Shape Christmas</a>’ for 2016. The role will mean you get to spend some valuable time in a vibrant studio environment with our team, working on a live project. Key tasks will include social media strategy and implementation, digital marketing campaigns and raising project awareness."
+    },
+    {
+      "tag": "p",
+      "html": "If I had to pigeon hole this, it would be perfect for a digital marketing student, but I’m open to all candidates who are interested in this placement no matter what university course they are on, or whether they have already graduated and looking to gain experience. You do however need to be familiar with Twitter, Instagram and Facebook ( possibly LinkedIn ). We’ll evaluate CV’s, experience, and portfolios then select 3 candidates to meet up with and discuss before making our final decision."
+    },
+    {
+      "tag": "p",
+      "html": "<strong>What is Shape Christmas?</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "Started in 2011, here at <a href=\"https://madebyshape.co.uk/\">Shape</a> we created a collaboration project that connected students, graduates and industry professionals together. We created a digital platform to enable creatives to create artwork free for download to end users on iPhone &amp; iPad."
+    },
+    {
+      "tag": "p",
+      "html": "The process is simple. A digital advent calendar that counts down to christmas and reveals a bespoke illustration each day themed around 4 different Shapes (Square, Triangle, Circle and Hexagon) &amp; Christmas! 25 creatives are chosen to feature their artwork from all over the world."
+    },
+    {
+      "tag": "p",
+      "html": "Last year, we were in partnership with ‘<a href=\"http://www.key103.co.uk/charity/\">Key103 Cash for Kids</a>’ to raise funds for ‘Mission Christmas’. Thousands of children in poverty will wake up to a Christmas without presents each year. We’re hoping that donations will make their Christmas morning that little bit brighter."
+    },
+    {
+      "tag": "p",
+      "html": "This year, we want the project to be bigger and better. We’ve won awards in the past for the project, but we want to win more, we want more people to be aware, submit and communicate. It’s a great, fun project that connects creatives together from all over the world at a special time of the year."
+    },
+    {
+      "tag": "img",
+      "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=2b149bc493e21ea49eb91db9e14008a0",
+      "alt": "04 Shape Christmas",
+      "srcset": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=320&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=89263237c411d31b81a35a0f6193eaa9 320w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=2f2e3fd2aaf145b0a8f53fd09c204b17 600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=185513d1340f5dba385448833254ff1c 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=1000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=0b600947dc302f6c5c2d4555632aa840 1000w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=83cce455dd4b7161239cb90f35963f41 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=17b9305e2b268f803e3af3998a312c5b 1600w, https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=2000&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=058c77b3356741a83fada8a7febd398a 2000w"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Normal things you need to know</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "You need to be able to visit <a href=\"https://madebyshape.co.uk/web-design-blog/why-our-studio-just-outside-of-manchester-works-for-us/\">our studio</a>, we have a car park, and a couple of train stations nearby ( Atherton, Hag Fold ). The studio address is: Shape, 1 Gibfield Park Ave, Atherton, Manchester, M46 0SU"
+    },
+    {
+      "tag": "p",
+      "html": "The timescale is flexible, but we’re looking to take the right candidate on by Mid September, and we expect this to last around 4 weeks. If you have a job, or a college/university course you need to work around. This can all be discussed. At this stage we just need to see who is interested and what they can offer."
+    },
+    {
+      "tag": "p",
+      "html": "The job mainly consists of coming up with a social media strategy, raising awareness of the project and being the sole port of call for the digital marketing campaign. You will have our full team around you in the studio that will answer any questions along the way."
+    },
+    {
+      "tag": "p",
+      "html": "It doesn’t matter whether you are at college, university, or have graduated. We will evaluate every single person who contacts us. We will review your portfolio of work, CV, experience and also what you include in your email - we need to <em>‘see’</em> your personality shine through."
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Still interested in working with us here at MadeByShape?</strong>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>Email</strong><br><a href=\"mailto:christmas@madebyshape.co.uk?subject=Crumpets%20and%20a%20glass%20of%20Baileys%20at%20christmas%20for%20breakfast\">christmas@madebyshape.co.uk</a>"
+    },
+    {
+      "tag": "p",
+      "html": "<strong>With the subject</strong><br>"
+    },
+    {
+      "tag": "p",
+      "html": "‘Crumpets and a glass of Baileys at christmas for breakfast’"
+    },
+    {
+      "tag": "p",
+      "html": "And write why you want to visit our studio for this work experience, and <strong>why you’re perfect</strong> for this placement. Include a link to your portfolio website, or attach a small PDF of work to the email. Also include a CV or experience list of studios you’ve worked in."
+    },
+    {
+      "tag": "p",
+      "html": "Once we’ve reviewed all submissions, we’ll contact 3 successful people and arrange to meet for a chat."
+    },
+    {
+      "tag": "p",
+      "html": "Thanks a bunch,"
+    },
+    {
+      "tag": "p",
+      "html": "Andy Golpys<br>\nCo-Founder"
     }
   ]
 };

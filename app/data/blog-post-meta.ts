@@ -3175,12 +3175,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "datePublished": "2019-12-17T14:12:00+00:00",
     "bannerYears": 7,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=2b475e166f6c56728641912e399dacec",
-    "related": [
-      "the-differences-between-university-and-a-studio-environment",
-      "why-i-asked-for-work-experience-after-5-years-in-the-industry",
-      "library-hours-and-early-finishes-at-work",
-      "benefits-of-working-in-the-design-industry"
-    ],
+    "related": ["the-differences-between-university-and-a-studio-environment", "why-i-asked-for-work-experience-after-5-years-in-the-industry", "library-hours-and-early-finishes-at-work", "do-you-want-some-work-experience-here-at-shape", "benefits-of-working-in-the-design-industry"],
     "inlineImages": [
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/pebble_shape2.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751436&s=d56ccc9275dff65f1859a31851a0d1f8",
       "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog/client-dogs.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751451&s=687c5d5f375f4a67c257a05e680634b4"
@@ -3269,6 +3264,25 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
       "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
     ],
     "inlineImages": []
+  },
+  "do-you-want-some-work-experience-here-at-shape": {
+    "author": "Andy Golpys",
+    "authorRole": "Co-Founder",
+    "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    "datePublished": "2016-09-01T07:18:00+01:00",
+    "bannerYears": 10,
+    "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/Blog/digital-marketing-work-experience.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751890&s=e84d164d5e8e63a731b66c6c0ee765d2",
+    "related": [
+      "shape-wrapped-2026-a-year-at-madebyshape",
+      "how-to-build-a-career-in-the-creative-industry-from-design-to-digital-marketing",
+      "how-luxury-travel-sites-sell-a-harbour-as-small-as-bonifacio",
+      "selling-off-plan-online-is-a-branding-job-not-a-listings-job",
+      "choosing-a-digital-product-design-agency-10-criteria-to-evaluate-before-hiring",
+      "php2shell-critical-php-vulnerabilities-and-why-your-site-is-safe"
+    ],
+    "inlineImages": [
+      "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/04-shape-christmas.jpg?w=320&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751714&s=2b149bc493e21ea49eb91db9e14008a0"
+    ]
   }
 };
 
