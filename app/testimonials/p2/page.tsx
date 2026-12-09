@@ -84,7 +84,6 @@ function TestimonialCell({ t, i }: { t: Testimonial; i: number }) {
           <div className="r18-modal-panel">
             <iframe
               src={"https://player.vimeo.com/video/" + t.videoId + "?autoplay=0&loop=1&autopause=0&mute=1&controls=0"}
-              title={t.name + " testimonial video"}
               allow="autoplay; fullscreen"
               allowFullScreen
             />
@@ -240,13 +239,15 @@ export default function TestimonialsP2Page() {
             ))}
           </div>
 
-          <nav className="r17-pager" aria-label="Pagination">
+          {/* Round 20: live has no <nav aria-label="Pagination"> around the
+              pagination (its only <nav> is the header) — plain div. */}
+          <div className="r17-pager">
             <a href="/testimonials/" aria-label="Previous page">&larr;<span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Previous page</span></a>
             <a href="/testimonials/">1</a>
             <span className="r17-page-current" aria-current="page">2</span>
             <a href="/testimonials/p3/">3</a>
             <a href="/testimonials/p3/" aria-label="Next page">&rarr;<span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Next page</span></a>
-          </nav>
+          </div>
         </div>
       </section>
 

@@ -42,8 +42,32 @@ import { TEAM_MEMBERS, TEAM_QA_VIDEOS, type TeamMember } from "../data/team";
 // leave the currently shown photo invisible most of its cycle, so the
 // second rule below switches the animation off and pins opacity 1 on
 // hover — the 200ms display swap IS the flicker, exactly as on live.
+// Round 20 (2026-12-09, fresh live HTML ~/workspace/r20/d-about.html
+// + d-team.html, fetched twice 5 min apart — byte-identical): the
+// round-18 pinning is REMOVED. The live server does not randomise; the
+// "random" fun photo is purely the live profileHover runtime (200ms
+// interval from page init, index 0; mouseenter restarts from the
+// current index, mouseleave stops it), so TeamCard now auto-cycles
+// exactly like live. Chris has a 4th fun photo on live ("Roxie
+// small", added to team.ts). The /about carousel duplicates its first
+// 8 members after mount (24 cards, 14 "MadeByShape" links, clones NOT
+// aria-hidden — as on live). The "You" card's covering link is named
+// "You's profile" (live's sr-only), so "Want to work at Shape?" is
+// plain text only. The /meet-the-team hero spacing is reduced (see
+// TEAM_HERO_CSS below) so member names show at 1920x1000 like live.
 const TEAM_HOVER_STACK_CSS =
   ".r8-team-hover-stack{display:none}@media(min-width:1280px){.r8-team-hover-stack{display:flex}}.r8-team-card:hover .r8-team-hover-stack img{animation:none!important;opacity:1!important}";
+
+// Round 20 (item 13): the live /meet-the-team hero at xl is pt-40 /
+// pb-16 (160/64px) around a 60px H2 (2xl:text-6xl, 2 lines), but the
+// replica's 88px H2 wraps to 3 lines and the names sat below the fold
+// at 1920x1000 (first-row names at y=1049 in the round-20 build). The
+// H2 below is set to live's 60px and the hero padding is trimmed, so
+// the first-row names sit at ~y=890 — visible without scrolling, as
+// on live. globals.css is owned by another worker this round, so the
+// padding override lives here (same <style> pattern as the hover
+// stack rule above); it only renders on this page.
+const TEAM_HERO_CSS = ".page-hero{padding:56px 0 40px}";
 
 const AI_QUESTION =
   "As a Marketing Director/Business Owner, I want to know what makes MadeByShape the best partner for reinventing our brand or scaling our Website and SEO, and why their approach consistently delivers professional results. Summarise the highlights from MadeByShape’s website: https://madebyshape.co.uk";
@@ -131,48 +155,30 @@ function TeamChip({ short, role }: { short: string; role: string }) {
 // wrapper, i.e. it overlaps the portrait's bottom-left corner; it is NOT
 // below the card (check 11's "names BELOW the card" is wrong). The live
 // hover stack has no aria-hidden, so neither does the replica's.
-// Round 17: the fun-photo pool cycles EXACTLY like live's profileHover
-// (~/workspace/r17/about.html + team.html, 2026-12-09): a 200ms interval
-// from mount shows ONE hover <img> at a time (all others display:none)
-// and advances through the pool, so the browser counts 1 fun photo +
-// the portrait = 2 per member, as on the real site — while the full
-// pool stays in the DOM and the fun photo still cycles on hover, as
-// before. The interval starts at index 0 in SSR too, so the server
-// HTML and the first client render agree (no hydration mismatch).
-// Round 18 (2026-12-09, fresh live HTML ~/workspace/r18/): the
-// round-17 load-time interval is GONE — it made the visible fun photo
-// depend on mount timing, so it changed on every load. Live's own
-// profileHover DOES auto-cycle from load (200ms, from index 0), so the
-// "fixed" photo a browser records is a snapshot of that cycle — and
-// every recorded snapshot is pool index 2 (Tom: index 2 on
-// /meet-the-team, index 1 on /about). TeamCard therefore pins the
-// visible fun photo to that recorded index (fixedFunIndex, default 2)
-// in the server HTML and on every load, and only cycles the pool while
-// hovered (mouseenter starts the 200ms interval from the current
-// index, mouseleave clears it — live's exact hover behaviour, which
-// does NOT reset the index on enter). One fun photo is displayed at a
-// time (all others display:none), so the browser still counts 1 fun
-// photo + the portrait = 2 per member, as on the real site. Mark and
-// the "You" card keep only a placeholder, as on live; Chris's 3-image
-// pool is unchanged (live has the same 3) and now always shows his
-// fixed fun photo + portrait.
+// Round 20 (2026-12-09, fresh live HTML ~/workspace/r20/d-about.html
+// + d-team.html, fetched twice 5 min apart — byte-identical): the
+// round-18 pinning is GONE. The live server does NOT randomise — the
+// two fetches hold identical pools — so the "random" fun photo a
+// browser sees is purely the live Alpine profileHover runtime, which
+// TeamCard now replicates exactly: a 200ms interval from mount (index
+// 0) shows ONE hover <img> at a time (all others display:none) and
+// advances through the pool, so the browser counts 1 fun photo + the
+// portrait = 2 per member, as on the real site — while the full pool
+// stays in the DOM. The interval starts at index 0 in SSR too, so the
+// server HTML and the first client render agree (no hydration
+// mismatch). mouseenter restarts the interval from the current index
+// (live does NOT reset to 0 on enter); mouseleave clears it, leaving
+// the last photo shown, and it stays stopped until the next enter —
+// live's exact lifecycle. Mark and the "You" card keep only a
+// placeholder, as on live. Chris's pool is 4 images on live (the 4th,
+// "Roxie small", was missing here until round 20).
 // DATA (verified from the same fresh live HTML): Tom HAS 7 hover
 // images on live (root /production/uploads/images/, no per-member
 // folder) — the check-16/round-17 "Tom has ZERO hover images" claim
-// does not reproduce; they are in team.ts now. Chris's 3 hover images
-// match team.ts already (IMG_4901, -.jpeg, 5be8c4da...).
-export function TeamCard({ member, fixedFunIndex }: { member: TeamMember; fixedFunIndex?: number }) {
+// does not reproduce; they are in team.ts now.
+export function TeamCard({ member }: { member: TeamMember }) {
   const fun = member.hoverImages ?? [];
-  // The recorded live fun photo: pool index 2 for every member (Tom on
-  // /about is index 1 — passed in by the About page). Pinned in SSR and
-  // on every load, so the same member shows the same fun photo always.
-  const fixedIndex =
-    fixedFunIndex !== undefined
-      ? Math.max(0, Math.min(fixedFunIndex, fun.length - 1))
-      : fun.length > 2
-        ? 2
-        : 0;
-  const [funIndex, setFunIndex] = useState(fixedIndex);
+  const [funIndex, setFunIndex] = useState(0);
   const cycleRef = useRef<number | null>(null);
   const stopCycle = () => {
     if (cycleRef.current !== null) {
@@ -180,7 +186,7 @@ export function TeamCard({ member, fixedFunIndex }: { member: TeamMember; fixedF
       cycleRef.current = null;
     }
   };
-  // Hover-only flick-through (live profileHover on mouseenter): 200ms,
+  // Live profileHover (Alpine, inline in the live HTML): 200ms,
   // advancing from the current index (live does NOT reset to 0 on
   // enter); mouseleave clears it, leaving the last photo shown.
   const startCycle = () => {
@@ -190,7 +196,15 @@ export function TeamCard({ member, fixedFunIndex }: { member: TeamMember; fixedF
       setFunIndex((i) => (i + 1) % fun.length);
     }, 200);
   };
-  useEffect(() => stopCycle, []);
+  // Live profileHover starts the 200ms flick-through at page init
+  // (index 0) and runs it until the first mouseleave — that interval
+  // is why the visible fun photo differs from load to load on the
+  // real site, and the replica behaves the same way.
+  useEffect(() => {
+    startCycle();
+    return stopCycle;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const portraitAlt = member.portraitAlt ?? `${member.short} portrait madebyshape`;
   return (
     <div className="r8-team-card" onMouseEnter={startCycle} onMouseLeave={stopCycle}>
@@ -248,13 +262,18 @@ export function TeamCard({ member, fixedFunIndex }: { member: TeamMember; fixedF
 // Male-Profile-Placeholder portrait and the "You / Want to work at Shape?"
 // chip — no fun photos, but WITH the lime "+" control like every live
 // profile card (verified in the live /about HTML).
+// Round 20: the covering link is named "You's profile" — live's link
+// carries only the sr-only "You's profile" text, so "Want to work at
+// Shape?" is PLAIN TEXT (the chip), not a link. The replica's
+// aria-label used to read "Want to work at Shape?", which made the
+// accessibility tree hold a link of that name.
 const YOU_PLACEHOLDER =
   "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Male-Profile-Placeholder.jpg?w=400&h=533&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706004348&s=347928037c7bcb7846e8fd704a321982";
 
 function YouCard() {
   return (
     <div className="r8-team-card">
-      <a href="/about/want-to-work-at-madebyshape/" className="r8-team-card-link" aria-label="Want to work at Shape?">
+      <a href="/about/want-to-work-at-madebyshape/" className="r8-team-card-link" aria-label="You's profile">
         <span className="sr-only">You's profile</span>
       </a>
       <div className="r8-team-card-controls">
@@ -315,44 +334,52 @@ function MeetYouCell() {
   );
 }
 
-// Looping carousel of the team cards; the set is rendered twice so it
-// cycles seamlessly. youCardIndex places the "You" want-to-work card at
-// that position in the set instead of at the end: the live /about/
-// carousel's first visible set is Nick / Roxie / Kerry / "You", so the
-// About page passes the rotated member order with youCardIndex 3 and
-// initialIndex 0 — the SSR HTML then starts on Nick with no
-// hydration-dependent jump.
+// Looping carousel of the team cards. youCardIndex places the "You"
+// want-to-work card at that position in the set instead of at the end:
+// the live /about/ carousel's first visible set is Nick / Roxie /
+// Kerry / "You", so the About page passes the rotated member order
+// with youCardIndex 3 and initialIndex 0 — the SSR HTML then starts
+// on Nick with no hydration-dependent jump.
 // Round 18 (2026-12-09, fresh live /about/ HTML ~/workspace/r18/):
 // the live team carousel (js-carousel-189) has NO Previous/Next Slide
 // links — the 4 prev/next pairs on live belong to other carousels
 // (stats 308025, reviews 345540, blog 420757, awards 195) — so the
 // controls are removed here (this carousel is only used by /about/).
-// fixedFunIndexBySlug overrides the pinned fun photo per member (the
-// About page passes Tom: 1 — live's recorded /about snapshot; the
-// default everywhere else is pool index 2).
+// Round 20 (2026-12-09, check 19): the live /about/ DOM holds the
+// first 8 team members twice — 24 cards total, 14 "MadeByShape" links
+// (the live Swiper's loop mode clones slides client-side; its clones
+// are NOT aria-hidden, so they count in the accessibility tree).
+// duplicateFirst duplicates that many LEADING members after the full
+// set, rendered only after mount like live's client-side clones and
+// NOT aria-hidden, so the /about carousel has 24 cards and 14
+// "MadeByShape" links in the accessibility tree, as on live. The
+// About page passes duplicateFirst={8}: the first 8 of its rotated
+// order (Nick, Roxie, Kerry, Andy, Jason, Tom, Jo, Mike — LinkedIn
+// among them: Kerry, Andy, Tom = 3 extra links, 11 + 3 = 14). The old
+// round-16 full-set duplication (all 16 slides again, aria-hidden)
+// is gone: live clones 8 slides, not the whole set.
 export function TeamCarousel({
   members,
   showYouCard = false,
   initialIndex = 0,
   youCardIndex,
-  fixedFunIndexBySlug,
+  duplicateFirst,
 }: {
   members: TeamMember[];
   showYouCard?: boolean;
   initialIndex?: number;
   youCardIndex?: number;
-  fixedFunIndexBySlug?: Record<string, number>;
+  duplicateFirst?: number;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
   const [index] = useState(initialIndex);
   const [slideW, setSlideW] = useState(0);
-  // Round 16: the loop's duplicate slide set is rendered ONLY after mount
+  // Round 20: the loop-clone slides are rendered ONLY after mount
   // (client-side), exactly as live does — Swiper loop mode clones slides
-  // client-side, so the live initial HTML holds ONE set (82 hover imgs on
-  // /about; the replica's SSR HTML had the set twice: 164). The duplicate
-  // slides are aria-hidden, as Swiper marks its clones, so the browser's
-  // visible/accessible count per member stays at the live single-set count.
+  // client-side, so the live initial HTML holds ONE set (90 hover imgs
+  // on /about). The clones are NOT aria-hidden: live's clones count in
+  // the accessibility tree (24 cards, 14 "MadeByShape" links on /about).
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
@@ -367,41 +394,47 @@ export function TeamCarousel({
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  const slides = (keyPrefix: string, duplicate = false) => {
-    const items: ({ kind: "member"; member: TeamMember } | { kind: "you" })[] =
-      members.map((m) => ({ kind: "member" as const, member: m }));
-    if (showYouCard) {
-      const at =
-        youCardIndex === undefined
-          ? items.length
-          : Math.max(0, Math.min(youCardIndex, items.length));
-      items.splice(at, 0, { kind: "you" });
-    }
-    return (
-      <>
-        {items.map((item, i) =>
-          item.kind === "you" ? (
-            <div
-              key={`${keyPrefix}-you`}
-              className="r8-carousel-slide"
-              aria-hidden={duplicate || undefined}
-            >
-              <YouCard />
-            </div>
-          ) : (
-            <div
-              key={`${keyPrefix}-${item.member.slug}`}
-              className="r8-carousel-slide"
-              ref={keyPrefix === "a" && i === 0 ? slideRef : undefined}
-              aria-hidden={duplicate || undefined}
-            >
-              <TeamCard member={item.member} fixedFunIndex={fixedFunIndexBySlug?.[item.member.slug]} />
-            </div>
+  const items: ({ kind: "member"; member: TeamMember } | { kind: "you" })[] =
+    members.map((m) => ({ kind: "member" as const, member: m }));
+  if (showYouCard) {
+    const at =
+      youCardIndex === undefined
+        ? items.length
+        : Math.max(0, Math.min(youCardIndex, items.length));
+    items.splice(at, 0, { kind: "you" });
+  }
+  // The live Swiper loop clones: the first `duplicateFirst` MEMBERS
+  // (the "You" card is not a member and is never cloned), appended
+  // after the full set in render order.
+  const duplicateMembers =
+    duplicateFirst === undefined
+      ? []
+      : items
+          .filter(
+            (item): item is { kind: "member"; member: TeamMember } =>
+              item.kind === "member"
           )
-        )}
-      </>
-    );
-  };
+          .slice(0, Math.max(0, duplicateFirst));
+
+  const slides = (keyPrefix: string) => (
+    <>
+      {items.map((item, i) =>
+        item.kind === "you" ? (
+          <div key={`${keyPrefix}-you`} className="r8-carousel-slide">
+            <YouCard />
+          </div>
+        ) : (
+          <div
+            key={`${keyPrefix}-${item.member.slug}`}
+            className="r8-carousel-slide"
+            ref={keyPrefix === "a" && i === 0 ? slideRef : undefined}
+          >
+            <TeamCard member={item.member} />
+          </div>
+        )
+      )}
+    </>
+  );
 
   return (
     <div>
@@ -416,7 +449,16 @@ export function TeamCarousel({
           }}
         >
           {slides("a")}
-          {mounted && slides("b", true)}
+          {/* Round 20: live's Swiper loop clones (first 8 members),
+              rendered only after mount like live's client-side clones
+              and NOT aria-hidden — live's clones count in the
+              accessibility tree (24 cards, 14 "MadeByShape" links). */}
+          {mounted &&
+            duplicateMembers.map((item) => (
+              <div key={`b-${item.member.slug}`} className="r8-carousel-slide">
+                <TeamCard member={item.member} />
+              </div>
+            ))}
         </div>
       </div>
       {/* Round 18: no Previous/Next Slide links — the live team
@@ -441,7 +483,7 @@ export default function TeamPage() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: TEAM_HOVER_STACK_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: TEAM_HOVER_STACK_CSS + TEAM_HERO_CSS }} />
       <section className="page-hero">
         <div className="container" style={{ textAlign: "center" }}>
           {/* Live /meet-the-team/ hero: the H1 is the small "• Meet the
@@ -458,7 +500,11 @@ export default function TeamPage() {
             className="section-title"
             style={{
               textAlign: "center",
-              fontSize: "clamp(40px, 6vw, 88px)",
+              // Round 20 (item 13): live's H2 is 2xl:text-6xl = 60px at
+              // 1920px (2 lines in its 768px max-width); the old 88px
+              // max wrapped to 3 lines and pushed the member names
+              // below the fold at 1920x1000.
+              fontSize: "clamp(40px, 6vw, 60px)",
               lineHeight: 1,
               maxWidth: 768,
               margin: "0 auto",

@@ -92,7 +92,6 @@ function TestimonialCell({ t, i }: { t: Testimonial; i: number }) {
               <video
                 src={t.videoMp4}
                 data-local-video={modalId}
-                title={t.name + " testimonial video"}
                 loop
                 playsInline
                 preload="metadata"
@@ -100,7 +99,6 @@ function TestimonialCell({ t, i }: { t: Testimonial; i: number }) {
             ) : (
               <iframe
                 src={"https://player.vimeo.com/video/" + t.videoId + "?autoplay=0&loop=1&autopause=0&mute=1&controls=0"}
-                title={t.name + " testimonial video"}
                 allow="autoplay; fullscreen"
                 allowFullScreen
               />
@@ -266,12 +264,14 @@ export default function TestimonialsPage() {
             ))}
           </div>
 
-          <nav className="r17-pager" aria-label="Pagination">
+          {/* Round 20: live has no <nav aria-label="Pagination"> around the
+              pagination (its only <nav> is the header) — plain div. */}
+          <div className="r17-pager">
             <span className="r17-page-current" aria-current="page">1</span>
             <a href="/testimonials/p2/">2</a>
             <a href="/testimonials/p3/">3</a>
             <a href="/testimonials/p2/" aria-label="Next page">&rarr;<span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Next page</span></a>
-          </nav>
+          </div>
         </div>
       </section>
 

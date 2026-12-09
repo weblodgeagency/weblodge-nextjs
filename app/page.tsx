@@ -77,6 +77,18 @@ export default function Home() {
 
   return (
     <>
+      {/* Round 20 (live-measured 2026-12-09, 1440x900): the live hero
+          video sits 19px lower (y=160 vs 141) because the live header is
+          a floating pill (bottom y=92) while the replica header bar ends
+          at y=77 — the hero's own top padding is the same. Push the hero
+          down 19px at desktop widths. The live testimonial image is
+          60vh tall (540px at a 900px viewport; 40vh at md), not 16:9. */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            "@media (min-width:1024px){section.hero#showreel{padding-top:83px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}",
+        }}
+      />
       {/* ---------- HERO ---------- */}
       <section className="hero" id="showreel">
         <div className="container">
@@ -147,6 +159,15 @@ export default function Home() {
               {/* Live hero pill: an <a href="#"> LINK (r16/home.html,
                   modal 430895), not a button — same for the expertise
                   pill below (modal 430950). Click opens the Andy modal. */}
+              {/* Live hero pill (round 20, measured 2026-12-09, 1440x900):
+                  255.5x68, two lines — "Hear from Andy" / "Co-Founder of
+                  Shape" (16px, second line font-light grey) — white
+                  rounded-full pill, 56px photo circle with the white play
+                  triangle overlaid, padding 6px 32px 6px 6px, sitting
+                  24px from the video panel's right/bottom edges
+                  (bottom:24px; right:24px). The replica's old pill was a
+                  single 395px-wide line ("Hear from Andy — Co-Founder of
+                  Shape", 15px, 36px photo, bottom/right 20px). */}
               <a
                 href="#"
                 className="hero-showreel-btn"
@@ -154,10 +175,48 @@ export default function Home() {
                   e.preventDefault();
                   setAndyOpen(true);
                 }}
+                style={{
+                  position: "absolute",
+                  bottom: 24,
+                  right: 24,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  borderRadius: 999,
+                  padding: "6px 32px 6px 6px",
+                  background: "#ffffff",
+                  fontSize: 16,
+                  fontWeight: 400,
+                  lineHeight: 1.25,
+                  letterSpacing: "-0.025em",
+                  boxShadow: "none",
+                  textDecoration: "none",
+                }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={ANDY_PHOTO} alt="Andy" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover", verticalAlign: "middle", marginRight: 8 }} />
-                Hear from Andy — Co-Founder of Shape
+                <span
+                  style={{
+                    position: "relative",
+                    width: 56,
+                    height: 56,
+                    marginRight: 12,
+                    borderRadius: "50%",
+                    overflow: "hidden",
+                    flexShrink: 0,
+                    background: "#4b5563",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <svg width="12" height="16" viewBox="0 0 384 512" fill="#ffffff" aria-hidden="true" style={{ position: "relative", zIndex: 1 }}>
+                    <path d="M384 256L0 32v448l384-224z" />
+                  </svg>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ANDY_PHOTO} alt="Shape April 2022 HR 186" width={56} height={56} style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                </span>
+                <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                  <span>Hear from Andy</span>
+                  <span style={{ fontWeight: 300, color: "#9ca3af" }}>Co-Founder of Shape</span>
+                </span>
               </a>
             </div>
 
@@ -226,34 +285,21 @@ export default function Home() {
             <div className="statement-label">
               <span className="dot" /> Who are we?
             </div>
-            {/* Live "Who are we?" heading (round 15): an h2 whose copy
+            {/* Live "Who are we?" heading (round 15/20): an h2 whose copy
                 carries inline links — "web design" (/web-design/) and
                 "branding agency" (/branding/), both target=_blank with
                 rel="noreferrer noopener" as live — followed by the
                 "About Shape" lime pill AND the "Meet the Team" text link
-                (live: /meet-the-team/, link style with arrow). */}
+                (live: /meet-the-team/, link style with arrow). Round 20:
+                the spaces around the links are plain JSX text (no
+                {" "} fragments) so the emitted HTML carries them as
+                part of the text nodes — exactly as live's
+                "<p>An independent <a>web design</a> and <a>branding
+                agency</a> in Manchester ..." — instead of isolated
+                space nodes bracketed by <!-- --> comments. */}
             <div>
               <h2 className="statement-text">
-                An independent{" "}
-                <a
-                  href="https://madebyshape.co.uk/web-design/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  style={{ textDecoration: "underline" }}
-                >
-                  web design
-                </a>{" "}
-                and{" "}
-                <a
-                  href="https://madebyshape.co.uk/branding/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  style={{ textDecoration: "underline" }}
-                >
-                  branding agency
-                </a>{" "}
-                in Manchester set up in 2010 who care, build relationships,
-                have industry experience, and win awards.
+                An independent <a href="https://madebyshape.co.uk/web-design/" target="_blank" rel="noreferrer noopener" style={{ textDecoration: "underline" }}>web design</a> and <a href="https://madebyshape.co.uk/branding/" target="_blank" rel="noreferrer noopener" style={{ textDecoration: "underline" }}>branding agency</a> in Manchester set up in 2010 who care, build relationships, have industry experience, and win awards.
               </h2>
               <div className="statement-actions">
                 <GooeyButton href="/about/">About Shape</GooeyButton>
@@ -267,14 +313,18 @@ export default function Home() {
       </section>
 
       {/* ---------- CLIENT LOGO MARQUEE ---------- */}
-      <section className="logo-marquee" aria-label="Our clients">
+      {/* Round 20: plain <div>, not a <section aria-label="Our clients">
+          — a labelled <section> is an implicit region landmark, and the
+          live site wraps its logo marquee in no region at all (plain
+          div, no aria-label). */}
+      <div className="logo-marquee">
         <div className="logo-marquee-track">
           {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((src, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={i} src={src} alt="" loading="lazy" style={{ height: 56, width: "auto" }} />
           ))}
         </div>
-      </section>
+      </div>
 
       {/* ---------- WORK ---------- */}
       <section id="work">
@@ -482,8 +532,9 @@ export default function Home() {
           the whole image and opens modal 426302 (Vimeo 743096229 — Vimeo
           title "Stoneletters Testimonial.mp4", the dark-blue STONELETTERS
           title card), with a lime play circle bottom-left, the quote
-          overlaid top-left on white, and Hannah's author chip bottom-right
-          on white. A lime "Play video" pill below the image opens the same
+          overlaid top-left on white, and Hannah's author chip top-left
+          under the quote (round 20: live geometry — the chip is NOT
+          bottom-right). A lime "Play video" pill below the image opens the same
           modal (hidden below lg on live, where the full-area link is the
           affordance). Round 13 replaces the old side-by-side layout +
           "▶ Play video" button, which wrongly opened 822986690 (the
@@ -492,7 +543,7 @@ export default function Home() {
         <div className="container">
           <div style={{ position: "relative" }}>
             <div aria-hidden="true" style={{ position: "absolute", top: -48, left: 0, width: "100%", height: 320, background: "#010202", borderRadius: "24px 24px 0 0" }} />
-            <div style={{ position: "relative", borderRadius: 24, overflow: "hidden", aspectRatio: "16/9", background: "var(--panel)" }}>
+            <div className="testimonial-img" style={{ position: "relative", borderRadius: 24, overflow: "hidden", background: "var(--panel)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={STONELETTERS_IMAGE} alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
               {/* Full-area link opening modal 426302 (Vimeo 743096229).
@@ -513,8 +564,17 @@ export default function Home() {
                   </svg>
                 </span>
               </a>
-              {/* Quote overlay, top-left on white (live gooey text). */}
-              <div style={{ position: "absolute", top: 0, left: 0, zIndex: 20, pointerEvents: "none", margin: 24, maxWidth: "min(640px, 88%)" }}>
+              {/* Quote + author chip, top-left column on white (round 20,
+                  live geometry 2026-12-09, 1440x900: the column sits
+                  40px in from the image's top-left corner; the author
+                  chip hangs directly under the quote, and "Hannah
+                  Wessel" is VISIBLE TEXT above "Co-Founder,
+                  Stoneletters" — exactly where live shows it. Live chip:
+                  48px rounded photo, 16px name, 14px font-light grey
+                  role, 16px padding, 12px gap. The old bottom-right
+                  chip (56px circle photo, 15px name) did not match
+                  live, where the name sits top-left under the quote. */}
+              <div style={{ position: "absolute", top: 40, left: 40, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(640px, 88%)" }}>
                 <svg width="20" height="13" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ color: "#010202", background: "#ffffff", padding: "6px 8px 0", width: 34, height: 22, boxSizing: "content-box" }}>
                   <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
                 </svg>
@@ -525,15 +585,15 @@ export default function Home() {
                   <br />
                   could have imagined
                 </div>
-              </div>
-              {/* Author chip, bottom-right on white. */}
-              <div style={{ position: "absolute", bottom: 0, right: 0, zIndex: 30, display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "24px 0 0 0", padding: "16px 24px 16px 16px", pointerEvents: "none" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HANNAH_PHOTO} alt="Hannah Wessel" loading="lazy" style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }} />
-                <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.3 }}>
-                  <span style={{ fontWeight: 600, fontSize: 15 }}>Hannah Wessel</span>
-                  <span style={{ fontWeight: 300, fontSize: 14, color: "#666666" }}>Co-Founder, Stoneletters</span>
-                </span>
+                {/* Author chip, attached under the quote. */}
+                <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", padding: 16, marginTop: -1, pointerEvents: "none" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={HANNAH_PHOTO} alt="Hannah Wessel" loading="lazy" style={{ width: 48, height: 48, borderRadius: 8, objectFit: "cover" }} />
+                  <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                    <span style={{ fontSize: 16 }}>Hannah Wessel</span>
+                    <span style={{ fontWeight: 300, fontSize: 14, color: "#9ca3af" }}>Co-Founder, Stoneletters</span>
+                  </span>
+                </div>
               </div>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>

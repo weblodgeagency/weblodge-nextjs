@@ -102,11 +102,27 @@ export default function CulturePage() {
 .r17-car-btn:hover{background:var(--lime);color:#010202;border-color:var(--lime)}
 .r17-blog-title{display:block;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
 
-.r17-culture-hero{position:relative;text-align:center;overflow:hidden;padding:40px 0;display:flex;flex-direction:column;justify-content:center;min-height:560px}
-@media(min-width:1024px){.r17-culture-hero{min-height:max(640px,calc(100vh - 96px))}}
+/* Round 20: live /culture hero (fresh live HTML + CSS, 1440x900):
+   container is h-screen-fix (100vh) | md:h-screen-fix-80 (80vh) |
+   lg:h-screen-fix + lg:min-h-160 (640px) = 900px tall; replica was
+   min-height max(640px, 100vh-96px) = 804px, shifting every %-positioned
+   image. Live breakpoints are 768/1024/1280/1450(2xl)/1800/2100(4xl).
+   Image widths per live outer-div classes (w-24|md:w-40|2xl:w-60|4xl:w-80
+   etc. — 1rem=16px): img-0 96/160/240/320, img-1 80/224/320/384,
+   img-2 hidden below lg, 96/160/240, img-3 128/160/240, img-4 80/160/240,
+   img-5 80/112/160, img-6 80/128/160. Live H1 is text-2-5xl (36px) |
+   md:text-7vw | lg:text-5vw (=72px @1440), leading-0.9 — the plain
+   .page-hero h1 clamp rendered 86.4px, so use the higher-specificity
+   selector. */
+.r17-culture-hero{position:relative;text-align:center;overflow:hidden;padding:0;display:flex;flex-direction:column;justify-content:center;height:100vh;min-height:560px}
+@media(min-width:768px){.r17-culture-hero{height:80vh}}
+@media(min-width:1024px){.r17-culture-hero{height:100vh;min-height:640px}}
 .r17-culture-hero h1{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.page-hero h1.r17-culture-h1{font-size:36px;line-height:.9}
+@media(min-width:768px){.page-hero h1.r17-culture-h1{font-size:7vw}}
+@media(min-width:1024px){.page-hero h1.r17-culture-h1{font-size:5vw}}
 .r17-hero-collage{position:absolute;inset:0;pointer-events:none}
-.r17-hero-collage img{position:absolute;border-radius:16px;object-fit:cover;aspect-ratio:3/2}
+.r17-hero-collage img{position:absolute;border-radius:12px;object-fit:cover;aspect-ratio:3/2}
 .r17-hero-img-0{left:-40px;top:66.666%;width:96px}
 .r17-hero-img-1{left:16px;top:40px;width:80px}
 .r17-hero-img-2{display:none}
@@ -114,6 +130,14 @@ export default function CulturePage() {
 .r17-hero-img-4{right:16px;bottom:0;width:80px}
 .r17-hero-img-5{right:16px;top:-32px;width:80px}
 .r17-hero-img-6{right:50%;top:-56px;width:80px}
+@media(min-width:768px){
+.r17-hero-img-0{width:160px}
+.r17-hero-img-1{width:224px}
+.r17-hero-img-3{width:160px}
+.r17-hero-img-4{width:160px}
+.r17-hero-img-5{width:112px}
+.r17-hero-img-6{width:128px}
+}
 @media(min-width:1024px){
 .r17-hero-img-0{left:-40px;top:66.666%;width:160px}
 .r17-hero-img-1{left:80px;top:80px;width:224px}
@@ -122,12 +146,21 @@ export default function CulturePage() {
 .r17-hero-img-4{right:40px;bottom:0;width:160px}
 .r17-hero-img-5{right:240px;bottom:80px;top:auto;width:112px}
 .r17-hero-img-6{right:50%;top:-56px;width:128px}
+.r17-hero-collage img{border-radius:16px}
 }
-@media(min-width:1536px){
+@media(min-width:1450px){
 .r17-hero-img-0{width:240px}
 .r17-hero-img-1{width:320px}
 .r17-hero-img-2{width:160px}
 .r17-hero-img-3{width:240px}
+}
+@media(min-width:2100px){
+.r17-hero-img-0{width:320px}
+.r17-hero-img-1{width:384px}
+.r17-hero-img-2{width:240px}
+.r17-hero-img-4{width:240px}
+.r17-hero-img-5{width:160px}
+.r17-hero-img-6{width:160px}
 }
 .r17-stat-wrap{position:relative;margin-bottom:96px}
 .r17-stat-photo{position:relative;border-radius:24px;overflow:hidden}
@@ -219,9 +252,13 @@ export default function CulturePage() {
           <span className="section-label" style={{ justifyContent: "center" }}>
             <span className="dot" /> Culture
           </span>
-          <h1>A talented bunch of humans that love what we do</h1>
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
-            <a className="btn btn-primary" href="#423758">I&rsquo;m intrigued</a>
+          <h1 className="r17-culture-h1">A talented bunch of <br /> humans that love <br /> what we do</h1>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 20 }}>
+            {/* Round 20: live pill is a GooeyButton with a 36px icon circle
+                holding the small arrow SVG (path M328 96…, rotate-90) at its
+                right edge — the replica had no icon. Live pill is py-2 px-5
+                (~36px tall); the circle sits half outside its right edge. */}
+            <a className="btn btn-primary" href="#423758" style={{ position: "relative", padding: "8px 20px", marginRight: 32 }}>I&rsquo;m intrigued<span style={{ position: "absolute", right: -32, top: "50%", marginTop: -18, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 36, height: 36, borderRadius: "50%", background: "rgba(1,2,2,0.12)", flexShrink: 0 }}><svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" style={{ transform: "rotate(90deg)" }}><path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" /></svg></span></a>
           </div>
         </div>
       </section>

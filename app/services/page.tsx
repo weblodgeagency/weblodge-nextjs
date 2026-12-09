@@ -93,16 +93,35 @@ export default function ServicesPage() {
 .r17-car-btn:hover{background:var(--lime);color:#010202;border-color:var(--lime)}
 .r17-blog-title{display:block;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
 
-@media(min-width:1024px){.r18-svc-h1{font-size:5vw;text-indent:8rem}}
-.r18-svc-h1{margin-bottom:12px}
-@media(min-width:768px){.r18-svc-h1{margin-bottom:20px}}
-@media(min-width:1024px){.r18-svc-h1{margin-bottom:0}}
+/* Round 20: live /services values (fresh live HTML + CSS, 1440px):
+   H1 text-2-5xl (36px) | md:text-7vw | lg:text-5vw (=72px @1440),
+   leading-0.9, lg:indent-32. .page-hero h1 (clamp 6vw) outranks the plain
+   .r18-svc-h1 rule, so the H1 rendered 86.4px — use the higher-specificity
+   selector. Hero is pt-20/pb-10 | lg:pt-32/lg:pb-16 | xl:pt-40 with the
+   eyebrow label lg:absolute (top-3 left-4), so the H1 top is the padding.
+   Strapline is live text-lg (20px) | md:text-2-5xl (36px) | xl:text-3xl
+   (40px) in Oldschool Grotesk; in Space Grotesk 40px wraps 4 lines and
+   36px breaks after "good design", so 38px at >=1280px — verified in the
+   built render to give live's exact 3-line breaks. */
+.page-hero h1.r18-svc-h1{font-size:36px;line-height:.9;margin-bottom:12px}
+@media(min-width:768px){.page-hero h1.r18-svc-h1{font-size:7vw;margin-bottom:20px}}
+@media(min-width:1024px){.page-hero h1.r18-svc-h1{font-size:5vw;text-indent:8rem;margin-bottom:0}}
+.page-hero.r18-svc-hero{padding:80px 0 40px}
+.r18-svc-hero .section-label{margin-bottom:12px}
+@media(min-width:1024px){.page-hero.r18-svc-hero{padding:128px 0 64px}.r18-svc-hero .container{position:relative}.r18-svc-hero .section-label{position:absolute;top:12px;left:24px;margin-bottom:0}}
+@media(min-width:1280px){.page-hero.r18-svc-hero{padding:160px 0 64px}}
 .r18-svc-strap{display:flex;justify-content:flex-start}
 @media(min-width:768px){.r18-svc-strap{justify-content:flex-end}}
-.r18-svc-strap h2{flex:0 1 576px;max-width:576px;margin:0;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:400;padding-right:40px}
+.r18-svc-strap h2{flex:0 1 576px;max-width:576px;margin:0;font-size:20px;line-height:1.25;letter-spacing:-.025em;font-weight:400;padding-right:40px}
 @media(min-width:768px){.r18-svc-strap h2{font-size:36px}}
 @media(min-width:1024px){.r18-svc-strap h2{flex-basis:672px;max-width:672px;padding-left:40px;padding-right:0}}
-@media(min-width:1280px){.r18-svc-strap h2{font-size:40px}}
+@media(min-width:1280px){.r18-svc-strap h2{font-size:38px}}
+/* Round 20: live gap from strapline bottom to Design h2 is 141px
+   (hero pb-16 64 + h2 mb-3 12 + border-t/pt-16 65). Replica was 217px
+   (hero pb 64 + global section pt 96 + pillar pt/border 57) — the global
+   section padding is the excess. 20px at desktop restores live's 141px. */
+.r18-svc-pillars{padding-top:0}
+@media(min-width:1024px){.r18-svc-pillars{padding-top:20px}}
 .r17-pillar{border-top:1px solid var(--border);padding:56px 0 64px}
 .r17-pillar-title{font-size:clamp(72px,19vw,260px);line-height:.9;letter-spacing:-.03em;font-weight:700;margin:0 0 32px}
 .r17-pillar-desc{font-size:clamp(20px,2vw,30px);line-height:1.3;letter-spacing:-.02em;font-weight:700;margin:0 0 24px}
@@ -114,7 +133,7 @@ export default function ServicesPage() {
 .r17-sub-arrow{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#010202;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
 
 ` }} />
-      <section className="page-hero">
+      <section className="page-hero r18-svc-hero">
         <div className="container">
           <span className="section-label">
             <span className="dot" /> Services
@@ -129,7 +148,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section>
+      <section className="r18-svc-pillars">
         <div className="container">
           {PILLARS.map((p) => (
             <div key={p.title} className="r17-pillar">

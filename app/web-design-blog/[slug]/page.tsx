@@ -444,7 +444,7 @@ function renderBlock(b: BlogPostBlock, i: number) {
                     loop
                     playsInline
                     preload="auto"
-                    style={{ width: "100%", height: "100%", border: 0, objectFit: "cover" }}
+                    style={{ width: "100%", height: "100%", border: 0, objectFit: "cover", background: "#000000" }}
                   />
                   {/* Live: clicking anywhere on the video closes the modal. */}
                   <div
@@ -509,13 +509,20 @@ function renderBlock(b: BlogPostBlock, i: number) {
               </div>
             </div>
           </div>
+          {/* Round 20: black video box, as on live — the old light-grey
+              panel background (var(--panel), #f5f5f5) showed as a blank
+              light-grey box whenever the video had not loaded a frame
+              yet; live's loaded preview reads as a black box, so the
+              block is black from first paint and the video loads
+              eagerly (preload="auto", as the modal video already did)
+              so it actually shows/plays instead of sitting blank. */}
           <div
             style={{
               position: "relative",
               borderRadius: 16,
               overflow: "hidden",
               aspectRatio: "16 / 9",
-              background: "var(--panel)",
+              background: "#000000",
             }}
           >
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
@@ -526,8 +533,8 @@ function renderBlock(b: BlogPostBlock, i: number) {
               muted
               loop
               playsInline
-              preload="metadata"
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              preload="auto"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block", background: "#000000" }}
             />
             {/* Live in-post video overlay (wrapped.html): a bare full-area
                 <a> with only the lime play circle — NO text and NO
@@ -849,7 +856,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}",
+            ".post-hero{position:relative}.post-hero-inner{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between}.post-hero-copy{position:relative;z-index:20;order:2;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.post-hero-card{width:100%;background:transparent;border-radius:0 24px 24px 0;padding:16px 16px 0}.post-hero-byline{padding:24px 16px 0}.post-hero-photo{position:relative;order:1;width:100%;height:240px}.post-hero-photo-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#f5f5f5}.post-hero-photo-inner img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:640px){.post-hero-photo{height:384px}}@media (min-width:768px){.post-hero-inner{min-height:560px}.post-hero-copy{order:1;width:43.75%}.post-hero-card{background:#fff;padding:40px 24px 40px 0;box-shadow:0 24px 48px rgba(0,0,0,0.08)}.post-hero-byline{padding:32px 0 0}.post-hero-photo{position:absolute;top:0;right:0;height:100%;order:2;padding-left:31.25%}.post-hero-photo-inner{border-radius:24px 0 0 24px}}/* Round 20: live H1 (wrapped.html) is leading-none with a first-line indent — lg:indent-32 (128px) at >=1024px, xl:indent-40 (160px) at >=1280px — and md:pl-2 (8px). The indent is what wraps 'Shape Wrapped 2026: A Year at MadeByShape' into the live 3 lines ('Shape Wrapped' / '2026: A Year at' / 'MadeByShape'); without it the replica wraps in 2. */.post-hero-card h1{padding-left:0}@media (min-width:768px){.post-hero-card h1{padding-left:8px}}@media (min-width:1024px){.post-hero-card h1{text-indent:128px}}@media (min-width:1280px){.post-hero-card h1{text-indent:160px}}",
         }}
       />
       <section className="page-hero post-hero">
@@ -865,8 +872,8 @@ export default async function BlogPostPage({
                 <h1
                   style={{
                     color: "#1a1b1e",
-                    fontSize: "clamp(32px, 3.4vw, 56px)",
-                    lineHeight: 1.05,
+                    fontSize: "clamp(32px, 3.4vw, 60px)",
+                    lineHeight: 1,
                     letterSpacing: "-0.025em",
                     fontWeight: 700,
                     margin: 0,
@@ -914,7 +921,7 @@ export default async function BlogPostPage({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap}.post-toc{flex:0 0 300px}.post-article{flex:1 1 0}.post-share-rail{display:block;flex:0 0 auto;position:sticky;top:112px}}.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}@media(min-width:1800px){.bv-modal-stack{max-width:1280px}}.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}",
+            ".post-layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.post-toc{flex:1 1 100%;order:1}.post-article{flex:1 1 100%;order:2;min-width:0}.post-share-rail{display:none;order:3}@media(min-width:1024px){.post-layout{flex-wrap:nowrap;gap:32px}.post-toc{flex:0 0 352px}.post-article{flex:0 1 808px}.post-share-rail{display:block;flex:0 0 34px;position:sticky;top:112px}}/* Round 20: live column geometry (measured 2026-12-09, 1440x900) — TOC panel 352 wide, article 808 wide starting x=448, share-rail content at x=1288 (34 wide). The old 300px TOC + 40px gaps + flex:1 article gave a 893.7px article, so the inline video rendered 893.7x502.7 instead of live's 808x454.5. The article is flex:0 1 808px (808 at desktop, shrinking below it on narrower screens) so it cannot grow past live's width. */.bv-play-circle{position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:999px;background:var(--lime);color:var(--text);display:flex;align-items:center;justify-content:center}.bv-play-circle svg{width:12px;height:12px}@media(min-width:768px){.bv-play-circle{width:64px;height:64px}.bv-play-circle svg{width:16px;height:16px}}@media(min-width:1024px){.bv-play-circle{left:24px;bottom:24px}}[data-bv-modal].showreel-modal{align-items:center;justify-content:center;padding:0;background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){[data-bv-modal].showreel-modal{background:rgba(245,245,245,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){[data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}@media(min-width:768px){.dark [data-bv-modal].showreel-modal{background:rgba(38,40,44,0.9);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}@media(min-width:1280px){.dark [data-bv-modal].showreel-modal{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[data-bv-modal] .showreel-modal-inner{max-width:none;width:100%;border-radius:16px;background:transparent}@media(min-width:1024px){[data-bv-modal] .showreel-modal-inner{border-radius:24px}}.bv-modal-stack{position:relative;width:93.75%;max-width:1152px;display:flex;flex-direction:column;align-items:center}@media(min-width:1800px){.bv-modal-stack{max-width:1280px}}.bv-modal-panel-wrap{position:relative;width:93.75%}.bv-modal-controls{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0;pointer-events:none;opacity:1}.bv-cursor{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:999px;background:var(--lime);color:#010202;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:200}.bv-cursor-on{display:flex}@media(max-width:1279px){.bv-cursor.bv-cursor-on{display:none}}",
         }}
       />
       <section className="sharing">
@@ -1094,7 +1101,7 @@ export default async function BlogPostPage({
             topmost, clickable ones. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';modal.style.zIndex='101';if(playBtn)playBtn.style.pointerEvents='auto';if(muteBtn)muteBtn.style.pointerEvents='auto';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();}function close(){player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';modal.style.zIndex='';if(playBtn)playBtn.style.pointerEvents='none';if(muteBtn)muteBtn.style.pointerEvents='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
+            __html: `(function(){function q(s,r){return (r||document).querySelector(s);}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}function curEl(){return q('#bv-cursor');}function showCur(e){var c=curEl();if(!c)return;c.classList.add('bv-cursor-on');if(e&&e.clientX>0&&e.clientY>0){c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';}}function hideCur(){var c=curEl();if(!c)return;c.classList.remove('bv-cursor-on');}document.addEventListener('mousemove',function(e){var c=curEl();if(c&&c.classList.contains('bv-cursor-on')){c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';}});qa('[data-bv]').forEach(function(wrap){var id=wrap.getAttribute('data-bv');var modal=q('[data-bv-modal="'+id+'"]');var player=q('[data-bv-player="'+id+'"]');var playBtn=q('[data-bv-play="'+id+'"]');var muteBtn=q('[data-bv-mute="'+id+'"]');var playIcon=q('[data-bv-play-icon="'+id+'"]');var pauseIcon=q('[data-bv-pause-icon="'+id+'"]');var volOn=q('[data-bv-vol-on="'+id+'"]');var volOff=q('[data-bv-vol-off="'+id+'"]');var fill=q('[data-bv-progress="'+id+'"]');if(!modal||!player)return;function syncPlay(){var p=!player.paused;if(playIcon)playIcon.style.display=p?'none':'';if(pauseIcon)pauseIcon.style.display=p?'':'none';}function syncMute(){var m=player.muted;if(volOn)volOn.style.display=m?'none':'';if(volOff)volOff.style.display=m?'':'none';}function open(e){if(e)e.preventDefault();modal.style.display='flex';modal.style.opacity='1';modal.style.pointerEvents='auto';modal.style.zIndex='101';if(playBtn)playBtn.style.pointerEvents='auto';if(muteBtn)muteBtn.style.pointerEvents='auto';document.body.classList.add('overflow-hidden');player.currentTime=0;player.muted=false;syncMute();var pr=player.play();if(pr&&pr.catch){pr.catch(function(){player.muted=true;syncMute();player.play();});}syncPlay();showCur(e);}function close(){hideCur();player.pause();syncPlay();if(fill)fill.style.width='0%';document.body.classList.remove('overflow-hidden');modal.style.opacity='0';modal.style.pointerEvents='none';modal.style.zIndex='';if(playBtn)playBtn.style.pointerEvents='none';if(muteBtn)muteBtn.style.pointerEvents='none';}qa('[data-bv-open="'+id+'"]',wrap).forEach(function(b){b.addEventListener('click',open);});qa('[data-bv-close="'+id+'"]').forEach(function(c){c.addEventListener('click',function(e){if(e)e.preventDefault();close();});});modal.addEventListener('click',function(e){if(e.target===modal)close();});if(playBtn)playBtn.addEventListener('click',function(e){if(e)e.preventDefault();if(player.paused){player.play();}else{player.pause();}syncPlay();});if(muteBtn)muteBtn.addEventListener('click',function(e){if(e)e.preventDefault();player.muted=!player.muted;syncMute();});player.addEventListener('play',syncPlay);player.addEventListener('pause',syncPlay);player.addEventListener('timeupdate',function(){if(fill&&player.duration>0){fill.style.width=Math.round(player.currentTime/player.duration*100)+'%';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});})();`,
           }}
         />
       </section>
@@ -1196,6 +1203,21 @@ export default async function BlogPostPage({
           </div>
         </div>
       </section>
+
+      {/* Round 20: the live modal's green X "close" circle is the site's
+          custom cursor (.js-cursor-drag — 96px lime circle with an xmark,
+          shown at >=1280px) following the mouse; the replica has no
+          custom cursor, so the live render's green X was missing. This
+          modal-scoped follower reproduces it while a blog video modal is
+          open (hidden otherwise, and below 1280px, as on live). It is
+          pointer-events:none, so clicks still reach the video and the
+          controls beneath it — clicking the video closes the modal, as
+          on live. Toggled by the blog-video script below. */}
+      <div id="bv-cursor" className="bv-cursor" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M6 6l16 16M22 6L6 22" stroke="#010202" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      </div>
 
     </>
   );

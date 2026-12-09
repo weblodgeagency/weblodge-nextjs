@@ -11,6 +11,7 @@
 "use client";
 
 import { useRef } from "react";
+import GooeyButton from "../components/GooeyButton";
 
 type Review = { quote: string; name?: string; company?: string };
 
@@ -47,80 +48,169 @@ const REVIEW_AVATAR_CSS =
 const REVIEW_STAR =
   "M288.1 0l86.5 164 182.7 31.6L428 328.5 454.4 512l-166.3-81.8L121.7 512l26.4-183.5L18.9 195.6 201.5 164 288.1 0z";
 
+// Round 20 (2026-12-09, fresh live /about/ HTML ~/workspace/r20/
+// c-about.html + live render at 1440px): the live reviews section is a
+// side-by-side row — intro column (Google badge + H2 + "Read more
+// Reviews" + nav arrows) lg:w-4/16 (4xl:w-3/16) next to the carousel
+// lg:w-12/16 (4xl:w-13/16) — inside a LEFT-padding-only wrapper
+// (pl-2 | sm:pl-6 | xl:pl-12 | 2xl:pl-20 | 3xl:pl-40 | 4xl:pl-60, no
+// right padding, so the carousel bleeds to the viewport edge). The
+// replica stacked everything full-width with 420px cards and a 24px
+// gap. Live cards (measured 1440px): slide 454px wide, card 422px,
+// bg #f5f5f5 (their gray-50), rounded-2xl (24px / lg:rounded-3xl),
+// padding 24px (40px at lg), slidesPerView 1.2 / 1.4 @640 / 1.7
+// @768+1024 / 2.3 @1280 / 3.2 @2100, spaceBetween 0, slidesOffsetBefore
+// 30 @1024+, slide gutters px-2 | lg:px-3 | xl:px-4. The whole row
+// (intro + carousel) lives here so the nav arrows share the track ref
+// and sit at the bottom of the intro column, as on live.
+const GOOGLE_BADGE =
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Google-Review-Badge-Alt-Black.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706291&s=ae6f561a5930b62e50456bae8387eb0b";
+const REVIEWS_MAP_URL =
+  "https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1";
+
+const REVIEW_LAYOUT_CSS = `
+.r20-reviews-wrap{padding-left:8px}
+@media(min-width:640px){.r20-reviews-wrap{padding-left:24px}}
+@media(min-width:1280px){.r20-reviews-wrap{padding-left:48px}}
+@media(min-width:1450px){.r20-reviews-wrap{padding-left:80px}}
+@media(min-width:1800px){.r20-reviews-wrap{padding-left:160px}}
+@media(min-width:2100px){.r20-reviews-wrap{padding-left:240px}}
+.r20-reviews-row{display:flex;flex-wrap:wrap;width:100%}
+.r20-reviews-intro{padding:0 8px;width:100%;margin-bottom:40px;display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end}
+@media(min-width:1024px){.r20-reviews-intro{width:25%;margin-bottom:0;padding:0 12px;flex-direction:column;justify-content:space-between;align-items:flex-start}}
+@media(min-width:1280px){.r20-reviews-intro{padding:0 16px}}
+@media(min-width:2100px){.r20-reviews-intro{width:18.75%}}
+.r20-reviews-intro-top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+@media(min-width:1024px){.r20-reviews-intro-top{gap:20px}}
+.r20-reviews-intro-top h2{margin:0}
+.r20-reviews-nav{display:flex;gap:8px;flex-shrink:0}
+.r20-reviews-carousel{position:relative;width:100%}
+@media(min-width:1024px){.r20-reviews-carousel{width:75%}}
+@media(min-width:2100px){.r20-reviews-carousel{width:81.25%}}
+.r20-reviews-fade{position:absolute;top:0;left:0;width:80px;height:100%;z-index:20;background:linear-gradient(to right,#fff,rgba(255,255,255,0));pointer-events:none;display:none}
+@media(min-width:1024px){.r20-reviews-fade{display:block}}
+.r20-reviews-track{display:flex;overflow-x:auto;scrollbar-width:none}
+.r20-reviews-track::-webkit-scrollbar{display:none}
+.r20-review-slide{flex:0 0 83.333%;padding:0 8px;display:flex;height:auto}
+@media(min-width:640px){.r20-review-slide{flex-basis:71.429%}}
+@media(min-width:768px){.r20-review-slide{flex-basis:58.824%}}
+@media(min-width:1024px){.r20-review-slide{flex-basis:58.824%;padding:0 12px}.r20-review-slide:first-child{margin-left:30px}}
+@media(min-width:1280px){.r20-review-slide{flex-basis:43.478%;padding:0 16px}}
+@media(min-width:2100px){.r20-review-slide{flex-basis:31.25%}}
+.r20-review-card{background:#f5f5f5;border-radius:16px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:24px}
+@media(min-width:1024px){.r20-review-card{border-radius:24px;padding:40px}}
+.r20-review-card p{margin:0}
+.r20-review-top{width:100%;margin-bottom:20px}
+@media(min-width:1024px){.r20-review-top{margin-bottom:40px}}
+.r20-review-stars{display:flex;gap:4px;color:#010202;margin-bottom:20px}
+@media(min-width:1024px){.r20-review-stars{margin-bottom:40px}}
+/* Live quote is a plain div, NOT a heading: "leading-7 text-base
+   font-light" (16px, 28px line-height, weight 300) — verified in the
+   fresh live /about HTML (reviews swiper, 10 quotes, 200–325 chars).
+   An earlier round-20 edit wrongly set it to the section-H2 scale
+   (36px), which blew the cards out to ~1064px; reverted 2026-12-09. */
+.r20-review-quote{font-size:16px;line-height:28px;font-weight:300}
+`;
+
 export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scrollBy = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-review-card]");
-    const step = card ? card.offsetWidth + 24 : 444;
+    const slide = el.querySelector<HTMLElement>("[data-review-slide]");
+    const step = slide ? slide.offsetWidth : 444;
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
-    <div>
-      <style dangerouslySetInnerHTML={{ __html: REVIEW_NAV_CSS + REVIEW_AVATAR_CSS }} />
-      <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
-        <a
-          href="#"
-          className="r17-review-nav"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollBy(-1);
-          }}
-        >
-          <span className="sr-only">Previous Slide</span>
-          <svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d={PREV_ARROW} />
-          </svg>
-        </a>
-        <a
-          href="#"
-          className="r17-review-nav"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollBy(1);
-          }}
-        >
-          <span className="sr-only">Next Slide</span>
-          <svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-            <path d={NEXT_ARROW} />
-          </svg>
-        </a>
-      </div>
-      <div
-        ref={trackRef}
-        style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
-      >
-        {reviews.map((r, i) => (
-          <div key={i} data-review-card className="faq-item" style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}>
-            <div style={{ display: "flex", gap: 4, color: "#010202", marginBottom: 20 }}>
-              {[0, 1, 2, 3, 4].map((s) => (
-                <svg key={s} width={16} height={16} viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
-                  <path d={REVIEW_STAR} />
-                </svg>
-              ))}
-            </div>
-            <p>&ldquo;{r.quote}&rdquo;</p>
-            {/* Live: lime initial-letter avatar + name/company in plain
-                divs (no heading) — see the note above. No aria-hidden:
-                the letter is visible text, like on live. */}
-            {r.name && (
-              <div style={{ display: "flex", alignItems: "flex-end", gap: 8, marginTop: 16 }}>
-                <div className="r18-review-avatar">
-                  <span>{r.name.charAt(0)}</span>
-                </div>
-                <div style={{ lineHeight: 1.25, letterSpacing: "-0.025em" }}>
-                  <div>{r.name}</div>
-                  {r.company && (
-                    <div style={{ fontWeight: 300, fontSize: 12, color: "#9ca3af" }}>{r.company}</div>
+    <div className="r20-reviews-wrap">
+      <style
+        dangerouslySetInnerHTML={{
+          __html: REVIEW_NAV_CSS + REVIEW_AVATAR_CSS + REVIEW_LAYOUT_CSS,
+        }}
+      />
+      <div className="r20-reviews-row">
+        <div className="r20-reviews-intro">
+          <div className="r20-reviews-intro-top">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={GOOGLE_BADGE}
+              alt="Google Review Badge Alt Black"
+              loading="lazy"
+              style={{ width: 224, maxWidth: "100%" }}
+            />
+            <h2 className="section-title">People love us, and we love them</h2>
+            {/* Live: "Read more Reviews" is a lime gooey pill with the SVG
+                arrow chip — no arrow character in the link text. */}
+            <GooeyButton href={REVIEWS_MAP_URL}>Read more Reviews</GooeyButton>
+          </div>
+          <div className="r20-reviews-nav">
+            <a
+              href="#"
+              className="r17-review-nav"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollBy(-1);
+              }}
+            >
+              <span className="sr-only">Previous Slide</span>
+              <svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path d={PREV_ARROW} />
+              </svg>
+            </a>
+            <a
+              href="#"
+              className="r17-review-nav"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollBy(1);
+              }}
+            >
+              <span className="sr-only">Next Slide</span>
+              <svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path d={NEXT_ARROW} />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div className="r20-reviews-carousel">
+          <div className="r20-reviews-fade" aria-hidden="true" />
+          <div ref={trackRef} className="r20-reviews-track">
+            {reviews.map((r, i) => (
+              <div key={i} data-review-slide className="r20-review-slide">
+                <div data-review-card className="r20-review-card">
+                  <div className="r20-review-top">
+                    <div className="r20-review-stars">
+                      {[0, 1, 2, 3, 4].map((s) => (
+                        <svg key={s} width={16} height={16} viewBox="0 0 576 512" fill="currentColor" aria-hidden="true">
+                          <path d={REVIEW_STAR} />
+                        </svg>
+                      ))}
+                    </div>
+                    <p className="r20-review-quote">&ldquo;{r.quote}&rdquo;</p>
+                  </div>
+                  {/* Live: lime initial-letter avatar + name/company in plain
+                      divs (no heading) — see the note above. No aria-hidden:
+                      the letter is visible text, like on live. */}
+                  {r.name && (
+                    <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
+                      <div className="r18-review-avatar">
+                        <span>{r.name.charAt(0)}</span>
+                      </div>
+                      <div style={{ lineHeight: 1.25, letterSpacing: "-0.025em" }}>
+                        <div>{r.name}</div>
+                        {r.company && (
+                          <div style={{ fontWeight: 300, fontSize: 12, color: "#9ca3af" }}>{r.company}</div>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
-            )}
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
