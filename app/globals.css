@@ -1160,6 +1160,139 @@ section {
   }
 }
 
+/* R25 item 11 (fold): work-grid testimonial interstitials as live's plain
+   side column (fresh live /work/ + /work/fitness-sport/ HTML 2026-12-09) —
+   hidden below lg; centred max-w-xl column; quote mark absolute top-left;
+   H2 indented 80px past it; lime initial avatar; name + company stacked,
+   items-end. Shared by WorkGrid's TestimonialTile (index + filter routes)
+   and the filter-route inline branch in app/work/[slug]/page.tsx. H2 is
+   weight 400: live's H2 carries no weight utility (preflight inherit,
+   body 400) — same as live's other H2s this round. */
+.r25-testimonial {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .r25-testimonial {
+    display: block;
+  }
+}
+
+.r25-testimonial-inner {
+  width: 100%;
+  margin-bottom: 80px;
+  display: flex;
+}
+
+.r25-testimonial-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.r25-testimonial-col {
+  position: relative;
+  width: 100%;
+  max-width: 576px;
+}
+
+@media (min-width: 2100px) {
+  .r25-testimonial-col {
+    max-width: 768px;
+  }
+}
+
+.r25-testimonial-quote {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--text);
+}
+
+.r25-testimonial-h {
+  margin: 0 0 20px;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  color: var(--text);
+  text-indent: 80px;
+  text-wrap: balance;
+}
+
+@media (min-width: 1280px) {
+  .r25-testimonial-h {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .r25-testimonial-h {
+    font-size: 40px;
+  }
+}
+
+.r25-testimonial-who {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+@media (min-width: 1024px) {
+  .r25-testimonial-who {
+    gap: 12px;
+  }
+}
+
+.r25-testimonial-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--lime);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media (min-width: 1024px) {
+  .r25-testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+  }
+}
+
+.r25-testimonial-avatar span {
+  margin-top: 1px;
+}
+
+.r25-testimonial-id {
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.r25-testimonial-name {
+  color: var(--text);
+}
+
+.r25-testimonial-co {
+  font-weight: 300;
+  font-size: 12px;
+  color: #343535;
+}
+
+@media (min-width: 1024px) {
+  .r25-testimonial-co {
+    font-size: 14px;
+  }
+}
+
 .work-grid .work-card {
   margin-bottom: 64px;
 }
@@ -2536,14 +2669,39 @@ section {
   padding: 24px;
 }
 
+/* R25 item 9-geometry (fold): live's work-dialog panel is w-15/16 of the
+   w-15/16 stack (max-w-6xl | 3xl:max-w-7xl | 4xl:max-w-9xl) = 1200x675 at
+   1920, 1080x608 at 1440, 900x506 at 1024 (fresh live gary.html/rise.html
+   modals 409204/497746, 2026-12-09). The old 960px cap rendered ~900px.
+   width 87.890625vw = 93.75% of 93.75vw; caps are 93.75% of the stack caps
+   (1152->1080, 1280->1200, 1536->1440). Check 24's live "~1380px" is not
+   derivable from the HTML — flagged for live check 25 to adjudicate. */
 .showreel-modal-inner {
   position: relative;
-  width: 100%;
-  max-width: 960px;
+  width: 87.890625vw;
+  max-width: 1080px;
   aspect-ratio: 16 / 9;
   background: #000;
   border-radius: 16px;
   overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .showreel-modal-inner {
+    border-radius: 24px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .showreel-modal-inner {
+    max-width: 1200px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .showreel-modal-inner {
+    max-width: 1440px;
+  }
 }
 
 .showreel-modal-inner video {

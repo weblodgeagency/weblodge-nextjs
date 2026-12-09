@@ -180,19 +180,50 @@ export default function CulturePage() {
 .r17-hero-img-5{width:160px}
 .r17-hero-img-6{width:160px}
 }
-.r17-stat-wrap{position:relative;margin-bottom:96px}
-.r17-stat-photo{position:relative;border-radius:24px;overflow:hidden}
-.r17-stat-photo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
-.r17-stat{position:absolute;z-index:2;border-radius:16px;padding:16px;width:132px;height:132px}
-@media(min-width:768px){.r17-stat{width:192px;height:192px;padding:24px}}
-.r17-stat h2{font-size:clamp(28px,4vw,56px);line-height:1;letter-spacing:-.03em;font-weight:700;margin:0 0 4px}
-.r17-stat p{margin:0;font-size:14px;line-height:1.3}
-.r17-stat-lime{background:var(--lime);color:#010202;top:-40px;right:8%}
-.r17-stat-dark{background:#010202;color:#fff;bottom:-40px;left:8%}
-.r17-stat-light{background:#f5f5f5;color:#010202;bottom:-56px;right:6%}
+.r17-stat-wrap{position:relative;margin-top:20px;margin-bottom:48px}
+.r17-stat-photo{position:relative;border-radius:24px;overflow:hidden;height:60vh}
+@media(min-width:1024px){.r17-stat-photo{height:70vh;min-height:640px}}
+.r17-stat-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.r17-stat{position:absolute;z-index:2;border-radius:16px;padding:12px;width:128px;height:128px}
+@media(min-width:768px){.r17-stat{width:192px;height:192px;padding:16px}}
+@media(min-width:1280px){.r17-stat{width:240px;height:240px;padding:24px}}
+.r17-stat h2{font-size:36px;line-height:1;letter-spacing:-.03em;font-weight:700;margin:0 0 4px}
+@media(min-width:768px){.r17-stat h2{font-size:30px}}
+@media(min-width:1024px){.r17-stat h2{font-size:36px}}
+@media(min-width:1450px){.r17-stat h2{font-size:60px}}
+@media(min-width:1800px){.r17-stat h2{font-size:72px}}
+.r17-stat p{margin:0;font-size:12px;line-height:1.3}
+@media(min-width:768px){.r17-stat p{font-size:16px}}
+.r17-stat-lime{background:var(--lime);color:#010202;top:-64px;right:96px}
+@media(min-width:1024px){.r17-stat-lime{top:-56px;right:264px}}
+@media(min-width:1280px){.r17-stat-lime{top:-48px;right:272px}}
+.r17-stat-dark{background:#010202;color:#fff;bottom:-64px;left:96px}
+@media(min-width:1024px){.r17-stat-dark{bottom:-56px;left:184px}}
+@media(min-width:1280px){.r17-stat-dark{bottom:-48px;left:192px}}
+.r17-stat-light{background:#f5f5f5;color:#010202;bottom:-104px;right:120px}
+@media(min-width:1280px){.r17-stat-light{bottom:-96px;right:128px}}
 @media(max-width:1023px){.r17-stat-light{display:none}}
 .r17-culture-split{display:grid;gap:32px;align-items:center}
 @media(min-width:1024px){.r17-culture-split{grid-template-columns:1fr 1fr}}
+/* R25 item 13 (fold): live's split text column centres a max-w-xl inner
+   (fresh live culture.html 2026-12-09 + local render of live HTML at
+   1440/1920: label dot x=768 at 1440, 1072 at 1920). The replica's inner
+   was left-aligned (736 at 1440, 976 at 1920). Text col centres its inner
+   at lg+ like live's lg:justify-center; inner is max-w-xl (576px),
+   4xl:max-w-3xl (768px). */
+@media(min-width:1024px){.r17-culture-text{display:flex;justify-content:center;align-items:center;padding:80px 0;min-height:560px}.r17-culture-text-inner{width:100%;max-width:576px}}
+@media(min-width:1800px){.r17-culture-text{min-height:640px}}
+@media(min-width:2100px){.r17-culture-text-inner{max-width:768px}}
+/* Round 25 (item 8 root cause — split H2 size). Live split H2 classes:
+   text-xl | md:text-2-5xl | xl:text-3xl | 4xl:text-4xl = 24/36/40/48px,
+   weight 400, leading-none (fresh live /culture HTML + live render:
+   40px/400/lh 40, 4 lines, 160px tall at 1920). The shared
+   .section-title was 56px/700 (7 lines, 423px) — ~263px too tall,
+   pushing the gallery down. Scoped to the split H2 only. */
+.r17-culture-text-inner .section-title{font-size:24px;line-height:1;font-weight:400}
+@media(min-width:768px){.r17-culture-text-inner .section-title{font-size:36px}}
+@media(min-width:1280px){.r17-culture-text-inner .section-title{font-size:40px}}
+@media(min-width:2100px){.r17-culture-text-inner .section-title{font-size:48px}}
 .r17-culture-photo{border-radius:24px;overflow:hidden;aspect-ratio:1/1}
 @media(min-width:768px){.r17-culture-photo{aspect-ratio:16/9}}
 @media(min-width:1024px){.r17-culture-photo{aspect-ratio:auto;height:100%}}
@@ -203,15 +234,20 @@ export default function CulturePage() {
 .r17-quote-person img{width:48px;height:48px;border-radius:12px;object-fit:cover}
 .r17-quote-person .r17-qp-name{font-weight:700}
 .r17-quote-person .r17-qp-role{font-size:13px;color:rgba(1,2,2,.6)}
-.r17-team-panel{background:var(--lime);color:#010202;border-radius:24px;padding:24px}
+.r17-team-panel{position:relative;background:var(--lime);color:#010202;border-radius:24px;padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end}
 @media(min-width:1024px){.r17-team-panel{padding:48px;border-radius:32px}}
 .r17-team-panel h2{color:#010202}
-.r17-thumbs{display:flex;gap:6px;margin-bottom:32px;flex-wrap:wrap}
-.r17-thumb{display:inline-flex;width:44px;height:44px;border-radius:12px;overflow:hidden;padding:0;border:2px solid transparent;background:none;cursor:pointer;flex-shrink:0;text-decoration:none}
+.r17-thumbs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;width:100%;order:2}
+@media(min-width:768px){.r17-thumbs{position:absolute;top:24px;left:24px;width:auto;margin-bottom:0}}
+@media(min-width:1024px){.r17-thumbs{top:48px;left:48px}}
+.r17-thumb{display:inline-flex;width:40px;height:40px;border-radius:12px;overflow:hidden;padding:0;border:2px solid transparent;background:none;cursor:pointer;flex-shrink:0;text-decoration:none}
 @media(min-width:1024px){.r17-thumb{width:56px;height:56px}}
 .r17-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .r17-thumb-active{border-color:#010202}
-.r17-team-quote{font-size:clamp(22px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px}
+.r17-team-quote{font-size:27.6px;line-height:1;letter-spacing:-.025em;font-weight:400;color:#010202;margin:0;text-indent:56px;text-wrap:balance}
+@media(min-width:1024px){.r17-team-quote{font-size:30px;text-indent:96px}}
+@media(min-width:1280px){.r17-team-quote{font-size:36px}}
+@media(min-width:1800px){.r17-team-quote{font-size:48px}}
 .r18-quotes{overflow:hidden}
 .r18-quotes-track{display:flex;transition:transform .5s ease}
 .r18-quote-slide{flex:0 0 100%;min-width:0}
@@ -282,7 +318,7 @@ export default function CulturePage() {
 @media(min-width:768px){.r24-team-h2{font-size:40px}}
 @media(min-width:1280px){.r24-team-h2{font-size:48px}}
 @media(min-width:2100px){.r24-team-h2{font-size:60px;max-width:672px}}
-.r24-gal-sec{padding-bottom:80px;overflow:hidden}
+.r24-gal-sec{padding-top:0;padding-bottom:80px;overflow:hidden}
 @media(min-width:1024px){.r24-gal-sec{padding-bottom:96px}}
 @media(min-width:1450px){.r24-gal-sec{padding-bottom:128px}}
 @media(min-width:2100px){.r24-gal-sec{padding-bottom:160px}}
@@ -306,6 +342,96 @@ export default function CulturePage() {
 #cul-gal-track{margin-top:40px}
 .r17-gal-cap{max-width:320px;margin-left:auto;margin-right:auto}
 @media(min-width:1024px){.r17-gal-cap{font-size:16px}}
+
+/* Round 25 (item 8 — gallery vertical offset; item 12 — team-quote
+   grouping). All values from fresh live /culture HTML
+   ~/workspace/r25/live-html/culture.html, 2026-12-09.
+   (8a) Upstream sections: live uses pb-only wrappers (pb-20 | lg:pb-24
+   | 2xl:pb-32 | 4xl:pb-40 = 80/96/128/160) for the stats, split and
+   gallery sections, py-20 | lg:py-24 | 2xl:py-32 | 4xl:py-40 for the
+   intro (top AND bottom), and py-0 for the team section — the replica's
+   global 'section{padding:96px 0}' added 96px of top padding to every
+   one of them. The intro is rebuilt as live's side-by-side row (left
+   col lg:w-9/16 | 4xl:w-8/16, right col lg:w-7/16; label xl:absolute
+   xl:top-2 xl:left-4 with the H2 xl:indent-48; H2 text-2xl |
+   md:text-3xl | xl:text-4xl | 4xl:text-5xl = 24/30/36/48, weight 400,
+   leading-none, mb-3; paragraphs text-base | xl:text-md = 16/18px,
+   weight 300, leading-7, mb-6, #010202).
+   (8b) Stats photo: live is 'h-screen-fix-60 | lg:min-h-160
+   lg:h-screen-fix-70' (60vh, 70vh at lg with 640px min) — the
+   replica's aspect-ratio 16/10 made it 971px tall at 1920x1000 vs
+   live's 700px. The stat boxes are live's w-32 h-32 | md:w-48 |
+   xl:w-60 (128/192/240px, padding 12/16/24), numbers text-2-5xl |
+   md:text-3xl | lg:text-4xl | 2xl:text-6xl | 4xl:text-7xl
+   (36/30/36/60/72), labels text-xs | md:text-base (12/16px), and the
+   box offsets are live's white-wrapper translates minus the wrapper
+   padding (lime top -64/-56/-48, right 96/264/272; dark bottom
+   -64/-56/-48, left 96/184/192; light bottom -104/-96, right
+   120/128) — the replica has no white wrapper (pre-existing
+   deviation, left as-is).
+   (8c) Team panel: live is 'flex flex-wrap justify-between items-end'
+   (p-4 | lg:p-12), thumbs 'order-2 | md:order-1 md:absolute md:top-6
+   md:left-6 | lg:top-12 lg:left-12' (in flow below md, absolute at
+   md+ so they take no vertical space), quotes col 'order-3 |
+   md:order-2 md:w-11/16 | xl:w-12/16', videos col 'order-1 |
+   md:order-3 md:w-4/16 | xl:w-3/16' — the replica stacked thumbs,
+   quotes and a full-width 533px-tall video row, which is what pushed
+   the gallery ~1 viewport down. In the narrow videos column the
+   cells go full-width (aspect 9/16 at md+), like live's one-video
+   swiper slide.
+   (12) Team quotes: live groups each quote as one swiper-slide div
+   holding a 'w-full relative mb-5' div (quote-mark SVG absolute
+   top-0 left-0 + the h2) followed by the name and role divs. The
+   replica had the h2 as a direct top-level child of the slide with
+   no mark and no shared wrapper. The h2 is live's text-1xl (27.6px)
+   | md:text-1xl | lg:text-3xl | xl:text-4xl | 4xl:text-5xl
+   (27.6/27.6/30/36/48), weight 400, leading-none, tracking-tight,
+   text-balance, indent-14 (56px) | lg:indent-24 (96px) to clear the
+   mark (w-5 h-5 | lg:w-8 lg:h-8, viewBox 0 0 17 11). */
+.r25-intro-sec{padding:80px 0}
+@media(min-width:1024px){.r25-intro-sec{padding:96px 0}}
+@media(min-width:1450px){.r25-intro-sec{padding:128px 0}}
+@media(min-width:2100px){.r25-intro-sec{padding:160px 0}}
+.r25-intro-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;position:relative;z-index:10}
+.r25-intro-left{position:relative;width:100%;padding:0 8px;display:flex;flex-wrap:wrap}
+@media(min-width:1024px){.r25-intro-left{width:56.25%;padding:0 12px;margin-bottom:0}}
+@media(min-width:1280px){.r25-intro-left{padding:0 16px}}
+@media(min-width:2100px){.r25-intro-left{width:50%}}
+.r25-intro-label{order:0}
+@media(min-width:1280px){.r25-intro-label{position:absolute;top:8px;left:16px;margin-bottom:0}}
+.r25-intro-h2wrap{width:100%;position:relative}
+@media(min-width:1024px){.r25-intro-h2wrap{padding-right:64px}}
+@media(min-width:1280px){.r25-intro-h2wrap{text-indent:192px}}
+.r25-intro-h2{font-size:24px;line-height:1;letter-spacing:-.025em;font-weight:400;color:#010202;margin:0 0 12px;text-wrap:balance}
+@media(min-width:768px){.r25-intro-h2{font-size:30px}}
+@media(min-width:1280px){.r25-intro-h2{font-size:36px}}
+@media(min-width:1800px){.r25-intro-h2{font-size:48px}}
+.r25-intro-right{width:100%;padding:0 8px}
+@media(min-width:1024px){.r25-intro-right{width:43.75%;padding:0 12px}}
+@media(min-width:1280px){.r25-intro-right{padding:0 16px}}
+.r25-intro-para{position:relative;width:100%}
+@media(min-width:1280px){.r25-intro-para{padding-right:40px}}
+.r25-intro-p{font-size:16px;font-weight:300;line-height:28px;color:#010202;margin:0 0 24px}
+@media(min-width:1280px){.r25-intro-p{font-size:18px}}
+.r25-stats-sec{padding:0 0 80px}
+@media(min-width:1024px){.r25-stats-sec{padding:0 0 96px}}
+@media(min-width:1450px){.r25-stats-sec{padding:0 0 128px}}
+@media(min-width:2100px){.r25-stats-sec{padding:0 0 160px}}
+.r25-split-sec{padding:0 0 80px}
+@media(min-width:1024px){.r25-split-sec{padding:0 0 96px}}
+@media(min-width:1450px){.r25-split-sec{padding:0 0 128px}}
+@media(min-width:2100px){.r25-split-sec{padding:0 0 160px}}
+.r25-team-sec{padding:0}
+.r25-quotes-col{width:100%;order:3;min-width:0}
+@media(min-width:768px){.r25-quotes-col{width:68.75%;order:2;margin-bottom:0}}
+@media(min-width:1280px){.r25-quotes-col{width:75%}}
+.r25-videos-col{width:100%;order:1;margin-bottom:20px;margin-top:0;min-width:0}
+@media(min-width:768px){.r25-videos-col{width:25%;order:3;margin-bottom:0}}
+@media(min-width:1280px){.r25-videos-col{width:18.75%}}
+@media(min-width:768px){.r25-videos-col .r17-video-cell{flex:0 0 100%}}
+.r25-quote-head{position:relative;width:100%;margin-bottom:20px}
+.r25-quote-mark{position:absolute;top:0;left:0;width:20px;height:20px;color:#010202;fill:currentColor}
+@media(min-width:1024px){.r25-quote-mark{width:32px;height:32px}}
 
 ` }} />
       <section className="page-hero r17-culture-hero">
@@ -352,26 +478,39 @@ export default function CulturePage() {
         </div>
       </section>
 
-      <section>
+      {/* Round 25 (item 8): rebuilt as live's side-by-side intro row
+          (fresh live /culture/ HTML 2026-12-09) — left col with the
+          "Culture at Shape" label (xl:absolute, H2 xl:indent-48) +
+          H2, right col with the two paragraphs. See the .r25-intro-*
+          rules in the <style> block above for the live classes. */}
+      <section className="r25-intro-sec">
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Culture at Shape
-          </span>
-          <h2 className="section-title" style={{ maxWidth: 900 }}>
-            A home away from home, a place where you can be who you want to be
-          </h2>
-          <div style={{ maxWidth: 720 }}>
-            <p className="section-sub">
-              We want all our team members to feel comfortable with whom they work with, in the environment they work, and with the clients we collaborate with. Our staff are trusted on their capabilities, and are given freedom to be creative.
-            </p>
-            <p className="section-sub">
-              Shape is a family of humans who are talented, trustworthy, and experienced. We give honest advice to clients, and honest feedback internally to help our quality of work reach new levels each year.
-            </p>
+          <div className="r25-intro-row">
+            <div className="r25-intro-left">
+              <span className="section-label r25-intro-label">
+                <span className="dot" /> Culture at Shape
+              </span>
+              <div className="r25-intro-h2wrap">
+                <h2 className="r25-intro-h2">
+                  A home away from home, a place where you can be who you want to be
+                </h2>
+              </div>
+            </div>
+            <div className="r25-intro-right">
+              <div className="r25-intro-para">
+                <p className="r25-intro-p">
+                  We want all our team members to feel comfortable with whom they work with, in the environment they work, and with the clients we collaborate with. Our staff are trusted on their capabilities, and are given freedom to be creative.
+                </p>
+                <p className="r25-intro-p">
+                  Shape is a family of humans who are talented, trustworthy, and experienced. We give honest advice to clients, and honest feedback internally to help our quality of work reach new levels each year.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section>
+      <section className="r25-stats-sec">
         <div className="container">
           <div className="r17-stat-wrap">
             <div className="r17-stat-photo">
@@ -393,13 +532,14 @@ export default function CulturePage() {
         </div>
       </section>
 
-      <section>
+      <section className="r25-split-sec">
         <div className="container">
           <div className="r17-culture-split">
             <div className="r17-culture-photo">
               <img src={OUR_IMG} alt="Shape April 2022 HR 199" loading="lazy" />
             </div>
-            <div>
+            <div className="r17-culture-text">
+              <div className="r17-culture-text-inner">
               <span className="section-label">
                 <span className="dot" /> Our Culture
               </span>
@@ -424,12 +564,13 @@ export default function CulturePage() {
                   </a>
                 </div>
               </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section>
+      <section className="r25-team-sec">
         <div className="container">
           {/* Round 24: live centres the "Our Team" label + H2 in a
               flex column ABOVE the lime panel (items-center text-center);
@@ -448,18 +589,28 @@ export default function CulturePage() {
                 </a>
               ))}
             </div>
-            <div className="r18-quotes">
+            <div className="r18-quotes r25-quotes-col">
               <div className="r18-quotes-track" id="cul-quotes-track">
                 {TEAM_QUOTES.map((q, i) => (
                   <div key={q.name} className="r18-quote-slide" data-quote={String(i)}>
-                    <h2 className="r17-team-quote">{q.quote}</h2>
+                    {/* Round 25 (item 12): live groups the quote-mark SVG
+                        + h2 in one shared `w-full relative mb-5` div
+                        inside each slide (fresh live /culture/ HTML) —
+                        the replica had the h2 as a direct top-level
+                        child of the slide with no mark and no wrapper. */}
+                    <div className="r25-quote-head">
+                      <svg className="r25-quote-mark" viewBox="0 0 17 11" aria-hidden="true">
+                        <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" fill="currentColor" />
+                      </svg>
+                      <h2 className="r17-team-quote">{q.quote}</h2>
+                    </div>
                     <div className="r17-team-who">{q.name}</div>
                     <div className="r17-team-role">{q.role}</div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="r17-video-row">
+            <div className="r17-video-row r25-videos-col">
               {TEAM_VIDEOS.map((v, i) => (
                 <div key={v.src} className="r17-video-cell r18-vid-cell" data-vid-cell={"r17-team-video-" + i}>
                   <div className="r18-vid-thumb">

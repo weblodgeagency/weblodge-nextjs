@@ -141,6 +141,88 @@ export function CareersStyles() {
       .car-team-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
       .car-team-track::-webkit-scrollbar{display:none}
       .car-team-track>*{flex:0 0 min(320px,80%);scroll-snap-align:start}
+      /* R25 item 10: live job-page hero — full-bleed photo 60vh | lg 70vh,
+         top gradient, dark pill in the bottom-right white notch box. */
+      .car-job-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:#f5f5f5;height:60vh}
+      @media(min-width:1024px){.car-job-hero{height:70vh}}
+      .car-job-hero-grad{position:absolute;top:0;left:0;width:100%;height:240px;opacity:.8;z-index:20;background:linear-gradient(to bottom,#010202,transparent);pointer-events:none}
+      .car-job-hero-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:10}
+      .car-job-hero-cta{position:absolute;bottom:0;right:0;z-index:20;padding:16px 32px 0 16px;background:#fff;border-top-left-radius:16px}
+      @media(min-width:1024px){.car-job-hero-cta{border-top-left-radius:24px}}
+      .car-job-hero-notch{position:absolute;bottom:-1px;left:1px;width:40px;height:40px;transform:translateX(-100%) rotate(180deg);color:#fff}
+      @media(min-width:1024px){.car-job-hero-notch{width:48px;height:48px}}
+      /* Pills + gooey H2 below the hero. */
+      .car-job-titlewrap{position:relative;z-index:30;margin-bottom:64px}
+      .car-job-titlebox{display:flex;flex-direction:column;align-items:flex-start;max-width:576px;margin:24px 8px}
+      @media(min-width:1024px){.car-job-titlebox{margin:40px}}
+      .car-job-pills{position:relative;z-index:10;margin-bottom:8px}
+      @media(min-width:1024px){.car-job-pills{margin-bottom:14px}}
+      .car-job-pills-tab{position:absolute;bottom:0;left:0;z-index:20;width:12px;height:28px;background:#fff;transform:translateY(50%)}
+      .car-job-pills-inner{display:inline-flex;align-items:center;gap:8px;padding:4px 16px 0;background:#fff;border-radius:12px 12px 0 0;position:relative}
+      @media(min-width:1024px){.car-job-pills-inner{gap:12px;padding-top:8px}}
+      .car-job-pills-notch{position:absolute;bottom:2px;right:0;width:24px;height:24px;transform:translateX(100%) rotate(180deg);color:#fff}
+      .car-job-pill-item{color:#010202;font-size:14px;font-weight:300;line-height:1.5;white-space:nowrap}
+      @media(min-width:1024px){.car-job-pill-item{font-size:16px}}
+      .car-job-pill-dot{width:6px;height:6px;border-radius:50%;background:#010202;flex-shrink:0}
+      .car-job-pill-dot-loc,.car-job-pill-loc{display:none}
+      @media(min-width:1024px){.car-job-pill-dot-loc,.car-job-pill-loc{display:inline-flex}}
+      .car-job-h2{margin:0;display:inline;background:#fff;padding:8px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-size:27.6px;line-height:1;letter-spacing:-.02em;font-weight:700;color:#010202;filter:url(#car-gooey-filter)}
+      @media(min-width:768px){.car-job-h2{font-size:32px}}
+      @media(min-width:1024px){.car-job-h2{font-size:48px;padding:12px 0}}
+      @media(min-width:1450px){.car-job-h2{font-size:60px}}
+      @media(min-width:2100px){.car-job-h2{font-size:72px}}
+      .car-job-h2-line{display:inline;position:relative;padding-left:12px;white-space:nowrap}
+      @media(min-width:1024px){.car-job-h2-line{padding-left:20px}}
+      /* Two-column rich text: sticky sidebar + content. */
+      .car-job-body{padding:80px 0}
+      @media(min-width:1024px){.car-job-body{padding:96px 0}}
+      @media(min-width:1450px){.car-job-body{padding:128px 0}}
+      @media(min-width:2100px){.car-job-body{padding:160px 0}}
+      .car-job-layout{display:flex;flex-direction:column;align-items:flex-start}
+      @media(min-width:1024px){.car-job-layout{flex-direction:row;align-items:stretch;gap:24px}}
+      @media(min-width:1280px){.car-job-layout{gap:32px}}
+      .car-job-side{width:100%;padding:0 8px;margin-bottom:40px}
+      @media(min-width:1024px){.car-job-side{flex:0 0 384px;padding:0 12px;margin-bottom:0}}
+      @media(min-width:1280px){.car-job-side{padding:0 16px}}
+      @media(min-width:2100px){.car-job-side{flex-basis:512px}}
+      .car-job-sticky{position:sticky;top:112px;display:flex;flex-direction:column;gap:20px}
+      .car-job-content{width:100%;min-width:0;padding:0 8px}
+      @media(min-width:1024px){.car-job-content{flex:0 0 62.5%;padding:0 12px}}
+      @media(min-width:1280px){.car-job-content{padding:0 16px}}
+      @media(min-width:2100px){.car-job-content{flex-basis:56.25%}}
+      .car-job-join{position:relative;display:none;width:100%;margin-top:16px;overflow:hidden;border-radius:16px;background:var(--lime)}
+      @media(min-width:1024px){.car-job-join{display:flex;flex-wrap:wrap}}
+      .car-job-join-close{position:absolute;top:0;right:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--text);text-decoration:none;z-index:10}
+      .car-job-join-img{position:relative;width:96px;flex-shrink:0}
+      .car-job-join-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+      .car-job-join-text{flex:1;display:inline-flex;flex-wrap:wrap;align-items:center;padding:24px;min-width:0}
+      .car-job-join-eyebrow{font-weight:300;font-size:14px;margin-bottom:8px;width:100%}
+      .car-job-join-h{margin:0 0 20px;font-size:20px;line-height:1;letter-spacing:-.02em;font-weight:700;color:#010202;width:100%}
+      @media(min-width:1280px){.car-job-join-h{font-size:32px}}
+      @media(min-width:2100px){.car-job-join-h{font-size:40px}}
+      .car-job-toc{width:100%;border-radius:16px;background:var(--panel);overflow:hidden}
+      .car-job-toc-label{font-size:14px;font-weight:300;color:#676767;margin:20px 0 12px;padding:0 20px}
+      .car-job-toc-list{padding:0 20px 20px}
+      .car-job-toc-list ul{list-style:none;margin:0;padding:0}
+      .car-job-toc-item{position:relative;line-height:1.25;margin-bottom:4px;padding:2px 0;transition:transform .5s}
+      .car-job-toc-item.car-job-toc-shift{transform:translateX(12px)}
+      .car-job-toc-bar{position:absolute;top:0;left:-32px;width:4px;height:100%;background:#010202}
+      .car-job-toc-link{color:var(--text);text-decoration:none}
+      @media(min-width:1280px){.car-job-toc-link:hover{text-decoration:underline}}
+      .car-job-toc-link.car-job-toc-active{text-decoration:underline}
+      .car-job-tocwrap{display:flex;flex-direction:column;margin-top:-40px}
+      @media(min-width:1024px){.car-job-tocwrap{margin-top:-80px}}
+      .car-job-block{margin-top:40px}
+      @media(min-width:1024px){.car-job-block{margin-top:80px}}
+      .car-job-intro-h{margin:0 0 12px;font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:700;color:#010202}
+      @media(min-width:2100px){.car-job-intro-h{font-size:40px}}
+      .car-job-sec-h{margin:0 0 40px;font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:700;color:#010202;text-wrap:balance}
+      @media(min-width:768px){.car-job-sec-h{font-size:36px}}
+      @media(min-width:1280px){.car-job-sec-h{font-size:40px}}
+      @media(min-width:2100px){.car-job-sec-h{font-size:48px}}
+      .car-job-p{font-size:16px;line-height:28px;font-weight:300;color:#010202;margin:0 0 24px;max-width:720px}
+      @media(min-width:1280px){.car-job-p{font-size:18px}}
+      .car-job-toc-anchor{position:relative;padding-top:112px;margin-top:-112px}
       ` }} />
             <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
               <defs>
@@ -386,6 +468,57 @@ export function CareersScript() {
           t.textContent = (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
         });
       });
+      // R25 item 10: Contents (TOC) scroll-active state + "Join us!"
+      // card close button. The TOC list and heading ids are rendered
+      // in React (page.tsx) — this only wires the interaction. It must
+      // run AFTER hydration: the pre-existing React #418 error makes
+      // React client-re-render the page, which wipes listeners this
+      // parse-time script attached to the pre-render DOM. Wiring is
+      // therefore deferred until after 'load' (with retries), guarded
+      // to run once against the final DOM.
+      var wireCarJob = function () {
+        if (window.__carJobWired) return true;
+        var links = document.querySelectorAll('.car-job-toc-link');
+        if (!links.length) return false;
+        window.__carJobWired = true;
+        var entries = [];
+        links.forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          var h = href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
+          if (!h) return;
+          entries.push({ h: h, a: a, li: a.closest('li') });
+        });
+        var onScroll = function () {
+          entries.forEach(function (entry) {
+            var parent = entry.h.parentNode;
+            if (parent && parent.getBoundingClientRect().top < window.innerHeight / 2) {
+              entries.forEach(function (o) {
+                o.a.classList.remove('car-job-toc-active');
+                if (o.li) o.li.classList.remove('car-job-toc-shift');
+              });
+              entry.a.classList.add('car-job-toc-active');
+              if (entry.li) entry.li.classList.add('car-job-toc-shift');
+            }
+          });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        // R25 item 10: "Join us!" card close button (live hides the card).
+        all('[data-job-card-close]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var card = btn.closest('.car-job-join');
+            if (card) card.style.display = 'none';
+          });
+        });
+        return true;
+      };
+      var scheduleCarJobWire = function () {
+        if (wireCarJob()) return;
+        setTimeout(function () { if (!wireCarJob()) setTimeout(wireCarJob, 1500); }, 500);
+      };
+      if (document.readyState === 'complete') scheduleCarJobWire();
+      else window.addEventListener('load', scheduleCarJobWire);
     })();
     ` }} />
   );

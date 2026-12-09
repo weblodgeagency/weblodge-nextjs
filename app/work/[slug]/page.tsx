@@ -226,6 +226,10 @@ export default async function CaseStudyPage({
     ).filter((p): p is NonNullable<typeof p> => Boolean(p));
     return (
       <>
+        <style dangerouslySetInnerHTML={{ __html: `
+      /* R25 item 11 rules moved to app/globals.css (.r25-testimonial*) so
+         the /work/ index tile shares them — see the fold note there. */
+      ` }} />
         {/* Live filter-page heading: the H1 is SMALL and sits INLINE with
             the category cloud — a dot + "Our Work" label, absolutely
             positioned at the top-left of the filters row on desktop. */}
@@ -242,14 +246,32 @@ export default async function CaseStudyPage({
               {items.map((item) => {
                 if (item === "TESTIMONIAL") return <FightLabel key="testimonial" />;
                 if (item === "TESTIMONIAL_APPLE")
+                  // R25 item 11: the Daniel Morrison / Apple testimonial
+                  // as live's plain side column (fresh live /work/ +
+                  // /work/fitness-sport/ HTML 2026-12-09) — centred
+                  // max-w-xl column, quote mark absolute top-left, H2
+                  // indented past it, lime initial avatar, name +
+                  // company stacked. Quote and attribution unchanged.
                   return (
-                    <TestimonialTile
-                      key="testimonial-apple"
-                      quote="Your company shows great design which is important for us at Apple"
-                      name="Daniel Morrison"
-                      company="Apple"
-                      initial="D"
-                    />
+                    <div key="testimonial-apple" className="r25-testimonial work-grid-item">
+                      <div className="r25-testimonial-inner">
+                        <div className="r25-testimonial-center">
+                          <div className="r25-testimonial-col">
+                            <svg className="r25-testimonial-quote" width="24" height="24" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true">
+                              <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+                            </svg>
+                            <h2 className="r25-testimonial-h">Your company shows great design which is important for us at Apple</h2>
+                            <div className="r25-testimonial-who">
+                              <div className="r25-testimonial-avatar" aria-hidden="true"><span>D</span></div>
+                              <div className="r25-testimonial-id">
+                                <div className="r25-testimonial-name">Daniel Morrison</div>
+                                <div className="r25-testimonial-co">Apple</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   );
                 if (item === "TESTIMONIAL_RILEY")
                   return (

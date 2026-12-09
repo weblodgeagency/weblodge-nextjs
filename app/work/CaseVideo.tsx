@@ -26,8 +26,10 @@ const ROUND_BTN: React.CSSProperties = {
   height: 40,
   // Live modal controls are <a> links, w-10 h-10, bg-gray-600
   // bg-opacity-70 — verified 2026-12-09 from the fresh live Shape
-  // Wrapped / Rise HTML (modals 509570/509574/509578, 497746).
-  background: "rgba(75, 85, 99, 0.7)",
+  // Wrapped / Rise HTML (modals 509570/509574/509578, 497746). Live's
+  // gray-600 is #010202, so bg-opacity-70 = rgba(1,2,2,0.7), not
+  // Tailwind gray-500 rgba(75,85,99,0.7) (R25 fold fix).
+  background: "rgba(1, 2, 2, 0.7)",
   color: "#fff",
   border: 0,
   borderRadius: 999,
@@ -238,7 +240,7 @@ export default function CaseVideo({
               zIndex: 1002,
               width: 40,
               height: 40,
-              background: "rgba(75, 85, 99, 0.7)",
+              background: "rgba(1, 2, 2, 0.7)",
               color: "#fff",
               borderRadius: 999,
               display: "flex",

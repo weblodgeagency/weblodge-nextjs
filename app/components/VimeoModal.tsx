@@ -41,21 +41,28 @@
 //   so its control text stays in the browser's innerText dump when closed.
 // This project has no Tailwind, so the live class strings are carried
 // verbatim for markup fidelity and the geometry is set with inline styles
-// (the established pattern in this file — CaseVideo does the same with
-// rgba(75, 85, 99, 0.7), i.e. Tailwind gray-600 at 70% opacity).
+// (the established pattern in this file — CaseVideo does the same, though
+// it still uses the old rgba(75, 85, 99, 0.7) grey; live's gray-600 is
+// #010202, see CONTROL_LINK_STYLE below).
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 
-// Live modal control link: 40px round circle, Tailwind gray-600 (#4b5563)
-// at 70% opacity, bottom-6 (24px) from the video's bottom edge.
+// Live modal control link: 40px round circle, Tailwind gray-600 at 70%
+// opacity, bottom-6 (24px) from the video's bottom edge. Round 25
+// (Worker B): live's gray-600 is NOT Tailwind's default #4b5563 —
+// MadeByShape's Tailwind config redefines it as #010202 (verified in
+// the live stylesheet: `.bg-gray-600{...background-color:rgba(1,2,2,...)}`),
+// and the live modal controls compute to rgba(1,2,2,0.7) in the browser
+// (r24 modal tables). The old rgba(75,85,99,0.7) made the replica's
+// circles visibly greyer than live's near-black ones.
 const CONTROL_LINK_STYLE: React.CSSProperties = {
   position: "absolute",
   bottom: 24,
   zIndex: 20,
   width: 40,
   height: 40,
-  background: "rgba(75, 85, 99, 0.7)",
+  background: "rgba(1, 2, 2, 0.7)",
   color: "#fff",
   borderRadius: 999,
   display: "flex",
@@ -233,19 +240,50 @@ export default function VimeoModal({
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? "auto" : "none",
         transition: "opacity 0.3s ease",
+        // Live's modal root carries NO padding (the replica's globals
+        // .showreel-modal adds 24px, which shrinks the stack below
+        // ~1280px viewports — e.g. at 1024px live's panel is 900px and
+        // 24px root padding would make it 858px — so the padding is
+        // removed here, exactly as live).
+        padding: 0,
       }}
     >
-      <style>{`@media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }`}</style>
+      <style>{`
+        @media (min-width: 1280px) { .vimeo-modal-close-link { display: none !important; } }
+        .vimeo-modal-stack { width: 93.75%; max-width: 1152px; }
+        @media (min-width: 1800px) { .vimeo-modal-stack { max-width: 1280px; } }
+        @media (min-width: 2100px) { .vimeo-modal-stack { max-width: 1536px; } }
+        @media (min-width: 1024px) { .vimeo-modal-panel { border-radius: 24px; } }
+      `}</style>
       <div
         className="absolute top-0 left-0 w-full h-full z-10 duration-300 transition-all modal-background"
         onClick={onClose}
         style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
       />
+      {/* Live stack/panel (modal 423709, home.html — same on every live
+          modal: blog 509570/509574/509578, work 409204/497746): the panel
+          is NOT a lone max-width:960px box. It is w-15/16 of a w-15/16
+          stack capped at max-w-6xl (1152px) | 3xl:max-w-7xl (1280px at
+          >=1800px) | 4xl:max-w-9xl (1536px at >=2100px), so the panel is
+          1200x675 at 1920x1000 (1080x608 at 1440x900), centred. The old
+          lone .showreel-modal-inner relied on the globals.css cap
+          (max-width:960px) and rendered the panel 960x540 — check 24
+          item 9 saw the work dialogs at ~900px vs live's lightbox.
+          The widths below are inline (plus the <style> breakpoints) so
+          they beat the globals.css cap without touching globals.css.
+          The two intermediate divs are live's verbatim structure
+          (`relative w-full` > `w-full flex justify-center`). */}
       <div
-        className="showreel-modal-inner group relative rounded-2xl overflow-hidden"
+        className="vimeo-modal-stack"
+        style={{ position: "relative", zIndex: 20, display: "flex", alignItems: "center", justifyContent: "center" }}
+      >
+        <div style={{ position: "relative", width: "100%" }}>
+          <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+      <div
+        className="showreel-modal-inner group relative rounded-2xl overflow-hidden vimeo-modal-panel"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        style={{ zIndex: 20 }}
+        style={{ zIndex: 20, width: "93.75%", maxWidth: "none" }}
       >
         {/* Live iframe (modal 423709): NO title attribute — the live
             iframe is untitled. class carries the live js-modal-video hook. */}
@@ -360,7 +398,10 @@ export default function VimeoModal({
             }}
           />
         </div>
+          </div>
+        </div>
       </div>
+    </div>
     </div>
   );
 }

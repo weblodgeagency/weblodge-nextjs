@@ -68,9 +68,12 @@ export function FightLabel() {
 // Testimonial interstitials with an initial-letter avatar (no photo), as
 // on the live site: Daniel Morrison / Apple, Olivia Dowie / Riley Studio,
 // Adam Sage / MiChild Nurseries. (The Sophie Whittam / Fight Label
-// interstitial, with her photo, is FightLabel above.) Same component the
-// filter pages use in [slug]/page.tsx — kept here so the /work/ index can
-// share it. The .fight-label class hides it below lg, like live.
+// interstitial, with her photo, is FightLabel above.) R25 item 11 (fold):
+// live renders these as a plain side column — centred max-w-xl column,
+// quote mark absolute top-left, H2 indented 80px, lime initial avatar,
+// name + company stacked, items-end (fresh live /work/ HTML 2026-12-09) —
+// NOT the old offset pill card. Shared .r25-testimonial* rules live in
+// app/globals.css; the filter-route branch in [slug]/page.tsx uses them too.
 export function TestimonialTile({
   quote,
   name,
@@ -83,41 +86,31 @@ export function TestimonialTile({
   initial: string;
 }) {
   return (
-    <div className="fight-label work-grid-item">
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 17 11"
-        fill="currentColor"
-        aria-hidden="true"
-        style={{ color: "var(--muted)", marginBottom: 12 }}
-      >
-        <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
-      </svg>
-      <h2 style={{ fontSize: 28, lineHeight: 1.2, fontWeight: 700, marginBottom: 20, maxWidth: 480 }}>
-        {quote}
-      </h2>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <span
-          aria-hidden="true"
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: 8,
-            background: "var(--lime)",
-            color: "var(--text)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 20,
-            fontWeight: 700,
-          }}
-        >
-          {initial}
-        </span>
-        <div style={{ lineHeight: 1.3 }}>
-          <div style={{ fontWeight: 600 }}>{name}</div>
-          <div style={{ fontSize: 14, color: "var(--muted)" }}>{company}</div>
+    <div className="r25-testimonial work-grid-item">
+      <div className="r25-testimonial-inner">
+        <div className="r25-testimonial-center">
+          <div className="r25-testimonial-col">
+            <svg
+              className="r25-testimonial-quote"
+              width="24"
+              height="24"
+              viewBox="0 0 17 11"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
+            </svg>
+            <h2 className="r25-testimonial-h">{quote}</h2>
+            <div className="r25-testimonial-who">
+              <div className="r25-testimonial-avatar" aria-hidden="true">
+                <span>{initial}</span>
+              </div>
+              <div className="r25-testimonial-id">
+                <div className="r25-testimonial-name">{name}</div>
+                <div className="r25-testimonial-co">{company}</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

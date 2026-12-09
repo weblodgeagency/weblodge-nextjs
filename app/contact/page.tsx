@@ -1,8 +1,8 @@
 import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
+import { ArrowIcon } from "../components/GooeyButton";
 import VideoPlayer from "../components/VideoPlayer";
 import { SOCIAL_LINKS } from "../components/AiSocialLinks";
-import { ArrowIcon } from "../components/GooeyButton";
 
 const SERVD = "https://servd-made-byshape.b-cdn.net/production/uploads";
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
@@ -176,7 +176,45 @@ export default function ContactPage() {
                2026-12-09: 48px/400 at 1920, 2 lines, w=468). The
                replica's .section-title (clamp 36–56px, 700) is wrong
                here, so the H2 gets its own class. */
-            ".contact-faq-h2{font-size:24px;line-height:1;letter-spacing:-0.025em;font-weight:400;color:#010202;margin:0;max-width:512px;text-wrap:balance}@media(min-width:768px){.contact-faq-h2{font-size:30px}}@media(min-width:1280px){.contact-faq-h2{font-size:36px;max-width:none}}@media(min-width:1800px){.contact-faq-h2{font-size:48px}}",
+            ".contact-faq-h2{font-size:24px;line-height:1;letter-spacing:-0.025em;font-weight:400;color:#010202;margin:0;max-width:512px;text-wrap:balance}@media(min-width:768px){.contact-faq-h2{font-size:30px}}@media(min-width:1280px){.contact-faq-h2{font-size:36px;max-width:none}}@media(min-width:1800px){.contact-faq-h2{font-size:48px}}" +
+            /* Round 25 (item 7, fresh live /contact/ HTML
+               ~/workspace/r25/live-html/contact.html, 2026-12-09): the
+               "Our Manchester Studio" block is a SIDE-BY-SIDE GREY CARD,
+               not a stacked section. Live structure: outer wrapper
+               `w-full pb-20 | lg:pb-24 | 2xl:pb-32 | 4xl:pb-40` (bottom
+               padding only, 80/96/128/160), outer padding px-2 | sm:px-6
+               | xl:px-12 | 2xl:px-20 | 3xl:px-40 | 4xl:px-60, inner
+               px-2 | lg:px-3 | xl:px-4, then the card `w-full bg-gray-50
+               rounded-2xl transform-gpu flex flex-wrap justify-between
+               p-8 | lg:rounded-3xl lg:p-10` (grey #f5f5f5 =
+               var(--panel), radius 16/24, padding 32/40). Left column
+               `w-full | lg:w-6/16 lg:py-12` (37.5% + 48px vertical
+               padding at lg); right column `w-full h-60 relative
+               overflow-hidden transform-gpu rounded-xl mt-10 bg-gray-100
+               | md:h-80 | lg:rounded-2xl lg:mt-0 lg:h-auto lg:w-9/16`
+               (56.25% wide, height 240/320 below lg, stretches to the
+               card height at lg) with the HR-18 photo absolute inset-0
+               object-cover. The H2 is text-2xl | md:text-3xl |
+               xl:text-4xl | 4xl:text-5xl (24/30/36/48), weight 400,
+               leading-none, tracking-tight, text-balance, mb-3, #010202
+               — NOT the bold .section-title. The intro sits in
+               `w-full relative mb-5 | lg:max-w-sm lg:mb-10` (384px max
+               at lg), its <p> text-base | xl:text-md (16/18px), weight
+               300, leading-7 (28px), mb-6, #010202. Address + Follow us
+               are `w-full flex flex-col space-y-5 mb-10 | md:space-y-0
+               md:flex-row md:space-x-5` (column gap 20 below md, row
+               gap 20 at md, mb-10), two flex-1 columns; the address
+               carries live's 12px pin icon (flex-shrink-0 pt-1.5) and
+               the socials are the same 32px lime circles as the replica
+               already had. "Get directions" is live's dark gooey pill
+               (bg-gray-600 = #010202, py-2 px-5) + w-9 h-9 icon circle,
+               built with the same raw gooey-btn pattern + inline
+               overrides as the page's "View all FAQs" button. The FAQ
+               section below uses live's identical pb-only wrapper, so
+               it gets the same treatment (its 96px global top padding
+               and the container's inline paddingBottom:96 are removed);
+               the FAQ row itself is untouched. */
+            ".contact-studio-sec{padding:0 0 80px}@media(min-width:1024px){.contact-studio-sec{padding:0 0 96px}}@media(min-width:1450px){.contact-studio-sec{padding:0 0 128px}}@media(min-width:2100px){.contact-studio-sec{padding:0 0 160px}}.contact-studio-inner{padding:0 8px}@media(min-width:1024px){.contact-studio-inner{padding:0 12px}}@media(min-width:1280px){.contact-studio-inner{padding:0 16px}}.contact-studio-card{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;background:var(--panel);border-radius:16px;padding:32px}@media(min-width:1024px){.contact-studio-card{border-radius:24px;padding:40px}}.contact-studio-left{width:100%}@media(min-width:1024px){.contact-studio-left{width:37.5%;padding-top:48px;padding-bottom:48px}}.contact-studio-h2{font-size:24px;line-height:1;letter-spacing:-0.025em;font-weight:400;color:#010202;margin:0 0 12px;text-wrap:balance}@media(min-width:768px){.contact-studio-h2{font-size:30px}}@media(min-width:1280px){.contact-studio-h2{font-size:36px}}@media(min-width:1800px){.contact-studio-h2{font-size:48px}}.contact-studio-intro{width:100%;position:relative;margin-bottom:20px}@media(min-width:1024px){.contact-studio-intro{max-width:384px;margin-bottom:40px}}.contact-studio-intro p{font-size:16px;font-weight:300;line-height:28px;color:#010202;margin:0 0 24px}@media(min-width:1280px){.contact-studio-intro p{font-size:18px}}.contact-studio-row{display:flex;flex-direction:column;gap:20px;width:100%;margin-bottom:40px}@media(min-width:768px){.contact-studio-row{flex-direction:row;gap:20px}}.contact-studio-col{flex:1;min-width:0}.contact-studio-label{color:var(--muted);font-weight:300;margin-bottom:8px}.contact-studio-addr{display:flex;gap:12px}.contact-studio-pin{flex-shrink:0;padding-top:6px;color:#010202}.contact-studio-photo{position:relative;width:100%;height:240px;overflow:hidden;border-radius:12px;margin-top:40px;background:var(--panel)}@media(min-width:768px){.contact-studio-photo{height:320px}}@media(min-width:1024px){.contact-studio-photo{width:56.25%;height:auto;margin-top:0;border-radius:16px}}.contact-studio-photo img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}.contact-faq-sec{padding:0 0 80px}@media(min-width:1024px){.contact-faq-sec{padding:0 0 96px}}@media(min-width:1450px){.contact-faq-sec{padding:0 0 128px}}@media(min-width:2100px){.contact-faq-sec{padding:0 0 160px}}",
         }}
       />
       <section className="page-hero contact-hero">
@@ -244,101 +282,119 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section>
-        <div className="container">
-          {/* Live contact (r18/live-contact.html): "Our Manchester Studio"
-              appears exactly ONCE, as the h2 below — there is no eyebrow
-              label above it. The replica's duplicate section-label span
-              is removed in round 18. */}
-          <h2 className="section-title">Our Manchester Studio</h2>
-          {/* Live order (verified in the fresh live contact HTML
-              2026-12-09, DOM offsets): intro paragraph (71087) → "Studio
-              Address" + address (71435/71868) → "Follow us" + socials
-              (72037) → "Get directions" (78758) → studio photo HR-18
-              (80258) → FAQs → second social set, no heading (111648).
-              "Follow us" appears exactly ONCE on the live page. */}
-          <p style={{ marginTop: 24 }}>
-            Just a short drive from Manchester city centre, our Studio is in a
-            very convenient location, near two train stations, a motorway, and
-            the east Lancashire road.
-          </p>
-          <div style={{ display: "flex", gap: 48, flexWrap: "wrap" }}>
-            <div>
-              {/* Live contact page renders "Studio Address" as a plain
-                  grey div label above the address, not a heading. */}
-              <div style={{ color: "var(--muted)", fontWeight: 300, marginBottom: 8 }}>Studio Address</div>
-              <p>
-                MadeByShape
-                <br />
-                1 Gibfield Park Avenue
-                <br />
-                Atherton Manchester
-                <br />
-                M46 0SU
-              </p>
-            </div>
-            {/* "Follow us" lives in the Studio section on the live page,
-                not in the intro area. Live renders it as PLAIN TEXT, not a
-                heading — <div class="text-gray-400 font-light mb-2">Follow
-                us</div> (fresh r17/contact.html) — so this is a plain div
-                in the same muted light style as the "Studio Address" label.
-                Live renders the five socials as icon-only lime 32px circles
-                (same as the AI section) — no visible text, sr-only
-                "MadeByShape" + brand SVG. */}
-            <div>
-              <div style={{ color: "var(--muted)", fontWeight: 300, marginBottom: 8 }}>Follow us</div>
-              <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
-                {SOCIAL_LINKS.map((s) => (
-                  <li key={s.href}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        background: "var(--lime)",
-                        color: "var(--text)",
-                        borderRadius: 999,
-                        width: 32,
-                        height: 32,
-                      }}
-                    >
-                      <span className="sr-only">MadeByShape</span>
-                      <svg width={14} height={14} viewBox={s.viewBox} fill="currentColor" aria-hidden="true">
-                        <path d={s.path} />
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+      {/* Round 25 (item 7): rebuilt as live's side-by-side grey card
+          (fresh live /contact/ HTML 2026-12-09) — see the
+          .contact-studio-* rules in the <style> block above for the
+          live classes/values. Live DOM order inside the card: H2 →
+          intro → "Studio Address" + address → "Follow us" + socials →
+          "Get directions" → studio photo HR-18 (right column, the only
+          studio photo on the live contact page). "Our Manchester Studio"
+          appears exactly ONCE, as the h2 below — no eyebrow label above
+          it. "Follow us" appears exactly ONCE on the page. */}
+      <section className="contact-studio-sec">
+        <div className="container-outer">
+          <div className="contact-studio-inner">
+            <div className="contact-studio-card">
+              <div className="contact-studio-left">
+                <h2 className="contact-studio-h2">Our Manchester Studio</h2>
+                <div className="contact-studio-intro">
+                  <p>
+                    Just a short drive from Manchester city centre, our Studio is in a
+                    very convenient location, near two train stations, a motorway, and
+                    the east Lancashire road.
+                  </p>
+                </div>
+                <div className="contact-studio-row">
+                  <div className="contact-studio-col">
+                    {/* Live renders "Studio Address" as a plain grey div
+                        label above the address, not a heading. */}
+                    <div className="contact-studio-label">Studio Address</div>
+                    <div className="contact-studio-addr">
+                      <span className="contact-studio-pin" aria-hidden="true">
+                        <svg width={12} height={16} viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                          <path d="M192 512s192-208 192-320C384 86 298 0 192 0S0 86 0 192c0 112 192 320 192 320zm0-384a64 64 0 110 128 64 64 0 110-128z" />
+                        </svg>
+                      </span>
+                      <p>
+                        MadeByShape
+                        <br />
+                        1 Gibfield Park Avenue
+                        <br />
+                        Atherton Manchester
+                        <br />
+                        M46 0SU
+                      </p>
+                    </div>
+                  </div>
+                  {/* "Follow us" lives in the Studio section on the live
+                      page. Live renders it as PLAIN TEXT, not a heading —
+                      <div class="text-gray-400 font-light mb-2">Follow
+                      us</div> — and the five socials as icon-only lime
+                      32px circles, no visible text, sr-only "MadeByShape"
+                      + brand SVG. */}
+                  <div className="contact-studio-col">
+                    <div className="contact-studio-label">Follow us</div>
+                    <ul style={{ listStyle: "none", padding: 0, display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      {SOCIAL_LINKS.map((s) => (
+                        <li key={s.href}>
+                          <a
+                            href={s.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              background: "var(--lime)",
+                              color: "var(--text)",
+                              borderRadius: 999,
+                              width: 32,
+                              height: 32,
+                            }}
+                          >
+                            <span className="sr-only">MadeByShape</span>
+                            <svg width={14} height={14} viewBox={s.viewBox} fill="currentColor" aria-hidden="true">
+                              <path d={s.path} />
+                            </svg>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                {/* Live "Get directions" is the dark gooey pill
+                    (bg-gray-600 = #010202, py-2 px-5) + w-9 h-9 icon
+                    circle — same raw gooey-btn pattern + inline
+                    overrides as the page's "View all FAQs" button. */}
+                <a
+                  href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gooey-btn dark"
+                >
+                  <span className="gooey-pill" style={{ fontSize: 16, padding: "8px 20px" }}>
+                    Get directions
+                  </span>
+                  <span className="gooey-chip" style={{ width: 36, height: 36 }}>
+                    <ArrowIcon />
+                  </span>
+                </a>
+              </div>
+              <div className="contact-studio-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
+                  alt="Shape April 2022 HR 18"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
-          <p style={{ marginTop: 24 }}>
-            <a
-              href="https://maps.app.goo.gl/2rmk5J3Fh5z1YLFPA"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get directions
-            </a>
-          </p>
-          {/* Live contact page: the studio photo in this position is Shape
-              April 2022 HR 18 (the only studio photo on the live contact
-              page, verified from its HTML 2026-12-09) — not HR 219. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${CDN}/images/India-2022/Empty-Studio/Shape-April-2022-HR-18.jpg?w=1200&h=675&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142707&s=7f354cbc73b99c48d00b94395023dfc9`}
-            alt="Shape April 2022 HR 18"
-            loading="lazy"
-            style={{ width: "100%", maxWidth: 900, borderRadius: 24, marginTop: 24 }}
-          />
         </div>
       </section>
 
-      <section>
-        <div className="container" style={{ paddingBottom: 96 }}>
+      <section className="contact-faq-sec">
+        <div className="container">
           {/* Live contact has the HR-18 studio photo exactly ONCE (in "Our
               Manchester Studio" above) — the duplicate standalone copy that
               used to sit here was removed (round 11). The FAQ block below

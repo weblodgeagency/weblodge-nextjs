@@ -145,10 +145,43 @@ export default function Home() {
           overflow exactly as before (no horizontal scrollbar).
           The live testimonial image is 60vh tall (540px at a 900px
           viewport; 40vh at md), not 16:9. */}
+      {/* Round 25 (Worker B — hero H1 first-ink x, check 24 item 3):
+          live's hero card sits 16px LEFT of the replica's at every
+          desktop width, and its eyebrow dot sits 24px RIGHT of the
+          replica's — so a pixel scan of the hero read the replica's
+          first ink at x=336 (the eyebrow dot, at the card edge) vs
+          live's x=357 (the H1 "A", live's dot being at 360). Root cause
+          (fresh live home.html, 2026-12-09): live's hero-copy is
+          `absolute ... px-2 | lg:px-3 | xl:px-4 ... | lg:left-20 |
+          xl:left-40` inside the OUTER container (px-2 | sm:px-6 |
+          xl:px-12 | 2xl:px-20 | 3xl:px-40 | 4xl:px-60 — 160px at
+          1920px), so live's card x = 160+160 = 320 and its content
+          edge = 320+16 = 336, while the replica's .container already
+          folds the inner 16px into its own padding (176px at 1920px)
+          AND keeps the full left:160px — card x = 176+160 = 336,
+          content edge 336 with no left padding. The H1 ink already
+          matched (356 both, local Range measurement) because the two
+          16px errors cancelled for the H1 — but the eyebrow dot and
+          the card edge did not. Fix (page <style> overrides, same
+          pattern as the section padding above): hero-copy left is
+          live's left MINUS the inner padding the replica's .container
+          already carries (68px at lg, 144px at xl+), and hero-copy
+          gains live's own left padding (12px lg, 16px xl+), so card
+          x = 320, content edge = 336 and H1 ink stays 356 at 1920px
+          (208/224/244 at 1280px, 104/116/136 at 1024px — live's
+          verbatim values at every desktop breakpoint). The eyebrow
+          gains live's inner px-6 (24px at lg+, the `px-3 | lg:px-6`
+          on live's eyebrow wrapper), so the dot lands at 360 and
+          "Hiya" at 374, as on live. Eyebrow top padding 4px -> 0
+          (bottom 4px -> 8px, block height unchanged so the H1 does
+          not move): live's eyebrow has no top padding (only mt-px),
+          and the replica's 4px put its first-ink y at 170 vs live's
+          165. Below lg the layout is the replica's in-flow mobile
+          hero, untouched. */}
       <style
         dangerouslySetInnerHTML={{
           __html:
-            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}",
+            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 48px 12px}.hero-eyebrow{padding:0 0 8px 24px}}@media (min-width:1280px){.hero-copy{left:144px;padding:0 16px 48px 16px}}",
         }}
       />
       {/* ---------- HERO ---------- */}
