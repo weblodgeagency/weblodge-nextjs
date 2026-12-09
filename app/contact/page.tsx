@@ -221,7 +221,26 @@ export default function ContactPage() {
                the replica inherited 1.6 (25.6px), making the
                address/follow row 136px tall vs live's 128 and the
                studio card 600 vs live's 592. -8px. */
-            ".contact-studio-label{line-height:24px}.contact-studio-addr p{line-height:24px}",
+            ".contact-studio-label{line-height:24px}.contact-studio-addr p{line-height:24px}" +
+            /* Round 28 (item 7 — check 27's /contact FAQ "regression"):
+               the FAQ left column is sticky (top 128, round 24), but
+               globals.css sets `html, body { overflow-x: hidden }` and
+               overflow-x:hidden on BODY traps position:sticky in Chrome
+               — round 21 found the same trap for the homepage hero pill
+               and fixed it the same way. Locally the replica H2 scrolled
+               to viewport y -82.8 at scrollY 2000 while live's stuck at
+               172 — exactly check 27's replica-y~0 vs live-y~120-220.
+               Same pattern as round 21: override BODY only to
+               overflow-x:visible; html keeps overflow-x:hidden so the
+               viewport still clips horizontal overflow (no horizontal
+               scrollbar: scrollWidth stays 1920 at 1920). docY is
+               unchanged (1917.2); only the stick-on-scroll behaviour is
+               restored. NOTE: this is the same root cause behind the
+               other sticky columns site-wide (FAQ page, careers share
+               rail, privacy, blog share rail) — those need the same
+               one-line override on their own pages, or a globals.css
+               change (coordinator call, not this page). */
+            "body{overflow-x:visible}",
         }}
       />
       <section className="page-hero contact-hero">

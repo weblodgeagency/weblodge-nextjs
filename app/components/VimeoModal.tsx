@@ -130,13 +130,21 @@ export default function VimeoModal({
   // so the "Play/Pause video" / "Mute/Unmute video" text stays in the
   // browser's innerText dump when the modal is closed.
   visible?: boolean;
-  // Round 27: per-modal geometry in the 1800-2099px band (see the
-  // <style> block). Live's static HTML gives every modal the same
-  // 1200x675-centred stack, but the live browser measures per-modal
-  // widths/offsets: 'andy' ~1190 wide at x 210, 'workation' ~1090
-  // wide at x 210 (check 26, 1920x1000). 'showreel' (SiteNav) and
-  // 'testimonial' have no live-browser width contradicting the
-  // class-derived 1200x675 centred, so they take no band rule.
+  // Round 28: NO per-modal geometry. Round 27 added per-modal band
+  // rules (andy 1269px/translate -155px, workation 1163px/translate
+  // -205px) from check 26's "live" widths — but check 27 established
+  // those numbers were the REPLICA's own sizes, not live's: live's
+  // browser measures ALL of these modals at 1200x675 centred
+  // (x360, y163 at 1920x1000), and the fresh live HTML
+  // (~/workspace/r25/live-html/home.html modals 423709/430895/430950/
+  // 426302, about.html 428063) gives every modal the IDENTICAL stack
+  // (w-15/16 max-w-6xl | 3xl:max-w-7xl | 4xl:max-w-9xl). The base
+  // .vimeo-modal-stack rules below already render exactly that
+  // (stack 1280px at >=1800px, panel 93.75% = 1200x675 centred), so
+  // the variant exists only as a data-variant marker. Do NOT re-add
+  // per-modal widths from a browser measurement without first
+  // confirming the number against the LIVE site's own HTML/render —
+  // never against the replica's rendering.
   variant?: "showreel" | "andy" | "testimonial" | "workation";
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -313,37 +321,17 @@ export default function VimeoModal({
         .vimeo-modal-stack { width: 93.75%; max-width: 1152px; }
         @media (min-width: 1800px) { .vimeo-modal-stack { max-width: 1280px; } }
         @media (min-width: 2100px) { .vimeo-modal-stack { max-width: 1536px; } }
-        /* Round 27 (Worker A): PER-MODAL geometry in the 3xl band
-           (1800-2099px), REPLACING Round 26's shared 944px override.
-           The shared rule was right for the blog-post showreel only in
-           Worker B's assumption — check 26 (live browser 1920x1000)
-           measures the homepage Andy modal at ~1190 wide (x 210-1400)
-           and the About workation modal at ~1090 wide (x 210-1300),
-           so the shared 944px made those ~250px / ~150px too narrow.
-           Live's static HTML gives every modal the same stack
-           (w-15/16 max-w-6xl | 3xl:max-w-7xl | 4xl:max-w-9xl) = 1200x675
-           centred at 1920, so these per-modal numbers are reproduced
-           directly from the live-browser measurements (no principled
-           derivation exists — same caveat as the blog modal's Round 26
-           rule in [slug]/page.tsx):
-           - showreel (SiteNav, 922839949) + testimonial (743096229):
-             no live-browser width contradicts the class-derived
-             1200x675 centred, so NO band rule — the base stack rules
-             above apply.
-           - andy (822986690, home hero + expertise): live ~1190 wide,
-             x 210-1400. Panel 1190 => stack 1190/0.9375 = 1269px;
-             centred stack x = 325.5, target stack x = 170.5, so
-             translateX = -155px. Live y 70-420 cannot be a 16:9 panel
-             box (1190 wide implies 669 tall), so vertical stays
-             centred — live check to re-measure with element/method.
-           - workation (822986690, /about): live ~1090 wide, x 210-1300.
-             Panel 1090 => stack 1163px; centred stack x = 378.5,
-             target 173.5, so translateX = -205px. (Live y 150-780 vs
-             centred top 193.5 left for the same re-measurement.)
-           The blog bv modals keep their own 944px rule in
-           [slug]/page.tsx and do NOT use VimeoModal. */
-        @media (min-width: 1800px) and (max-width: 2099px) { .vimeo-modal-stack[data-variant="andy"] { width: 1269px; max-width: 1269px; transform: translate(-155px, 0); } }
-        @media (min-width: 1800px) and (max-width: 2099px) { .vimeo-modal-stack[data-variant="workation"] { width: 1163px; max-width: 1163px; transform: translate(-205px, 0); } }
+        /* Round 28: the Round 27 per-modal band rules (andy 1269px /
+           translate -155px, workation 1163px / translate -205px) are
+           REMOVED. Check 27 (live browser 1920x1000) established the
+           live Andy modal is 1200x675 CENTRED at x360 and the live
+           workation modal is 1199x674 at x360 — the 1190/1090 "live"
+           widths round 27 reproduced were the replica's own sizes.
+           Live's HTML gives every modal the identical stack, so the
+           base rules above (stack 1280px, panel 93.75% = 1200x675
+           centred) are correct for showreel, andy, testimonial and
+           workation alike. The blog bv modals keep their own 944px
+           rule in [slug]/page.tsx and do NOT use VimeoModal. */
         @media (min-width: 1024px) { .vimeo-modal-panel { border-radius: 24px; } }
       `}</style>
       <div
@@ -360,10 +348,11 @@ export default function VimeoModal({
           Round 26: that 1920 figure is class-derived and WRONG per live
           checks 24+25 for the BLOG modals (live browser: panel ~944
           wide, top cut off, bottom ~511); the blog keeps its own 944px
-          rule in [slug]/page.tsx. Round 27: the per-variant band rules
-          in the <style> above reproduce check 26's live-browser widths
-          for the andy/workation variants; showreel/testimonial keep the
-          class-derived 1200x675 centred. The old
+          rule in [slug]/page.tsx. Round 28: the Round 27 per-variant
+          band rules (andy/workation) are removed (see the <style>
+          above) — check 27 established live is 1200x675 centred for
+          both, and the 1190/1090 "live" widths were the replica's own
+          sizes. The old
           lone .showreel-modal-inner relied on the globals.css cap
           (max-width:960px) and rendered the panel 960x540 — check 24
           item 9 saw the work dialogs at ~900px vs live's lightbox.
@@ -512,11 +501,12 @@ export default function VimeoModal({
           the pointer is already over the panel (hit-test in the
           [visible] effect) and on panel mouseenter/mousemove, hidden
           on mouseleave / close. NOTE: this div MUST stay a direct
-          child of the modal root, OUTSIDE .vimeo-modal-stack — the
-          stack carries a translate() in the andy/workation band, and a
+          child of the modal root, OUTSIDE .vimeo-modal-stack — a
           transformed ancestor makes position:fixed relative to it, so
-          a cursor inside the stack lands ~170px right / ~165px down
-          of the mouse (measured locally, round 27). */}
+          a cursor inside the stack would land offset from the mouse
+          (measured locally, round 27, when the stack carried a
+          translate in the andy/workation band; the band rules are
+          removed in round 28 but the placement stays, defensively). */}
       <div
         ref={cursorRef}
         className={`case-video-cursor${cursorOn ? " case-video-cursor-on" : ""}`}

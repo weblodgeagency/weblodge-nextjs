@@ -731,7 +731,7 @@ export default function Home() {
           live — it is a plain inline video (see WorkCard). Round 17:
           sits right after its trigger section, before the AI section
           (see the hero modal note above). */}
-      <VimeoModal videoId="743096229" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
+      <VimeoModal videoId="743096229" variant="testimonial" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
 
       {/* ---------- SHARING THE LOVE ---------- */}
       <section className="sharing">

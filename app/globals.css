@@ -2666,7 +2666,11 @@ section {
 .showreel-modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  /* R28 (coordinator fold): live .z-modal is 103 > .z-header 102 (verified
+     in r19/live-app.css; Worker B round 28). The old 100 sat every
+     work/showreel dialog below the header; the blog modal already carries
+     its own 103 (Worker B round 28, [slug]/page.tsx). */
+  z-index: 103;
   /* R27 (Worker A): live's modal root carries NO background — the
      backdrop is the separate .modal-background layer below (live
      gary.html modal 409204 / home.html 423709: root is a plain fixed
@@ -2758,6 +2762,42 @@ section {
   .showreel-modal-inner {
     max-width: 1440px;
   }
+}
+
+/* R28 (Worker B) — live's work-dialog stack (gary.html modal 409204):
+   the panel is w-15/16 of a w-15/16 stack capped max-w-6xl (1152) |
+   3xl:max-w-7xl (1280 @>=1800px) | 4xl:max-w-9xl (1536 @>=2100px),
+   so the panel is 1200x675 centred at x360 at 1920. Scoped to the
+   CaseVideo/CaseMp4Video dialogs only (their panels sit inside a
+   .case-video-stack ancestor): VimeoModal and the blog bv modals
+   carry no such ancestor and keep their own sizing. The stack mirrors
+   live's structure, so the panel width derives from live's own sizing
+   context (percentage of the stack) instead of directly off vw. */
+.case-video-stack {
+  position: relative;
+  z-index: 20;
+  width: 93.75%;
+  max-width: 1152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 1800px) {
+  .case-video-stack {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .case-video-stack {
+    max-width: 1536px;
+  }
+}
+
+.case-video-stack .showreel-modal-inner {
+  width: 93.75%;
+  max-width: none;
 }
 
 .showreel-modal-inner video {

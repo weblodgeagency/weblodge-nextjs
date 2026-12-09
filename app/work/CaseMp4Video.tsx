@@ -251,6 +251,15 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
             onClick={close}
             style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
           />
+          {/* R28 (Worker B) — live's stack wrapper (gary.html modal
+              409204), as in CaseVideo: the panel is w-15/16 of a
+              w-15/16 stack (max-w-6xl | 3xl:max-w-7xl | 4xl:max-w-9xl)
+              = 1200x675 centred at x360 at 1920. Mirrors live's
+              structure so the panel width derives from live's own
+              sizing context instead of directly off vw. */}
+          <div className="case-video-stack">
+            <div style={{ position: "relative", width: "100%" }}>
+              <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
           <div
             ref={panelRef}
             className="showreel-modal-inner"
@@ -357,6 +366,9 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
                   transition: "width 0.3s linear",
                 }}
               />
+            </div>
+          </div>
+              </div>
             </div>
           </div>
           {/* R26 item 6 — lime X drag cursor (see cursorRef/moveCursor

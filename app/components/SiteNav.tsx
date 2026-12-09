@@ -397,6 +397,11 @@ export default function SiteNav() {
                     onMouseLeave={() => setHoveredLink(null)}
                     onClick={(e) => {
                       e.preventDefault();
+                      // Round 28 (item 8): close the About dropdown at once
+                      // when the showreel opens — without this the dropdown
+                      // stays open (mouse still over the nav item) and rides
+                      // the header's 1s slide-away over the modal.
+                      setOpenMenu(null);
                       setShowreelOpen(true);
                     }}
                   >

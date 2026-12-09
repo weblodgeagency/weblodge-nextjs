@@ -300,6 +300,20 @@ export default function CaseVideo({
             onClick={close}
             style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}
           />
+          {/* R28 (Worker B) — live's stack wrapper (gary.html modal
+              409204): the panel is w-15/16 of a w-15/16 stack
+              (max-w-6xl | 3xl:max-w-7xl | 4xl:max-w-9xl) = 1200x675
+              centred at x360 at 1920. The old single-element 87.89vw
+              rule measured 1200x675 @ (360,162.5) locally pre-fix, so
+              at 1920 it was already right — but it sized the panel
+              directly off vw, while live sizes it off the stack; the
+              stack mirrors live's structure so the panel width derives
+              from live's own sizing context at any viewport. Rules in
+              globals.css (dialog rules); VimeoModal/blog modals carry
+              no .case-video-stack ancestor and are untouched. */}
+          <div className="case-video-stack">
+            <div style={{ position: "relative", width: "100%" }}>
+              <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
           <div
             ref={panelRef}
             className="showreel-modal-inner"
@@ -405,6 +419,9 @@ export default function CaseVideo({
                   transition: "width 0.3s linear",
                 }}
               />
+            </div>
+          </div>
+              </div>
             </div>
           </div>
           {/* R26 item 6 — lime X drag cursor (see cursorRef/moveCursor
