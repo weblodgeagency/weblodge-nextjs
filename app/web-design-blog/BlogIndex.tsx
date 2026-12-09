@@ -55,14 +55,23 @@ export default function BlogIndex({
     <article key={post.slug} className="blog-card">
       <a href={`/web-design-blog/${post.slug}/`} style={{ display: "block", textDecoration: "none", color: "inherit" }}>
         <div className="blog-card-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
+          {/* R32 (check 31, item 5): live DOM order is author avatar
+              FIRST, then the article image (fresh live
+              /web-design-blog/ HTML) — the replica had them swapped,
+              so the card link's accessible name read "Close up of
+              Jason typing Tom Made By Shape …" instead of live's "Tom
+              Made By Shape Close up of Jason typing …". Same swap as
+              BlogCarousel (which already renders avatar-first): the
+              notch is absolutely positioned, so the visual layout is
+              unchanged by the DOM swap. */}
           {authorImg && (
             <span className="blog-card-avatar-notch">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="blog-card-avatar" src={authorImg} alt={blogAvatarAlt(author, authorImg)} loading="lazy" />
             </span>
           )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="blog-card-photo" src={post.image} alt={blogImageAlt(post.slug, post.image)} loading="eager" />
         </div>
         <div className="blog-card-body">
           {post.readTime && (

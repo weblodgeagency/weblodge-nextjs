@@ -181,6 +181,10 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
               stats wrapper / culture quotes track), so the R31 click
               listener (inline script at the end of app/about/page.tsx)
               can report it [clickable] like live's Swiper container.
+              Round 32: that listener is now INTENTIONALLY EMPTY —
+              check 31 proved live's plain click advances nothing,
+              while the replica advanced one slide per click; the
+              listener stays attached only to carry the flag.
               No visual change. */}
           <div ref={trackRef} className="r20-reviews-track" tabIndex={-1}>
             {reviews.map((r, i) => (

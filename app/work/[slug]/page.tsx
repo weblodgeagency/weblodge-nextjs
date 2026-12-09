@@ -515,10 +515,16 @@ export default async function CaseStudyPage({
         {/* Round 31 (item 4): same marquee-clickability wiring as the
             archive path below — this featured-case return is a separate
             JSX tree, so the script must be present here too. See the
-            note there for the mechanism. */}
+            note there for the mechanism. Round 32: the listener is
+            now INTENTIONALLY EMPTY — check 31 proved live's plain
+            click on the testimonials track advances nothing, and
+            live's marquee click behaviour could not be isolated from
+            auto-rotation, so parity means advancing nothing here
+            too; the listener stays attached only to carry the
+            [clickable] flag. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function wire(){var all=document.querySelectorAll('.scroller[tabindex="-1"]');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){var el=this;el.scrollBy({left:el.clientWidth*0.6,behavior:'smooth'});});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
+            __html: `(function(){function wire(){var all=document.querySelectorAll('.scroller[tabindex="-1"]');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){});/* Round 32: intentionally empty — see note above. */}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
           }}
         />
 
@@ -601,9 +607,15 @@ export default async function CaseStudyPage({
           DOM click listener attached DIRECTLY to the track element
           (React onClick would sit on the root, not the track, and
           hydration is broken anyway, #418), plus cursor:pointer on
-          the track. The click advances one step — the same 0.6x
-          scrollBy the Next Slide link uses — the carousel's natural
-          action. The selector is scoped to .scroller[tabindex="-1"],
+          the track. Round 32: the listener is INTENTIONALLY EMPTY —
+          check 31 proved live's plain click on the testimonials
+          track advances nothing, and live's marquee click behaviour
+          could not be isolated from auto-rotation, so parity means
+          advancing nothing here too; the listener stays attached
+          only to carry the [clickable] flag (the flag comes from
+          the listener's presence alone — the empty certificates
+          listener proves it). The selector is scoped to
+          .scroller[tabindex="-1"],
           which is exactly the CaseMarquee + OutcomeCarousel tracks:
           the CaseStats / MoreGoodStuff scrollers carry no tabindex
           and are NOT wired. Polls like the stats script (fresh nodes
@@ -612,7 +624,7 @@ export default async function CaseStudyPage({
           drag change. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){function wire(){var all=document.querySelectorAll('.scroller[tabindex="-1"]');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){var el=this;el.scrollBy({left:el.clientWidth*0.6,behavior:'smooth'});});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
+          __html: `(function(){function wire(){var all=document.querySelectorAll('.scroller[tabindex="-1"]');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){});/* Round 32: intentionally empty — see note above. */}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
         }}
       />
 

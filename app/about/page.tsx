@@ -1522,13 +1522,22 @@ section.page-hero.about-hero{padding-top:80px}
           (a React onClick would sit on the root, not the track, and
           would not flip the flag — and React hydration is broken
           anyway, #418), plus cursor:pointer in the page <style>.
-          - Stats / testimonials: the click advances one slide, the
-            carousel's natural action (same step as the nav buttons);
-            on the stats track the wrapper is not a scroll container
-            (live's .swiper clips it), so the scroll attempt is a
-            visible no-op — live's plain click advances nothing
-            either, its clickability is incidental to the drag
-            handlers.
+          - Stats: the click advances one slide, the carousel's natural
+            action (same step as the nav buttons); on the stats track
+            the wrapper is not a scroll container (live's .swiper
+            clips it), so the scroll attempt is a visible no-op —
+            live's plain click advances nothing either, its
+            clickability is incidental to the drag handlers. The
+            stats listener is NOT touched by round 32.
+          - Testimonials (round 32): check 31 proved live's plain
+            click on this track advances NOTHING, while the replica
+            advanced one slide per click — so the listener is now
+            INTENTIONALLY EMPTY. It stays attached (and
+            cursor:pointer + tabIndex={-1} stay on the track) because
+            the [clickable] flag comes from the listener's presence
+            alone, exactly like the empty certificates listener
+            below, which check 31 confirmed carries the flag on
+            both sites.
           - Certificates + Shameful Plug rows: pure CSS-animation
             loops with no controls — there is NO genuine advance
             action, and pausing/jumping the loop would visibly change
@@ -1542,7 +1551,7 @@ section.page-hero.about-hero{padding-top:80px}
           content or drag change. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){function wire(){var s=document.querySelector('.about-stats-block .swiper-wrapper');if(s&&!s.getAttribute('data-r31-click')){s.setAttribute('data-r31-click','1');s.addEventListener('click',function(){var sl=s.querySelector('.swiper-slide');var st=sl?sl.offsetWidth:0;s.scrollBy({left:st,behavior:'smooth'});});}var r=document.querySelector('.r20-reviews-track');if(r&&!r.getAttribute('data-r31-click')){r.setAttribute('data-r31-click','1');r.addEventListener('click',function(){var sl=r.querySelector('[data-review-slide]');var st=sl?sl.offsetWidth:444;r.scrollBy({left:st,behavior:'smooth'});});}var all=document.querySelectorAll('.logo-marquee-track,.about-sp-logos-track');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
+          __html: `(function(){function wire(){var s=document.querySelector('.about-stats-block .swiper-wrapper');if(s&&!s.getAttribute('data-r31-click')){s.setAttribute('data-r31-click','1');s.addEventListener('click',function(){var sl=s.querySelector('.swiper-slide');var st=sl?sl.offsetWidth:0;s.scrollBy({left:st,behavior:'smooth'});});}var r=document.querySelector('.r20-reviews-track');if(r&&!r.getAttribute('data-r31-click')){r.setAttribute('data-r31-click','1');r.addEventListener('click',function(){});/* Round 32: intentionally empty — live's plain click advances nothing (check 31); the listener exists only to carry the [clickable] flag. */}var all=document.querySelectorAll('.logo-marquee-track,.about-sp-logos-track');for(var i=0;i<all.length;i++){var t=all[i];if(!t.getAttribute('data-r31-click')){t.setAttribute('data-r31-click','1');t.addEventListener('click',function(){});}}}wire();var tries=0;var timer=setInterval(function(){tries++;wire();if(tries>120)clearInterval(timer);},500);})();`,
         }}
       />
 

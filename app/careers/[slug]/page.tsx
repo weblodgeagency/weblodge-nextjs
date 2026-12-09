@@ -15,7 +15,7 @@
 // fields come from data/careers-jobs.ts.
 import { notFound } from "next/navigation";
 import { ArrowIcon } from "../../components/GooeyButton";
-import { CAREER_JOBS, CAREER_JOB_SLUGS } from "../../data/careers-jobs";
+import { CAREER_JOBS, CAREER_JOB_SLUGS, type JobLink } from "../../data/careers-jobs";
 import {
   CareersStyles,
   TeamPanel,
@@ -50,6 +50,41 @@ const tocSlug = (title: string, index: number) =>
 
 const CHECK_PATH =
   "M447.9 142.5l-23.2 22L181 395.3l-22 20.8-22-20.8L23.2 287.6 0 265.6l44-46.5 23.2 22L159 328l221.7-210 23.2-22 44 46.5z";
+
+// R32 (Worker C): inline links in job copy — live's rich-text links
+// (Content Writer: SEO, Craft CMS, "what she's learnt…"). Each link
+// is applied to its nth occurrence of the link text (link.occurrence,
+// default 1): "SEO" occurs three times in the intro paragraph and
+// live links only the third ("If you know nothing about SEO"). Hrefs
+// are live's exact hrefs, target _blank like live; rel is passed
+// through when live sets one (the Ella link carries
+// rel="noreferrer noopener", the other two carry none).
+function renderJobText(text: string, links?: JobLink[]) {
+  if (!links || links.length === 0) return text;
+  const out: React.ReactNode[] = [];
+  let rest = text;
+  let key = 0;
+  for (const link of links) {
+    let idx = -1;
+    let from = 0;
+    const n = link.occurrence ?? 1;
+    for (let k = 0; k < n; k++) {
+      idx = rest.indexOf(link.text, from);
+      if (idx === -1) break;
+      from = idx + link.text.length;
+    }
+    if (idx === -1) continue;
+    if (idx > 0) out.push(rest.slice(0, idx));
+    out.push(
+      <a key={key++} href={link.href} target="_blank" rel={link.rel}>
+        {link.text}
+      </a>
+    );
+    rest = rest.slice(idx + link.text.length);
+  }
+  if (rest) out.push(rest);
+  return <>{out}</>;
+}
 
 // Live corner-curve paths (white notch svg): the hero CTA box uses the
 // 100x100 quarter-circle; the pills box uses the smaller variant.
@@ -477,7 +512,7 @@ export default async function CareerJobPage({ params }: { params: Promise<{ slug
                   <h2 id={tocSlug(job.introHeading, 0)} className="car-job-intro-h car-job-toc-anchor">{job.introHeading}</h2>
                   {job.introParas.map((p, i) => (
                     <p key={i} className="car-job-p">
-                      {p}
+                      {typeof p === "string" ? p : renderJobText(p.text, p.links)}
                     </p>
                   ))}
                 </div>
@@ -513,11 +548,11 @@ export default async function CareerJobPage({ params }: { params: Promise<{ slug
                                   <path d={CHECK_PATH} />
                                 </svg>
                               </div>
-                              <div style={{ fontWeight: 300, lineHeight: 1.375 }}>{b.text}</div>
+                              <div style={{ fontWeight: 300, lineHeight: 1.375 }}>{renderJobText(b.text, b.links)}</div>
                             </div>
                           </div>
                         ) : (
-                          <p key={j} className="car-job-p">{b.text}</p>
+                          <p key={j} className="car-job-p">{renderJobText(b.text, b.links)}</p>
                         )
                       )}
                     </div>

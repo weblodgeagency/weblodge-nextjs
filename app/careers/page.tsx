@@ -23,7 +23,7 @@ const HERO_COLLAGE: { src: string; alt: string }[] = [
   { src: `${CDN}/images/India-2022/People-in-Meeting-Room/Shape-April-2022-HR-99.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143367&s=a1683c7ae4bc7a15db3feda15f2d4462`, alt: "Shape April 2022 HR 99" },
   { src: `${CDN}/images/India-2022/Chillout-Area/Shape-April-2022-HR-169.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142285&s=af747efd431a012b8ae98f3d061145a3`, alt: "Shape April 2022 HR 169" },
   { src: `${CDN}/images/India-2022/Chillout-Area/Shape-April-2022-HR-167.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142283&s=a2bd6ac20a69041746618a5669e80bea`, alt: "Shape April 2022 HR 167" },
-  { src: `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-48.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143449&s=3265f54e92822457d80752f726ff5d8a4004f70eca2`, alt: "Shape April 2022 HR 48" },
+  { src: `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-48.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143449&s=3265f54e92822457d80752f726ff5d8a`, alt: "Shape April 2022 HR 48" },
   { src: `${CDN}/images/India-2022/People-in-Studio/Shape-April-2022-HR-32.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143423&s=243be000113efaeb02cc260b0f70eca2`, alt: "Shape April 2022 HR 32" },
   { src: `${CDN}/images/India-2022/Chillout-Area/Shape-April-2022-HR-165.jpg?w=320&h=280&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651142281&s=a22221a77f3b2da9f3528576c9b3407e`, alt: "Shape April 2022 HR 165" },
 ];

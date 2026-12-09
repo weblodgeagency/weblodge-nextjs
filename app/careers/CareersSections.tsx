@@ -81,7 +81,7 @@ export function CareersStyles() {
       .r17-thumb-active{border-color:#010202}
       .r17-team-quote{font-size:clamp(22px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px}
       .r18-quotes{overflow:hidden}
-      .r18-quotes-track{display:flex;transition:transform .5s ease}
+      .r18-quotes-track{display:flex;transition:transform .5s ease;cursor:pointer} /* R32: cursor:pointer — live marks the job-page quotes track [clickable]; the empty listener is wired in CareersScript below. */
       .r18-quote-slide{flex:0 0 100%;min-width:0}
       .r18-vid-thumb{position:absolute;inset:0;z-index:20;transition:opacity 1s}
       .r18-vid-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -226,6 +226,13 @@ export function CareersStyles() {
       @media(min-width:2100px){.car-job-sec-h{font-size:48px}}
       .car-job-p{font-size:16px;line-height:28px;font-weight:300;color:#010202;margin:0 0 24px;max-width:720px}
       @media(min-width:1280px){.car-job-p{font-size:18px}}
+      /* R32 (Worker C): inline rich-text links in job copy — live's
+         link style (Content Writer: SEO, Craft CMS, "what she's
+         learnt…"): underline + grey-50 pill background, rounded-md,
+         lime background on hover at xl (live: underline, bg-gray-50,
+         xl:hover:bg-primary-600, target _blank). */
+      .car-job-p a{color:inherit;text-decoration:underline;text-underline-offset:2px;background:#f9fafb;border-radius:6px;padding:2px 4px;transition:background-color .5s}
+      @media(min-width:1280px){.car-job-p a:hover{background:var(--lime)}}
       .car-job-toc-anchor{position:relative;padding-top:112px;margin-top:-112px}
       /* R26 item 10c: inline description images — live's rounded image
          block (rounded-2xl | lg:rounded-3xl, 66.5625% aspect, lazy). */
@@ -645,6 +652,35 @@ export function CareersScript() {
         if (wireCarJob()) return;
         setTimeout(function () { wireCarShare(); if (!wireCarJob()) setTimeout(function () { wireCarShare(); wireCarJob(); }, 1500); }, 500);
       };
+      // Round 32 (check 31, item 3): AX [clickable] on the job-page
+      // quotes track (#car-quotes-track, rendered by TeamPanel above).
+      // Live marks the job-page quotes carousel [clickable]; the
+      // replica did not. Same round-31 mechanism as /about: a real DOM
+      // click listener attached DIRECTLY to the track via a polling
+      // inline script (a React onClick would delegate to the root and
+      // hydration is broken anyway, #418), plus cursor:pointer on the
+      // track class in CareersStyles and the tabIndex={-1} already on
+      // the track. The listener is INTENTIONALLY EMPTY: live's plain
+      // click on such tracks advances nothing, and the flag comes from
+      // the listener's presence alone (proven by the certificates
+      // track). Polls so #418 node replacement gets re-wired;
+      // data-r32-click marks wired tracks so a re-wire never
+      // double-attaches. One change covers all 9 job pages (shared
+      // TeamPanel + CareersScript). No visual/behaviour change.
+      var wireQuotesClickable = function () {
+        var t = document.getElementById('car-quotes-track');
+        if (!t) return;
+        if (t.getAttribute('data-r32-click')) return;
+        t.setAttribute('data-r32-click', '1');
+        t.addEventListener('click', function () {});
+      };
+      wireQuotesClickable();
+      var r32tries = 0;
+      var r32timer = setInterval(function () {
+        r32tries++;
+        wireQuotesClickable();
+        if (r32tries > 120) clearInterval(r32timer);
+      }, 500);
       if (document.readyState === 'complete') scheduleCarJobWire();
       else window.addEventListener('load', scheduleCarJobWire);
     })();
