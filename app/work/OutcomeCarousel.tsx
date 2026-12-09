@@ -93,7 +93,14 @@ export default function OutcomeCarousel({ images, alts }: { images: string[]; al
               but the track was still a plain div, so the images listed
               top-level in the AX tree. No visual change. Do NOT remove
               it. */}
-          <div ref={trackRef} className="scroller" style={{ marginTop: 24, cursor: "pointer" }} tabIndex={-1}>
+          {/* Round 33 (Worker C, item 2): live wraps this slideshow
+              track in the same grey rounded panel as every
+              imageSlideshow (.case-marquee-panel — see globals.css);
+              the Previous/Next links stay below it, as on live. The
+              marginTop moves from the track to the panel so the
+              spacing below the Tram hero is unchanged. */}
+          <div className="case-marquee-panel" style={{ marginTop: 24 }}>
+          <div ref={trackRef} className="scroller" style={{ cursor: "pointer" }} tabIndex={-1}>
             {looped.map((src, i) => (
               <div key={`${src}-${i}`} className="outcome-slide">
                 <div
@@ -123,6 +130,7 @@ export default function OutcomeCarousel({ images, alts }: { images: string[]; al
                 </div>
               </div>
             ))}
+          </div>
           </div>
           {/* Round 17 (item 11c): live carousel controls are LINKS — <a
               href="#"> with sr-only "Previous Slide" / "Next Slide" (fresh

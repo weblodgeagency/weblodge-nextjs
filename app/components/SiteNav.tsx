@@ -120,6 +120,25 @@ export default function SiteNav() {
   const isContact =
     (pathname ?? "").replace(/\.html$/, "").replace(/\/$/, "") === "/contact";
 
+  // Round 33 (item 1): live profile pages (/about/<slug>/) carry a WHITE
+  // header at the top of the page — fresh live HTML
+  // (~/workspace/r29/live-html-profiles/, all 17 profile pages): the logo
+  // link + all 5 nav links + the theme toggle are `text-white` while
+  // !headerSmall and switch to `text-gray-600` once scrolled
+  // (headerSmall), when the light .header-background pill appears. Every
+  // other sampled live page (home, /about, /careers, /contact, /culture,
+  // /work/*, blog index) is text-gray-600 at the top. The replica had
+  // dark var(--text) on every page, so on profile pages — whose hero is
+  // a dark photo with a dark top gradient — the logo and nav links were
+  // dark-on-dark and nearly invisible (check 32). The `nav-dark-hero`
+  // class below flips them to white ONLY while the header has no
+  // .header-background (i.e. at the top, menu closed); scrolled or with
+  // the mobile menu open the light pill is back and the text is dark
+  // again, exactly as live. /about/ itself is NOT a profile page and
+  // stays dark (live about.html is text-gray-600 at top).
+  const normPath = (pathname ?? "").replace(/\.html$/, "").replace(/\/$/, "");
+  const isProfilePage = /^\/about\/[^/]+$/.test(normPath);
+
   // The live site's header carries the showreel modal on every page (the
   // Vimeo iframe is always in the DOM, hidden until opened).
   useEffect(() => {
@@ -217,7 +236,19 @@ export default function SiteNav() {
           hide the panel visually and block clicks); the hover behaviour is
           untouched — .nav-dropdown still fades in on .nav-item:hover /
           .open exactly as before. */}
-      <style>{`.nav-dropdown{visibility:visible !important;}`}</style>
+      <style>{`.nav-dropdown{visibility:visible !important;}
+/* Round 33 (item 1): white header text on profile pages while the
+   header is transparent (no .header-background) — see the
+   isProfilePage note above. Specificity beats .wordmark / .nav-links a
+   / .theme-toggle / .mobile-menu-toggle (all plain var(--text)); the
+   :not(.header-background) guard restores dark text the moment the
+   light scrolled pill or the mobile menu appears, as on live. The lime
+   "13" badge, the lime "Start a project" pill and the white dropdown
+   panels keep their own colours. */
+.nav-dark-hero:not(.header-background) .wordmark,
+.nav-dark-hero:not(.header-background) .nav-links a,
+.nav-dark-hero:not(.header-background) .theme-toggle,
+.nav-dark-hero:not(.header-background) .mobile-menu-toggle{color:#fff;}`}</style>
       {/* Live DOM order (verified from ~/workspace/r14/home.html): the
           sticky 👀 contact button first (~2% of the document), then the
           showreel modal (~12%), then the <header> (~13%) — so the modal's
@@ -238,7 +269,7 @@ export default function SiteNav() {
       <div className={`site-nav-fixed${headerHidden ? " site-nav-fixed-hidden" : ""}`}>
       <div className="site-nav-container">
       <div className={`site-nav-hide${headerHidden ? " site-nav-hide-hidden" : ""}`}>
-      <header className={`nav${scrolled || mobileOpen ? " header-background" : ""}${scrolled ? " nav-scrolled" : ""}${mobileOpen ? " nav-menu-open" : ""}`}>
+      <header className={`nav${scrolled || mobileOpen ? " header-background" : ""}${scrolled ? " nav-scrolled" : ""}${mobileOpen ? " nav-menu-open" : ""}${isProfilePage ? " nav-dark-hero" : ""}`}>
       {/* Round 23 (item 1): the header is NOT in the page container on
           live — the 99vw pill carries its own pl-2 | lg:p-4 (see
           .nav-inner in globals.css), so the logo sits at x=42 at

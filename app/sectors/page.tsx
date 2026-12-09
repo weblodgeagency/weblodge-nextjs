@@ -173,7 +173,7 @@ export default function SectorsPage() {
                 </span>
                 <div className="sector-card-live-bottom">
                   <p>
-                    Whether it’s bespoke website solutions built in Craft
+                    Whether it's bespoke website solutions built in Craft
                     CMS, or customised Shopify projects we have experience in a
                     range of industry sectors.
                   </p>

@@ -54,7 +54,13 @@ export default function CaseMarquee({ images, alts, controls = true }: { images:
           the tab order and keeps role generic. No visual change.
           Applies to every CaseMarquee instance (all work-case
           marquees share this component). Do NOT remove it. */}
-      <div ref={trackRef} className="scroller" style={{ marginTop: 24, cursor: "pointer" }} tabIndex={-1}>
+      {/* Round 33 (Worker C, item 2): live wraps every imageSlideshow
+          track in the grey rounded panel (.case-marquee-panel — see
+          globals.css); the Previous/Next links stay below it, as on
+          live. The marginTop moves from the track to the panel so the
+          spacing above it is unchanged. */}
+      <div className="case-marquee-panel" style={{ marginTop: 24 }}>
+      <div ref={trackRef} className="scroller" style={{ cursor: "pointer" }} tabIndex={-1}>
         {looped.map((src, i) => (
           <div key={`${src}-${i}`} className="outcome-slide">
             <div
@@ -84,6 +90,7 @@ export default function CaseMarquee({ images, alts, controls = true }: { images:
             </div>
           </div>
         ))}
+      </div>
       </div>
       {/* Live slideshows without controls (e.g. the iPhone sets — R24-C,
           item 7) still repeat x3 but show NO Previous/Next links; only

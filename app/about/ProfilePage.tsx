@@ -541,12 +541,21 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
                     the lime pill before the arrow chip. Rendered with the
                     shared gooey-btn classes so GooeyButton itself is
                     untouched. */}
+                {/* Round 33 (item 2): the four "… from/about <First>" strings
+                    below are single template-literal expressions ON PURPOSE.
+                    Written as JSX text + {expression}, React SSR emits
+                    `from <!-- -->Andy` and Chrome's accessible-name
+                    computation drops the boundary space, so the link names
+                    read "fromAndy" / "FollowAndyon" / "aboutTom" (check 32)
+                    while live's server-rendered single text nodes read
+                    "from Andy" / "Follow Andy on" / "about Tom". Do NOT
+                    rewrite these back to JSX text + expression. */}
                 {profile.linkedin && (
                   <div style={{ marginTop: 20 }}>
                     <a href={profile.linkedin} className="gooey-btn">
                       <span className="gooey-pill">
                         <span style={{ display: "inline-flex", alignItems: "center" }}>
-                          Follow {profile.short} on
+                          {`Follow ${profile.short} on`}
                           <svg
                             width="16"
                             height="16"
@@ -602,7 +611,7 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
                 <span className="section-label">
                   <span className="dot" /> Related Work
                 </span>
-                <h2 className="section-title">Latest work from {profile.short}</h2>
+                <h2 className="section-title">{`Latest work from ${profile.short}`}</h2>
               </div>
               <div style={{ marginTop: 12 }}>
                 <GooeyButton href="/contact/">Get in touch today</GooeyButton>
@@ -625,7 +634,7 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
                 <h2 className="section-title">
                   Articles
                   <br />
-                  from {profile.short}
+                  {`from ${profile.short}`}
                 </h2>
               </div>
               <div style={{ width: "100%" }} className="profile-blog-body">
@@ -715,7 +724,7 @@ export default function ProfilePage({ profile }: { profile: TeamProfile }) {
                   <path d={NOTCH_SVG_PATH} />
                 </svg>
                 <span className="gooey-btn">
-                  <span className="gooey-pill">Learn more about {nextShort}</span>
+                  <span className="gooey-pill">{`Learn more about ${nextShort}`}</span>
                   <span className="gooey-chip">
                     <ArrowIcon />
                   </span>

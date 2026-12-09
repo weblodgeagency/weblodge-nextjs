@@ -131,7 +131,7 @@ export default function CareersPage() {
 .car-hero h1{justify-content:center}
 .car-hero-h2{font-size:36px;line-height:1;letter-spacing:-.02em;font-weight:700;margin:0 auto;max-width:900px}
 @media(min-width:1536px){.car-hero-h2{font-size:60px}}
-.car-hero-collage{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:48px;padding-bottom:8px}
+.car-hero-collage{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:48px;padding-bottom:8px;cursor:pointer} /* R33: cursor:pointer — live marks the collage wrapper [clickable]; the empty listener is wired in the page script below. */
 .car-hero-collage::-webkit-scrollbar{display:none}
 .car-hero-collage img{flex:0 0 auto;width:320px;height:240px;object-fit:cover;border-radius:16px;scroll-snap-align:start}
 @media(min-width:1280px){.car-hero-collage img{height:320px;border-radius:24px}}
@@ -230,7 +230,14 @@ export default function CareersPage() {
             <div>Get on with it...</div>
             <GooeyPill href="#140156" chevronDown>View open positions</GooeyPill>
           </div>
-          <div className="car-hero-collage">
+          {/* R33 (Worker B): id + tabIndex={-1} so the polling script
+              below can wire the [clickable] flag onto this wrapper —
+              live wraps its 21 collage images (7 x 3 Swiper loop) in
+              one [clickable] generic (check 32 fail 6); the replica's
+              wrapper had no listener. Same round-31/32 mechanism as
+              the job-page quotes track: real DOM click listener
+              attached DIRECTLY to the wrapper, INTENTIONALLY EMPTY. */}
+          <div className="car-hero-collage" id="car-hero-collage" tabIndex={-1}>
             {/* R24-C, item 6a: live renders the collage marquee x3 (Swiper
                 loop clones — verified in the rendered live DOM 2026-12-09:
                 each collage image appears 3x). */}
@@ -329,10 +336,14 @@ export default function CareersPage() {
                 We&rsquo;re not just the pixel pushers or tech wizards we look from the outside. We have talents, hobbies, aspirations, dreams - we&apos;re just a bunch of talented, creative people making great things together and having some fun along the way, and boy do we know how to have a laugh.
               </p>
               <div className="r17-track" id="car-gal-track">
-                {/* R24-C, item 6: live renders the atmosphere gallery x2
-                    (verified in the rendered live DOM 2026-12-09: gallery
-                    images appear 2x). */}
-                {[...GALLERY, ...GALLERY].map((slide, i) => (
+                {/* R33 (Worker B): SINGLE set — see AtmosphereGallery in
+                    CareersSections.tsx. The R24-C x2 misread live's two
+                    breakpoint variants (mobile Swiper + desktop collage)
+                    as a doubled track; live's desktop AX tree shows each
+                    of the 31 images once, and the replica's doubled
+                    always-visible track showed dup=1/2, 2/2 (check 32
+                    fail 5). */}
+                {GALLERY.map((slide, i) => (
                   <div key={i} className="r17-gal-slide">
                     <div className="r17-gal-grid">
                       {slide.map((im) => (
@@ -509,6 +520,35 @@ export default function CareersPage() {
       <script dangerouslySetInnerHTML={{ __html: `
 (function () {
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  // Round 33 (check 32, item 6): AX [clickable] on the hero collage
+  // wrapper (#car-hero-collage). Live wraps its 21 collage images in
+  // one [clickable] generic; the replica's wrapper had no listener.
+  // Same round-31/32 mechanism as the job-page quotes track
+  // (CareersScript): a real DOM click listener attached DIRECTLY to
+  // the wrapper via a polling inline script (a React onClick would
+  // delegate to the root and hydration is broken anyway, #418), plus
+  // cursor:pointer on .car-hero-collage and the tabIndex={-1} on the
+  // wrapper. The listener is INTENTIONALLY EMPTY: live's plain click
+  // on such tracks advances nothing, and the flag comes from the
+  // listener's presence alone (proven by the certificates track).
+  // Polls so #418 node replacement gets re-wired; data-r33-click
+  // marks the wired wrapper so a re-wire never double-attaches.
+  // No visual/behaviour change. NOTE: local CDP cannot observe the
+  // [clickable] flag itself — live check 33 must adjudicate it.
+  var wireCollageClickable = function () {
+    var t = document.getElementById('car-hero-collage');
+    if (!t) return;
+    if (t.getAttribute('data-r33-click')) return;
+    t.setAttribute('data-r33-click', '1');
+    t.addEventListener('click', function () {});
+  };
+  wireCollageClickable();
+  var r33tries = 0;
+  var r33timer = setInterval(function () {
+    r33tries++;
+    wireCollageClickable();
+    if (r33tries > 120) clearInterval(r33timer);
+  }, 500);
   all('[data-quote-btn]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();

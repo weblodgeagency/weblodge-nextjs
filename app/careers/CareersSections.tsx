@@ -2,10 +2,11 @@
 // team panel, atmosphere gallery, team carousel, Meet the Boss,
 // footer and the page-local style/script are copied verbatim from
 // app/careers/page.tsx (fresh live /careers HTML, round 23) — the
-// live job pages carry the same sections as /careers, with the
-// gallery repeated x2 as on live. (R31: the team carousel is NOT x2 —
-// live's Swiper loop gives 17 on /careers and 14 on job pages; see
-// TeamCarouselSection and app/careers/page.tsx.)
+// live job pages carry the same sections as /careers. (R33: the
+// atmosphere gallery is a SINGLE set — the R24-C "x2" misread live's
+// two breakpoint variants; see AtmosphereGallery below. R31: the team
+// carousel is NOT x2 — live's Swiper loop gives 17 on /careers and
+// 14 on job pages; see TeamCarouselSection and app/careers/page.tsx.)
 import GooeyButton from "../components/GooeyButton";
 import PhotoStrip from "../components/PhotoStrip";
 import { TeamCard } from "../meet-the-team/page";
@@ -388,10 +389,18 @@ export function AtmosphereGallery() {
             We&rsquo;re not just the pixel pushers or tech wizards we look from the outside. We have talents, hobbies, aspirations, dreams - we&apos;re just a bunch of talented, creative people making great things together and having some fun along the way, and boy do we know how to have a laugh.
           </p>
           <div className="r17-track" id="car-gal-track">
-            {/* R24-C, item 6: live renders the atmosphere gallery x2
-                (verified in the rendered live DOM 2026-12-09: gallery
-                images appear 2x). */}
-            {[...GALLERY, ...GALLERY].map((slide, i) => (
+            {/* R33 (Worker B): SINGLE set. The R24-C x2 was a misread of
+                fresh live HTML (2026-12-09): live serves the 31 gallery
+                images twice ONLY because it renders two breakpoint
+                variants — a mobile Swiper (lg:hidden) AND the desktop
+                pinned-scroll collage — of which exactly one is visible
+                at any viewport, so live's desktop AX tree shows each
+                image once. The replica rendered [...GALLERY,
+                ...GALLERY] in ONE always-visible track, so desktop AX
+                saw every image twice (check 32 fail 5, dup=1/2, 2/2).
+                Live's served HTML has 9 slides / 31 images per
+                variant; the replica now renders the same 9/31 once. */}
+            {GALLERY.map((slide, i) => (
               <div key={i} className="r17-gal-slide">
                 <div className="r17-gal-grid">
                   {slide.map((im) => (

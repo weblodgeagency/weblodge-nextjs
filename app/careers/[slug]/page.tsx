@@ -59,6 +59,9 @@ const CHECK_PATH =
 // are live's exact hrefs, target _blank like live; rel is passed
 // through when live sets one (the Ella link carries
 // rel="noreferrer noopener", the other two carry none).
+// R33 (Worker B): link.target — null means live sets NO target
+// (Project Manager's "our studio" link has neither target nor rel),
+// so the attribute is omitted; otherwise target defaults to _blank.
 function renderJobText(text: string, links?: JobLink[]) {
   if (!links || links.length === 0) return text;
   const out: React.ReactNode[] = [];
@@ -76,7 +79,7 @@ function renderJobText(text: string, links?: JobLink[]) {
     if (idx === -1) continue;
     if (idx > 0) out.push(rest.slice(0, idx));
     out.push(
-      <a key={key++} href={link.href} target="_blank" rel={link.rel}>
+      <a key={key++} href={link.href} target={link.target === null ? undefined : link.target ?? "_blank"} rel={link.rel}>
         {link.text}
       </a>
     );

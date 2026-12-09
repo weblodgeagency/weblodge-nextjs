@@ -13,14 +13,52 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     q: "How long does a website project usually take to complete?",
     a: (
       <>
-        Timelines depend on the spec of the website project, but here are some
-        guidelines...
-        <ul style={{ marginTop: 8, paddingLeft: 20 }}>
-          <li>Shopify projects usually take around four weeks.</li>
-          <li>Craft CMS projects usually take a minimum of five weeks.</li>
-          <li>Craft Commerce projects usually take a minimum of eight weeks.</li>
-          <li>Branding projects usually take around four weeks.</li>
-        </ul>
+        {/* R33 (Worker B): fresh live /contact/ HTML 2026-12-09 — the
+            answer is NOT a list: an intro <p> plus four "- " <p> items,
+            each with the service name as a <strong> INLINE LINK
+            (absolute live href, target _blank, rel noreferrer
+            noopener). The /frequently-asked-questions/ page's same
+            answer has NO links on live (plain <strong>), so only the
+            contact copy gets them. The old <ul> with plain bullets is
+            removed. <p> spacing (24px, last 0) is the scoped
+            .r24-faq-answer-text p rule in FaqAccordion. */}
+        <p>Timelines depend on the spec of the website project, but here are some guidelines...</p>
+        <p>
+          -{" "}
+          <strong>
+            <a href="https://madebyshape.co.uk/shopify/" target="_blank" rel="noreferrer noopener">
+              Shopify
+            </a>
+          </strong>{" "}
+          projects usually take around four weeks.
+        </p>
+        <p>
+          -{" "}
+          <strong>
+            <a href="https://madebyshape.co.uk/craft-cms/" target="_blank" rel="noreferrer noopener">
+              Craft CMS
+            </a>
+          </strong>{" "}
+          projects usually take a minimum of five weeks.
+        </p>
+        <p>
+          -{" "}
+          <strong>
+            <a href="https://madebyshape.co.uk/craft-commerce/" target="_blank" rel="noreferrer noopener">
+              Craft Commerce
+            </a>
+          </strong>{" "}
+          projects usually take a minimum of eight weeks.
+        </p>
+        <p>
+          -{" "}
+          <strong>
+            <a href="https://madebyshape.co.uk/branding/" target="_blank" rel="noreferrer noopener">
+              Branding
+            </a>
+          </strong>{" "}
+          projects usually take around four weeks.
+        </p>
       </>
     ),
   },
