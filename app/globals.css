@@ -768,7 +768,7 @@ section {
   font-size: 2.25rem;
   line-height: 1;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 400;
   /* R46 Worker C: live's H1 carries no bottom margin — the actions card
      follows it directly (live H1 text ends y=437, actions run 437..505
      at 1920px). The old 28px margin pushed the H1 text 10.8px too low
@@ -1038,6 +1038,15 @@ section {
   padding: 96px 0 64px;
 }
 
+/* Round 54 (coordinator): live's H2 starts at the section top at 1920
+   (no top padding). Scoped to 1800px+ (same convention as the page.tsx
+   breakouts); the .statement classes are used only on the home page. */
+@media (min-width: 1800px) {
+  .statement {
+    padding-top: 0;
+  }
+}
+
 .statement-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1049,6 +1058,16 @@ section {
   .statement-grid {
     grid-template-columns: 4fr 11fr;
     gap: 48px;
+  }
+}
+
+/* Round 54 (coordinator, fix-first): live's H2 sits at x676 at 1920 —
+   label column 452px + 48px gap. This rule MUST come after the 1024px
+   rule above (same specificity, later wins); the first attempt placed it
+   before and was dead. Scoped to 1800px+. */
+@media (min-width: 1800px) {
+  .statement-grid {
+    grid-template-columns: 452px 1fr;
   }
 }
 
@@ -1080,9 +1099,9 @@ section {
 /* Their statement: text-1xl (1.725rem) / md 4vw / xl 3vw, tracking-tight */
 .statement-text {
   font-size: 1.725rem;
-  line-height: 1.15;
+  line-height: 1;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 400;
   margin-bottom: 32px;
 }
 
@@ -1158,9 +1177,22 @@ section {
 
 .work-title {
   font-size: clamp(36px, 4.5vw, 56px);
-  line-height: 1.08;
+  line-height: 1;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 400;
+}
+
+/* Home only (R54 F2): .work-title is used for two different live
+   headings — "Take a look at our projects" inside #work (72px/400) and
+   "The latest from our design studio" inside #blog (48px/400). Both ids
+   exist only on the home page (app/page.tsx), so these overrides cannot
+   match any other page. */
+#work .work-title {
+  font-size: clamp(36px, 3.75vw, 72px);
+}
+
+#blog .work-title {
+  font-size: clamp(36px, 2.5vw, 48px);
 }
 
 /* Flat flex-wrap grid in DOM order, like the live site's js-grid:
@@ -2095,11 +2127,13 @@ section {
 
 .like h2 {
   /* Live: text-xl (20px) | md:text-2-5xl (36px) | xl:text-3xl (40px),
-     leading-tighter, text-balance, max-w-1xs mb-5 pr-10 | lg:max-w-xs. */
+     leading-tighter, text-balance, max-w-1xs mb-5 pr-10 | lg:max-w-xs.
+     Round 54 (coordinator): live footer H2 is 400/lh 1.15 (40px, lh 46);
+     the footer is one shared component on live, so 400 is right site-wide. */
   font-size: 20px;
-  line-height: 1.25;
+  line-height: 1.15;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 400;
   color: #fff;
   text-wrap: balance;
   max-width: 16rem;
@@ -2162,6 +2196,23 @@ section {
   }
 }
 
+/* R54 G3: live's services H2 is 576x96 (2 lines) at x676; the replica's
+   5fr/11fr head + 10fr/6fr intro grids inside the nested .container
+   squeezed it to 471.9px at x765 (4 lines). At 1800-2099px the head
+   breaks out of the nested 176px container padding (same -176px
+   convention as F1b's .svc-flex breakout) and the label column is a
+   fixed 500px, so the intro starts at 176+500 = 676; the H2's grid
+   column is then >=576px and its max-width: 36rem caps the box at
+   exactly 576. Gap is 0 so the 500px column lands the intro on 676. */
+@media (min-width: 1800px) and (max-width: 2099px) {
+  .expertise-head {
+    margin-left: -176px;
+    margin-right: -176px;
+    grid-template-columns: 500px 1fr;
+    gap: 0;
+  }
+}
+
 .expertise-label {
   display: inline-flex;
   align-items: center;
@@ -2203,9 +2254,15 @@ section {
   font-size: 2rem;
   line-height: 1;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 400;
   color: #ffffff;
   max-width: 36rem;
+  text-wrap: balance; /* live's h2 carries text-balance */
+  /* R54 G3: the h2 is a direct grid item of .expertise-intro, so it
+     stretched to the row height (154px, driven by the paragraph +
+     button column) instead of its 2-line text height (96px). Live's
+     h2 sits inside a wrapper div, so it is only as tall as its text. */
+  align-self: start;
 }
 
 @media (min-width: 768px) {
@@ -2223,7 +2280,7 @@ section {
 
 @media (min-width: 1920px) {
   .expertise-intro h2 {
-    font-size: 3.75rem;
+    font-size: 3rem;
   }
 }
 
@@ -2709,11 +2766,9 @@ section {
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--divider-dark);
-  padding-top: 24px;
-  /* Round 23 (item 1): live's bottom row is a direct child of the panel
-     with px-6 | lg:px-20 | xl:px-24 (24/80/96px) — the replica wrapped
-     it in a .container (176px at 1920px). */
+  /* Round 54 (coordinator, fix-first): F3 had the sizes backwards — live
+     computes text-sm = 14px here, not 16px. 16px regressed the bottom-row
+     x by ~80px; 14px restores the round-52 position. */
   padding-left: 24px;
   padding-right: 24px;
   font-size: 14px;
@@ -3592,6 +3647,37 @@ section {
   padding: 0;
 }
 
+/* R53 Worker D (word cloud — width-dependent rows, check 52 §5):
+   live's rows are NOT fixed: the r53 flip sweep (live /work/, 2 loads
+   per width, headless Chromium, innerWidth = viewport) measures
+   [3,4,5,2] at <=1875px, [3,5,6] at 1876–1891px and [4,5,5] at
+   >=1892px (flip A at 1876: Food joins row 2; flip B at 1892:
+   Education joins row 1 — its row-1 end incl. the 40px margin crosses
+   the container edge there). The replica's natural flex-wrap
+   reproduces live above each flip (gap arithmetic: row 1 fits 4 at
+   1920 by 17.5px, row 2 fits 5 at 1880) but NOT below them (its items
+   run 0.4–13.4px wider than live's in Inter vs Oldschool Grotesk, so
+   at 1860 its row 2 takes Food and its row 1 flips at ~1874, not
+   1892). The breaks therefore switch off at live's measured flips:
+   the "late" breaks (after Corporate, after B2C) hold rows 2–3 at 4/5
+   only below 1876px; the "fit" break (after Fitness & Sport) holds
+   row 1 at 3 only below 1892px. Below 1876px the layout is exactly
+   the old R48 hard-coded [3,4,5,2]; at/above 1892px it is the
+   replica's natural wrap, verified [4,5,5] against live at
+   1892/1900/1910/1920. The breaks are empty aria-hidden <li>s, so
+   hiding them changes no link/heading/image count. */
+@media (min-width: 1876px) {
+  .work-filters > li.r48-break-late {
+    display: none;
+  }
+}
+
+@media (min-width: 1892px) {
+  .work-filters > li.r48-break-fit {
+    display: none;
+  }
+}
+
 .work-filter:hover {
   opacity: 0.8;
 }
@@ -3705,6 +3791,25 @@ section {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Home only (R54 F2): on the home page the sharing section immediately
+   follows the testimonial section (app/page.tsx, adjacent siblings).
+   No other page has a .testimonial section directly before a .sharing
+   section, so this chain cannot match elsewhere. Live home values:
+   H2 48px/400 lh 48; paragraphs 18px/300 lh 28. The shared .sharing h2
+   / .sharing p rules above are left untouched — they also style case
+   pages (bare h2s in app/work/[slug]/page.tsx) and service pages. */
+.testimonial + .sharing h2 {
+  font-size: clamp(32px, 2.5vw, 48px);
+  line-height: 1;
+  font-weight: 400;
+}
+
+.testimonial + .sharing p {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 300;
 }
 
 /* ---------- Blog preview ---------- */
@@ -4240,8 +4345,12 @@ section {
   .photo-strip-img-1 { width: 320px; }
   .photo-strip-img-2 { width: 160px; }
   .photo-strip-img-3 { width: 240px; }
-  .photo-strip-img-4 { width: 240px; }
-  .photo-strip-img-5 { width: 160px; }
+  /* Round 54 (coordinator, fix-first): the first attempt's bottom: 53px
+     moved HR-34 the WRONG way (replica was already 53px above live) and
+     regressed /about/ too. Live HR-34 is 160x106.6 at bottom: 0 — width
+     160 here, no bottom override. HR-231 stays portrait 112x168. */
+  .photo-strip-img-4 { width: 160px; }
+  .photo-strip-img-5 { width: 112px; aspect-ratio: 2 / 3; }
 }
 
 /* ---------- "Let's work together." ticker ---------- */
@@ -4276,6 +4385,18 @@ section {
   letter-spacing: -0.03em;
   font-weight: 700;
   white-space: nowrap;
+}
+
+/* Home only (R54 F2): the home ticker immediately follows the sharing
+   section, which immediately follows the testimonial section — the
+   .testimonial + .sharing + .work-together chain matches no other page
+   (WorkTogetherMarquee on /work/, /web-design/ and service pages is
+   never preceded by that chain). Live home ticker: 192px/400 lh 220.8
+   (1.15). The shared .work-together-text rule above is left untouched. */
+.testimonial + .sharing + .work-together .work-together-text {
+  font-size: clamp(48px, 10vw, 192px);
+  line-height: 1.15;
+  font-weight: 400;
 }
 
 .work-together-arrow {
@@ -4903,11 +5024,21 @@ section {
      3 lines and regressed releve-clothing + painters-world). The two
      remaining mismatches (gary, natterjack) are fixed per-slug with an
      explicit <br> (titleBreakAfter in case-studies-featured.ts) — the
-     font-metric cause leaves no container-width window. */
+     font-metric cause leaves no container-width window. R53 (check 52
+     G2): Gary's <br> is REMOVED (live has none, 76.8px/400, 2 lines) and
+     Gary takes .case-h1-400 below; natterjack keeps its <br>. */
   letter-spacing: -0.025em;
   text-wrap: balance;
   font-weight: 700;
   margin: 0;
+}
+
+/* R53 (check 52 G2): live's case H1 carries no font-weight class, so it
+   renders at the body default 400; the replica's base rule above sets
+   700. Scoped to Gary only (titleWeight400) until other case H1
+   weights are measured against live. */
+.case-hero-card h1.case-h1-400 {
+  font-weight: 400;
 }
 
 @media (min-width: 1024px) {
@@ -5366,6 +5497,21 @@ section {
   }
 }
 
+/* Home only (R54 F2): home work cards sit inside <section id="work">
+   (app/page.tsx) — #work exists nowhere else, so this cannot touch
+   /work/ or case pages. Live home card titles: 32px/400 lh 36.8 (1.15).
+   The shared .work-card h2 rule above (48px at >=1920px) is left
+   untouched for /work/. */
+#work .work-card h2 {
+  font-weight: 400;
+}
+
+@media (min-width: 1920px) {
+  #work .work-card h2 {
+    font-size: 32px;
+  }
+}
+
 /* /work + /work/<filter> heading: the H1 is SMALL and sits INLINE with the
    category cloud — a dot + "Our Work" label (live: font-light text-sm /
    lg:text-base, lg:absolute lg:top-3 lg:left-4). On mobile it sits above
@@ -5483,6 +5629,18 @@ section {
    bottom control bar, z-5). */
 .carousel-nav-btn { width: 40px; height: 40px; border-radius: 999px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: #f5f5f5; color: #010202; cursor: pointer; flex: none; }
 .carousel-nav-btn:hover { background: var(--lime); }
+
+/* Blog carousel chrome (BlogCarousel, round 53): the View / controls /
+   track / card layout lives here as classes, not inline styles — the
+   values are the long-standing ones (24px margins/gaps, 420px cards),
+   so a page that re-lays the carousel out (/about/'s side-by-side
+   grid) can override them with plain specificity. The track rule sits
+   after .blog-grid on purpose: it must beat .blog-grid's display:grid
+   (same specificity, later wins), as the old inline display:flex did. */
+.blog-carousel-view { margin-bottom: 24px; }
+.blog-carousel-controls { display: flex; gap: 12px; margin-bottom: 24px; }
+.blog-carousel-track { display: flex; overflow-x: auto; gap: 24px; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.blog-carousel-card { flex: 0 0 min(420px, 85vw); scroll-snap-align: start; }
 .r8-video-pause-overlay { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; background: transparent; border: 0; padding: 0; cursor: pointer; }
 
 /* ---------- Round 11: About intro video first-frame gate ---------- */

@@ -227,7 +227,25 @@ export function WorkFilters({ active }: { active: string }) {
   // Same 14 links, same hrefs/text/counts, same DOM order — only the
   // grouping changes. Break after "Fitness & Sport" (R1), "Corporate"
   // (R2), "B2C" (R3); R4 is "Shopify", "Archive".
-  const ROW_BREAK_AFTER = new Set(["Fitness & Sport", "Corporate", "B2C"]);
+  // Round 53 (Worker D, word cloud 1920 divergence): live's rows are
+  // WIDTH-DEPENDENT, not fixed (check 52 §5 + the r53/d-misc flip
+  // sweep, 2 loads per width, live /work/): [3,4,5,2] at <=1875px,
+  // [3,5,6] at 1876–1891px, [4,5,5] at >=1892px. A pure natural
+  // flex-wrap cannot reproduce all three regimes (the replica's items
+  // run 0.4–13.4px wider than live's in Inter vs live's Oldschool
+  // Grotesk — same 400 weight, same -0.025em tracking, same 3vw size —
+  // and live's flips turn on 5–11px of slack; under live's own mr-40
+  // arithmetic the replica's row 1 misses by 22.5px at 1920, under
+  // the replica's gap arithmetic its row 2 takes Food at 1860).
+  // So the breaks stay structural but are now WIDTH-SWITCHED: the
+  // "fit" break (after Fitness & Sport) holds row 1 at 3 below
+  // 1892px and is hidden at >=1892px, where the replica's natural
+  // wrap gives live's [4,5,5]; the "late" breaks (after Corporate,
+  // after B2C) hold rows 2–3 at 4/5 below 1876px and are hidden at
+  // >=1876px, where the replica's natural wrap gives live's [3,5,6].
+  // See the .r48-break-fit/.r48-break-late rules in app/globals.css.
+  const ROW_BREAK_AFTER_FIT = new Set(["Fitness & Sport"]);
+  const ROW_BREAK_AFTER_LATE = new Set(["Corporate", "B2C"]);
   return (
     <section className="work-filters-section">
       <div className="container">
@@ -250,11 +268,17 @@ export function WorkFilters({ active }: { active: string }) {
             // R48: explicit row break — an empty flex item with
             // flex-basis:100% (see .r48-row-break in globals.css). It
             // carries no link/text, so the AX link/heading/image counts
-            // are unchanged.
-            return ROW_BREAK_AFTER.has(f.label)
+            // are unchanged. R53: fit vs late classes switch the breaks
+            // off at live's measured flip widths (1876 / 1892px).
+            const breakCls = ROW_BREAK_AFTER_FIT.has(f.label)
+              ? "r48-row-break r48-break-fit"
+              : ROW_BREAK_AFTER_LATE.has(f.label)
+                ? "r48-row-break r48-break-late"
+                : null;
+            return breakCls
               ? [
                   item,
-                  <li key={`r48-break-${f.label}`} className="r48-row-break" aria-hidden="true" />,
+                  <li key={`r48-break-${f.label}`} className={breakCls} aria-hidden="true" />,
                 ]
               : item;
           })}

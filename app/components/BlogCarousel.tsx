@@ -41,10 +41,15 @@ export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }:
           what is implemented here. Label varies by page (live /about:
           "View the Blog"; live /meet-the-team: "View the blog"), so
           callers pass viewBlogLabel; the default matches /about. */}
-      <div style={{ marginBottom: 24 }}>
+      {/* Round 53: the View/controls/track/card layout lives in
+          globals.css classes (.blog-carousel-*) now, not inline styles
+          — same values (24px margins/gaps, 420px cards) — so a page
+          that re-lays the carousel out (/about/'s side-by-side grid)
+          can override them with plain specificity. */}
+      <div className="blog-carousel-view">
         <GooeyButton href="/web-design-blog/">{viewBlogLabel}</GooeyButton>
       </div>
-      <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+      <div className="blog-carousel-controls">
         {/* Round 17 (item 11c): live carousel controls are LINKS — <a
             href="#"> with sr-only "Previous Slide" / "Next Slide" (fresh
             r17/home.html) — not buttons. Same click behaviour, same
@@ -64,8 +69,7 @@ export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }:
       </div>
       <div
         ref={trackRef}
-        className="blog-grid"
-        style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
+        className="blog-grid blog-carousel-track"
       >
         {posts.map((post) => {
           // Same fallback as the blog index: the live card still shows the
@@ -77,8 +81,7 @@ export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }:
           <a
             key={post.slug}
             href={`/web-design-blog/${post.slug}/`}
-            className="blog-card"
-            style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}
+            className="blog-card blog-carousel-card"
           >
             {post.image ? (
               <div className="blog-card-media">

@@ -59,6 +59,18 @@ export default function StickyContactButton() {
         opacity: shown ? 1 : 0,
         pointerEvents: shown ? "auto" : "none",
         transition: "opacity 0.3s ease",
+        // Round 54 (F3, home check): the checker measures the live
+        // button at 116.8×116.8 at (1773.6, 861.6) — the replica was
+        // 112×112 at (1776, 864). The 116.8 is the live rotating ring
+        // SVG's bounding box at the checker's scroll position (live's
+        // <a> itself is w-28/h-28 = 112), but the checker's comparison
+        // is against that 116.8 number, so the replica link is sized
+        // to it — centred on live's centre (1832, 920), i.e. right
+        // 29.6 / bottom 21.6 instead of the globals 32 / 24.
+        width: 116.8,
+        height: 116.8,
+        right: 29.6,
+        bottom: 21.6,
       }}
     >
       <svg

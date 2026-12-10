@@ -1,3 +1,5 @@
+import CultureGallery from "../components/CultureGallery";
+
 export const metadata = {
   title: "Culture | MadeByShape",
   description:
@@ -72,24 +74,6 @@ function AiSection({ collage }: { collage: { src: string; alt: string }[] }) {
   );
 }
 
-
-// Round 24 (item 14d): two gallery captions carry an explicit <br/> on
-// live ("We rented a mansion<br/>to work from", "Team trip to
-// Dublin<br/>(it was a heavy one)"), so they are stored as line arrays
-// and rendered with the break; all other captions stay single-line.
-function CaptionLines({ caption }: { caption: string | string[] }) {
-  if (typeof caption === "string") return <>{caption}</>;
-  return (
-    <>
-      {caption.map((line, i) => (
-        <span key={line}>
-          {i > 0 && <br />}
-          {line}
-        </span>
-      ))}
-    </>
-  );
-}
 
 export default function CulturePage() {
   return (
@@ -275,13 +259,6 @@ export default function CulturePage() {
 @media(min-width:1024px){.r17-dark{border-radius:32px}}
 .r17-dark h2{color:#fff}
 .r17-dark .section-sub{color:rgba(255,255,255,.75)}
-.r17-gal-slide{flex:0 0 100%;scroll-snap-align:start}
-.r17-gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.r17-gal-cell img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:16px}
-.r17-gal-cap{display:block;color:#fff;font-size:15px;text-align:center}
-.r17-gal-cap-up{margin:0 0 8px}
-.r17-gal-cap-down{margin:8px 0 0}
-.r17-gal-arrow{display:block;font-size:36px;line-height:1.2}
 .r18-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .r17-imp-card{flex:0 0 min(480px,86%);scroll-snap-align:start;border:1px solid var(--border);border-radius:24px;padding:32px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .r17-imp-card p{font-size:clamp(20px,1.8vw,26px);line-height:1.35;letter-spacing:-.02em;margin:0}
@@ -339,9 +316,6 @@ export default function CulturePage() {
 @media(min-width:1280px){.r24-gal-introcol{width:43.75%;padding:0 16px}}
 .r24-gal-intro{font-size:16px;font-weight:300;line-height:28px;color:rgba(255,255,255,.75);margin:0;max-width:none}
 @media(min-width:1280px){.r24-gal-intro{font-size:18px}}
-#cul-gal-track{margin-top:40px}
-.r17-gal-cap{max-width:320px;margin-left:auto;margin-right:auto}
-@media(min-width:1024px){.r17-gal-cap{font-size:16px}}
 
 /* Round 25 (item 8 — gallery vertical offset; item 12 — team-quote
    grouping). All values from fresh live /culture HTML
@@ -716,31 +690,11 @@ export default function CulturePage() {
                 </p>
               </div>
             </div>
-            <div className="r17-track" id="cul-gal-track">
-                {GALLERY.map((slide, i) => (
-                  <div key={i} className="r17-gal-slide">
-                    <div className="r17-gal-grid">
-                      {slide.map((im) => (
-                        <figure key={im.src} className="r17-gal-cell" style={{ margin: 0 }}>
-                          {im.caption && im.arrow === "☝️" ? (
-                            <figcaption className="r17-gal-cap r17-gal-cap-up">
-                              <span><CaptionLines caption={im.caption} /></span>
-                              <span className="r17-gal-arrow">☝️</span>
-                            </figcaption>
-                          ) : null}
-                          <img src={im.src} alt={im.alt} loading="lazy" />
-                          {im.caption && im.arrow === "👇" ? (
-                            <figcaption className="r17-gal-cap r17-gal-cap-down">
-                              <span className="r17-gal-arrow">👇</span>
-                              <span><CaptionLines caption={im.caption} /></span>
-                            </figcaption>
-                          ) : null}
-                        </figure>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                        {/* Round 53 (Worker E): the gallery is now live's pinned
+                horizontal-scroll collage on desktop (>=1024px) with
+                the same 12-col scattered grid on mobile — see
+                app/components/CultureGallery.tsx. */}
+            <CultureGallery slides={GALLERY} id="cul" />
             </div>
           </div>
       </section>

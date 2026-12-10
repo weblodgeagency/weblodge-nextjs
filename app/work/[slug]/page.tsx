@@ -486,7 +486,18 @@ export default async function CaseStudyPage({
                     — the four titles whose live 2-line break overflows in
                     Space Grotesk at live's size/tracking. Gary/Natterjack
                     keep the base rule untouched. */}
-                <h1 className={detail.titleTight ? "case-h1-tight" : undefined}>
+                {/* R53: titleWeight400 adds .case-h1-400 (live's 400 weight,
+                    Gary only — see case-studies-featured.ts). */}
+                <h1
+                  className={
+                    [
+                      detail.titleTight ? "case-h1-tight" : "",
+                      detail.titleWeight400 ? "case-h1-400" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
+                >
                   {detail.titleBreakAfter
                     ? (() => {
                         const i = detail.title.indexOf(detail.titleBreakAfter);

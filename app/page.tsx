@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
+import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import VimeoModal from "./components/VimeoModal";
 import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
 import { blogImageAlt, blogAvatarAlt } from "./data/blog-post-meta";
@@ -57,6 +58,9 @@ export default function Home() {
   const [expertiseAndyOpen, setExpertiseAndyOpen] = useState(false);
   const [testimonialOpen, setTestimonialOpen] = useState(false);
   const blogTrackRef = useRef<HTMLDivElement>(null);
+  // R54 F1c: live's Prev is disabled (opacity 0.3) at rest and enabled
+  // after Next. Tracked from the track's own scroll position.
+  const [blogAtStart, setBlogAtStart] = useState(true);
   // First-frame gate (round 10): the showreel's own first ~1s of frames
   // are blank beige (verified: the desktop file's t=0 frame is a plain
   // beige field; the FORMA "BRINGING IDEAS TO LIFE" shot starts at ~0.9s),
@@ -112,9 +116,15 @@ export default function Home() {
   );
   const [gary, sketch, nth, ymu] = featured;
 
+  // R54 F1c: live's Next moves exactly ONE slide (528px at 1920), not
+  // 0.8x viewport (~2.5 cards). Step = the first card's rendered width
+  // (track gap is 0, so pitch == card width).
   const scrollBlog = (dir: number) => {
     const el = blogTrackRef.current;
-    if (el) el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".blog-card");
+    const step = card ? card.getBoundingClientRect().width : 528;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
@@ -181,7 +191,7 @@ export default function Home() {
       <style
         dangerouslySetInnerHTML={{
           __html:
-            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:144px;padding:0 16px 0 16px}}",
+            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:160px;padding:0}.hero h1{margin-top:-64px;padding-top:64px;padding-bottom:12px}.hero-actions{margin-bottom:-12px}}",
         }}
       />
       {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
@@ -339,7 +349,10 @@ export default function Home() {
             </div>
 
             <div className="hero-copy">
-              <div className="hero-eyebrow">
+              {/* R54 F1b: relative + z-index so the eyebrow stays visible
+                  over the H1's white pt-16 area below (the H1 box now
+                  starts at y133, overlapping the eyebrow). */}
+              <div className="hero-eyebrow" style={{ position: "relative", zIndex: 2 }}>
                 <span className="dot" />
                 Hiya, we’re Shape <span className="wave">👋</span>
               </div>
@@ -360,6 +373,11 @@ export default function Home() {
                   The card's white box then matches live's geometry
                   (same x, same font size); its exact width follows the
                   replica's own font metrics, as before. */}
+              {/* R54 F1b: live's H1 carries pt-16 pb-3, so its box is
+                  (336,133) 668.1x316 while the text stays at y197 — see
+                  the >=1280px .hero h1 rule in the page <style> above
+                  (-64px top margin + 64px top padding), which reproduces
+                  that box exactly without moving the text. */}
               <h1>
                 <span className="h1-line">A web design and</span>
                 <span className="h1-line">branding agency</span>
@@ -434,66 +452,140 @@ export default function Home() {
       {/* ---------- WORK ---------- */}
       <section id="work">
         <div className="container">
-          {/* Live homepage work order (r18/home.html): the "Our Work" /
-              "Take a look at our projects" heading sits MID-section —
-              after the first two cards and the "Like what you see?" tile
-              (live's carousel duplicates the heading: first at the top,
-              second mid-section at offset 227410, after Gary, Sketch and
-              the Like tile). The replica carries a single heading, so it
-              lives here, as a full-width grid item between the Like tile
-              and the Nth Degree card. */}
+          {/* R54 G1: live's work section is NOT a carousel — it is a
+              flex-wrap pair of columns (fresh live probe 2026-12-10,
+              1920): LEFT column (x160 w800, md:mt-20) holds Gary, Sketch,
+              then the desktop "Like what you see?" tile; RIGHT column
+              (x960 w800) holds the "Take a look at our projects" heading
+              (1136,1728.4) 448x144, 2 lines at 72px, then Nth, YMU, then
+              the mobile tile twin. The replica therefore uses the same
+              two-column stacks inside .work-grid, so the tile sits in the
+              left column's flow instead of forcing a 3rd grid row.
+              Size/weight (72px/400) come from F2's #work .work-title rule
+              in globals.css. The "carousel" reading in the old comment
+              below was wrong: live has no work Swiper (only the logo
+              marquee and the blog are Swipers). The heading is kept as
+              ONE instance (live duplicates it: a hidden lg:hidden twin
+              for mobile); the Like tile is kept as TWO instances exactly
+              as live (desktop after Sketch, mobile after YMU). */}
+          <style>{`
+            .like-tile-wrap { display: none; }
+            @media (min-width: 1024px) {
+              .like-tile-wrap { display: block; }
+              .like-tile-wrap-mobile { display: none; }
+              /* Heading inside the right column, as on live: live's label
+                 (24px) + space-y-5 (20px) puts its H2 44px below the column
+                 top, and its head wrapper carries mb-20 (80px) before Nth.
+                 The replica label is 38px tall (14px top padding + 24px
+                 line), so gap 6px lands the H2 at +44 and mb 80px lands
+                 Nth at +268 — live's offsets exactly. */
+              .work-col-right .work-head { grid-template-columns: 1fr; gap: 6px; margin-bottom: 80px; }
+            }
+            @media (min-width: 1800px) and (max-width: 2099px) {
+              /* Live's size is a fixed 72px (72px at 1860/1900/1920);
+                 the globals clamp(36px, 3.75vw, 72px) gives 69.75/71.25
+                 below 1920, so the H2 renders 139.5/142.5 tall instead of
+                 144. Pin it here, in this band only. */
+              #work .work-title { font-size: 72px; }
+              /* Live's H2 x follows 0.75W - 304 (1136 @1920, 1121 @1900,
+                 1091 @1860); the replica's right-column content edge is
+                 W - 176, so margin-right 0.25W - 320 centres the 448px
+                 block exactly as live at every width in this band. */
+              .work-head-top { width: 448px; margin-left: auto; margin-right: calc(25vw - 320px); grid-template-columns: 1fr; }
+            }
+          `}</style>
           <div className="work-grid">
-            <div className="work-grid-item work-grid-first">
+            {/* LEFT column — live's md:w-8/16 md:mt-20 column: Gary,
+                Sketch, then the desktop "Like what you see?" tile. The
+                work-grid-first margin-top:80px (globals) is live's
+                md:mt-20 on this column, not on the Gary card. */}
+            <div className="work-grid-item work-grid-first work-col-left">
               <WorkCard project={gary} />
-            </div>
-            <div className="work-grid-item">
               <WorkCard project={sketch} />
-            </div>
-            {/* Live "Like what you see?" tile (round 15): a centred column
-                — heading, "Contact us" lime pill, Google reviews badge
-                linking to the live Google Maps place page. Hidden below lg
-                on live (the tile is desktop-only). NOT a lime box and NOT
-                a single link wrapping the whole tile. */}
-            <div className="work-grid-item hide-below-lg">
-              <div
-                className="work-card like-tile"
-                style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "40px 0", width: "100%" }}
-              >
-                <h2
-                  style={{ fontSize: "clamp(24px, 2.5vw, 36px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+              {/* Live "Like what you see?" tile, desktop instance
+                  (fresh live home HTML 2026-12-10: "Like what <br/> you
+                  see?" in a `w-full hidden | lg:flex` div after Sketch
+                  — F3's "not found" was the <br/> splitting the string,
+                  so a contiguous search missed it; the tile DOES exist
+                  on live, 48/400 H2 at (463.1,3362.8) 193.8x96 with the
+                  Google badge at (463.1,3526.8) 193.8x51.8). Centred
+                  column — heading, "Contact us" lime pill, Google
+                  reviews badge linking to the live Google Maps place
+                  page. NOT a lime box and NOT a single link wrapping
+                  the whole tile. Padding 0 + margin-bottom 40 match
+                  live's tile footprint (content + mb-10); the old 40px
+                  padding + 80px card margin made it 673px tall. */}
+              <div className="like-tile-wrap">
+                <div
+                  className="work-card like-tile"
+                  style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 0, marginBottom: 40, width: "100%" }}
                 >
-                  Like what <br /> you see?
-                </h2>
-                <GooeyButton href="/contact/">Contact us</GooeyButton>
-                <a
-                  href={GOOGLE_MAPS_PLACE}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  style={{ display: "block", marginTop: 12 }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={GOOGLE_REVIEWS_BADGE}
-                    alt="Google reviews badge"
-                    width={400}
-                    height={108}
-                    loading="lazy"
-                    style={{ width: 240, height: "auto", display: "block" }}
-                  />
-                </a>
+                  <h2
+                    style={{ fontSize: "clamp(24px, 2.5vw, 48px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                  >
+                    Like what <br /> you see?
+                  </h2>
+                  <GooeyButton href="/contact/">Contact us</GooeyButton>
+                  <a
+                    href={GOOGLE_MAPS_PLACE}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    style={{ display: "block", marginTop: 12 }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={GOOGLE_REVIEWS_BADGE}
+                      alt="Google reviews badge"
+                      width={400}
+                      height={108}
+                      loading="lazy"
+                      style={{ width: 193.8, height: "auto", display: "block" }}
+                    />
+                  </a>
+                </div>
               </div>
             </div>
-            <div className="work-head" style={{ width: "100%", padding: "0 12px" }}>
-              <span className="section-label">
-                <span className="dot" /> Our Work
-              </span>
-              <h2 className="work-title">Take a look at our projects</h2>
-            </div>
-            <div className="work-grid-item">
+            {/* RIGHT column — live's md:w-8/16 column: the work heading,
+                Nth, YMU, then the mobile "Like what you see?" tile
+                (live's `w-full | lg:hidden` twin after YMU). */}
+            <div className="work-grid-item work-col-right">
+              <div className="work-head work-head-top">
+                <span className="section-label">
+                  <span className="dot" /> Our Work
+                </span>
+                <h2 className="work-title">Take a look at our projects</h2>
+              </div>
               <WorkCard project={nth} />
-            </div>
-            <div className="work-grid-item">
               <WorkCard project={ymu} />
+              <div className="like-tile-wrap-mobile">
+                <div
+                  className="work-card like-tile"
+                  style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 0, marginBottom: 40, width: "100%" }}
+                >
+                  <h2
+                    style={{ fontSize: "clamp(24px, 2.5vw, 48px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                  >
+                    Like what <br /> you see?
+                  </h2>
+                  <GooeyButton href="/contact/">Contact us</GooeyButton>
+                  <a
+                    href={GOOGLE_MAPS_PLACE}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    style={{ display: "block", marginTop: 12 }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={GOOGLE_REVIEWS_BADGE}
+                      alt="Google reviews badge"
+                      width={400}
+                      height={108}
+                      loading="lazy"
+                      style={{ width: 193.8, height: "auto", display: "block" }}
+                    />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -544,14 +636,14 @@ export default function Home() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: 32, flexWrap: "wrap", alignItems: "flex-start" }}>
+              <div className="svc-flex" style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start" }}>
                 {/* Live: sticky "Hear from Andy / Co-founder of Shape" pill
                     in the left column beside the service list — a white pill
                     with Andy's photo, opening modal 430950 (Vimeo
                     822986690, the second instance of that video on the live
                     homepage). Sticky to the viewport bottom while the list
                     scrolls, exactly as live. */}
-                <div style={{ flex: "0 0 280px", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+                <div className="svc-left-col" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
                   {/* Live: sticky "Hear from Andy" pill is an <a href="#"
                       LINK (r16/home.html, modal 430950), not a button. */}
                   <a
@@ -586,7 +678,7 @@ export default function Home() {
                     </span>
                   </a>
                 </div>
-                <div style={{ flex: "1 1 480px", minWidth: 0 }}>
+                <div className="svc-right-col" style={{ flex: "1 1 480px", minWidth: 0 }}>
                   {/* Live service rows (round 15): each service is a full-
                       width image LINK — a hover-expanding thumbnail (80px
                       on mobile, 144px at md, hidden until hover at lg)
@@ -606,12 +698,26 @@ export default function Home() {
                       .svc-row:hover .svc-thumb img, .svc-row:focus-visible .svc-thumb img { opacity: 1; }
                     }
                     @media (min-width: 1920px) { .svc-thumb { height: 160px; } }
-                    .svc-name { display: block; font-size: 8vw; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700; color: #ffffff; transform: translateX(24px); transition: transform 0.2s ease; }
+                    .svc-name { display: block; font-size: 8vw; line-height: 1.05; letter-spacing: -0.025em; font-weight: 400; color: #ffffff; transform: translateX(24px); transition: transform 0.2s ease; }
                     @media (min-width: 1024px) {
                       .svc-name { font-size: 7vw; transform: none; }
                       .svc-row:hover .svc-name { transform: translateX(24px); }
                     }
-                    @media (min-width: 1920px) { .svc-name { font-size: 6vw; } }
+                    @media (min-width: 1920px) { .svc-name { font-size: 7vw; } }
+                    /* R54 F1b: live's service list spans the full outer
+                       container (rows x676 w1068 at 1920), not the nested
+                       .container inset (rows x664 w904) — at 1800-2099px
+                       the flex row breaks out of the nested 176px padding
+                       and the pill column widens to 484px, landing the
+                       rows exactly on live's x676/w1068. Below 1800px the
+                       old 280px column + 32px gap are untouched. */
+                    .svc-flex { gap: 32px; }
+                    .svc-left-col { flex: 0 0 280px; }
+                    @media (min-width: 1800px) and (max-width: 2099px) {
+                      .svc-flex { margin-left: -176px; margin-right: -176px; gap: 0; }
+                      .svc-left-col { flex-basis: 484px; }
+                      .svc-right-col { padding-left: 16px; }
+                    }
                   `}</style>
                   {SERVICES.map((s) => (
                     <a
@@ -661,9 +767,10 @@ export default function Home() {
           title card), with a lime play circle bottom-left, the quote
           overlaid top-left on white, and Hannah's author chip top-left
           under the quote (round 20: live geometry — the chip is NOT
-          bottom-right). A lime "Play video" pill below the image opens the same
-          modal (hidden below lg on live, where the full-area link is the
-          affordance). Round 13 replaces the old side-by-side layout +
+          bottom-right). A lime "Play video" pill in a white tab at the
+          image's bottom-right opens the same modal (hidden below lg on
+          live, where the full-area link is the affordance; R54 F1b moved
+          it inside the image to match live). Round 13 replaces the old side-by-side layout +
           "▶ Play video" button, which wrongly opened 822986690 (the
           workation video). */}
       <section className="testimonial">
@@ -694,7 +801,9 @@ export default function Home() {
 
               {/* Quote + author chip, top-left column on white (round 20,
                   live geometry 2026-12-09, 1440x900: the column sits
-                  40px in from the image's top-left corner; the author
+                  24px down / 40px in from the image's top-left corner
+                  (R54 F1b: live quote y-offset from image top is +52, so
+                  top is 24px, not 40px); the author
                   chip hangs directly under the quote, and "Hannah
                   Wessel" is VISIBLE TEXT above "Co-Founder,
                   Stoneletters" — exactly where live shows it. Live chip:
@@ -702,11 +811,11 @@ export default function Home() {
                   role, 16px padding, 12px gap. The old bottom-right
                   chip (56px circle photo, 15px name) did not match
                   live, where the name sits top-left under the quote. */}
-              <div style={{ position: "absolute", top: 40, left: 40, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(640px, 88%)" }}>
+              <div style={{ position: "absolute", top: 24, left: 40, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(700px, 88%)" }}>
                 <svg width="20" height="13" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ color: "#010202", background: "#ffffff", padding: "6px 8px 0", width: 34, height: 22, boxSizing: "content-box" }}>
                   <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
                 </svg>
-                <div style={{ background: "#ffffff", color: "#010202", display: "inline-block", padding: "8px 20px", fontSize: "clamp(20px, 2.6vw, 36px)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 700 }}>
+                <div style={{ background: "#ffffff", color: "#010202", display: "inline-block", padding: "8px 20px", fontSize: "clamp(20px, 2.5vw, 48px)", lineHeight: 1, letterSpacing: "-0.02em", fontWeight: 400 }}>
                   Shape created
                   <br />
                   something better than I ever
@@ -723,29 +832,35 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-            </div>
-            <div style={{ marginTop: 28, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
-              {/* Live "Play video" pill (GooeyButton style, lime pill + arrow
-                  chip) opening modal 426302 — hidden below lg on live.
-                  Live it is an <a href=""> LINK (r16/home.html), not a
-                  button — the testimonial carries two "Play video" links
-                  (this pill + the full-area link above). */}
-              <a
-                href="#"
-                className="gooey-btn hide-below-lg"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setTestimonialOpen(true);
-                }}
-              >
-                <span className="gooey-pill">Play video</span>
-                <span className="gooey-chip">
-                  <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                    <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
-                  </svg>
-                </span>
-              </a>
-              <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
+              {/* R54 F1b: live's bottom-right white tab (absolute bottom-0
+                  right-0, pl-4 pt-4, rounded-tl) holding the "Play video"
+                  pill + "View more testimonials" side by side — live's
+                  pill sits at (1344.1,5756.1). The old below-image row is
+                  gone; the tab sits inside the image, above the full-area
+                  link (z-30 vs the link's z-20), and keeps both links. */}
+              <div style={{ position: "absolute", bottom: 0, right: 0, zIndex: 30, display: "flex", gap: 24, alignItems: "center", background: "#ffffff", padding: "16px 0 0 16px", borderTopLeftRadius: 24 }}>
+                {/* Live "Play video" pill (GooeyButton style, lime pill +
+                    arrow chip) opening modal 426302 — hidden below lg on
+                    live. Live it is an <a href=""> LINK (r16/home.html),
+                    not a button — the testimonial carries two "Play video"
+                    links (this pill + the full-area link above). */}
+                <a
+                  href="#"
+                  className="gooey-btn hide-below-lg"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setTestimonialOpen(true);
+                  }}
+                >
+                  <span className="gooey-pill">Play video</span>
+                  <span className="gooey-chip">
+                    <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                      <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
+                    </svg>
+                  </span>
+                </a>
+                <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
+              </div>
             </div>
           </div>
         </div>
@@ -754,44 +869,69 @@ export default function Home() {
 
 
       {/* ---------- SHARING THE LOVE ---------- */}
+      {/* R54 F1c: live is two columns — H2 left (x176–980, w804),
+          paragraphs right (x1076 w628). At 1800–2099px the flex row is
+          804 + 96 gap + 628 = 1528 inside the 1568 container, landing
+          both columns on live's x (scoped like F1b's services breakout:
+          the 176px container padding only holds in that range). Below
+          1800px it stacks as before. H2 48px/400 and paragraphs 18px/300
+          lh 28 come from F2's home-scoped globals override
+          (.testimonial + .sharing h2/p) — not duplicated here. */}
       <section className="sharing">
+        {/* R54 fix-first (coordinator): this <style> block MUST live inside
+            the sharing section — placed between the sections it broke F2's
+            .testimonial + .sharing adjacency selectors, so the H2/paragraph
+            overrides never matched and sharing rendered 56px/700. */}
+        <style>{`
+          @media (min-width: 1800px) and (max-width: 2099px) {
+            .sharing-cols { display: flex; gap: 96px; align-items: flex-start; }
+            .sharing-head-col { flex: 0 0 804px; min-width: 0; }
+            .sharing-body-col { flex: 0 0 628px; min-width: 0; }
+          }
+        `}</style>
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Sharing the love
-          </span>
-          <h2>
-            A web design agency in Manchester that cares about you and your
-            brand, no matter the size or what industry your business is in.
-          </h2>
-          <p>
-            Born in 2010, MadeByShape is an Award-Winning Web Design Agency
-            based in Manchester specialising in{" "}
-            <a href="/web-design/">Web Design</a>,{" "}
-            <a href="/branding/">Branding</a>,{" "}
-            <a href="/ecommerce/">eCommerce</a>, Digital Marketing and{" "}
-            <a href="/search-engine-optimisation-manchester/">Organic SEO</a>.
-          </p>
-          <p>
-            Our content management system of choice is{" "}
-            <a href="/craft-cms/">Craft CMS</a> rather than WordPress, allowing
-            you to manage your website pages, content and SEO easily. We're
-            proud to be a verified Craft CMS and{" "}
-            <a href="/craft-commerce/">Craft Commerce</a> professional partner.
-            And we build <a href="/shopify/">Shopify</a> projects every week, a
-            super intuitive eCommerce platform for clients to take their
-            business to the next level.
-          </p>
-          <p>
-            So, if you need a professional Manchester Web Design Agency to
-            support you with your branding or website design,{" "}
-            <a href="/contact/">get in touch</a> with us today.
-          </p>
-          {/* Live (r19/home.html): a second "About Shape" gooey pill
-              follows the "Sharing the love" paragraphs ("...with us today."
-              → "About Shape", href https://madebyshape.co.uk/about/) —
-              the replica had only the statement section's pill. */}
-          <div style={{ marginTop: 32 }}>
-            <GooeyButton href="/about/">About Shape</GooeyButton>
+          <div className="sharing-cols">
+            <div className="sharing-head-col">
+              <span className="section-label">
+                <span className="dot" /> Sharing the love
+              </span>
+              <h2>
+                A web design agency in Manchester that cares about you and your
+                brand, no matter the size or what industry your business is in.
+              </h2>
+            </div>
+            <div className="sharing-body-col">
+              <p>
+                Born in 2010, MadeByShape is an Award-Winning Web Design Agency
+                based in Manchester specialising in{" "}
+                <a href="/web-design/">Web Design</a>,{" "}
+                <a href="/branding/">Branding</a>,{" "}
+                <a href="/ecommerce/">eCommerce</a>, Digital Marketing and{" "}
+                <a href="/search-engine-optimisation-manchester/">Organic SEO</a>.
+              </p>
+              <p>
+                Our content management system of choice is{" "}
+                <a href="/craft-cms/">Craft CMS</a> rather than WordPress, allowing
+                you to manage your website pages, content and SEO easily. We're
+                proud to be a verified Craft CMS and{" "}
+                <a href="/craft-commerce/">Craft Commerce</a> professional partner.
+                And we build <a href="/shopify/">Shopify</a> projects every week, a
+                super intuitive eCommerce platform for clients to take their
+                business to the next level.
+              </p>
+              <p>
+                So, if you need a professional Manchester Web Design Agency to
+                support you with your branding or website design,{" "}
+                <a href="/contact/">get in touch</a> with us today.
+              </p>
+              {/* Live (r19/home.html): a second "About Shape" gooey pill
+                  follows the "Sharing the love" paragraphs ("...with us today."
+                  → "About Shape", href https://madebyshape.co.uk/about/) —
+                  the replica had only the statement section's pill. */}
+              <div style={{ marginTop: 32 }}>
+                <GooeyButton href="/about/">About Shape</GooeyButton>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -802,36 +942,38 @@ export default function Home() {
           @287122, Blog H2 @289300; settled render at 1920x1000:
           ticker y=6452, first blog card y=7022). The ticker sits
           BEFORE the Blog heading in live's DOM and renders above
-          the blog cards — the old "blog → ticker" order (and the
-          comment that claimed it) was wrong on both axes, so the
-          block moves here with no other change. (Round 21 note: the live
-          homepage ticker is plain <div>s (a ticker
-          with x-data="ticker", no <section>, no aria-label) — it exposes
-          NO "Let's work together" region/landmark (the real blog page
-          does expose that region). The shared WorkTogetherMarquee
-          renders a <section aria-label="Let's work together">, which is
-          correct for the blog page but wrong here, so the homepage
-          inlines the same six links as a plain div. Do not reintroduce
-          the component here. */}
-      <div className="work-together">
-        <div className="work-together-track">
-          {[0, 1, 2, 0, 1, 2].map((n, i) => (
-            <a key={i} href="/contact/" className="work-together-item">
-              <span className="work-together-text">Let&apos;s work together.</span>
-              <span className="work-together-arrow" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                  <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
-                </svg>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
+          the blog cards. R54 F1c: the homepage now uses the shared
+          WorkTogetherMarquee — F3 rewrote it in round 54 to plain
+          <div>s (no <section>, no aria-label, exactly like live) with
+          live's two drag rows, so the old "do not reintroduce the
+          component here" note (it rendered a labelled <section>) is
+          stale. Live: two rows x 3 items, 192px/400 lh 220.8, band
+          569.6, static at rest, drag-carousel. */}
+      <WorkTogetherMarquee />
 
 
       {/* ---------- BLOG ---------- */}
+      {/* R54 F1c: live is side-by-side — heading column left (x176 w384:
+          H2 + "View the blog" + controls), carousel right, first card
+          x600 (384 + 40 gap). Scoped to 1800–2099px like the services
+          breakout (the 176px container padding only holds there); below
+          that the old stacked layout is untouched. The .work-head 1fr
+          override is needed because globals makes it 4fr/11fr at
+          >=1024px, which would squeeze the H2 into ~100px inside the
+          384px column. H2 48px/400 comes from F2's #blog .work-title
+          globals override. */}
+      <style>{`
+        @media (min-width: 1800px) and (max-width: 2099px) {
+          .blog-cols { display: flex; gap: 40px; align-items: flex-start; }
+          .blog-head-col { flex: 0 0 384px; min-width: 0; }
+          .blog-head-col .work-head { grid-template-columns: 1fr; }
+          .blog-cols .blog-grid { flex: 1 1 auto; min-width: 0; }
+        }
+      `}</style>
       <section id="blog">
         <div className="container">
+          <div className="blog-cols">
+            <div className="blog-head-col">
           <div className="work-head">
             <span className="section-label">
               <span className="dot" /> Blog
@@ -848,7 +990,7 @@ export default function Home() {
             <GooeyButton href="/web-design-blog/">View the blog</GooeyButton>
           </div>
           <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
-            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-label="Previous Slide">
+            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-label="Previous Slide" aria-disabled={blogAtStart} style={{ opacity: blogAtStart ? 0.3 : 1 }}>
               <span className="sr-only">Previous Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
@@ -861,17 +1003,19 @@ export default function Home() {
               </svg>
             </a>
           </div>
+          </div>
           <div
             ref={blogTrackRef}
             className="blog-grid"
-            style={{ display: "flex", overflowX: "auto", gap: 24, scrollSnapType: "x mandatory", paddingBottom: 8 }}
+            onScroll={(e) => setBlogAtStart(e.currentTarget.scrollLeft <= 0)}
+            style={{ display: "flex", overflowX: "auto", gap: 0, scrollSnapType: "x mandatory", paddingBottom: 8 }}
           >
             {HOME_BLOG_POSTS.map((post, i) => (
               <a
                 key={post.slug}
                 href={`/web-design-blog/${post.slug}/`}
                 className="blog-card"
-                style={{ flex: "0 0 min(420px, 85vw)", scrollSnapAlign: "start" }}
+                style={{ flex: "0 0 min(528px, 85vw)", scrollSnapAlign: "start" }}
               >
                 <div className="blog-card-media">
                   {/* Live card order (home.html): the AUTHOR image comes
@@ -920,31 +1064,63 @@ export default function Home() {
               </a>
             ))}
           </div>
-        </div>
-      </section>
-
-      <PhotoStrip />
-
-      {/* ---------- AI SECTION ---------- */}
-      <section className="ai-section">
-        <div className="container">
-          <span className="ai-eyebrow">Don't believe the hype?</span>
-          <h1>See what AI has<br /> to say about us</h1>
-          <div className="ai-buttons">
-            {AI_LINKS.map((l) => (
-              <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.name}
-              </a>
-            ))}
           </div>
-          {/* Live (r18/home.html): the AI section carries ONLY the four AI
-              pills (OpenAI, Claude, Google, Grok) — there is NO social
-              row here. The homepage's only five "MadeByShape" social
-              links are the footer panel's left-edge column (SiteFooter).
-              The <AiSocialLinks /> copy that used to render here doubled
-              the page total to 10; it is removed in round 18. */}
         </div>
       </section>
+
+      {/* ---------- PHOTO STRIP + AI (ONE BAND) ---------- */}
+      {/* R54 F1c: live folds the AI content INTO the 728px strip band
+          (6 HR images absolute + AI eyebrow/H1/pills centred over them)
+          — the replica stacked a separate 493.2px .ai-section below the
+          strip. PhotoStrip already takes an overlay (round 53, /about/
+          pattern): the AI block renders as the last child of
+          .photo-strip-inner, centred over the photos, so DOM/AX order is
+          photos → eyebrow → H1 → links, as on live. The overlay keeps
+          the .ai-section class so the H1 keeps its passing 96px/400
+          centred globals styling; only the band-positioning rules below
+          are new (mirroring /about/'s .photo-strip-ai container rules —
+          NOT its 16px eyebrow / lime pill styles, which are /about/-only;
+          home's eyebrow and bordered pills already PASS). The strip's
+          own 48px/80px section padding stays: inner 600 + 128 = 728,
+          live's band height. */}
+      <style>{`
+        .photo-strip-ai { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .photo-strip-ai.ai-section { padding: 0; }
+        /* R54 fix-first (coordinator): same page-level overrides /about/
+           already carries (page.tsx:766-767) — live's HR-204 sits at
+           left -40px (globals says -10px) and HR-189 at left 33.3333%
+           (globals says 33%, -6.4px). This <style> renders only on the
+           home page, so other pages' strips are untouched. */
+        .photo-strip-img-0 { top: 66.6667%; left: -40px; }
+        .photo-strip-img-2 { left: 33.3333%; }
+      `}</style>
+      {/* R54 G3: live's strip band is full-bleed (1920 wide) — the
+          replica's images sat inside the 1568 container. /about/ already
+          passes fullBleed and matches live's strip x exactly; home does
+          the same now. fullBleed drops only the .container wrapper:
+          band height stays 728 and the AI overlay stays centred. */}
+      <PhotoStrip
+        fullBleed
+        overlay={
+          <div className="photo-strip-ai ai-section">
+            <span className="ai-eyebrow">Don't believe the hype?</span>
+            <h1>See what AI has<br /> to say about us</h1>
+            <div className="ai-buttons">
+              {AI_LINKS.map((l) => (
+                <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.name}
+                </a>
+              ))}
+            </div>
+            {/* Live (r18/home.html): the AI section carries ONLY the four AI
+                pills (OpenAI, Claude, Google, Grok) — there is NO social
+                row here. The homepage's only five "MadeByShape" social
+                links are the footer panel's left-edge column (SiteFooter).
+                The <AiSocialLinks /> copy that used to render here doubled
+                the page total to 10; it is removed in round 18. */}
+          </div>
+        }
+      />
 
 
     </>

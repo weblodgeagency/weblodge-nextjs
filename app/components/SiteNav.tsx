@@ -91,7 +91,23 @@ export default function SiteNav() {
     };
   }, []);
 
-  const headerHidden = (scrollHidden || showreelOpen) && !mobileOpen;
+  // Round 53 (Worker E): live hides the header while the culture
+  // gallery is pinned (its GSAP onEnter/onLeave dispatch hideHeader).
+  // The gallery dispatches `mbs:gallery-pin` on pin enter/leave; the
+  // header stays hidden through the whole pin even when scrolling up
+  // inside it (the scroll-direction rule alone would show it again).
+  const [galleryPinned, setGalleryPinned] = useState(false);
+
+  useEffect(() => {
+    const onPin = (e: Event) => {
+      const d = (e as CustomEvent<{ pinned: boolean }>).detail;
+      if (d) setGalleryPinned(d.pinned);
+    };
+    window.addEventListener("mbs:gallery-pin", onPin);
+    return () => window.removeEventListener("mbs:gallery-pin", onPin);
+  }, []);
+
+  const headerHidden = (scrollHidden || showreelOpen || galleryPinned) && !mobileOpen;
 
   // Live mobileMenu(): opening the mobile menu locks body scroll and
   // adds .header-background to the header (the menu panel itself has no
@@ -216,12 +232,20 @@ export default function SiteNav() {
     display: "flex",
   };
 
+  // Round 54 (F3, home check): live's drop links are 65px tall —
+  // px-4/py-2.5 (16px/10px), title 16px/lh 24, desc 14px/lh 21, no
+  // gap — and flex-1, so they stretch with the featured card (live's
+  // About links stretch to 78.6px against their taller card). The
+  // replica's 13px desc + 2px gap + 1.6 line-heights gave 68.4px
+  // (links column 342 vs live 325). Title/desc sizes live in
+  // globals.css (.nav-drop-title/.nav-drop-desc); the line-heights
+  // and the flex/gap are set inline here.
   const renderDropLink = (s: { href: string; title: string; desc: string }) => (
     <a
       key={s.href}
       href={s.href}
       className="nav-drop-link"
-      style={{ border: 0, borderRadius: 16, padding: "10px 16px" }}
+      style={{ border: 0, borderRadius: 16, padding: "10px 16px", gap: 0, flex: "1 1 0%" }}
       onMouseEnter={() => setHoveredLink(s.href)}
       onMouseLeave={() => setHoveredLink(null)}
     >
@@ -233,10 +257,10 @@ export default function SiteNav() {
           gap: 12,
         }}
       >
-        <span className="nav-drop-title">{s.title}</span>
+        <span className="nav-drop-title" style={{ lineHeight: "24px" }}>{s.title}</span>
         <DropArrow visible={hoveredLink === s.href} />
       </span>
-      <span className="nav-drop-desc">{s.desc}</span>
+      <span className="nav-drop-desc" style={{ fontSize: 14, lineHeight: "21px" }}>{s.desc}</span>
     </a>
   );
 
@@ -369,7 +393,22 @@ export default function SiteNav() {
             <a href="/services/">Services</a>
             <div
               className={`nav-dropdown${openMenu === "services" ? " open" : ""}`}
-              style={{ minWidth: 704, maxWidth: "calc(100vw - 24px)" }}
+              style={{
+                minWidth: 704,
+                maxWidth: "calc(100vw - 24px)",
+                /* Round 54 (F3, home check): live's panel is positioned
+                   `left-2/3 -translate-x-1/3` off its trigger item (the
+                   704px panel's left edge sits at trigger.x + 2/3 of the
+                   trigger width − 1/3 of 704) — the replica's centring
+                   (left:50% + translateX(-50%) from globals.css) put the
+                   links column at x442.3 vs live x558.2. Inline left /
+                   transform override the globals centring (opacity /
+                   visibility behaviour untouched). paddingTop 32 is
+                   live's pt-8 (replica globals use 24px). */
+                left: "66.667%",
+                transform: "translateX(-33.333%)",
+                paddingTop: 32,
+              }}
             >
               <div style={panelStyle}>
                 <div style={linksColStyle}>
@@ -447,7 +486,15 @@ export default function SiteNav() {
             <a href="/about/">About</a>
             <div
               className={`nav-dropdown${openMenu === "about" ? " open" : ""}`}
-              style={{ minWidth: 704, maxWidth: "calc(100vw - 24px)" }}
+              style={{
+                minWidth: 704,
+                maxWidth: "calc(100vw - 24px)",
+                /* Round 54 (F3): same live left-2/3 / -translate-x-1/3
+                   positioning as the Services panel (see above). */
+                left: "66.667%",
+                transform: "translateX(-33.333%)",
+                paddingTop: 32,
+              }}
             >
               <div style={panelStyle}>
                 <div style={linksColStyle}>

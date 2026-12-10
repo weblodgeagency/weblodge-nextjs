@@ -88,6 +88,13 @@ export type CaseStudyDetail = {
   // 76.8px); Gary keeps live's exact size/tracking (its settled line
   // needs only 872.9px).
   titleTight?: boolean;
+  // R53 (check 52 G2): live's case H1 carries no font-weight class, so
+  // it renders at the body default 400 (Oldschool Grotesk Regular);
+  // the replica's shared .case-hero-card h1 rule sets 700. Scoped
+  // per-slug via .case-h1-400 — Gary only, until other case H1
+  // weights are measured against live. (SG 400 is ~the same width as
+  // SG 700, so weight does not move wraps.)
+  titleWeight400?: boolean;
   intro: string;
   visitLabel?: string;
   visitUrl?: string;
@@ -135,7 +142,13 @@ export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
     // (76.8px, no tight): line 2 "Neville's digital presence" is 877px
     // in SG 700 at -0.025em vs the 900px container, so the <br> alone
     // suffices (r40 finding, still valid).
-    titleBreakAfter: "Gary",
+    // R53 (check 52 G2, re-verified 2026-12-10, 3 settled live loads):
+    // live is 76.8px/400 with NO <br> and 2 lines "Refreshing Gary /
+    // Neville's digital presence" (h153.6). The forced <br> is REMOVED
+    // and the weight goes 700 -> 400 (titleWeight400); the break itself
+    // is live non-deterministic — whatever natural split the replica's
+    // balance picks at 400 is accepted, not re-flipped.
+    titleWeight400: true,
     intro: "A new personal brand identity, bespoke site and build",
     visitLabel: "Visit Website",
     visitUrl: "https://garyneville.com/",

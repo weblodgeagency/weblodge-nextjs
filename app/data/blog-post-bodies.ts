@@ -15,7 +15,15 @@ export type BlogPostBlock =
   // Only the-benefits-of-using-shopify uses it (its sections 6–9 block
   // + the two figure captions). `tight` on a ul/ol is live's flush list
   // inside such a block (no margins, no indent, no item gaps, 14px).
-  | { tag: "h2" | "h3" | "h4" | "h5" | "p" | "blockquote"; html: string; small?: boolean }
+  // Round 53 (Worker A, items T1/T2): `section` on an h2 — live's
+  // section heading inside a `w-full mt-10 | lg:mt-20` Craft block
+  // (32px, leading-tighter 36.8px, mb-3, 80px section gap at lg).
+  // `figcap` on an h5 — live's figure caption (18px, leading-tighter
+  // 20.7px, mb-3, no top margin). `narrow` on an img — live's figure
+  // carries the UA-default 16px/40px margins (img 888 wide at 1920)
+  // with the img's own my-6 (24px top/bottom). Only
+  // web-development-trends-of-2023 uses these three flags.
+  | { tag: "h2" | "h3" | "h4" | "h5" | "p" | "blockquote"; html: string; small?: boolean; section?: boolean; figcap?: boolean }
   | {
       tag: "quote";
       html: string;
@@ -45,7 +53,7 @@ export type BlogPostBlock =
   // Petit Salon figure only. The class is live's verbatim content-link
   // class (inert here — the replica has no Tailwind — kept for exact
   // DOM parity).
-  | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string; link?: string; emptyLinkBefore?: boolean }
+  | { tag: "img"; src: string; srcset?: string; alt: string; caption?: string; link?: string; emptyLinkBefore?: boolean; narrow?: boolean }
   | { tag: "video"; src: string; poster?: string }
   // Round 43 (item 3b): the-benefits-of-using-craft-cms's Vimeo block
   // is a poster-only video on live — the inline area is a static poster
@@ -26514,7 +26522,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "table",
-      "html": "<table><tbody><tr><td><table><tbody><tr><td><strong>Platform</strong></td><td><strong>Summary</strong></td><td><strong>Features</strong></td><td><strong>3rd Party Integrations</strong></td><td><strong>Scalability</strong></td></tr><tr><td>Shopify</td><td>A hosted platform with themes and templates. Easy for tech novices to use.</td><td>Excellent pre-installed SEO and analytics options.</td><td>Lots of ‘one-click’ plugins are available through the app store.</td><td>Available under the Shopify Plus package, but generally supports smaller businesses, start-ups, and independent businesses better.</td></tr><tr><td><a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-craft-commerce/\">Craft Commerce</a></td><td>Requires more technical knowledge but offers a far more bespoke end product.</td><td>Flexibility to create all sorts of types of content without the need for hard coding.</td><td>Comes with many features that would cost extra on Shopify.</td><td>Possible to create multiple stores under one control panel with multiple languages for different regions.</td></tr><tr><td><a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-woocommerce\">WooCommerce</a></td><td>A WordPress plugin that gives a website eCommerce capabilities.</td><td>Can allow WordPress users to add store functionality to their website. Leaves a lot of hands-on management to the user.</td><td>An almost overwhelming number of add-ons and extensions are available. Guidance on priorities and hero features can be diluted.</td><td>Plugins and hosting issues can slow down the website making it difficult to scale up smoothly.</td></tr></tbody></table></td><td></td></tr></tbody></table>"
+      "html": "<table><tbody><tr><td><div class=\"rounded-table\"><table><tbody><tr><td><strong>Platform</strong></td><td><strong>Summary</strong></td><td><strong>Features</strong></td><td><strong>3rd Party Integrations</strong></td><td><strong>Scalability</strong></td></tr><tr><td>Shopify</td><td>A hosted platform with themes and templates. Easy for tech novices to use.</td><td>Excellent pre-installed SEO and analytics options.</td><td>Lots of ‘one-click’ plugins are available through the app store.</td><td>Available under the Shopify Plus package, but generally supports smaller businesses, start-ups, and independent businesses better.</td></tr><tr><td><a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-craft-commerce/\">Craft Commerce</a></td><td>Requires more technical knowledge but offers a far more bespoke end product.</td><td>Flexibility to create all sorts of types of content without the need for hard coding.</td><td>Comes with many features that would cost extra on Shopify.</td><td>Possible to create multiple stores under one control panel with multiple languages for different regions.</td></tr><tr><td><a href=\"https://madebyshape.co.uk/web-design-blog/shopify-vs-woocommerce\">WooCommerce</a></td><td>A WordPress plugin that gives a website eCommerce capabilities.</td><td>Can allow WordPress users to add store functionality to their website. Leaves a lot of hands-on management to the user.</td><td>An almost overwhelming number of add-ons and extensions are available. Guidance on priorities and hero features can be diluted.</td><td>Plugins and hosting issues can slow down the website making it difficult to scale up smoothly.</td></tr></tbody></table></div></td><td></td></tr></tbody></table>"
     },
     {
       "tag": "p",
@@ -27210,6 +27218,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h2",
+      "section": true,
       "html": "Tailwind CSS"
     },
     {
@@ -27230,6 +27239,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h2",
+      "section": true,
       "html": "Web GL"
     },
     {
@@ -27251,41 +27261,50 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-02.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1597751371&s=7543e2ab885ab4bfe2383f85ab2627e1",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "h5",
+      "figcap": true,
       "html": "<a href=\"https://experiments.p5aholic.me/\">https://experiments.p5aholic.me/</a>"
     },
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-06.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604318201&s=fc17f0800115afdc82e525f7ee84f67a",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "h5",
+      "figcap": true,
       "html": "<a href=\"https://dopper.com/our-mission\">https://dopper.com/our-mission</a>"
     },
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-07.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604315062&s=4103bac254f0977b589333fabe8d32e6",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "h5",
+      "figcap": true,
       "html": "<a href=\"https://www.wecargo.be/\">https://www.wecargo.be/</a>"
     },
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-03.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604317232&s=c5e406723e0796f0f20386bbc511a3da",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "h5",
+      "figcap": true,
       "html": "<a href=\"https://loveiko.com/\">https://loveiko.com/</a>"
     },
     {
       "tag": "h2",
+      "section": true,
       "html": "Interactions and Gestures"
     },
     {
@@ -27299,7 +27318,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-052.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604326684&s=73f3b8d5197a17a916bfd8c93baee2fc",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "p",
@@ -27307,6 +27327,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "h2",
+      "section": true,
       "html": "Variable Fonts"
     },
     {
@@ -27324,19 +27345,23 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-042.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604326652&s=7e6ace48ed044b9813bcf0cf3b2203f0",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "h5",
+      "figcap": true,
       "html": "<a href=\"https://www.variable-fonts.com/\">https://www.variable-fonts.com/</a>"
     },
     {
       "tag": "img",
       "src": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/blog-08.jpg?w=2830&h=1582&q=100&auto=format&fit=crop&dm=1604412762&s=c64005285ce86ce25095046a5d549870",
-      "alt": ""
+      "alt": "",
+      "narrow": true,
     },
     {
       "tag": "h5",
+      "figcap": true,
       "html": "<a href=\"http://plastic-typeface.com/\">http://plastic-typeface.com/</a>"
     }
   ],

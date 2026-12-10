@@ -8,6 +8,7 @@
 // carousel is NOT x2 — live's Swiper loop gives 17 on /careers and
 // 14 on job pages; see TeamCarouselSection and app/careers/page.tsx.)
 import GooeyButton from "../components/GooeyButton";
+import CultureGallery from "../components/CultureGallery";
 import PhotoStrip from "../components/PhotoStrip";
 import { TeamCard } from "../meet-the-team/page";
 import {
@@ -120,13 +121,6 @@ export function CareersStyles() {
       .r17-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
       .r17-track::-webkit-scrollbar{display:none}
       .r17-track>*{flex:0 0 min(400px,84%);scroll-snap-align:start}
-      .r17-gal-slide{flex:0 0 100%;scroll-snap-align:start}
-      .r17-gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-      .r17-gal-cell img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:16px}
-      .r17-gal-cap{display:block;color:#fff;font-size:15px;text-align:center}
-      .r17-gal-cap-up{margin:0 0 8px}
-      .r17-gal-cap-down{margin:8px 0 0}
-      .r17-gal-arrow{display:block;font-size:36px;line-height:1.2}
       .r18-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
       .car-job{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--panel);border-radius:24px;padding:20px;text-decoration:none;color:var(--text)}
       @media(min-width:1024px){.car-job{padding:24px 40px;border-radius:32px;flex-wrap:nowrap}}
@@ -427,21 +421,6 @@ export function TeamPanel() {
 }
 
 
-// Round 41: live's gallery captions carry a <br/> in two of them
-// ("We rented a mansion<br/>to work from",
-// "Team trip to Dublin<br/>(it was a heavy one)" — fresh live /careers/
-// HTML, offsets 152244 and 166476; the only two <p> with <br/> in live's
-// gallery). Captions store the break as "\n"; render it as a real <br/>
-// so the two lines match live. Other captions have no "\n" and render
-// exactly as before.
-function captionLines(caption: string) {
-  return caption.split("\n").map((line, i) => (
-    <span key={i}>
-      {i > 0 && <br />}
-      {line}
-    </span>
-  ));
-}
 
 export function AtmosphereGallery() {
   return (
@@ -453,43 +432,11 @@ export function AtmosphereGallery() {
           <p className="section-sub" style={{ maxWidth: 720 }}>
             We&rsquo;re not just the pixel pushers or tech wizards we look from the outside. We have talents, hobbies, aspirations, dreams - we&apos;re just a bunch of talented, creative people making great things together and having some fun along the way, and boy do we know how to have a laugh.
           </p>
-          <div className="r17-track" id="car-gal-track">
-            {/* R33 (Worker B): SINGLE set. The R24-C x2 was a misread of
-                fresh live HTML (2026-12-09): live serves the 31 gallery
-                images twice ONLY because it renders two breakpoint
-                variants — a mobile Swiper (lg:hidden) AND the desktop
-                pinned-scroll collage — of which exactly one is visible
-                at any viewport, so live's desktop AX tree shows each
-                image once. The replica rendered [...GALLERY,
-                ...GALLERY] in ONE always-visible track, so desktop AX
-                saw every image twice (check 32 fail 5, dup=1/2, 2/2).
-                Live's served HTML has 9 slides / 31 images per
-                variant; the replica now renders the same 9/31 once. */}
-            {GALLERY.map((slide, i) => (
-              <div key={i} className="r17-gal-slide">
-                <div className="r17-gal-grid">
-                  {slide.map((im) => (
-                    <figure key={im.src} className="r17-gal-cell" style={{ margin: 0 }}>
-                      {im.caption && im.arrow === "☝️" ? (
-                        <figcaption className="r17-gal-cap r17-gal-cap-up">
-                          <span>{captionLines(im.caption)}</span>
-                          <span className="r17-gal-arrow">☝️</span>
-                        </figcaption>
-                      ) : null}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={im.src} alt={im.alt} loading="lazy" />
-                      {im.caption && im.arrow === "👇" ? (
-                        <figcaption className="r17-gal-cap r17-gal-cap-down">
-                          <span className="r17-gal-arrow">👇</span>
-                          <span>{captionLines(im.caption)}</span>
-                        </figcaption>
-                      ) : null}
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+                    {/* Round 53 (Worker E): the gallery is now live's pinned
+              horizontal-scroll collage on desktop (>=1024px) with
+              the same 12-col scattered grid on mobile — see
+              app/components/CultureGallery.tsx. */}
+          <CultureGallery slides={GALLERY} id="car" />
         </div>
                   </div>
                 </div>
