@@ -494,6 +494,38 @@ export default function ShopifyPage() {
    controls stay in the DOM (and visible below 1280px) exactly as on
    live. Applied via className on the VideoTestimonials wrapper. */
 @media(min-width:1280px){.r47-hide-xl{display:none}}
+/* Round 48 (FAIL 1): live lays the capabilities out as a two-column
+   flex row (fresh live /shopify/ HTML 2026-12-10, offsets 103600-110000;
+   rendered-live probe ~/workspace/r48/b-build/live-probe.json):
+   left column 9/16 (10/16 at 3xl) with the "· Shopify" label ABSOLUTELY
+   positioned (lg:top-7 lg:left-4) at x176, left of the H2; the H2 is
+   3.5vw/leading-none/balance with a 192px first-line indent (lg:indent-48)
+   in that narrow column, wrapping 4 lines; the "About Shape" button sits
+   below it; the right column (4/16) carries "Our Shopify Capabilities"
+   + 6 check-icon items. The r47 replica rendered the label in-flow above
+   a full-width 36px H2 with the capabilities as plain text below. This
+   reproduces live's layout; the section uses .container-outer (160px at
+   1920) + the columns' own 16px padding, so the content edge is 176px,
+   exactly like live (outer 160 + inner 16). H2/button margins reproduce
+   live's space-y-3/5 + mb-5 (H2 mt 12/20, mb 20; button mt 12/20). */
+.r48-cap-row{display:flex;flex-wrap:wrap;justify-content:space-between}
+.r48-cap-left{position:relative;width:100%;margin-bottom:40px;padding:0 8px}
+.r48-cap-right{width:100%;padding:0 8px}
+@media(min-width:1024px){.r48-cap-left{width:56.25%;margin-bottom:0;padding:0 12px}.r48-cap-right{width:25%;padding:0 12px}}
+@media(min-width:1280px){.r48-cap-left,.r48-cap-right{padding:0 16px}}
+@media(min-width:1800px){.r48-cap-left{width:62.5%}}
+.r48-cap-col{display:flex;flex-direction:column;align-items:flex-start}
+.r48-cap-label{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:300;color:#010202}
+.r48-cap-dot{width:6px;height:6px;border-radius:50%;background:#010202;flex-shrink:0}
+.r48-cap-h2{font-family:var(--font-display),"Space Grotesk",sans-serif;font-size:36px;line-height:1;font-weight:400;letter-spacing:-0.025em;color:#010202;text-wrap:balance;margin:12px 0 20px}
+.r48-cap-btn{margin-top:12px}
+@media(min-width:1024px){.r48-cap-label{position:absolute;top:28px;left:16px;font-size:16px}.r48-cap-h2{font-size:3.5vw;margin-top:20px;text-indent:192px}.r48-cap-btn{margin-top:20px}}
+@media(min-width:2100px){.r48-cap-h2{font-size:3vw}}
+.r48-cap-title{font-size:14px;font-weight:300;color:#343535;margin-bottom:20px}
+.r48-cap-item{display:flex;gap:20px;margin-bottom:12px}
+.r48-cap-check{flex-shrink:0;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#010202;display:flex;align-items:center;justify-content:center;color:#fff}
+.r48-cap-check svg{display:block;width:12px;height:12px}
+.r48-cap-text{font-size:16px;font-weight:300;line-height:1.375;color:#010202}
 `,
         }}
       />
@@ -602,30 +634,47 @@ export default function ShopifyPage() {
 
       {/* ---------- CAPABILITIES ---------- */}
       <section>
-        <div className="container">
-          {/* Round 47 (item 1b, fresh live /shopify/ HTML 2026-12-10,
-              offset 104332): live carries a dot + "Shopify" label
-              immediately before this H2 (inline-flex, dot + "Shopify"
-              text) — the replica lacked it. Same .section-label pattern
-              used elsewhere on this page. */}
-          <span className="section-label">
-            <span className="dot" /> Shopify
-          </span>
-          <h2 className="r46-h2" style={{ marginTop: 0 }}>
-            Our Shopify developers can build you a Shopify eCommerce website
-            within 4 weeks.
-          </h2>
-          <div style={{ marginTop: 24 }}>
-            <GooeyButton href="/about/">About Shape</GooeyButton>
-          </div>
-          <div className="r46-cap">
-            <span className="section-label">
-              <span className="dot" /> Our Shopify Capabilities
-            </span>
-            <div className="r46-cap-names">
-              {CAPABILITIES.map((c) => (
-                <span key={c}>{c}</span>
-              ))}
+        <div className="container-outer">
+          <div className="r48-cap-row">
+            <div className="r48-cap-left">
+              <div className="r48-cap-col">
+                {/* Round 48 (FAIL 1): live's "· Shopify" label is
+                    absolutely positioned (lg:top-7 lg:left-4) left of the
+                    H2 — NOT in-flow above it (r47's rendering). See the
+                    .r48-cap-* rules in the page <style> above. */}
+                <span className="r48-cap-label">
+                  <span className="r48-cap-dot" /> Shopify
+                </span>
+                <h2 className="r48-cap-h2">
+                  Our Shopify developers can build you a Shopify eCommerce
+                  website within 4 weeks.
+                </h2>
+                <div className="r48-cap-btn">
+                  <GooeyButton href="/about/">About Shape</GooeyButton>
+                </div>
+              </div>
+            </div>
+            <div className="r48-cap-right">
+              <div className="r48-cap-title">Our Shopify Capabilities</div>
+              <div>
+                {CAPABILITIES.map((c) => (
+                  <div key={c} className="r48-cap-item">
+                    <span className="r48-cap-check">
+                      <svg
+                        viewBox={SHOPIFY_CHECK_ICON.viewBox}
+                        width={12}
+                        height={12}
+                        fill="currentColor"
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{
+                          __html: SHOPIFY_CHECK_ICON.inner,
+                        }}
+                      />
+                    </span>
+                    <span className="r48-cap-text">{c}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

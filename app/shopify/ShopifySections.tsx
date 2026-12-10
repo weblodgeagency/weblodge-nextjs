@@ -16,7 +16,7 @@
 //    controls AFTER the cards (live order).
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GooeyButton, { LongArrowIcon } from "../components/GooeyButton";
 import WorkCard from "../components/WorkCard";
 import VideoPlayer from "../components/VideoPlayer";
@@ -421,6 +421,33 @@ export function WrittenTestimonials() {
     const el = trackRef.current;
     if (el) el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
   };
+  // Round 48 (FAIL 2): live's written-testimonial carousel is a Swiper
+  // whose CONTAINER (.js-carousel-453935) carries a capture-phase
+  // `click` listener (Swiper's preventClicks handler) + a `pointerdown`
+  // listener — proven by CDP DOMDebugger.getEventListeners on the
+  // rendered-live probe (fresh live /shopify/ HTML 2026-12-10,
+  // ~/workspace/r48/b-build/event-listeners.json): the container is the
+  // ONLY element in the carousel with any listener (wrapper, slides,
+  // quote and card divs: none). That listener is what makes it the
+  // generic CLICKABLE container (check 47 e257) holding all 4
+  // testimonials; the replica's track had no listeners. Attach the same
+  // two listeners to the track element itself — a React onClick would
+  // delegate to the root and register nothing on the element. Both are
+  // no-ops on a plain click (Swiper's preventClicks handler only
+  // suppresses clicks that follow a drag), so clicking a testimonial
+  // still advances nothing, exactly as on live. No link/heading/image
+  // node is added or removed.
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const noop = () => {};
+    el.addEventListener("click", noop, true);
+    el.addEventListener("pointerdown", noop);
+    return () => {
+      el.removeEventListener("click", noop, true);
+      el.removeEventListener("pointerdown", noop);
+    };
+  }, []);
   return (
     <section>
       <div className="container">

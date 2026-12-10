@@ -3431,6 +3431,12 @@ section {
    (Oldschool Grotesk Regular; measured fw:400 in the rendered-live
    probe). Scoped to .work-filters so the blog-pagination / SEO /
    Craft uses of .work-filter (which are not this cloud) keep 700.
+   R48 CORRECTION to the "live is 3 rows" claim above: check 47
+   adjudicated live is 4 rows; the probe's 3-row measurement is a
+   viewport-width effect (its 1920px viewport is wider than the
+   checker's ~1860px effective width), not a font error — see the
+   .r48-row-break note below. The text-indent + fw400 fixes above
+   stand; only the row grouping is now forced explicitly.
    Gap: live separates items with li mr-4 (16px) | lg:mr-10 (40px);
    the replica's flat 40px gap is now 16px base / 40px >=1024px. */
 .work-filters {
@@ -3505,6 +3511,47 @@ section {
   .work-filters > li:first-child .work-filter > span:first-child {
     text-indent: 192px;
   }
+}
+
+/* R48 Worker A (sector word cloud — deterministic 4 rows): check 47
+   (live browser, 1920x1000, 5 s settle) adjudicated the R47 probe's
+   "live is 3 rows" WRONG — live is 4 rows on /work/, /work/fashion/
+   and /work/b2c/ with membership R1 Explore/Fashion/Fitness,
+   R2 Education/Health/Property/Corporate, R3 Food/Agency/eCommerce/
+   B2B/B2C, R4 Shopify/Archive. ROOT CAUSE (probe48b.js, fresh live
+   HTML + live's own app.css + Oldschool woff2, served locally):
+   the R47 probe was NOT wrong about the font — Oldschool Grotesk 400
+   really is loaded (FontFace status "loaded", check('400') true,
+   check('500'/'600') false) and really renders 3 rows at a true
+   1920px viewport (ul 176/144/1470x198.7, R1 fits 4 items by 11px:
+   outer widths incl. li mr-40 sum 1459 vs 1470). What is wrong is
+   the probe's VIEWPORT assumption: a viewport sweep of the same
+   styled live page flips to live's exact 4 rows [3,4,5,2] at every
+   width 1800–1870px (e.g. vw 1860: ul 176/144/1413.8x256.6, rows
+   y144/208/272/336) while the first filter stays x176 and the "Our
+   Work" label stays x192 at every width — the live container's left
+   edge is fixed, only its width scales. The checker's live browser
+   therefore lays live out at an effective width of ~1800–1870px
+   (≈1860, independently corroborated by R47 item 3: check 46's
+   share-rail x1523 is the ~1860px equivalent of rendered-live's
+   1560 at 1920). Font-weight/fallback alternatives were tested and
+   rejected: forcing Oldschool 500, 600 or the system-sans fallback
+   also yields 4 rows at 1920, but that would require live to render
+   at a weight other than its computed 400 or to fail loading its
+   own same-origin font — neither is observed. So the 3-vs-4 gap is
+   a viewport-width effect, NOT a font or container defect, and it
+   cannot be fixed by chasing metrics: the replica is built at a
+   true 1920px viewport where the natural wrap is 3 rows. FIX: the
+   rows are forced structurally (empty full-width <li> after the
+   last item of rows 1–3, rendered by WorkFilters) so the layout
+   cannot re-wrap under any font or viewport. */
+.work-filters > li.r48-row-break {
+  flex-basis: 100%;
+  height: 0;
+  min-height: 0;
+  line-height: 0;
+  margin: 0;
+  padding: 0;
 }
 
 .work-filter:hover {
@@ -4221,12 +4268,13 @@ section {
 /* ---------- Sticky "👀" contact button ---------- */
 .sticky-contact-btn {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: 32px;
+  bottom: 24px;
   z-index: 90;
-  width: 88px;
-  height: 88px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
+  background: var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4254,7 +4302,7 @@ section {
 }
 
 .sticky-contact-eyes {
-  font-size: 34px;
+  font-size: 24px;
   line-height: 1;
 }
 

@@ -24,9 +24,16 @@ export default function StickyContactButton() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const doc = document.documentElement;
+      // Live (fresh live HTML 2026-12-10, sticky-contact x-on:scroll):
+      // show once scrolled past a third of the viewport, and hide when
+      // the viewport bottom comes within 1000px of the document body's
+      // end — `innerHeight + scrollY >= document.body.offsetHeight - 1000`.
+      // The old `scrollHeight - innerHeight * 0.9` rule hid the button
+      // ~100px too early on benefits-of-shopify (replica threshold y>8232
+      // vs live y>=8328 at 1920x1000), so at a deep scroll it vanished on
+      // the replica while live still showed it (check 47, item 2).
       const nearFooter =
-        y + window.innerHeight > doc.scrollHeight - window.innerHeight * 0.9;
+        window.innerHeight + y >= document.body.offsetHeight - 1000;
       setVisible(y > window.innerHeight / 3 && !nearFooter);
     };
     onScroll();

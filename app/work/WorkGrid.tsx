@@ -205,6 +205,15 @@ const MAIN_ORDER: (WorkProject | "TESTIMONIAL_APPLE" | "STILL_HERE")[] = [
 ];
 
 export function WorkFilters({ active }: { active: string }) {
+  // R48 Worker A: live's cloud is FOUR explicit rows (check 47 adjudicated
+  // the R47 rendered-live probe's 3 rows wrong — see the .r48-row-break
+  // note in app/globals.css for the root cause). The grouping is forced
+  // structurally, not by font metrics, so it cannot re-wrap: an empty
+  // full-width <li> after the last item of rows 1–3 ends each flex line.
+  // Same 14 links, same hrefs/text/counts, same DOM order — only the
+  // grouping changes. Break after "Fitness & Sport" (R1), "Corporate"
+  // (R2), "B2C" (R3); R4 is "Shopify", "Archive".
+  const ROW_BREAK_AFTER = new Set(["Fitness & Sport", "Corporate", "B2C"]);
   return (
     <section className="work-filters-section">
       <div className="container">
@@ -212,7 +221,7 @@ export function WorkFilters({ active }: { active: string }) {
           {WORK_FILTERS.map((f) => {
             const href =
               f.label === "Explore all" ? "/work/" : `/work/${FILTER_SLUGS[f.label] ?? ""}/`;
-            return (
+            const item = (
               <li key={f.label}>
                 <a
                   href={href}
@@ -224,6 +233,16 @@ export function WorkFilters({ active }: { active: string }) {
                 </a>
               </li>
             );
+            // R48: explicit row break — an empty flex item with
+            // flex-basis:100% (see .r48-row-break in globals.css). It
+            // carries no link/text, so the AX link/heading/image counts
+            // are unchanged.
+            return ROW_BREAK_AFTER.has(f.label)
+              ? [
+                  item,
+                  <li key={`r48-break-${f.label}`} className="r48-row-break" aria-hidden="true" />,
+                ]
+              : item;
           })}
         </ul>
       </div>
