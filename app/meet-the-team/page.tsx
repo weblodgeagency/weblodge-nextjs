@@ -203,7 +203,9 @@ export function TeamCard({ member, duplicate, order }: { member: TeamMember; dup
   // live's lag-by-one pattern deterministically: the clone always shows
   // the image one step behind the original. (Pool of 1: start 0, else
   // the stack would show nothing.)
-  const [funIndex, setFunIndex] = useState(duplicate && fun.length > 1 ? fun.length - 1 : 0);
+  const [funIndex, setFunIndex] = useState(
+    duplicate && fun.length > 1 ? fun.length - 1 : (member.pinFunIndex ?? 0)
+  );
   const cycleRef = useRef<number | null>(null);
   const stopCycle = () => {
     if (cycleRef.current !== null) {
@@ -225,7 +227,13 @@ export function TeamCard({ member, duplicate, order }: { member: TeamMember; dup
   // (index 0) and runs it until the first mouseleave — that interval
   // is why the visible fun photo differs from load to load on the
   // real site, and the replica behaves the same way.
+  // R49 (item 3): a pinned member (pinFunIndex — Chris only) does NOT
+  // auto-cycle on load: it holds the pinned photo until the first
+  // hover, when startCycle runs from the current index exactly as
+  // live's mouseenter does. See the pinFunIndex note on Chris in
+  // app/data/team.ts for why the load-time photo is pinned.
   useEffect(() => {
+    if (member.pinFunIndex !== undefined) return stopCycle;
     startCycle();
     return stopCycle;
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -149,20 +149,39 @@ export const ARCHIVE_PROJECTS: WorkProject[] = [
 // mistake): enumerate each wrapper's CHILDREN in DOM order — project link
 // vs testimonial h2 vs still-here block — never grep for known names
 // only. The 2026-12-08 sourcing had 11 of 12 wrong; do not restore it.
+// R49 Worker B (item 2, 2026-12-10): sector testimonial assignments updated
+// to FRESH live HTML (2026-12-10, 3 fetches per sector + check 48's live
+// browser reads — all consistent within the session). Live's sector
+// testimonial ROTATES on a slow cycle (hours-days), stable within a
+// session: r15 live fashion = Sophie, r21/r23/r44 = Olivia, r47/r48/r49
+// = Sophie again; the r44-era assignments below were live's then, but
+// live has since rotated on 8 sectors. The replica is a static export —
+// it cannot rotate — so it is re-pointed at live's CURRENT assignment
+// (quotes are per-identity and unchanged; only the mapping moves):
+// fashion Sophie(photo) / fitness-sport Daniel / education Adam / health
+// Stacy / property Stacy / corporate Daniel / food-drink Adam / agency
+// Stacy / ecommerce Stacy / b2b Daniel / b2c Olivia / shopify Daniel /
+// archive Olivia. Refs impact: only the photo tile moves the count —
+// fashion Olivia(no photo) -> Sophie(photo) = +1 (121 -> 122 = live),
+// b2c Sophie(photo) -> Olivia(no photo) = -1 (143 -> 142 = live),
+// archive likewise -1. The other five re-pointed sectors swap one
+// no-photo tile for another (refs unchanged, name/quote corrected).
+// NOTE: live rotates slowly, so a future check may catch live flipped
+// again — if so, re-point at the fresh assignment; do NOT invent rotation.
 export const FILTER_ORDER: Record<string, string[]> = {
-  fashion: ["a-game", "TESTIMONIAL_RILEY", "releve-clothing", "enibas", "odolls-collection", "njorun-active", "boys-by-girls", "riley-studio", "missie-swimwear"],
-  "fitness-sport": ["time", "TESTIMONIAL_MICHILD", "studio-25", "a-game"],
-  education: ["flashmasters", "TESTIMONIAL_APPLE", "heard", "michild", "sacha-lord"],
+  fashion: ["a-game", "TESTIMONIAL", "releve-clothing", "enibas", "odolls-collection", "njorun-active", "boys-by-girls", "riley-studio", "missie-swimwear"],
+  "fitness-sport": ["time", "TESTIMONIAL_APPLE", "studio-25", "a-game"],
+  education: ["flashmasters", "TESTIMONIAL_MICHILD", "heard", "michild", "sacha-lord"],
   health: ["heard", "TESTIMONIAL_STACY", "sferacare", "ssp-health", "millennium-care", "olgam-life"],
-  property: ["sketch-studios", "TESTIMONIAL_MICHILD", "enabl", "forma", "found", "alliance-city-living", "charlie-horner", "area", "alliance-investments", "loop-interiors", "STILL_HERE", "inside-out-contracts"],
-  corporate: ["sacha-lord", "TESTIMONIAL_STACY", "forma", "nufox", "kent", "iet", "manchester-confidential"],
+  property: ["sketch-studios", "TESTIMONIAL_STACY", "enabl", "forma", "found", "alliance-city-living", "charlie-horner", "area", "alliance-investments", "loop-interiors", "STILL_HERE", "inside-out-contracts"],
+  corporate: ["sacha-lord", "TESTIMONIAL_APPLE", "forma", "nufox", "kent", "iet", "manchester-confidential"],
   "food-drink": ["three-little-words", "TESTIMONIAL_MICHILD", "the-blonde-hedghehog", "prestige-drinks", "pale-fox", "the-plough-at-lupton", "rosebud-preserves"],
   agency: ["rise-at-seven", "TESTIMONIAL_STACY", "forma", "monday-clicks", "genesis-creative", "k.os-visuals", "natterjack", "linkbuilder", "skew-studio", "this-is-digital", "STILL_HERE", "social-shepherd"],
-  ecommerce: ["nth-degree", "TESTIMONIAL_RILEY", "enibas", "a-game", "unpolished", "odolls-collection", "pale-fox", "idyll-home", "prestige-drinks", "painters-world", "STILL_HERE", "riley-studio", "gee-hair", "decor8-northern", "tw-services", "njorun-active", "anna-eshwood", "rosebud-preserves", "missie-swimwear", "moude"],
+  ecommerce: ["nth-degree", "TESTIMONIAL_STACY", "enibas", "a-game", "unpolished", "odolls-collection", "pale-fox", "idyll-home", "prestige-drinks", "painters-world", "STILL_HERE", "riley-studio", "gee-hair", "decor8-northern", "tw-services", "njorun-active", "anna-eshwood", "rosebud-preserves", "missie-swimwear", "moude"],
   b2b: ["sketch-studios", "TESTIMONIAL_APPLE", "forma", "ymu", "go2", "enabl", "this-is-digital", "gary-neville", "area", "skew-studio", "STILL_HERE", "the-invisible-orthodontist", "linkbuilder", "decor8-northern", "nufox", "painters-world", "anna-eshwood", "monday-clicks", "natterjack", "kent", "social-shepherd", "alliance-investments", "charlie-horner", "inside-out-contracts", "coandco"],
-  b2c: ["unpolished", "TESTIMONIAL", "stoneletters", "idyll-home", "hartington-hills", "the-national-wedding-show", "the-invisible-orthodontist", "painters-world", "mysa-skincare", "gee-hair", "STILL_HERE", "anna-eshwood", "henry-jacques", "decor8-northern", "tw-services", "moude"],
-  shopify: ["odolls-collection", "TESTIMONIAL_STACY", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
-  archive: ["riley-studio", "TESTIMONIAL", "enibas", "linkbuilder", "coandco", "decor8-northern", "alliance-investments", "anna-eshwood", "shape-christmas", "moude", "tw-services", "henry-jacques", "the-plough-at-lupton", "gee-hair", "social-shepherd", "manchester-confidential", "unpolished", "the-blonde-hedghehog", "olgam-life", "heard"],
+  b2c: ["unpolished", "TESTIMONIAL_RILEY", "stoneletters", "idyll-home", "hartington-hills", "the-national-wedding-show", "the-invisible-orthodontist", "painters-world", "mysa-skincare", "gee-hair", "STILL_HERE", "anna-eshwood", "henry-jacques", "decor8-northern", "tw-services", "moude"],
+  shopify: ["odolls-collection", "TESTIMONIAL_APPLE", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
+  archive: ["riley-studio", "TESTIMONIAL_RILEY", "enibas", "linkbuilder", "coandco", "decor8-northern", "alliance-investments", "anna-eshwood", "shape-christmas", "moude", "tw-services", "henry-jacques", "the-plough-at-lupton", "gee-hair", "social-shepherd", "manchester-confidential", "unpolished", "the-blonde-hedghehog", "olgam-life", "heard"],
 };
 
 // Filter label -> URL slug used by the live /work/<filter>/ routes.

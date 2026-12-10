@@ -2,11 +2,12 @@
 //  - a flat flex-wrap grid in live DOM order (the live site uses a single
 //    flex-wrap flow; a two-column split breaks DOM order, which the
 //    browser check reads as the wrong sequence)
-//  - the Daniel Morrison / Apple testimonial interstitial sits 2nd in the
-//    grid (fresh live /work/ HTML 2026-12-09, two byte-identical captures
-//    5 min apart: static, NOT rotating — the Sophie Whittam / Fight Label
-//    card the replica used to show here does not appear on live /work/ at
-//    all; it is the interstitial on some filter pages only)
+//  - the Olivia Dowie / Riley studio testimonial interstitial sits 2nd in
+//    the grid (fresh live /work/ HTML 2026-12-10: 0 "Daniel Morrison"
+//    occurrences; live rotated it from Daniel Morrison / Apple — the
+//    Sophie Whittam / Fight Label card the replica used to show here does
+//    not appear on live /work/ at all; it is the interstitial on some
+//    filter pages only)
 //  - the "You're still here?!" tile sits after YMU
 //  - filters are real links to /work/<filter>/ (the live site navigates;
 //    the JS filter state only highlights the active pill here)
@@ -51,7 +52,7 @@ export function FightLabel() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={SOPHIE_PHOTO}
-          alt="Sophie Whittam profile image"
+          alt="Sophie whittam profile image"
           loading="lazy"
           width={48}
           height={48}
@@ -186,12 +187,13 @@ export function StillHereTile() {
   );
 }
 
-// Live /work/ DOM order: Gary, Apple testimonial interstitial, Rise At
-// Seven, Enabl, Found, A-Game, Forma, Relevé, Flashmasters, YMU, "You're
-// still here?!" tile, then the remaining 36 projects in live order.
-const MAIN_ORDER: (WorkProject | "TESTIMONIAL_APPLE" | "STILL_HERE")[] = [
+// Live /work/ DOM order: Gary, Olivia Dowie / Riley studio testimonial
+// interstitial, Rise At Seven, Enabl, Found, A-Game, Forma, Relevé,
+// Flashmasters, YMU, "You're still here?!" tile, then the remaining 36
+// projects in live order.
+const MAIN_ORDER: (WorkProject | "TESTIMONIAL_RILEY" | "STILL_HERE")[] = [
   bySlug("gary-neville")!,
-  "TESTIMONIAL_APPLE",
+  "TESTIMONIAL_RILEY",
   bySlug("rise-at-seven")!,
   bySlug("enabl")!,
   bySlug("found")!,
@@ -321,26 +323,30 @@ function GaryCard({ project }: { project: WorkProject }) {
 }
 
 // Flat grid in DOM order (no column split). `items` may contain the
-// "TESTIMONIAL" / "TESTIMONIAL_APPLE" / "STILL_HERE" interstitial markers.
+// "TESTIMONIAL" / "TESTIMONIAL_RILEY" / "STILL_HERE" interstitial markers.
 export function FlatWorkGrid({
   items,
   firstItemOffset,
 }: {
-  items: (WorkProject | "TESTIMONIAL" | "TESTIMONIAL_APPLE" | "STILL_HERE")[];
+  items: (WorkProject | "TESTIMONIAL" | "TESTIMONIAL_RILEY" | "STILL_HERE")[];
   firstItemOffset?: boolean;
 }) {
   return (
     <div className="work-grid">
       {items.map((item, i) => {
         if (item === "TESTIMONIAL") return <FightLabel key="testimonial" />;
-        if (item === "TESTIMONIAL_APPLE")
+        // R49 fold: live /work/ rotated its 2nd tile from Daniel Morrison /
+        // Apple to Olivia Dowie / Riley studio (fresh live HTML 2026-12-10,
+        // 0 "Daniel Morrison" occurrences; quote/name/company verified
+        // against that capture). Same TestimonialTile as the sector pages.
+        if (item === "TESTIMONIAL_RILEY")
           return (
             <TestimonialTile
-              key="testimonial-apple"
-              quote="Your company shows great design which is important for us at Apple"
-              name="Daniel Morrison"
-              company="Apple"
-              initial="D"
+              key="testimonial-riley"
+              quote="Fantastic agency - MadeByShape built our new website and it was a pain free experience! Would highly recommend."
+              name="Olivia Dowie"
+              company="Riley studio"
+              initial="O"
             />
           );
         if (item === "STILL_HERE") return <StillHereTile key="still-here" />;

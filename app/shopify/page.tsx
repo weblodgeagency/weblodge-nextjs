@@ -25,6 +25,7 @@ import {
   WrittenTestimonials,
   ProjectCarousel,
 } from "./ShopifySections";
+import { LAUREL_SVGS } from "./laurels";
 
 export const metadata = {
   title: "Shopify Agency Manchester | Shopify Developer | MadeByShape",
@@ -526,6 +527,43 @@ export default function ShopifyPage() {
 .r48-cap-check{flex-shrink:0;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#010202;display:flex;align-items:center;justify-content:center;color:#fff}
 .r48-cap-check svg{display:block;width:12px;height:12px}
 .r48-cap-text{font-size:16px;font-weight:300;line-height:1.375;color:#010202}
+/* Round 49 (item 4): the awards-laurels row below the capabilities
+   section. Fresh live /shopify/ HTML 2026-12-10 (offsets 110300-283222;
+   rendered-live probe ~/workspace/r49/c-build/live-laurels-geo.json):
+   five inline-SVG laurel badges (Google 5.0, Awwwards honors 38,
+   Awwwards Mobile Excellence 27, CSSDesignAwards Special Kudos 19,
+   Orpetron Design Appreciation 8) in a flex row, NOT links (no <a> on
+   live). Live classes, translated to real CSS (no Tailwind here):
+   outer w-full pb-10 | lg:pb-16 | 2xl:pb-24; container px-… (the
+   .container-outer used by the capabilities section = 160px at 1920,
+   same as live's 3xl:px-40); row w-full flex flex-wrap justify-center
+   -mb-12 | lg:mb-0 | md:justify-between; item px-2 | lg:px-3 | xl:px-4
+   relative inline-flex justify-center items-center mb-8 | md:mb-14 |
+   lg:mb-0 w-1/3 | md:w-36 | xl:w-56 | 2xl:w-60 | 3xl:w-64; inner
+   px-4 relative | lg:px-0; svg w-full fill-current text-gray-600
+   (#010202) h-16 xl:h-24. At 1920 live measures: row x160 w1600,
+   docY 1840.8, h96; items 5 x 256px at x160/496/832/1168/1504;
+   svgs h96, w 107/114.1/114.1/111/103.4 (preserveAspectRatio meet
+   letterboxes the 126-wide viewBox inside the 224px content box).
+   The SVGs themselves are verbatim live markup in ./laurels.ts
+   (only the class swapped to .r49-laurels-svg). */
+.r49-laurels{width:100%;padding-bottom:40px}
+@media(min-width:1024px){.r49-laurels{padding-bottom:64px}}
+@media(min-width:1536px){.r49-laurels{padding-bottom:96px}}
+.r49-laurels-row{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:-48px}
+@media(min-width:768px){.r49-laurels-row{justify-content:space-between}}
+@media(min-width:1024px){.r49-laurels-row{margin-bottom:0}}
+.r49-laurels-item{position:relative;display:inline-flex;justify-content:center;align-items:center;padding:0 8px;margin-bottom:32px;width:33.333%}
+@media(min-width:768px){.r49-laurels-item{margin-bottom:56px;width:144px}}
+@media(min-width:1024px){.r49-laurels-item{padding:0 12px;margin-bottom:0}}
+@media(min-width:1280px){.r49-laurels-item{padding:0 16px;width:224px}}
+@media(min-width:1536px){.r49-laurels-item{width:240px}}
+@media(min-width:1800px){.r49-laurels-item{width:256px}}
+.r49-laurels-inner{position:relative;padding:0 16px}
+@media(min-width:1024px){.r49-laurels-inner{padding:0}}
+.r49-laurels-svg{display:block;width:100%;height:64px;fill:currentColor;color:#010202}
+@media(min-width:1280px){.r49-laurels-svg{height:96px}}
+[data-theme="dark"] .r49-laurels-svg{color:var(--text)}
 `,
         }}
       />
@@ -679,6 +717,35 @@ export default function ShopifyPage() {
           </div>
         </div>
       </section>
+
+      {/* ---------- AWARDS LAURELS ---------- */}
+      {/* Round 49 (item 4, check 48 unverified observation — CONFIRMED):
+          live shows this five-badge laurels row below the capabilities
+          section; the replica had a blank gap there. Fresh live
+          /shopify/ HTML 2026-12-10 (offsets 110300-283222) + rendered-live
+          probe (live-laurels-geo.json): five inline-SVG badges, NOT links,
+          between the empty anchors id="453906" and id="453912". Each badge
+          is one <path> (wreath + number + wordmark), which is why text
+          searches for "Awwwards"/"5.0" miss it. Order: Google 5.0,
+          Awwwards honors 38, Awwwards Mobile Excellence 27,
+          CSSDesignAwards Special Kudos 19, Orpetron Design Appreciation 8.
+          SVGs are verbatim live markup in ./laurels.ts. */}
+      <div id="453906" />
+      <div className="r49-laurels">
+        <div className="container-outer">
+          <div className="r49-laurels-row">
+            {LAUREL_SVGS.map((svg, i) => (
+              <div key={i} className="r49-laurels-item">
+                <div
+                  className="r49-laurels-inner"
+                  dangerouslySetInnerHTML={{ __html: svg }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div id="453912" />
 
       {/* ---------- FEATURES-1: image + benefits ---------- */}
       <section>
