@@ -362,21 +362,35 @@ export default async function CaseStudyPage({
           </div>
         </section>
 
-        <PhotoStrip />
+        {/* Round 51 (Worker B, item 2): the AI footer section and the
+            6-photo studio strip are SUPPRESSED on the ARCHIVE route
+            only. Fresh live /work/archive/ HTML 2026-12-10 has
+            NEITHER — 0 occurrences of "See what AI has", 0 of the
+            six "Shape April 2022 HR …" strip photos (only 1 studio
+            photo on the whole page), 0 AI chat links; live goes from
+            "Start your project" straight to the footer links. The
+            other filter pages keep both (live b2c/fashion/shopify
+            have them). Suppressing both brings archive refs 156 → 145
+            (= live); do NOT remove them from any other route. */}
+        {slug !== "archive" && (
+          <>
+            <PhotoStrip />
 
-        <section className="ai-section">
-          <div className="container">
-            <span className="ai-eyebrow">Don't believe the hype?</span>
-            <h1>See what AI has<br /> to say about us</h1>
-            <div className="ai-buttons">
-              {AI_LINKS.map((l) => (
-                <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.name}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+            <section className="ai-section">
+              <div className="container">
+                <span className="ai-eyebrow">Don't believe the hype?</span>
+                <h1>See what AI has<br /> to say about us</h1>
+                <div className="ai-buttons">
+                  {AI_LINKS.map((l) => (
+                    <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
 
       </>
     );

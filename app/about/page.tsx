@@ -317,6 +317,12 @@ export default function AboutPage() {
 .about-awards-item{position:relative;display:inline-flex;justify-content:center;align-items:center;width:33.333%;padding:0 8px;margin-bottom:32px}
 @media(min-width:768px){.about-awards-item{width:144px;margin-bottom:0}}
 @media(min-width:1280px){.about-awards-item{width:224px}}
+/* Round 51 (Worker C, item 5): live's items are w-36 | xl:w-56 |
+   2xl:w-60 | 3xl:w-64 (144/224/240/256) — the replica stopped at
+   224px, so at >=1536px the badges sat 8px left of live (x489 vs
+   x496 at 1860px). Same two steps as the /shopify/ r49 laurels. */
+@media(min-width:1536px){.about-awards-item{width:240px}}
+@media(min-width:1800px){.about-awards-item{width:256px}}
 .about-awards-inner{padding:0 16px;position:relative}
 @media(min-width:1024px){.about-awards-inner{padding:0}}
 .about-awards-badge{width:100%;height:64px;display:block}
