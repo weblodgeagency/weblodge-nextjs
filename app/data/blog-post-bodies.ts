@@ -9,7 +9,13 @@
 // HTML source holds exactly that (a non-breaking space, which renders as a
 // space). Do NOT remove the "&nbsp;": the live heading renders WITH a space.
 export type BlogPostBlock =
-  | { tag: "h2" | "h3" | "h4" | "h5" | "p" | "blockquote"; html: string }
+  // Round 52 (Worker C, item 4): `small` — the block sits inside one of
+  // live's unclassed text-sm (14px/21px) Craft rich-text blocks, so it
+  // renders at 14px/21px instead of the replica's 18px/32px defaults.
+  // Only the-benefits-of-using-shopify uses it (its sections 6–9 block
+  // + the two figure captions). `tight` on a ul/ol is live's flush list
+  // inside such a block (no margins, no indent, no item gaps, 14px).
+  | { tag: "h2" | "h3" | "h4" | "h5" | "p" | "blockquote"; html: string; small?: boolean }
   | {
       tag: "quote";
       html: string;
@@ -19,7 +25,7 @@ export type BlogPostBlock =
       quoteRole?: string;
       quoteAttribution?: string;
     }
-  | { tag: "ul" | "ol"; items: string[] }
+  | { tag: "ul" | "ol"; items: string[]; tight?: boolean }
   // Round 46 (Worker B, item 2): live renders two why-we-use-shopify
   // headings as <h2> INSIDE a decimal <ol><li> — fresh live HTML
   // 2026-12-10: <ol class="... list-decimal ..."><li><h2>eCommerce at
@@ -26314,6 +26320,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Shopify plugin library"
     },
     {
@@ -26340,6 +26347,7 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Shopify has a wide selection of themes to choose from"
     },
     {
@@ -26410,90 +26418,98 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
     },
     {
       "tag": "p",
+      "small": true,
       "html": "<a href=\"https://www.shopify.co.uk/pricing\">Shopify’s pricing structure</a> breaks down what you get for each payment package, with the cheapest at £20 per month which is ideal for small businesses that handle relatively low sales volume, to the advanced £211 which includes custom report building to track trends and facilitates third party shipping integration."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "But there are no hidden additional server costs added to your bill at the end of the month. Everything is included in your payment plan with Shopify, so you can rest easy knowing how much you’ll be paying."
     },
     {
       "tag": "h2",
+      "small": true,
       "html": "6. Free SSL Certificate"
     },
     {
       "tag": "p",
+      "small": true,
       "html": "With all that sensitive information, names, addresses, card details, and so on stored on your website having an SSL certificate is essential to make sure your loyal customers are protected."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "More to the point, if you don’t have one, potential customers will be frightened away by warning signs from their own computer’s security system (and with good reason!) Lacking an SSL will also lead Google to downrank your website or even penalise it, evidenced on their <a href=\"https://developers.google.com/search/blog/2014/08/https-as-ranking-signal\">HTTP as a Ranking Signal</a> page."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "So it’s a good thing your Shopify site comes with a free SSL certificate."
     },
     {
       "tag": "h2",
+      "small": true,
       "html": "7. Great Customer Support"
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Shopify can’t be faulted for their customer support—something of high importance for a platform accessible to users of all abilities. Unlike other popular eCommerce platforms like WooCommerce and Craft Commerce, Shopify offers 24-hour support via live chat, email, and callback as well as self-help articles and their <a href=\"https://community.shopify.com/c/shopify-community/ct-p/en\">community</a> of help forums and discussions."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Shopify also offers webinars and video tutorials to help beginner level users to developers. This not only means that developers like ours have the resources to always stay on top of Shopify updates, but it’s easy to direct our clients to helpful videos to support the training we provide (that’s if we’re not busy making our own <a href=\"https://madebyshape.co.uk/web-design-blog/why-we-love-loom-video-recorder/\">Loom videos</a>)."
     },
     {
       "tag": "h2",
+      "small": true,
       "html": "8. Built-In Reporting"
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Having a good scope of your sales and revenue metrics can give invaluable insight. Observing these trends can clue you into patterns that maximise your sales like best times of the day and year for selling, granular information on your ideal type of customer, and when your website visitors are dropping off and abandoning carts."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Shopify’s built-in reporting system gives an overview of all sorts that help you become a more savvy business owner, such as<br>"
     },
     {
-      "tag": "p",
-      "html": "Product Analytics"
+      "tag": "ul",
+      "tight": true,
+      "items": [
+        "Product Analytics",
+        "Acquisition reports",
+        "Inventory reports",
+        "Customer behaviour",
+        "Profit reports"
+      ]
     },
     {
       "tag": "p",
-      "html": "Acquisition reports"
-    },
-    {
-      "tag": "p",
-      "html": "Inventory reports"
-    },
-    {
-      "tag": "p",
-      "html": "Customer behaviour"
-    },
-    {
-      "tag": "p",
-      "html": "Profit reports"
-    },
-    {
-      "tag": "p",
+      "small": true,
       "html": "You can even create custom reports depending on the metrics you want to monitor."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "<a href=\"https://madebyshape.co.uk/web-design-blog/why-we-use-shopify\">Why do we at Shape use Spotify?</a> Click the link to find out."
     },
     {
       "tag": "h2",
+      "small": true,
       "html": "Is there an alternative to Shopify?"
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Of course, Shopify is just one option when it comes to building your dream website. We’re big fans of <a href=\"https://madebyshape.co.uk/craft-commerce/\">Craft Commerce</a> too, a powerful platform build specially to be used with <a href=\"https://madebyshape.co.uk/craft-cms/\">Craft CMS</a>, our CMS of choice. There’s also WooCommerce, the feature-rich eCommerce solution built for WordPress."
     },
     {
       "tag": "p",
+      "small": true,
       "html": "Here’s a comparison at a glance to give you an idea of how the three differ."
     },
     {

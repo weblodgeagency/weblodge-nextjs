@@ -65,6 +65,13 @@ const REVIEW_STAR =
 // and sit at the bottom of the intro column, as on live.
 const GOOGLE_BADGE =
   "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Google-Review-Badge-Alt-Black.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706291&s=ae6f561a5930b62e50456bae8387eb0b";
+// Round 52 (G1): live serves a SECOND badge img next to the Alt Black one —
+// the dark-theme variant "Google Review Badge Alt White" inside a
+// `w-56 hidden | dark:block` wrapper (fresh live /about/ HTML 2026-12-10).
+// In light mode it is display:none (0x0) and contributes nothing to the AX
+// tree — but it is a real 4th Google-badge img in live's DOM (replica had 3).
+const GOOGLE_BADGE_ALT_WHITE =
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Google-Review-Badge-Alt-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706292&s=43c12f508a6e32f13f825ad0387cdb92";
 const REVIEWS_MAP_URL =
   "https://www.google.com/maps/place/MadeByShape/@53.5302612,-2.5068987,17z/data=!3m1!4b1!4m10!1m2!2m1!1sgoogle+madebyshape!3m6!1s0x487b07e652b96f39:0x5975dd3da8b8b001!8m2!3d53.530258!4d-2.50471!9m1!1b1";
 
@@ -82,6 +89,14 @@ const REVIEW_LAYOUT_CSS = `
 @media(min-width:2100px){.r20-reviews-intro{width:18.75%}}
 .r20-reviews-intro-top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 @media(min-width:1024px){.r20-reviews-intro-top{gap:20px}}
+/* Round 52 (G1): live renders the Google badge as light + dark variants —
+   Alt Black visible in light mode, Alt White in dark mode. Same pattern as
+   the CTA band (.cta-badge-dark in globals.css): the dark variant is
+   display:none in light mode, so it is 0x0 with no visual impact, exactly
+   as on live (where it is also excluded from the AX tree). */
+.r20-reviews-badge-dark{display:none}
+[data-theme="dark"] .r20-reviews-badge-light{display:none}
+[data-theme="dark"] .r20-reviews-badge-dark{display:block}
 .r20-reviews-intro-top h2{margin:0}
 .r20-reviews-nav{display:flex;gap:8px;flex-shrink:0}
 .r20-reviews-carousel{position:relative;width:100%}
@@ -133,13 +148,28 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       <div className="r20-reviews-row">
         <div className="r20-reviews-intro">
           <div className="r20-reviews-intro-top">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={GOOGLE_BADGE}
-              alt="Google Review Badge Alt Black"
-              loading="lazy"
-              style={{ width: 224, maxWidth: "100%" }}
-            />
+            <div className="r20-reviews-badge-light">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={GOOGLE_BADGE}
+                alt="Google Review Badge Alt Black"
+                loading="lazy"
+                width={400}
+                height={35}
+                style={{ width: 224, maxWidth: "100%" }}
+              />
+            </div>
+            <div className="r20-reviews-badge-dark">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={GOOGLE_BADGE_ALT_WHITE}
+                alt="Google Review Badge Alt White"
+                loading="lazy"
+                width={400}
+                height={35}
+                style={{ width: 224, maxWidth: "100%" }}
+              />
+            </div>
             <h2 className="section-title">People love us, and we love them</h2>
             {/* Live: "Read more Reviews" is a lime gooey pill with the SVG
                 arrow chip — no arrow character in the link text. */}
