@@ -319,8 +319,9 @@ export default async function CaseStudyPage({
                     />
                   );
                 // R44: "You're still here?!" interstitial — after the 10th
-                // grid cell on b2c, property, ecommerce, b2b, agency
-                // (fresh live HTML 2026-12-10). Same StillHereTile as the
+                // grid cell on b2c, property, ecommerce, b2b, agency (R50:
+                // archive too — fresh live /work/archive/ HTML 2026-12-10
+                // puts it 11th, after Moude). Same StillHereTile as the
                 // /work/ index (after YMU there).
                 if (item === "STILL_HERE") return <StillHereTile key="still-here" />;
                 return (

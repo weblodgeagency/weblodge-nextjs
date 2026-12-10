@@ -129,6 +129,16 @@ export function TestimonialTile({
 // the case Visit pill (.case-visit-* classes) in normal flow. The filter
 // defs are included here because /work/ and sector pages do not render
 // CaseVisitButton (the only other #case-visit-filter source).
+// R50 Worker C CORRECTION (fresh live /work/archive/ HTML + rendered
+// mirror, 2026-12-10): r44's sizes were guessed from DEFAULT Tailwind
+// and are wrong — live's scale is 32/40/48/60px (text-2xl 2rem,
+// text-3xl 2.5rem, text-4xl 3rem, text-5xl 3.75rem), H2 tracking-tight,
+// sub 16px / 18px at xl in #010202 (not muted) with -0.4px tracking,
+// sub mb 0 (live's p:last-of-type zeroes its mb-6; the 20px gap is the
+// wrapper's mb-5, reproduced by the group's margin-top), and the button
+// is LIME bg with DARK text/arrow — the opposite of the dark case Visit
+// pill it was copied from. See .still-here-* in globals.css; the r49
+// fold's "lime pill, identical on both" described live only.
 export function StillHereTile() {
   return (
     <div
@@ -143,11 +153,13 @@ export function StillHereTile() {
     >
       <h2 className="still-here-h2">You're still here?!</h2>
       <p
+        className="still-here-sub"
         style={{
           fontWeight: 300,
           lineHeight: "28px",
-          marginBottom: 24,
-          color: "var(--muted)",
+          marginBottom: 0,
+          letterSpacing: "-0.4px",
+          color: "var(--text)",
         }}
       >
         You must really like us...

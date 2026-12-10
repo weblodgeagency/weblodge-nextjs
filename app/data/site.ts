@@ -130,8 +130,15 @@ export const ARCHIVE_PROJECTS: WorkProject[] = [
 // "TESTIMONIAL_STACY" is Stacy / Miller Metcalfe ("Shape understands the
 // client's concept & turns ideas into a reality") — the live site shows a
 // testimonial 2nd in the grid on ALL 12 filter pages. "STILL_HERE" is the
-// "You're still here?!" interstitial, after the 10th grid cell on b2c,
-// property, ecommerce, b2b and agency.
+// "You're still here?!" interstitial, after the 10th grid cell (index 10)
+// on b2c, property, ecommerce, b2b, agency and archive — i.e. on every
+// grid with more than 10 cells. The seven short grids (fashion 9,
+// fitness-sport 4, education 5, health 6, corporate 7, food-drink 7,
+// shopify 7) have no 11th cell, so they have no tile. R50 Worker C:
+// archive was the one long grid r44 missed — fresh live /work/archive/
+// HTML 2026-12-10 proves the tile sits 11th there too (after Moude,
+// before TW Services); the r44 audit listed only the five sector grids
+// and archive's FILTER_ORDER entry never got the marker.
 // R43 fold audit (fresh live HTML 2026-12-10, 2 loads each, all stable):
 // fashion=RILEY, fitness-sport=MICHILD, education=APPLE, food-drink=MICHILD,
 // b2c=TESTIMONIAL, property=MICHILD, ecommerce=RILEY, b2b=APPLE — and
@@ -181,7 +188,7 @@ export const FILTER_ORDER: Record<string, string[]> = {
   b2b: ["sketch-studios", "TESTIMONIAL_APPLE", "forma", "ymu", "go2", "enabl", "this-is-digital", "gary-neville", "area", "skew-studio", "STILL_HERE", "the-invisible-orthodontist", "linkbuilder", "decor8-northern", "nufox", "painters-world", "anna-eshwood", "monday-clicks", "natterjack", "kent", "social-shepherd", "alliance-investments", "charlie-horner", "inside-out-contracts", "coandco"],
   b2c: ["unpolished", "TESTIMONIAL_RILEY", "stoneletters", "idyll-home", "hartington-hills", "the-national-wedding-show", "the-invisible-orthodontist", "painters-world", "mysa-skincare", "gee-hair", "STILL_HERE", "anna-eshwood", "henry-jacques", "decor8-northern", "tw-services", "moude"],
   shopify: ["odolls-collection", "TESTIMONIAL_APPLE", "idyll-home", "a-game", "pale-fox", "nth-degree", "unpolished"],
-  archive: ["riley-studio", "TESTIMONIAL_RILEY", "enibas", "linkbuilder", "coandco", "decor8-northern", "alliance-investments", "anna-eshwood", "shape-christmas", "moude", "tw-services", "henry-jacques", "the-plough-at-lupton", "gee-hair", "social-shepherd", "manchester-confidential", "unpolished", "the-blonde-hedghehog", "olgam-life", "heard"],
+  archive: ["riley-studio", "TESTIMONIAL_RILEY", "enibas", "linkbuilder", "coandco", "decor8-northern", "alliance-investments", "anna-eshwood", "shape-christmas", "moude", "STILL_HERE", "tw-services", "henry-jacques", "the-plough-at-lupton", "gee-hair", "social-shepherd", "manchester-confidential", "unpolished", "the-blonde-hedghehog", "olgam-life", "heard"],
 };
 
 // Filter label -> URL slug used by the live /work/<filter>/ routes.

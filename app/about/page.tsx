@@ -4,7 +4,7 @@ import ArchedHero from "../components/ArchedHero";
 import BlogCarousel from "../components/BlogCarousel";
 import PhotoStrip from "../components/PhotoStrip";
 import VideoPlayer from "../components/VideoPlayer";
-import WorkationVideo from "./WorkationVideo";
+import WorkationSection from "./WorkationSection";
 import ReviewsCarousel from "./ReviewsCarousel";
 import { TeamCarousel } from "../meet-the-team/page";
 import { HOME_BLOG_POSTS, ANDY_SQUARE, ELLA_PHOTO, NATASIA_SQUARE } from "../data/site";
@@ -1308,36 +1308,20 @@ section.page-hero.about-hero{padding-top:80px}
             page does not have, so it was removed (round 11). */}
       </section>
 
-      {/* Behind the scenes — our team workation */}
+      {/* Behind the scenes — our team workation. Round 50: the whole
+          block (label + H2 + media) lives in WorkationSection, which
+          renders the Vimeo modal FIRST, before the label and H2 —
+          exactly as on live (modal div 428063 before the label in the
+          fresh live /about/ HTML), so the AX/DOM order reads
+          iframe → Play/Pause → Mute → label → H2. The modal is
+          position:fixed z-103, so the move changes nothing visually.
+          The dark "Follow Andy on" LinkedIn pill lives inside the
+          section's bottom-right corner block, beside the lime
+          "Play video" pill — exactly as on live (see
+          WorkationSection.tsx). */}
       <section>
         <div className="container">
-          <span className="section-label">
-            <span className="dot" /> Behind the scenes
-          </span>
-          {/* Live /about: the workation H2 carries a second, grey "Watch
-              now" line ("Our team workation<br>Watch now", the "Watch
-              now" in text-gray-300 inside the H2 — it is heading
-              text, NOT a button). The replica used to render "Watch
-              now" as a centred button on the video still, next to the
-              "Play video" link; the live video area has only the
-              "Play video" link, so the button is removed (see
-              WorkationVideo.tsx) and "Watch now" lives in the H2
-              here, exactly as on live (one "Watch now" on the page).
-              Verified from ~/workspace/r16/about.html, 2026-12-09. */}
-          <h2 className="section-title">
-            Our team workation
-            <span style={{ display: "block", color: "#d1d5db" }}>Watch now</span>
-          </h2>
-          {/* Live /about: the workation video is a still image
-              (4O2A8545.jpg) with a "Watch now" button that opens a Vimeo
-              modal (822986690) — no inline iframe (verified from the live
-              HTML 2026-12-09, round 11). */}
-          <WorkationVideo />
-          {/* Round 36: the dark "Follow Andy on" LinkedIn pill lives
-              inside WorkationVideo's bottom-right corner block, beside
-              the lime "Play video" pill — exactly as on live (see
-              WorkationVideo.tsx). It used to sit here, below the image
-              at the left end of the row. */}
+          <WorkationSection />
         </div>
       </section>
 

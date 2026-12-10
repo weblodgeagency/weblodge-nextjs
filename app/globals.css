@@ -1197,16 +1197,29 @@ section {
   margin-bottom: 64px;
 }
 
+/* R50 Worker C (fresh live /work/archive/ HTML + rendered mirror,
+   2026-12-10): live's H2 scale is text-2xl / md:text-3xl /
+   xl:text-4xl / 4xl:text-5xl in live's OWN type scale — 32 / 40 /
+   48 / 60px, NOT the 24 / 30 / 36 / 48px r44 guessed from default
+   Tailwind sizes (live's text-2xl is 2rem, text-3xl 2.5rem, text-4xl
+   3rem, text-5xl 3.75rem; breakpoints md 768 / xl 1280 / 4xl 2100).
+   The H2 also carries tracking-tight (-0.025em). The sub is
+   text-base / xl:text-md — 16px, 18px at xl — weight 300, leading
+   28px, text-gray-600 (#010202, NOT muted), letter-spacing -0.4px
+   (live's body rule). Its mb-6 is dead on live (the site's
+   p:last-of-type rule zeroes it); the 20px sub-to-button gap is the
+   wrapper's mb-5, reproduced here by the group's margin-top. */
 .still-here-h2 {
-  font-size: 24px;
+  font-size: 32px;
   line-height: 1;
   font-weight: 400;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 @media (min-width: 768px) {
   .still-here-h2 {
-    font-size: 30px;
+    font-size: 40px;
   }
 }
 
@@ -1222,14 +1235,39 @@ section {
 
 @media (min-width: 1280px) {
   .still-here-h2 {
-    font-size: 36px;
+    font-size: 48px;
+  }
+
+  .still-here-sub {
+    font-size: 18px;
   }
 }
 
 @media (min-width: 2100px) {
   .still-here-h2 {
-    font-size: 48px;
+    font-size: 60px;
   }
+}
+
+/* R50 Worker C: live's interstitial button is LIME (bg-primary-600
+   #d0ff71) with DARK text and arrow (text-gray-600 #010202) — fresh
+   live /work/archive/ HTML 2026-12-10 — while the case Visit pill it
+   was copied from is DARK bg (#010202) with white text (live Gary
+   HTML: bg-gray-600 text-white). R44 shared the .case-visit-*
+   classes, so the tile rendered inverted colours on every grid; the
+   r49 fold's "lime pill, identical on both" described live only.
+   Scoped under .still-here-tile so CaseVisitButton stays dark. */
+.still-here-tile .case-visit-pill {
+  background: var(--lime);
+  color: #010202;
+}
+
+.still-here-tile .case-visit-circle {
+  background: var(--lime);
+}
+
+.still-here-tile .case-visit-arrow {
+  color: #010202;
 }
 
 /* R25 item 11 (fold): work-grid testimonial interstitials as live's plain
