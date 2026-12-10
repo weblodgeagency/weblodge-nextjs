@@ -108,17 +108,21 @@ export type CaseStudyDetail = {
 export const CASE_STUDIES_FEATURED: Record<string, CaseStudyDetail> = {
   "gary-neville": {
     title: "Refreshing Gary Neville's digital presence",
-    // R43: live's settled break is after "Neville's" — verified 5/5 fresh
-    // loads of live's own HTML+CSS+font (local render, 1920x1000):
-    // "Refreshing Gary Neville's / digital presence", 76.8px OSG 400,
-    // no <br>, text-balance, 888px container. The old "Gary" pin was the
-    // FALLBACK-font break: with the webfont blocked the same live page
-    // breaks "Refreshing Gary / Neville's digital presence" (2/2 loads) —
-    // checks 40/41 measured live before its font arrived; check 42
-    // measured the settled break. The replica keeps live's exact size
-    // (76.8px, no tight): "Refreshing Gary Neville's" is 872.9px in SG
-    // 700 at -0.025em vs the 900px container, so the <br> alone suffices.
-    titleBreakAfter: "Neville's",
+    // R45 (check 44): live settled (2 loads, 5 s settle, font visibly
+    // loaded) is "Refreshing Gary / Neville's digital presence" — break
+    // after "Gary". This CONTRADICTS r43 (5/5 settled live loads after
+    // Neville's, OSG loaded, live line 1 880.6px in its 888px container)
+    // and r44 (3/3 settled live loads, same reading). Live's own break
+    // sits 7.4px from the wrap threshold, so the two readings differ by
+    // a knife-edge, not by markup: fresh live HTML (2026-12-10) still
+    // has NO <br> in the H1 — text-balance + OSG 400 at 76.8px in 888px
+    // — and the container classes are unchanged from r43. Per the r45
+    // brief the check-44 value wins here; check 45 must adjudicate with
+    // many settled live loads. The replica keeps live's exact size
+    // (76.8px, no tight): line 2 "Neville's digital presence" is 877px
+    // in SG 700 at -0.025em vs the 900px container, so the <br> alone
+    // suffices (r40 finding, still valid).
+    titleBreakAfter: "Gary",
     intro: "A new personal brand identity, bespoke site and build",
     visitLabel: "Visit Website",
     visitUrl: "https://garyneville.com/",
