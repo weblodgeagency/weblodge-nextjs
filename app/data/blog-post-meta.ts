@@ -484,7 +484,7 @@ export const BLOG_POST_META: Record<string, BlogPostMeta> = {
     "authorRole": "Search Engine Optimisation",
     "authorImg": "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/portrait/profile-placeholder-male.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1705050411&s=9fe03e6fb9d0cbf138721035c935e08a",
     "datePublished": "2017-06-11T20:03:00+01:00",
-    "bannerYears": 9,
+    "bannerYears": 10,
     "heroImage": "https://made-byshape.transforms.svdcdn.com/production/uploads/images-archive/the-process-header.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1597751727&s=17cd481cb43e18b7f1a36f163ae544e5",
     "related": [
       "shape-wrapped-2026-a-year-at-madebyshape",

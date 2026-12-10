@@ -485,6 +485,15 @@ export default function ShopifyPage() {
 .r17-ai-img-5{right:14%;bottom:18%;width:84px;transform:rotate(-2deg)}
 @media(max-width:900px){.r17-ai-img-4,.r17-ai-img-5{display:none}.r17-ai-img{width:76px}}
 @media(max-width:640px){.r17-ai-img{width:56px;border-radius:10px}}
+/* Round 47 (item 1c): live hides the VIDEO-testimonial carousel's
+   Previous/Next controls at xl (fresh live /shopify/ HTML 2026-12-10:
+   that pair's wrapper carries xl:hidden, while the written, project
+   and blog pairs carry no hiding) — so at the 1920px desktop viewport
+   live exposes 3 control pairs in the AX tree, not 4. This rule hides
+   only the video carousel's controls at >=1280px, matching live; the
+   controls stay in the DOM (and visible below 1280px) exactly as on
+   live. Applied via className on the VideoTestimonials wrapper. */
+@media(min-width:1280px){.r47-hide-xl{display:none}}
 `,
         }}
       />
@@ -573,7 +582,12 @@ export default function ShopifyPage() {
           <div id="453898" />
           <div className="r46-hero-img-wrap">
             <div className="r46-hero-notch">
-              <GooeyButton href="#453899">Tell me more</GooeyButton>
+              {/* Round 47 (item 1a, fresh live /shopify/ HTML 2026-12-10):
+                  live's "Tell me more" button is bg-gray-600
+                  (#010202) with white text — NOT the lime pill. The
+                  `dark` prop renders exactly that (.gooey-btn.dark:
+                  --btn-dark-bg #010202 / --btn-dark-text #ffffff). */}
+              <GooeyButton href="#453899" dark>Tell me more</GooeyButton>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -589,6 +603,14 @@ export default function ShopifyPage() {
       {/* ---------- CAPABILITIES ---------- */}
       <section>
         <div className="container">
+          {/* Round 47 (item 1b, fresh live /shopify/ HTML 2026-12-10,
+              offset 104332): live carries a dot + "Shopify" label
+              immediately before this H2 (inline-flex, dot + "Shopify"
+              text) — the replica lacked it. Same .section-label pattern
+              used elsewhere on this page. */}
+          <span className="section-label">
+            <span className="dot" /> Shopify
+          </span>
           <h2 className="r46-h2" style={{ marginTop: 0 }}>
             Our Shopify developers can build you a Shopify eCommerce website
             within 4 weeks.

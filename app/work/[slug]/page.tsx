@@ -571,6 +571,23 @@ export default async function CaseStudyPage({
                 {s.heading && <h2 style={{ fontSize: 32, marginTop: s.label ? 12 : 48 }}>{s.heading}</h2>}
                 <p>
                   <CaseRichText text={s.text} />
+                  {/* R47 Worker B (item 7): live's trailing empty link at
+                      the end of this section's paragraph (Unpolished /
+                      Vision only — see trailingLink on CaseStudySection).
+                      Verbatim live markup: href + target + rel + the
+                      <br> child; the class list is live's Tailwind
+                      classes (inert here — this project has no Tailwind)
+                      kept for markup parity. */}
+                  {s.trailingLink && (
+                    <a
+                      href={s.trailingLink}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="underline duration-500 bg-transparent rounded-md py-0.5 px-1 | bg-gray-50 xl:hover:bg-primary-600 dark:bg-grayDark-400 dark:text-grayDark-100 xl:dark:hover:bg-primary-600 xl:dark:hover:text-grayDark-600"
+                    >
+                      <br />
+                    </a>
+                  )}
                 </p>
                 {s.text2 && (
                   <p>

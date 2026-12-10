@@ -184,6 +184,27 @@ export default function Home() {
             "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:144px;padding:0 16px 0 16px}}",
         }}
       />
+      {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
+      {/* Live homepage modal 430895 (dispatched by the hero "Hear from
+          Andy" pill): Vimeo 822986690. Vimeo titles that video "MadeByShape
+          Airbnb Workation" — it opens on the aerial shot of the Whalley
+          Airbnb house, which is what the live pill opens (round 13:
+          verified against fresh live HTML + Vimeo oEmbed titles +
+          thumbnails). The Stoneletters testimonial video is 743096229 and
+          opens from the testimonial feature block below — NOT from this
+          pill. Always mounted (hidden until opened) so its iframe is in
+          the built HTML, as on the live homepage. Round 17: the modal
+          sat right after its trigger section — on live all four
+          homepage modals come before the AI section (home.html modal
+          430895 ~line 895, AI section ~line 3379); rendering the three
+          page modals after the AI section put their iframes in the AI
+          section's region. Round 47 (item 5, fresh live home.html
+          2026-12-10): live's modal iframe (90901) sits BEFORE its
+          trigger pill ("Hear from Andy" 96647) and before the H1
+          (99362), so the modal moved to before the hero section —
+          iframe + controls before the trigger in the AX order, as on
+          live. Same component, only DOM order changed. */}
+      <VimeoModal videoId="822986690" variant="andy" onClose={() => setAndyOpen(false)} visible={andyOpen} />
       {/* ---------- HERO ---------- */}
       <section className="hero" id="showreel">
         <div className="container">
@@ -360,22 +381,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
-      {/* Live homepage modal 430895 (dispatched by the hero "Hear from
-          Andy" pill): Vimeo 822986690. Vimeo titles that video "MadeByShape
-          Airbnb Workation" — it opens on the aerial shot of the Whalley
-          Airbnb house, which is what the live pill opens (round 13:
-          verified against fresh live HTML + Vimeo oEmbed titles +
-          thumbnails). The Stoneletters testimonial video is 743096229 and
-          opens from the testimonial feature block below — NOT from this
-          pill. Always mounted (hidden until opened) so its iframe is in
-          the built HTML, as on the live homepage. Round 17: the modal
-          sits HERE, right after its trigger section — on live all four
-          homepage modals come before the AI section (home.html modal
-          430895 ~line 895, AI section ~line 3379); rendering the three
-          page modals after the AI section put their iframes in the AI
-          section's region. */}
-      <VimeoModal videoId="822986690" variant="andy" onClose={() => setAndyOpen(false)} visible={andyOpen} />
+
 
       {/* ---------- STATEMENT ---------- */}
       <section className="statement">
@@ -493,6 +499,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- EXPERTISE "HEAR FROM ANDY" MODAL ---------- */}
+      {/* Live homepage modal 430950 (dispatched by the sticky "Hear from
+          Andy" pill beside the expertise list): Vimeo 822986690, the
+          second instance of that video on the live homepage. Always
+          mounted, like the other modals — so the built homepage carries
+          four modal iframes (showreel, hero, expertise, testimonial) and
+          4× "Play/Pause video" + 4× "Mute/Unmute video", all inside
+          modals, exactly as on live. Round 17: the modal sat right after
+          its trigger section, before the AI section (see the hero modal
+          note above). Round 47 (item 5, fresh live home.html
+          2026-12-10): live's modal iframe (240125) sits BEFORE its
+          trigger pill ("Hear from Andy" 249250), so the modal moved to
+          before the expertise section — iframe + controls before the
+          trigger in the AX order, as on live. */}
+      <VimeoModal videoId="822986690" variant="andy" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
       {/* ---------- BLACK EXPERTISE / SERVICES ---------- */}
       <section id="services" className="expertise">
         <div className="container">
@@ -613,18 +634,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- EXPERTISE "HEAR FROM ANDY" MODAL ---------- */}
-      {/* Live homepage modal 430950 (dispatched by the sticky "Hear from
-          Andy" pill beside the expertise list): Vimeo 822986690, the
-          second instance of that video on the live homepage. Always
-          mounted, like the other modals — so the built homepage carries
-          four modal iframes (showreel, hero, expertise, testimonial) and
-          4× "Play/Pause video" + 4× "Mute/Unmute video", all inside
-          modals, exactly as on live. Round 17: sits right after its
-          trigger section, before the AI section (see the hero modal
-          note above). */}
-      <VimeoModal videoId="822986690" variant="andy" onClose={() => setExpertiseAndyOpen(false)} visible={expertiseAndyOpen} />
 
+
+      {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
+      {/* Live homepage modal 426302 (dispatched by the testimonial feature
+          block's full-area link and its "Play video" pill): Vimeo
+          743096229, the Stoneletters testimonial video (Vimeo title
+          "Stoneletters Testimonial.mp4", dark-blue STONELETTERS title
+          card). Always mounted. The YMU card has NO pill and NO modal on
+          live — it is a plain inline video (see WorkCard). Round 17:
+          the modal sat right after its trigger section, before the AI
+          section (see the hero modal note above). Round 47 (item 5,
+          fresh live home.html 2026-12-10): live's modal iframe (262344)
+          sits BEFORE the testimonial block's "Play video" links (266439,
+          276400), so the modal moved to before the testimonial section
+          — iframe + controls before the "Play video" links in the AX
+          order, as on live. The full-area link inside the block was
+          also moved before the image (live: link 266439, image 269492).
+          Same components, only DOM order changed. */}
+      <VimeoModal videoId="743096229" variant="testimonial" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
       {/* ---------- TESTIMONIAL FEATURE BLOCK ---------- */}
       {/* Live homepage: the Stoneletters testimonial is a full-width
           feature block, NOT a side-by-side card. A full-area link covers
@@ -643,8 +671,6 @@ export default function Home() {
           <div style={{ position: "relative" }}>
             <div aria-hidden="true" style={{ position: "absolute", top: -48, left: 0, width: "100%", height: 320, background: "#010202", borderRadius: "24px 24px 0 0" }} />
             <div className="testimonial-img" style={{ position: "relative", borderRadius: 24, overflow: "hidden", background: "var(--panel)" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={STONELETTERS_IMAGE} alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
               {/* Full-area link opening modal 426302 (Vimeo 743096229).
                   Live (r16/home.html): a bare <a href="#"> with a sr-only
                   "Play video" div inside — no aria-label. */}
@@ -663,6 +689,9 @@ export default function Home() {
                   </svg>
                 </span>
               </a>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={STONELETTERS_IMAGE} alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+
               {/* Quote + author chip, top-left column on white (round 20,
                   live geometry 2026-12-09, 1440x900: the column sits
                   40px in from the image's top-left corner; the author
@@ -722,16 +751,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- TESTIMONIAL VIDEO MODAL ---------- */}
-      {/* Live homepage modal 426302 (dispatched by the testimonial feature
-          block's full-area link and its "Play video" pill): Vimeo
-          743096229, the Stoneletters testimonial video (Vimeo title
-          "Stoneletters Testimonial.mp4", dark-blue STONELETTERS title
-          card). Always mounted. The YMU card has NO pill and NO modal on
-          live — it is a plain inline video (see WorkCard). Round 17:
-          sits right after its trigger section, before the AI section
-          (see the hero modal note above). */}
-      <VimeoModal videoId="743096229" variant="testimonial" onClose={() => setTestimonialOpen(false)} visible={testimonialOpen} />
+
 
       {/* ---------- SHARING THE LOVE ---------- */}
       <section className="sharing">

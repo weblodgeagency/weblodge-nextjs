@@ -3409,11 +3409,35 @@ section {
   padding-top: 0;
 }
 
+/* R47 Worker B (item 2): ROOT CAUSE of the check-46 fail, found in fresh
+   live HTML (2026-12-10) + a rendered-live probe (live HTML + live
+   app.css + Oldschool fonts served locally, 1920x1000, fonts.ready):
+   live's cloud is 3 rows (y144/210/276, ul 176/144/1470x198.7, first
+   text x368) — NOT the replica's 6 rows (y144-475, ul h397.3, every
+   item x368). Two replica defects, both in this file:
+   (a) the R46 "indent" rule below used `.work-filter:first-child` —
+   every .work-filter <a> IS the first (only) child of its <li>, so
+   EVERY filter got margin-left:192px (measured ml:192px on all 14),
+   spreading the cloud to 2-3 words/row. Live does NOT margin the
+   item at all: its first label div carries text-indent:12rem
+   (xl:indent-48; lg:indent-32 = 128px at 1024-1279), so the first
+   <li>'s BOX stays at x176 and only its TEXT starts at x368, and
+   the box is 192px wider (live first li 461.9px). The margin rules
+   are DELETED and replaced by text-indent on the first label span
+   (blockified as a flex item, so its width includes the indent,
+   exactly like live's div).
+   (b) .work-filter was font-weight:700; live's label div carries NO
+   font-weight class, so it renders at the body default 400
+   (Oldschool Grotesk Regular; measured fw:400 in the rendered-live
+   probe). Scoped to .work-filters so the blog-pagination / SEO /
+   Craft uses of .work-filter (which are not this cloud) keep 700.
+   Gap: live separates items with li mr-4 (16px) | lg:mr-10 (40px);
+   the replica's flat 40px gap is now 16px base / 40px >=1024px. */
 .work-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0 40px;
+  gap: 0 16px;
   margin: 0 0 28px;
   list-style: none;
   padding: 0;
@@ -3423,6 +3447,7 @@ section {
   .work-filters {
     width: 93.75%;
     margin-bottom: 64px;
+    gap: 0 40px;
   }
 }
 
@@ -3452,6 +3477,33 @@ section {
 @media (min-width: 1280px) {
   .work-filter {
     font-size: 3vw;
+  }
+}
+
+/* R47 Worker B (item 2): live's cloud labels are weight 400 (see the
+   .work-filters note above); the 700 here is kept only for the
+   non-cloud uses of .work-filter (blog pagination, SEO/Craft pages). */
+.work-filters .work-filter {
+  font-weight: 400;
+}
+
+/* R47 Worker B (item 2): live's first-label indent, as text-indent on
+   the first label (see the .work-filters note above): 128px at
+   1024-1279px (lg:indent-32), 192px at >=1280px (xl:indent-48).
+   The span is blockified as a flex item of the inline-flex <a>, so
+   its width includes the indent — the first <li> is 192px wider and
+   its text starts at x368, while the box stays at the ul's left edge
+   (x176), exactly as on live. */
+@media (min-width: 1024px) {
+  .work-filters > li:first-child .work-filter > span:first-child {
+    display: block;
+    text-indent: 128px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .work-filters > li:first-child .work-filter > span:first-child {
+    text-indent: 192px;
   }
 }
 
@@ -5279,21 +5331,22 @@ section {
     z-index: 2;
   }
 
-  .work-index-head .work-filters .work-filter:first-child {
-    margin-left: 128px;
-  }
+  /* R47 Worker B (item 2): the R46 rules that lived here
+     (.work-filters .work-filter:first-child { margin-left: 128px /
+     192px }) are DELETED — :first-child matched EVERY filter <a>
+     (each is the only child of its <li>), so all 14 got the margin
+     and the cloud spread to 6 rows. Live's indent is text-indent on
+     the first label only (see the .work-filters note); there is no
+     margin on any filter item. */
 }
 
 @media (min-width: 1280px) {
   /* Live label x at 1280-1799px: outer xl:px-12 (48) + inner xl:px-4
-     (16) + left-4 (16) = 80. First filter indent is xl:indent-48
-     (192px) from 1280px up. */
+     (16) + left-4 (16) = 80. (R47 Worker B, item 2: the first-filter
+     indent that lived here as a margin-left rule is deleted with the
+     1024px one above — see the .work-filters note.) */
   .work-index-label {
     left: 80px;
-  }
-
-  .work-index-head .work-filters .work-filter:first-child {
-    margin-left: 192px;
   }
 }
 

@@ -148,6 +148,20 @@ export function StonelettersBlock() {
   const [open, setOpen] = useState(false);
   return (
     <>
+      {/* Round 47 (item 1d/5, fresh live /shopify/ HTML 2026-12-10):
+          live's Stoneletters modal div (Vimeo 743096229, with its
+          Play/Pause + Mute links) sits BEFORE the testimonial image
+          block in the DOM (modal ~312151, full-area "Play video" link
+          ~316246), so the AX order is iframe -> Play/Pause -> Mute ->
+          Play video. The replica rendered the modal after the section,
+          so its AX order was Play video first. Moved here, before the
+          section — same component, only DOM order changed. */}
+      <VimeoModal
+        videoId="743096229"
+        variant="testimonial"
+        onClose={() => setOpen(false)}
+        visible={open}
+      />
       <section className="testimonial">
         <div className="container">
           <div style={{ position: "relative" }}>
@@ -160,19 +174,12 @@ export function StonelettersBlock() {
                 background: "var(--panel)",
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={STONELETTERS_IMAGE}
-                alt="Stoneletters testimonial large image"
-                loading="lazy"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
+              {/* Round 47 (item 1d/5): live's full-area "Play video" link
+                  comes BEFORE the image in the DOM (fresh live
+                  /shopify/ HTML: link ~316246, image after it) — the
+                  replica had the image first. Swapped: link first, then
+                  the image. Paint/click order is unchanged (the link is
+                  absolute with z-index 20, the image has no z-index). */}
               <a
                 href="#"
                 onClick={(e) => {
@@ -214,6 +221,19 @@ export function StonelettersBlock() {
                   </svg>
                 </span>
               </a>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={STONELETTERS_IMAGE}
+                alt="Stoneletters testimonial large image"
+                loading="lazy"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+              />
               <div
                 style={{
                   position: "absolute",
@@ -341,12 +361,6 @@ export function StonelettersBlock() {
           </div>
         </div>
       </section>
-      <VimeoModal
-        videoId="743096229"
-        variant="testimonial"
-        onClose={() => setOpen(false)}
-        visible={open}
-      />
     </>
   );
 }
@@ -386,7 +400,14 @@ export function VideoTestimonials() {
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 24 }}>
+        {/* Round 47 (item 1c): live hides THIS pair at xl (fresh live
+            /shopify/ HTML: wrapper `xl:hidden`) — the written, project
+            and blog pairs stay visible. The r47-hide-xl rule (scoped
+            <style> in app/shopify/page.tsx) hides this wrapper at
+            >=1280px only, so the desktop AX tree carries 3 control
+            pairs like live; the controls stay in the DOM and visible
+            below 1280px, exactly as on live. */}
+        <div style={{ marginTop: 24 }} className="r47-hide-xl">
           <CarouselControls onPrev={() => scroll(-1)} onNext={() => scroll(1)} />
         </div>
       </div>

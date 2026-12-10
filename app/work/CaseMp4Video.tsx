@@ -172,60 +172,11 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
 
   return (
     <>
-      <div className="hero-panel-video" style={{ marginTop: 32 }}>
-        <video
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-          playsInline
-          autoPlay
-          loop
-          muted
-        >
-          <source src={mp4} type="video/mp4" />
-        </video>
-        <a
-          href="#"
-          className="case-video-overlay"
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(true);
-          }}
-        >
-          <span className="case-video-sr-only">Play video</span>
-          <span
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              left: 24,
-              bottom: 24,
-              width: 56,
-              height: 56,
-              borderRadius: 999,
-              background: "var(--lime)",
-              color: "var(--text)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M384 256L0 32v448l384-224z" />
-            </svg>
-          </span>
-        </a>
-      </div>
-      <div style={{ marginTop: 16 }}>
-        <a
-          href="#"
-          className="btn btn-secondary"
-          onClick={(e) => {
-            e.preventDefault();
-            setOpen(true);
-          }}
-        >
-          Play video
-        </a>
-      </div>
-
+      {/* Round 47 (item 5, fresh live /work/inside-out-contracts/
+          HTML 2026-12-10): live lists the mp4 modal (video + Play/Pause +
+          Mute) BEFORE the inline video block (modal PP 109202, overlay
+          "Play video" 111711) - the replica rendered panel, pill, modal.
+          Moved here, before the panel; same JSX, only DOM order changed. */}
       {/* Modal stays mounted but hidden when closed (its <video> is always
           in the DOM, as on live). Hidden with opacity-0 + pointer-events-
           none — exactly as live — NOT display:none, so the "Play/Pause
@@ -387,6 +338,65 @@ export default function CaseMp4Video({ mp4 }: { mp4: string }) {
             </svg>
           </div>
         </div>
+      <div className="hero-panel-video" style={{ marginTop: 32 }}>
+        {/* Round 47 (item 5): live lists the overlay "Play video" link
+            BEFORE the inline <video> (inside-out: overlay 169426,
+            inline video 170212) - swapped to match. The overlay keeps
+            z-index 20 (.case-video-overlay), so paint/click order is
+            unchanged. */}
+        <a
+          href="#"
+          className="case-video-overlay"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
+        >
+          <span className="case-video-sr-only">Play video</span>
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: 24,
+              bottom: 24,
+              width: 56,
+              height: 56,
+              borderRadius: 999,
+              background: "var(--lime)",
+              color: "var(--text)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+              <path d="M384 256L0 32v448l384-224z" />
+            </svg>
+          </span>
+        </a>
+        <video
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+          playsInline
+          autoPlay
+          loop
+          muted
+        >
+          <source src={mp4} type="video/mp4" />
+        </video>
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <a
+          href="#"
+          className="btn btn-secondary"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(true);
+          }}
+        >
+          Play video
+        </a>
+      </div>
+
     </>
   );
 }

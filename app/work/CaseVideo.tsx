@@ -227,6 +227,23 @@ export default function CaseVideo({
   // unchanged (7 in the video area). The overlay keeps z-index 20
   // (.case-video-overlay), so painting/click order is unchanged when
   // it precedes the poster <img> in the DOM.
+  //
+  // Round 47 (item 5, 2026-12-10, fresh live /work/rise-at-seven/,
+  // /work/unpolished/ and /work/gary-neville/ HTML): the SAME
+  // modal-first order holds for the NON-poster case pages too — live
+  // Rise lists modal iframe 1108090149 at 110018, Play/Pause 111317,
+  // Mute 111972, overlay "Play video" 113826, inline iframe 114407,
+  // pill "Play video" 116544 (Gary 937676679 and Unpolished 937671608
+  // follow the identical order). The replica rendered inline iframe,
+  // overlay, pill, modal, so its AX order was Play video links before
+  // the iframe + controls. The modal is therefore rendered FIRST for
+  // every CaseVideo now (poster and non-poster alike), and the
+  // non-poster panel lists the overlay link before the inline iframe,
+  // exactly as on live. The poster branch is unchanged in effect
+  // (modal, overlay, poster, pill — the benefits-of-craft order check
+  // 44 verified). The modal is position:fixed and the overlay keeps
+  // z-index 20, so painting/click order is unchanged. Node count
+  // unchanged.
   const posterImg = poster ? (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
@@ -480,7 +497,12 @@ export default function CaseVideo({
 
   return (
     <>
-      {poster ? modal : null}
+      {/* Round 47 (item 5): the modal is rendered FIRST for every
+          CaseVideo (poster and non-poster) — live places the modal div
+          before the inline video block on every page that carries one
+          (Rise/Gary/Unpolished case pages, benefits-of-craft, homepage,
+          about workation, /shopify/ Stoneletters). */}
+      {modal}
       <div className="hero-panel-video" style={{ marginTop: 32 }}>
         {poster ? (
           <>
@@ -489,8 +511,11 @@ export default function CaseVideo({
           </>
         ) : (
           <>
-            {inlineIframe}
+            {/* Round 47 (item 5): live lists the overlay "Play video"
+                link BEFORE the inline iframe (Rise: overlay 113826,
+                inline iframe 114407) — swapped to match. */}
             {overlayLink}
+            {inlineIframe}
           </>
         )}
       </div>
@@ -506,7 +531,6 @@ export default function CaseVideo({
           Play video
         </a>
       </div>
-      {poster ? null : modal}
     </>
   );
 }
