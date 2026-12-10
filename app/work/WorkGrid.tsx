@@ -206,7 +206,7 @@ const MAIN_ORDER: (WorkProject | "TESTIMONIAL_APPLE" | "STILL_HERE")[] = [
 
 export function WorkFilters({ active }: { active: string }) {
   return (
-    <section>
+    <section className="work-filters-section">
       <div className="container">
         <ul className="work-filters">
           {WORK_FILTERS.map((f) => {
@@ -344,7 +344,7 @@ export default function WorkGrid() {
   return (
     <>
       <WorkFilters active="Explore all" />
-      <section>
+      <section className="work-grid-section">
         <div className="container">
           <FlatWorkGrid items={MAIN_ORDER} />
         </div>

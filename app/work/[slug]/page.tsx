@@ -14,6 +14,7 @@ import { WorkFilters, FightLabel, TestimonialTile, StillHereTile } from "../Work
 import { WORK_PROJECTS, ARCHIVE_PROJECTS, FILTER_ORDER, WORK_FILTERS } from "../../data/site";
 import { CASE_STUDIES } from "../../data/case-studies";
 import { CASE_STUDIES_FEATURED, MORE_GOOD_STUFF } from "../../data/case-studies-featured";
+import { HERO_SRCSETS } from "../../data/hero-srcsets"; // R46 Worker C (item 16): live's hero srcsets
 
 const CDN = "https://made-byshape.transforms.svdcdn.com/production/uploads";
 
@@ -247,7 +248,7 @@ export default async function CaseStudyPage({
           </h1>
           <WorkFilters active={activeLabel} />
         </div>
-        <section>
+        <section className="work-grid-section">
           <div className="container" style={{ paddingBottom: 96 }}>
             <div className="work-grid">
               {items.map((item) => {
@@ -490,7 +491,7 @@ export default async function CaseStudyPage({
             </div>
             <div className="case-hero-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={detail.heroImage} alt={detail.heroAlt ?? project.client} />
+              <img src={detail.heroImage} srcSet={HERO_SRCSETS[slug]} sizes="100vw" alt={detail.heroAlt ?? project.client} />
               <div className="case-hero-notch">
                 {/* R24-C: live's notch holds ALL tag pills + the overflow
                     pill (the replica showed only the first 2); the notch

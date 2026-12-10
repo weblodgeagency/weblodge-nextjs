@@ -1,6 +1,6 @@
 import ContactForm from "./ContactForm";
 import FaqAccordion from "./FaqAccordion";
-import { ArrowIcon } from "../components/GooeyButton";
+import GooeyButton, { ArrowIcon } from "../components/GooeyButton";
 import VideoPlayer from "../components/VideoPlayer";
 import { SOCIAL_LINKS } from "../components/AiSocialLinks";
 
@@ -329,9 +329,13 @@ export default function ContactPage() {
                 process.
               </p>
               <div style={{ marginTop: 24 }}>
-                <a href="/project-planner/" className="btn btn-primary">
+                {/* R46 Worker C (item 14): live's planner link is the
+                    standard gooey button — lime pill + 36px arrow circle
+                    merged via #buttonFilter. The old plain .btn had no
+                    arrow; the filter is defined once in SiteNav (item 12). */}
+                <GooeyButton href="/project-planner/">
                   Go to Project Planner
-                </a>
+                </GooeyButton>
               </div>
               <p style={{ marginTop: 24 }}>
                 Hate contact forms?{" "}

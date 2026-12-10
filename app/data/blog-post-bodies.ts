@@ -20,6 +20,16 @@ export type BlogPostBlock =
       quoteAttribution?: string;
     }
   | { tag: "ul" | "ol"; items: string[] }
+  // Round 46 (Worker B, item 2): live renders two why-we-use-shopify
+  // headings as <h2> INSIDE a decimal <ol><li> — fresh live HTML
+  // 2026-12-10: <ol class="... list-decimal ..."><li><h2>eCommerce at
+  // an Affordable Price</h2></li></ol> (same for "Straightforward Front
+  // End Development"). The list marker supplies the visible "1."; the
+  // h2 supplies the heading role and the Contents entry (live's TOC is
+  // JS-built from the page's h2s, so both appear in it). `olh2` is that
+  // shape: an h2 in a single-item decimal list. Only this post has it
+  // (the only two single-item ol blocks in the data).
+  | { tag: "olh2"; html: string }
   // Round 39 (check 38, item 2): live wraps some article figures in a
   // link — <figure><a href="..."><img ...></a></figure> — with the img
   // carrying no alt, so the link is UNNAMED in the accessibility tree
@@ -7128,10 +7138,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       "html": "For businesses that need a no-fuss, out of the box, intuitive online shop, <a href=\"https://madebyshape.co.uk/shopify/\">Shopify</a> ticks a lot of boxes. This article will take a look at when and why the <a href=\"https://madebyshape.co.uk/web-development/\">web developers</a> at MadeByShape use Shopify, and what we consider when advising our clients."
     },
     {
-      "tag": "ol",
-      "items": [
-        "eCommerce at an Affordable Price"
-      ]
+      "tag": "olh2",
+      "html": "eCommerce at an Affordable Price"
     },
     {
       "tag": "p",
@@ -7154,10 +7162,8 @@ export const BLOG_POST_BODIES: Record<string, BlogPostBlock[]> = {
       ]
     },
     {
-      "tag": "ol",
-      "items": [
-        "Straightforward Front End Development"
-      ]
+      "tag": "olh2",
+      "html": "Straightforward Front End Development"
     },
     {
       "tag": "p",

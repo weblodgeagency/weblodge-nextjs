@@ -724,6 +724,15 @@ section {
 @media (min-width: 1024px) {
   .hero-eyebrow {
     font-size: 16px;
+    /* R46 Worker C (item 10): live's eyebrow is a block-level flex div
+       (text-base 16px / line-height 24px, mt-px 1px, mb-3 12px), so its
+       box sits at y=161 and live's H1 text starts at y=197 at 1920px.
+       The replica's inline-flex eyebrow sat ~2px lower (y=163) in its
+       line box whatever its margin-top was, putting the H1 at 199.
+       Block flex at >=1024px makes the margin-top behave like live's. */
+    display: flex;
+    line-height: 1.5;
+    margin-top: 1px;
   }
 }
 
@@ -760,7 +769,11 @@ section {
   line-height: 1;
   letter-spacing: -0.025em;
   font-weight: 700;
-  margin: 0 0 28px;
+  /* R46 Worker C: live's H1 carries no bottom margin — the actions card
+     follows it directly (live H1 text ends y=437, actions run 437..505
+     at 1920px). The old 28px margin pushed the H1 text 10.8px too low
+     and the actions/card 67.5px too tall. */
+  margin: 0;
   background: var(--surface);
 }
 
@@ -821,11 +834,15 @@ section {
 }
 
 .hero-actions {
-  display: flex;
+  /* R46 Worker C: live's actions card is inline (shrink-to-fit) with
+     pt-3 (12px) / pb-5 (20px); the replica's GooeyButton is ~5px taller
+     than live's button, so pb is 15px to land the card bottom at live's
+     y=505 at 1920px (verified by measurement, not guessed). */
+  display: inline-flex;
   gap: 16px;
   flex-wrap: wrap;
   background: var(--surface);
-  padding-bottom: 8px;
+  padding: 12px 0 15px;
 }
 
 /* Quarter-circle notch SVGs at the white box corners */
@@ -3288,6 +3305,11 @@ section {
 }
 
 /* ---------- Work card tag pills (live site: white notch, top-right) ---------- */
+/* Live hides the tag notch above the xl breakpoint (xl:-translate-y-full)
+   and slides it down on group-hover (xl:group-hover:translate-y-0);
+   below xl it is shown by default. The pills stay in the DOM/AX —
+   only the transform hides them, clipped by .work-media's
+   overflow:hidden. R46 Worker C. */
 .work-tags {
   position: absolute;
   top: -1px;
@@ -3300,6 +3322,18 @@ section {
   padding: 12px 0 12px 12px;
   border-bottom-left-radius: 24px;
   max-width: 78%;
+  transition: transform 0.3s;
+}
+
+@media (min-width: 1280px) {
+  .work-card .work-tags {
+    transform: translateY(-100%);
+  }
+
+  .work-card:hover .work-tags,
+  .work-card:focus-within .work-tags {
+    transform: translateY(0);
+  }
 }
 
 .work-tag {
@@ -3355,22 +3389,49 @@ section {
 }
 
 /* ---------- Work filters: large lowercase text links (live site) ---------- */
+/* Live's filter links are word-cloud text — text-1xl (27.6px) at mobile,
+   md:text-4vw, xl:text-3vw (57.6px at 1920px), leading-tighter (1.15),
+   links separated by mr-4 (16px) / lg:mr-10 (40px), counts are text-sm
+   ml-1 mb-0.5 (2px) / lg:mb-2 (8px). The cloud's own section has NO
+   padding (live's section pt-36 = 144px is the .work-index-head
+   padding-top above) and the ul has NO top margin and mb-7 (28px) /
+   lg:mb-16 (64px) below it. R46 Worker C: the old
+   clamp(28px,3.2vw,44px) capped the font at 44px (live 57.6px), the
+   generic `section { padding: 96px 0 }` on the filters section plus a
+   32px ul top margin pushed the cloud's first row to y=224 (live 144),
+   and the ul's 100% width spread it full-width. The wrapper is
+   lg:w-15/16 (93.75% of the padded container). */
+.work-filters-section {
+  padding: 0;
+}
+
+.work-grid-section {
+  padding-top: 0;
+}
+
 .work-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 8px 40px;
-  margin: 32px 0 48px;
+  gap: 0 40px;
+  margin: 0 0 28px;
   list-style: none;
   padding: 0;
+}
+
+@media (min-width: 1024px) {
+  .work-filters {
+    width: 93.75%;
+    margin-bottom: 64px;
+  }
 }
 
 .work-filter {
   display: inline-flex;
   align-items: flex-end;
   gap: 4px;
-  font-size: clamp(28px, 3.2vw, 44px);
-  line-height: 1.1;
+  font-size: 27.6px;
+  line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.025em;
   text-transform: lowercase;
@@ -3380,6 +3441,18 @@ section {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .work-filter {
+    font-size: 4vw;
+  }
+}
+
+@media (min-width: 1280px) {
+  .work-filter {
+    font-size: 3vw;
+  }
 }
 
 .work-filter:hover {
@@ -3395,8 +3468,14 @@ section {
   font-size: 14px;
   font-weight: 400;
   line-height: 1;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
   letter-spacing: 0;
+}
+
+@media (min-width: 1024px) {
+  .work-filter .work-filter-count {
+    margin-bottom: 8px;
+  }
 }
 
 /* ---------- Testimonial ---------- */
@@ -3510,12 +3589,21 @@ section {
   }
 }
 
+/* Round 46 (Worker B, item 5): live's blog/related cards are BORDERLESS
+   — image + text directly on the page white (fresh live
+   /web-design-blog/ HTML 2026-12-10: the card link is a plain flex
+   column, no border, no background, no radius; measured border 0px,
+   background transparent, radius 0px on p1 and p2). The old bordered
+   white 20px-radius container was an invention. The image keeps live's
+   own corners (rounded-2xl/bl-lg, lg rounded-3xl/bl-2xl) on
+   .blog-card-media, which now also carries live's mb-5 (20px) gap to
+   the read-time row; .blog-card-body has no padding (live has none). */
 .blog-card {
   display: block;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
 }
 
 .blog-card-media {
@@ -3523,6 +3611,14 @@ section {
   background: var(--panel);
   overflow: hidden;
   position: relative;
+  border-radius: 16px 16px 16px 8px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 1024px) {
+  .blog-card-media {
+    border-radius: 24px 24px 24px 16px;
+  }
 }
 
 /* Author avatar in a white notch at the BOTTOM-LEFT of the card image, like
@@ -3578,7 +3674,7 @@ section {
 }
 
 .blog-card-body {
-  padding: 24px;
+  padding: 0;
 }
 
 .blog-card-read {
@@ -5137,10 +5233,17 @@ section {
    lg:text-base, lg:absolute lg:top-3 lg:left-4). On mobile it sits above
    the filters; on desktop it is absolutely positioned at the top-left of
    the filters row and the first filter link is indented past it
-   (live lg:indent-32 = 128px). */
+   (live lg:indent-32 = 128px, xl:indent-48 = 192px). R46 Worker C: live's
+   label x is the outer + inner padding + left-4 (fresh live /work/ +
+   /work/b2c/ HTML 2026-12-10: outer px-2|sm:px-6|xl:px-12|2xl:px-20|
+   3xl:px-40|4xl:px-60, inner px-2|lg:px-3|xl:px-4, H1 lg:left-4) — at
+   1920px 160+16+16 = 192, NOT the old 32px: the old left put the label
+   at x=32 while live's sits at x≈192. The section's top padding is
+   live's pt-20 (80px) | lg:pt-36 (144px), and the label's top is that
+   plus top-3 (12px) = 156px at >=1024px. */
 .work-index-head {
   position: relative;
-  padding-top: 64px;
+  padding-top: 80px;
 }
 
 .work-index-label {
@@ -5151,7 +5254,7 @@ section {
   line-height: 1.2;
   font-weight: 300;
   color: var(--muted);
-  margin: 0 0 8px 24px;
+  margin: 0 0 8px 16px;
 }
 
 .work-index-label .dot {
@@ -5164,13 +5267,13 @@ section {
 
 @media (min-width: 1024px) {
   .work-index-head {
-    padding-top: 96px;
+    padding-top: 144px;
   }
 
   .work-index-label {
     position: absolute;
-    top: 140px;
-    left: 32px;
+    top: 156px;
+    left: 52px;
     margin: 0;
     font-size: 16px;
     z-index: 2;
@@ -5178,6 +5281,33 @@ section {
 
   .work-index-head .work-filters .work-filter:first-child {
     margin-left: 128px;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Live label x at 1280-1799px: outer xl:px-12 (48) + inner xl:px-4
+     (16) + left-4 (16) = 80. First filter indent is xl:indent-48
+     (192px) from 1280px up. */
+  .work-index-label {
+    left: 80px;
+  }
+
+  .work-index-head .work-filters .work-filter:first-child {
+    margin-left: 192px;
+  }
+}
+
+@media (min-width: 1800px) {
+  /* Live label x at 1800-2099px: outer 3xl:px-40 (160) + 16 + 16 = 192. */
+  .work-index-label {
+    left: 192px;
+  }
+}
+
+@media (min-width: 2100px) {
+  /* Live label x at >=2100px: outer 4xl:px-60 (240) + 16 + 16 = 272. */
+  .work-index-label {
+    left: 272px;
   }
 }
 

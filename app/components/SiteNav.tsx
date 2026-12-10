@@ -289,6 +289,31 @@ export default function SiteNav() {
       <div className="site-nav-container">
       <div className={`site-nav-hide${headerHidden ? " site-nav-hide-hidden" : ""}`}>
       <header className={`nav${scrolled || mobileOpen ? " header-background" : ""}${scrolled ? " nav-scrolled" : ""}${mobileOpen ? " nav-menu-open" : ""}${isProfilePage || isJobPage ? " nav-dark-hero" : ""}`}>
+      {/* R46 Worker C (item 12): the gooey filter the nav's GooeyButton
+          references (globals.css .gooey-btn { filter: url(#gooey-filter) })
+          was NEVER defined anywhere, so the filter was a no-op on every
+          page and the "Start a project" pill + arrow circle stayed
+          visibly separate. Defined once here (SiteNav renders on every
+          page via the layout) with live's #buttonFilter primitives.
+          FOLD FIX: Worker C's first version had the composite/blend
+          inputs swapped (goo drawn OVER SourceGraphic), which merged
+          the shapes but blurred the pill text into a smear on every
+          page (verified in fold screenshots). The order below is the
+          #case-visit-filter pattern (app/work/CaseVideo.tsx): sharp
+          SourceGraphic atop/over the goo, so the text stays sharp
+          while the pill + circle stay merged. This also fixes the
+          contact page's GooeyButton (item 14), which uses the same
+          filter. */}
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <filter id="gooey-filter" colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="buttonFilter" />
+            <feComposite in="SourceGraphic" in2="buttonFilter" operator="atop" />
+            <feBlend in="SourceGraphic" in2="buttonFilter" />
+          </filter>
+        </defs>
+      </svg>
       {/* Round 23 (item 1): the header is NOT in the page container on
           live — the 99vw pill carries its own pl-2 | lg:p-4 (see
           .nav-inner in globals.css), so the logo sits at x=42 at

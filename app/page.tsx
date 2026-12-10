@@ -181,7 +181,7 @@ export default function Home() {
       <style
         dangerouslySetInnerHTML={{
           __html:
-            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 48px 12px}.hero-eyebrow{padding:0 0 8px 24px}}@media (min-width:1280px){.hero-copy{left:144px;padding:0 16px 48px 16px}}",
+            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:144px;padding:0 16px 0 16px}}",
         }}
       />
       {/* ---------- HERO ---------- */}

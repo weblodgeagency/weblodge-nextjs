@@ -196,7 +196,7 @@ export function CareersStyles() {
       .car-job-pill-dot{width:6px;height:6px;border-radius:50%;background:#010202;flex-shrink:0}
       .car-job-pill-dot-loc,.car-job-pill-loc{display:none}
       @media(min-width:1024px){.car-job-pill-dot-loc,.car-job-pill-loc{display:inline-flex}}
-      .car-job-h2{margin:0;display:inline;background:#fff;padding:8px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-size:27.6px;line-height:1;letter-spacing:-.02em;font-weight:700;color:#010202;filter:url(#car-gooey-filter)}
+      .car-job-h2{margin:0;display:inline;background:#fff;padding:8px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-size:27.6px;line-height:1;letter-spacing:-.02em;font-weight:700;color:#010202;filter:url(#car-goo-filter)}/* R46 Worker C (item 13): was url(#car-gooey-filter) — its feBlend undid the rounding; live's #goo has no feBlend. */
       @media(min-width:768px){.car-job-h2{font-size:32px}}
       @media(min-width:1024px){.car-job-h2{font-size:48px;padding:12px 0}}
       @media(min-width:1450px){.car-job-h2{font-size:60px}}
@@ -330,6 +330,25 @@ export function CareersStyles() {
                   <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="buttonFilter" />
                   <feComposite in="SourceGraphic" in2="buttonFilter" operator="atop" />
                   <feBlend in="SourceGraphic" in2="buttonFilter" />
+                </filter>
+                {/* R46 Worker C (item 13): live's job H2 uses its #goo
+                    filter — feGaussianBlur 6, feColorMatrix 19/-9,
+                    feComposite with SourceGraphic ATOP goo, and NO
+                    feBlend (fresh live job HTML 2026-12-10; also
+                    live-app.css: the filter:none rule is inside
+                    @supports (-moz-appearance:none), i.e. Firefox-only —
+                    in Chromium the #goo filter applies). The composite
+                    order matters: SourceGraphic atop the thresholded goo
+                    keeps the TEXT sharp and lets the rounded thresholded
+                    blob show only as the fringe that rounds the card's
+                    corners. The first version had the composite reversed
+                    (goo atop SourceGraphic), which blurred the text into
+                    mush. #car-gooey-filter stays for the GooeyPill
+                    buttons (where feBlend is correct). */}
+                <filter id="car-goo-filter" colorInterpolationFilters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+                  <feComposite in="SourceGraphic" in2="goo" operator="atop" />
                 </filter>
               </defs>
             </svg>
@@ -543,8 +562,13 @@ export function TeamCarouselSection() {
 // Follow pill — and the .car-notyou grid areas place them visually
 // exactly as before (heading left, name + pill middle, image right;
 // follow bottom-aligned with the image, heading vertically centred).
-// The "Andy / Co-Founder" text has no live counterpart in this card;
-// it stays with the Follow pill, as before.
+// R46 Worker C (item 15a): the "Andy / Co-Founder" text has NO live
+// counterpart on the job pages — fresh live /careers/account-manager/ +
+// /careers/content-strategist/ HTML (2026-12-10) has only the image, the
+// <h2>Meet the Boss</h2> and the "Follow Andy on" LinkedIn pill here
+// (live's "Co-Founder" count is 1 on the whole job page, elsewhere).
+// The text stays ONLY on the /careers/ "Not for you?" block
+// (app/careers/page.tsx), where live does have it. Removed below.
 // Round 40 (check 39, item a): the replica also rendered a
 // "Meet the Boss" section-label eyebrow above the h2 — fresh live
 // /careers/content-strategist/ HTML (2026-12-10) has exactly ONE
@@ -563,10 +587,6 @@ export function MeetTheBoss() {
             <h2 className="section-title" style={{ margin: 0 }}>Meet the Boss</h2>
           </div>
           <div style={{ gridArea: "follow", alignSelf: "end" }}>
-            <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 20, lineHeight: 1.25 }}>Andy</div>
-              <div style={{ fontWeight: 300, lineHeight: 1.25, color: "var(--muted)" }}>Co-Founder</div>
-            </div>
             <GooeyPill href="https://www.linkedin.com/in/andygolpys/" external>
               Follow Andy on
               <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style={{ marginLeft: 8 }}>

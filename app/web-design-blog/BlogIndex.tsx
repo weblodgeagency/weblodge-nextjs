@@ -134,9 +134,38 @@ export default function BlogIndex({
                The first-link padding reproduces live's indent (it also
                widens the link box to ~470px, as live's). The 24px extra
                top margin moves the row from 119.5 to ~144. */
-            ".blog-categories{gap:0 16px;margin-top:56px}.blog-category{line-height:1.15}.blog-categories a:first-child{padding-left:0}@media(min-width:768px){.blog-category{font-size:4vw}}@media(min-width:1024px){.blog-categories{gap:0 40px}.blog-categories a:first-child{padding-left:128px}}@media(min-width:1280px){.blog-category{font-size:3vw}.blog-categories a:first-child{padding-left:192px}}",
+            ".blog-categories{gap:0 16px;margin-top:0}.blog-category{line-height:1.15}.blog-categories a:first-child{padding-left:0}@media(min-width:768px){.blog-category{font-size:4vw}}@media(min-width:1024px){.blog-categories{gap:0 40px}.blog-categories a:first-child{padding-left:128px}}@media(min-width:1280px){.blog-category{font-size:3vw}.blog-categories a:first-child{padding-left:192px}}" +
+            /* Round 46 (Worker B, item 4): live's blog header (fresh live
+               /web-design-blog/ HTML 2026-12-10) — the outer block is
+               pt-20 | lg:pt-36 (80px, 144px at >=1024); the "The Blog" h1
+               is lg:absolute lg:top-3 lg:left-4 (12px/16px) inside the
+               relative header div, vertically centred with the first
+               category row (live: h1 x=192, y=156 at 1920; the replica's
+               old in-flow hero h1 sat at y=64, ~88px too high); the
+               header div carries mb-7 | xl:mb-16 (28px, 64px at >=1280)
+               under the categories, so the first card row starts at
+               y=340 (replica was 284). The old .blog-categories
+               margin-top:56px compensated the old hero layout and is
+               now 0 — the section top padding provides the 144px. */
+            ".blog-index-top{padding-top:80px}@media(min-width:1024px){.blog-index-top{padding-top:144px}}" +
+            ".blog-categories-wrap{position:relative;margin-bottom:28px}@media(min-width:1280px){.blog-categories-wrap{margin-bottom:64px}}" +
+            ".blog-index-h1{display:inline-flex;align-items:center;margin:0 0 8px;font-size:14px;line-height:20px;font-weight:300}.blog-index-h1 .section-label{font-size:inherit;line-height:inherit;font-weight:inherit;margin-bottom:0}@media(min-width:1024px){.blog-index-h1{position:absolute;top:12px;left:16px;margin:0;font-size:16px;line-height:24px}}",
         }}
       />
+      {/* Round 46 (Worker B, item 4): live's "The Blog" h1 sits INSIDE the
+          relative header div, absolutely positioned over the first
+          category row (lg:top-3 lg:left-4) — below lg it is in flow
+          above the categories. It is rendered here, with the categories,
+          so the label and the category rows share one positioning
+          context (the old page-hero h1 above the categories sat ~88px
+          too high). The wrapper's bottom margin is live's mb-7 |
+          xl:mb-16 under the header. */}
+      <div className="blog-categories-wrap">
+        <h1 className="blog-index-h1">
+          <span className="section-label">
+            <span className="dot" /> The Blog
+          </span>
+        </h1>
       <div className="blog-categories" role="list">
         {BLOG_CATEGORIES.map((c) => (
           <a
@@ -163,6 +192,7 @@ export default function BlogIndex({
             </span>
           </a>
         ))}
+      </div>
       </div>
 
       <div className="blog-grid">{firstTwelve.map(renderCard)}</div>
