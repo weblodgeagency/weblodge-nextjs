@@ -27,6 +27,28 @@
 
 import type { WorkProject } from "../data/site";
 
+// R57 I: live home card images are <picture> with a webp source
+// srcset (400/800/1200w, sizes 100vw) over the img's own auto-format
+// srcset — the browser picks the 1200w file at desktop widths and
+// naturalWidth reads viewport-sized (density scaling), same focal
+// crop. The replica's bare w=800 src read 800x600 at every width and
+// looked softer on large/retina. Signed URLs verbatim from live
+// (2026-12-11 probe). Other projects keep their w=800 file as a
+// single 800w candidate with sizes 100vw, matching live's
+// natural-size behaviour without changing the crop.
+const CARD_SRCSETS: Record<string, { src: string; webp: string; srcset: string }> = {
+  "sketch-studios": {
+    src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=616287fc56a50b14248e688eb5430935",
+    webp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=616287fc56a50b14248e688eb5430935 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=8aada66e324d89bda82f3f617af21d0e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=1200&h=900&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=438e1e3662fb9fbb53df517ff93b4a4a 1200w",
+    srcset: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=400&h=300&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=2386de92f2dfb07ed312081fb21a328f 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=0668421925c4117a6ce4112b6e3f5ee3 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=1200&h=900&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=cf032428cb0d3b4b3254c2e99d3dc63c 1200w",
+  },
+  "nth-degree": {
+    src: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=56e523baec3e79733347aae4d3e04747",
+    webp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=56e523baec3e79733347aae4d3e04747 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=4a82e30e2ceb6bca6116379e9d72df5d 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=1200&h=900&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=7a042a7f984806a6f179ccc410ac584c 1200w",
+    srcset: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=400&h=300&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=a9d2faf4f41d1adba8e76ba1918aa954 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=800&h=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=2595351c57530bcde91d0000b5d6ce39 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/workImages/Nth-Degree/Camera_6_Sun_loungers_Dining_set_Final_300dpi.jpg?w=1200&h=900&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.2303&fp-y=0.6967&dm=1754560483&s=4c106d390390ea01e2d08be927fe611c 1200w",
+  },
+};
+
 export default function WorkCard({ project }: { project: WorkProject }) {
   const tags = project.services;
 
@@ -109,8 +131,16 @@ export default function WorkCard({ project }: { project: WorkProject }) {
           <source src={project.media.src} type="video/mp4" />
         </video>
       ) : project.media?.type === "image" ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="work-img" src={project.media.src} alt={project.media.alt ?? project.client} loading="lazy" />
+        CARD_SRCSETS[project.slug] ? (
+          <picture>
+            <source type="image/webp" srcSet={CARD_SRCSETS[project.slug].webp} sizes="100vw" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="work-img" src={CARD_SRCSETS[project.slug].src} srcSet={CARD_SRCSETS[project.slug].srcset} sizes="100vw" alt={project.media.alt ?? project.client} loading="lazy" />
+          </picture>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="work-img" src={project.media.src} srcSet={`${project.media.src} 800w`} sizes="100vw" alt={project.media.alt ?? project.client} loading="lazy" />
+        )
       ) : (
         <div className="work-mock">
           <div className="case-mock">

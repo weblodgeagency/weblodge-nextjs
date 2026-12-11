@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
+import GooeyButton, { ArrowIcon, MeetArrowPair } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
 import WorkTogetherMarquee from "./components/WorkTogetherMarquee";
 import VimeoModal from "./components/VimeoModal";
-import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, STONELETTERS_IMAGE, HANNAH_PHOTO } from "./data/site";
+import { WORK_PROJECTS, HOME_WORK_SLUGS, SERVICES, HOME_BLOG_POSTS, ANDY_PHOTO, HANNAH_PHOTO } from "./data/site";
 import { blogImageAlt, blogAvatarAlt } from "./data/blog-post-meta";
 
 // Round 22 (Worker E — hero cycling): the showreel files are SELF-HOSTED
@@ -53,6 +53,71 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
 ];
 
+// R57 J: live testimonial image srcsets verbatim (fresh live probe
+// 2026-12-11): feature src w=400 with 400/800/1200/1600w auto-format
+// srcset sizes="100vw" (old replica: bare w=1600 src, no srcset —
+// mobile face crop/zoom differed); Hannah chip 200w auto srcset.
+const STONELETTERS_SRC = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Stoneletters-testimonial-large-image.jpg?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=6a166900d0dee222f6efb9da324ed906";
+const STONELETTERS_SRCSET = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Stoneletters-testimonial-large-image.jpg?w=400&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=da65caa56954f900c4ba9e2890b02bd0 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Stoneletters-testimonial-large-image.jpg?w=800&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=44c573125beb69b24348507a151fa5d1 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Stoneletters-testimonial-large-image.jpg?w=1200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=ba706235e727653872c5cbed6088e0aa 1200w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Stoneletters-testimonial-large-image.jpg?w=1600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=4d746c0253d301e88d93af5b1217b867 1600w";
+const HANNAH_SRCSET = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Hannah-Wessel-Profile-image.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706092693&s=840ca8eede6b2931a86f1ad63bb7e0a0 200w";
+
+// R57 J: live home blog-card image markup verbatim (fresh live probe
+// 2026-12-11): author avatar is a w=200 <picture> (webp source +
+// auto-format img srcset, sizes="100vw"), card photo w=400 src with
+// 400w/800w webp + auto srcsets, sizes="100vw". The old replica used
+// bare w=400 author / w=800 photo srcs with no srcset. Signed URLs
+// copied verbatim, keyed by post slug.
+const HOME_BLOG_IMAGES: Record<string, { authorSrc: string; authorWebp: string; authorAuto: string; photoSrc: string; photoWebp: string; photoAuto: string }> = {
+  "why-did-rise-at-seven-choose-madebyshape": {
+    authorSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    authorWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f 200w",
+    authorAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=186a3ce2c2c7dd9479ba03c14cd293b4 200w",
+    photoSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/risexshape-team.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752042228&s=42432807df03247c57f26391725958b9",
+    photoWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/risexshape-team.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752042228&s=42432807df03247c57f26391725958b9 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/risexshape-team.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752042228&s=c11fd54554ab5b510f7d1512e6b88446 800w",
+    photoAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/risexshape-team.jpg?w=400&h=225&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752042228&s=6953f53a6f79385afeb939fbbdde7f2c 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Rise-x-Shape/risexshape-team.jpg?w=800&h=450&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1752042228&s=a9d712684dcb26a95c462032411f7290 800w",
+  },
+  "our-culture-our-value-our-studio": {
+    authorSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788",
+    authorWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a5a3a13d003684dc2756d9db436a4788 200w",
+    authorAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=a1d3888cd94d82bc9484b634af3db1ca 200w",
+    photoSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-94.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604392524&s=606a767bd8af87c33b90c6ad1a8c3ecb",
+    photoWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-94.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604392524&s=606a767bd8af87c33b90c6ad1a8c3ecb 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-94.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604392524&s=4e92a49ab4b59c23bde2a3af3b4da237 800w",
+    photoAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-94.jpg?w=400&h=225&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604392524&s=75a0f01886c1b5f32d33725b31f94e89 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-94.jpg?w=800&h=450&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604392524&s=e0d187142e1945e8a1c81a2e76618b64 800w",
+  },
+  "why-havent-we-upscaled-our-web-design-business": {
+    authorSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    authorWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f 200w",
+    authorAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=186a3ce2c2c7dd9479ba03c14cd293b4 200w",
+    photoSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/shape-office.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604318950&s=93377d5dcd943c8f4e0820d73432cf32",
+    photoWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/shape-office.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604318950&s=93377d5dcd943c8f4e0820d73432cf32 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/shape-office.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604318950&s=20e4ba34ff9ff066f86bda5e20d8538c 800w",
+    photoAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/shape-office.jpg?w=400&h=225&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604318950&s=43fa1e5dc2e925590db7943a59dddf02 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/shape-office.jpg?w=800&h=450&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604318950&s=300b65d9e5f5fc382de35b7d98bbe69a 800w",
+  },
+  "why-our-studio-just-outside-of-manchester-works-for-us": {
+    authorSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    authorWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f 200w",
+    authorAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=186a3ce2c2c7dd9479ba03c14cd293b4 200w",
+    photoSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-15.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604484939&s=b45b7122df757dd67d34f2a5d58f0eb0",
+    photoWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-15.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604484939&s=b45b7122df757dd67d34f2a5d58f0eb0 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-15.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604484939&s=11dd8d8690ea9596b426127f54806bcb 800w",
+    photoAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-15.jpg?w=400&h=225&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604484939&s=809e4fc4ed45ba03e12ae6cc3456be56 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/MadeByShape-Studio/Shape-2018-LR-15.jpg?w=800&h=450&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604484939&s=3dca5b60c2551a3ef3db23f8c1410064 800w",
+  },
+  "types-of-clients-we-want-to-work-with": {
+    authorSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f",
+    authorWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=ae4d9ca6a39b5c1b2fab75687820c86f 200w",
+    authorAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=186a3ce2c2c7dd9479ba03c14cd293b4 200w",
+    photoSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Natasia/DSC08632-low.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625136300&s=8a1159945451538d6187b9a8f23271cf",
+    photoWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Natasia/DSC08632-low.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625136300&s=8a1159945451538d6187b9a8f23271cf 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Natasia/DSC08632-low.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625136300&s=6757f2e5dd5e8b4fc3f98c8f03f72dbc 800w",
+    photoAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Natasia/DSC08632-low.jpg?w=400&h=225&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625136300&s=f9121993c80ee5cb2695f823ff5a144f 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Natasia/DSC08632-low.jpg?w=800&h=450&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1625136300&s=68b51a280037af17b28bf9f5118dbf7c 800w",
+  },
+  "why-i-chose-to-work-for-a-small-design-agency": {
+    authorSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b",
+    authorWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=a42cb88c7f143d46b7fc7fa41b71ce4b 200w",
+    authorAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Ella-MadeByShape.jpg?w=200&h=200&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=0c036c7406eb9a79bd9b4f886d7b5e1e 200w",
+    photoSrc: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Cards-011.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604417189&s=2f808d5b99c405eb46f22df7ff99a450",
+    photoWebp: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Cards-011.jpg?w=400&h=225&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604417189&s=2f808d5b99c405eb46f22df7ff99a450 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Cards-011.jpg?w=800&h=450&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604417189&s=be141550ee3ac65b0d581aac5c2128e2 800w",
+    photoAuto: "https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Cards-011.jpg?w=400&h=225&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604417189&s=611a1218b3dc5704a67a1251d8d6c563 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/Shape-Cards-011.jpg?w=800&h=450&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1604417189&s=cc9bc91b955aaa54517f8828e6231011 800w",
+  },
+};
+
 // R56 AI fix: provider icons, same four marks the project already renders
 // on /about/ (app/about/page.tsx AI_ICONS, taken from the fresh live
 // /about/ HTML in round 53) — the home pills previously rendered no icon
@@ -63,6 +128,124 @@ const AI_ICONS: Record<string, ReactNode> = {
   Google: (<svg width={24} height={24} viewBox="0 0 67 67" fill="currentColor" aria-hidden="true"><path d="M33.2 10.75c-.74 12.07-10.61 21.73-22.95 22.46v.08c12.34.73 22.21 10.39 22.96 22.46h.08c.75-12.07 10.62-21.73 22.96-22.46v-.08c-12.34-.73-22.21-10.39-22.96-22.46z" /></svg>),
   Grok: (<svg width={24} height={24} viewBox="0 0 67 67" fill="currentColor" aria-hidden="true"><path d="m27.94 39.4 15.74-11.6c.77-.57 1.87-.35 2.24.54A12.88 12.88 0 0 1 29.04 45.2l-5.35 2.47c7.67 5.23 16.99 3.94 22.8-1.88a17.5 17.5 0 0 0 4.72-16.55l.01.01c-1.94-8.32.48-11.64 5.43-18.45l.35-.48-6.51 6.5v-.02zM24.69 42.21c-5.51-5.25-4.56-13.37.14-18.05a13.2 13.2 0 0 1 14.14-2.8l5.33-2.46a17.75 17.75 0 0 0-22.85 1.9A17.8 17.8 0 0 0 17.58 40c2.02 4.88-1.28 8.34-4.61 11.83-1.18 1.24-2.37 2.48-3.32 3.79z" /></svg>),
 };
+
+
+// R57 H: client logo marquee rebuilt to live's Swiper behaviour.
+// Pitch: 50vw below 640 (187.5px at 375, slidesPerView 2), 33.333vw
+// at 640-767 (spv 3), 28.571vw at 768-1279 (spv 3.5), 23.438vw at
+// 1280-1599 (93.75% wrapper / spv 4), 18.75vw at 1600+ (spv 5).
+// Slide count matches live per width: 15 logos + clones each side
+// (2 below 640 = 19 total, 4 at 640-1599 = 23, 5 at 1600+ = 25),
+// order last-N / all 15 / first-N. Speed law: one pitch per 8s
+// cycle with a segment pause (7.2s move + 0.8s pause, avg
+// pitch/8 = 45px/s at 1536, 23.4px/s at 375). Dragging moves a
+// continuous offset taken modulo the 15-logo loop, so there is no
+// wrap jump; autoplay resumes from the dragged position. Edge
+// blur/fade overlays copy live's .blur--left/--right (only >=1280).
+// Logos are eager (not lazy) so they always paint; fill is #010202
+// in the SVG assets. alt="" + aria-hidden clones match live's
+// inline-SVG accessible-name equivalent.
+function LogoMarquee() {
+  const [clones, setClones] = useState(5);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef({ activeMs: 0, lastT: 0, dragOffset: 0, dragging: false, startX: 0, startOffset: 0, clones: 5 });
+  useEffect(() => {
+    const onResize = () => {
+      const w = window.innerWidth;
+      const n = w < 640 ? 2 : w < 1600 ? 4 : 5;
+      stateRef.current.clones = n;
+      setClones(n);
+    };
+    onResize();
+    window.addEventListener("resize", onResize);
+    let raf = 0;
+    const tick = (t: number) => {
+      const st = stateRef.current;
+      const track = trackRef.current;
+      if (st.lastT && !st.dragging) st.activeMs += Math.min(t - st.lastT, 100);
+      st.lastT = t;
+      if (track && track.firstElementChild) {
+        const pitch = (track.firstElementChild as HTMLElement).getBoundingClientRect().width;
+        if (pitch > 0) {
+          const seg = Math.floor(st.activeMs / 8000);
+          const frac = Math.min((st.activeMs % 8000) / 7200, 1);
+          const pos = (seg + frac) * pitch + st.dragOffset;
+          const total = pitch * 15;
+          const wrapped = ((pos % total) + total) % total;
+          track.style.transform = `translateX(${-(pitch * st.clones + wrapped)}px)`;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  const slides = [
+    ...CLIENT_LOGOS.slice(-clones).map((src) => ({ src, clone: true })),
+    ...CLIENT_LOGOS.map((src) => ({ src, clone: false })),
+    ...CLIENT_LOGOS.slice(0, clones).map((src) => ({ src, clone: true })),
+  ];
+  return (
+    <div
+      className="logo-marquee home-logo-marquee"
+      onPointerDown={(e) => {
+        const st = stateRef.current;
+        st.dragging = true;
+        st.startX = e.clientX;
+        st.startOffset = st.dragOffset;
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={(e) => {
+        const st = stateRef.current;
+        if (st.dragging) st.dragOffset = st.startOffset + (st.startX - e.clientX);
+      }}
+      onPointerUp={() => { stateRef.current.dragging = false; }}
+      onPointerCancel={() => { stateRef.current.dragging = false; }}
+    >
+      <style>{`
+        .home-logo-marquee { position: relative; padding: 0; margin: 0 auto -20px; width: 100%; height: 80px; cursor: grab; touch-action: pan-y; }
+        .home-logo-marquee:active { cursor: grabbing; }
+        .home-logo-marquee .logo-marquee-track { gap: 0; align-items: stretch; animation: none; will-change: transform; }
+        .home-logo-slide { flex: 0 0 50vw; display: flex; align-items: center; justify-content: center; padding: 20px 8px; box-sizing: border-box; }
+        .home-logo-slide img { width: 128px; height: 40px; object-fit: contain; display: block; }
+        .home-logo-marquee .blur { display: none; height: 100%; pointer-events: none; position: absolute; top: 0; width: 240px; z-index: 20; }
+        .home-logo-marquee .blur--right { right: -40px; }
+        .home-logo-marquee .blur--left { left: -40px; transform: rotate(180deg); }
+        @media (min-width: 640px) { .home-logo-slide { flex-basis: 33.333vw; } }
+        @media (min-width: 768px) { .home-logo-slide { flex-basis: 28.571vw; } }
+        @media (min-width: 1024px) {
+          .home-logo-marquee { height: 96px; }
+          .home-logo-slide { padding: 20px 16px; }
+          .home-logo-slide img { width: 144px; height: 56px; }
+        }
+        @media (min-width: 1280px) {
+          .home-logo-marquee { width: 93.75%; }
+          .home-logo-slide { flex-basis: 23.438vw; }
+          .home-logo-marquee .blur { display: block; }
+          .home-logo-marquee .blur div { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: var(--index); -webkit-mask: linear-gradient(90deg, transparent calc(var(--index) * 20%), #000 calc((var(--index) + 1) * 20%), #000 calc((var(--index) + 2) * 20%), transparent calc((var(--index) + 3) * 20%)); mask: linear-gradient(90deg, transparent calc(var(--index) * 20%), #000 calc((var(--index) + 1) * 20%), #000 calc((var(--index) + 2) * 20%), transparent calc((var(--index) + 3) * 20%)); -webkit-backdrop-filter: blur(calc(var(--index, 0) * 2px)); backdrop-filter: blur(calc(var(--index, 0) * 2px)); }
+        }
+        @media (min-width: 1600px) { .home-logo-slide { flex-basis: 18.75vw; } }
+      `}</style>
+      <div className="blur blur--left" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (<div key={i} style={{ "--index": i } as CSSProperties} />))}
+      </div>
+      <div className="blur blur--right" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (<div key={i} style={{ "--index": i } as CSSProperties} />))}
+      </div>
+      <div className="logo-marquee-track" ref={trackRef}>
+        {slides.map((slide, i) => (
+          <div key={`${slide.src}-${i}`} className="home-logo-slide" aria-hidden={slide.clone || undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slide.src} alt="" loading="eager" draggable={false} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const [andyOpen, setAndyOpen] = useState(false);
@@ -89,6 +272,24 @@ export default function Home() {
   // after 2s if it is still paused. All attempts are no-ops once the
   // video is playing; a rejected promise is swallowed. The hero has no
   // pause control, so nothing here can fight the user.
+  // R57 H: React hydration strips the pre-paint data-os attribute
+  // from <html> (not in JSX); re-set it post-hydration so the scoop
+  // OS switch persists. The inline script in layout.tsx covers
+  // first paint, this covers everything after.
+  useEffect(() => {
+    try {
+      const ua = navigator.userAgent || "";
+      const plat =
+        (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
+        navigator.platform ||
+        "";
+      const win = /windows/i.test(plat) || /win32|win64|windows/i.test(ua);
+      document.documentElement.setAttribute("data-os", win ? "windows" : "other");
+    } catch {
+      /* detection unavailable: non-Windows offset applies */
+    }
+  }, []);
+
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = heroVideoRef.current;
@@ -157,12 +358,15 @@ export default function Home() {
       // a fixed 16.7ms step stalls for seconds at ~5fps.
       const dt = lastT ? Math.min(t - lastT, 100) : 16.7;
       lastT = t;
-      const hw = window.innerWidth / 2;
-      const hh = window.innerHeight / 2;
-      const nx = Math.max(-1, Math.min(1, (mx - hw) / hw));
-      const ny = Math.max(-1, Math.min(1, (my - hh) / hh));
-      const tx = nx * 9.6;
-      const ty = ny * (ny < 0 ? 3.75 : 5.0);
+      // R57 J: live's law is a fixed gain on the pixel distance from
+      // the viewport centre at EVERY width — dx = ±0.01*(mouseX-W/2),
+      // dy = ±0.01*(mouseY-H/2), sign alternating per photo (F supp4:
+      // 1536 left60 -7.08/q1 -3.84/q3 +3.84/right +7.08; 375 ±1.27;
+      // dy +2.8 at +280px). The old fixed-amplitude normalisation
+      // (9.6px at the edge) was 25% too strong at 1536 and ~5x at 375;
+      // it only coincided with live at 1920.
+      const tx = 0.01 * (mx - window.innerWidth / 2);
+      const ty = 0.01 * (my - window.innerHeight / 2);
       // tau 45ms: ~96% of the way in 150ms, settled by 300ms (live).
       const k = 1 - Math.exp(-dt / 45);
       cx += (tx - cx) * k;
@@ -201,7 +405,25 @@ export default function Home() {
     if (!el) return;
     const card = el.querySelector<HTMLElement>(".blog-slide");
     const step = card ? card.getBoundingClientRect().width : 528;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    // R57 J: step between live's snap positions (multiples of the
+    // pitch, clamped to maxScroll), not a blind ±pitch scrollBy.
+    // From the end clamp at 1920 (scrollLeft 1848, pitch 528) a
+    // scrollBy(-528) lands at 1320 and mandatory snap pulled it to
+    // 1056 — a 792px jump skipping live's 1584 stop (card x -968).
+    // Live prev-from-end: -1232 -> -968 -> -440 -> 88 -> 616.
+    const max = el.scrollWidth - el.clientWidth;
+    const cur = el.scrollLeft;
+    let target: number;
+    if (dir > 0) {
+      target = Math.min(max, (Math.floor(cur / step + 0.01) + 1) * step);
+    } else {
+      target = Math.max(0, (Math.ceil(cur / step - 0.01) - 1) * step);
+      // From the end clamp the previous stop is the last pitch
+      // multiple below max, which the formula above already gives
+      // (1848 -> ceil(3.5-0.01)-1 = 3 -> 1584). Guard float dust:
+      if (cur >= max - 1 && target >= max) target = Math.floor((max - 1) / step) * step;
+    }
+    el.scrollTo({ left: target, behavior: "smooth" });
   };
 
   return (
@@ -307,9 +529,21 @@ export default function Home() {
           #showreel.hero h1 br { display: inline; }
           #showreel .hero-actions { position: relative; margin-top: 10px; padding: 4px 12px 12px; gap: 0; border-radius: 0 0 12px 12px; align-items: center; }
           #showreel .hero-meet-group { display: none; }
-          #showreel .hero-h1-scoop, #showreel .hero-actions-scoop { display: block; position: absolute; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
-          #showreel .hero-h1-scoop { top: 1px; right: 1px; transform: translate(100%, -40px); }
-          #showreel .hero-actions-scoop { display: none; }
+          /* R57 H: side block/scoops below lg (live w-20 h-40 block,
+             scoops at copy-relative -77/-35, top 159) and the actions
+             scoops (right scoop top +3, bottom scoop lg:hidden). */
+          #showreel .hero-side-block { display: block; position: absolute; left: -68px; top: 0; width: 80px; height: 160px; background: var(--surface); }
+          #showreel .hero-side-scoop { display: block; position: absolute; top: 159px; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
+          #showreel .hero-side-scoop-l { left: -77px; }
+          #showreel .hero-side-scoop-r { left: -35px; }
+          #showreel .hero-h1-scoop, #showreel .hero-actions-scoop, #showreel .hero-actions-bottom-scoop { display: block; position: absolute; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
+          /* R57 H: live H1 scoop is w-9 h-9 (36px) below lg. */
+          #showreel .hero-h1-scoop { width: 36px; height: 36px; top: -3px; right: 1px; transform: translate(100%, -36px); }
+          #showreel .hero-actions-scoop { top: 3px; right: 1px; transform: translateX(100%); }
+          #showreel .hero-actions-bottom-scoop { left: 11px; bottom: 1px; transform: translateY(100%); }
+          /* R57 H: View pill was +5.5px wide at 375/768; same
+             font-compensated padding as desktop (17.23px). */
+          #showreel .hero-actions .gooey-pill { padding: 8px 17.23px; }
         }
         @media (min-width: 768px) and (max-width: 1023px) {
           #showreel.hero h1 { padding-top: 56px; padding-bottom: 4px; }
@@ -321,14 +555,23 @@ export default function Home() {
           #showreel.hero h1 { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; filter: url(#goo); padding-top: 56px; padding-bottom: 4px; }
           #showreel.hero h1 .h1-line { display: inline; position: relative; top: -0.125em; }
           #showreel.hero h1 br { display: inline; }
-          #showreel .hero-actions { position: relative; padding: 12px 21.3px 20px 20px; gap: 28px; border-radius: 0 0 16px 16px; align-items: center; }
+          #showreel .hero-actions { position: relative; padding: 12px 30.46px 20px 20px; gap: 28px; border-radius: 0 0 16px 16px; align-items: center; }
           #showreel .hero-actions .gooey-pill { font-size: 16px; font-weight: 400; padding: 8px 17.23px; }
           #showreel .hero-actions .gooey-chip { width: 36px; height: 36px; }
-          #showreel .hero-actions .text-link { font-weight: 400; line-height: 24px; display: inline-flex; align-items: center; white-space: nowrap; padding: 4px 12px 4px 0; }
+          #showreel .hero-actions .text-link { font-weight: 400; line-height: 24px; display: inline-flex; align-items: center; white-space: nowrap; padding: 4px 8px 4px 0; }
           #showreel .hero-meet-group { display: inline-flex; align-items: center; }
+          /* R57 H: side block/scoops at lg (live block 176x160 at
+             copy-relative -156, scoops -69/-27 top 159). */
+          #showreel .hero-side-block { display: block; position: absolute; left: -156px; top: 0; width: 176px; height: 160px; background: var(--surface); }
+          #showreel .hero-side-scoop { display: block; position: absolute; top: 159px; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
+          #showreel .hero-side-scoop-l { left: -69px; }
+          #showreel .hero-side-scoop-r { left: -27px; }
           #showreel .hero-h1-scoop, #showreel .hero-actions-scoop { display: block; position: absolute; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
           #showreel .hero-h1-scoop { top: 1px; right: 1px; transform: translate(100%, -40px); }
-          #showreel .hero-actions-scoop { top: 17px; right: 1px; transform: translateX(100%); }
+          /* R57 H: live OS switch at lg: non-Windows lg:top-4 -mt-px
+             = +15, Windows lg:top-3 -mt-px = +11. */
+          #showreel .hero-actions-scoop { top: 15px; right: 1px; transform: translateX(100%); }
+          html[data-os="windows"] #showreel .hero-actions-scoop { top: 11px; }
         }
         section.testimonial { padding-top: 0; padding-bottom: 80px; }
         @media (min-width: 1024px) { section.testimonial { padding-bottom: 96px; } }
@@ -437,7 +680,12 @@ export default function Home() {
                   display: "inline-flex",
                   alignItems: "center",
                   borderRadius: 999,
-                  padding: "6px 25.6px 6px 6px",
+                  padding: "6px 32px 6px 6px",
+                  /* R57 H: live pr-8 (32px); fixed 255.5px width
+                     absorbs the wider replica text so the pill
+                     box/x stay exact. */
+                  width: 255.5,
+                  boxSizing: "border-box",
                   background: "#ffffff",
                   fontSize: 16,
                   fontWeight: 400,
@@ -460,7 +708,7 @@ export default function Home() {
                     borderRadius: "50%",
                     overflow: "hidden",
                     flexShrink: 0,
-                    background: "#4b5563",
+                    background: "#010202",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -470,11 +718,14 @@ export default function Home() {
                     <path d="M384 256L0 32v448l384-224z" />
                   </svg>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={ANDY_PHOTO} alt="Shape April 2022 HR 186" width={56} height={56} style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                  <picture>
+                    <source type="image/webp" srcSet={`${ANDY_PHOTO} 200w`} sizes="100vw" />
+                    <img src={ANDY_PHOTO} srcSet={`${ANDY_PHOTO} 200w`} sizes="100vw" alt="Shape April 2022 HR 186" width={200} height={200} loading="lazy" style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                  </picture>
                 </span>
-                <span className="andy-text" style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                <span className="andy-text" style={{ display: "flex", flexDirection: "column", lineHeight: 1.25, whiteSpace: "nowrap", flexShrink: 0 }}>
                   <span>Hear from Andy</span>
-                  <span style={{ fontWeight: 300, color: "#9ca3af" }}>Co-Founder of Shape</span>
+                  <span style={{ fontWeight: 300, color: "rgb(52, 53, 53)" }}>Co-Founder of Shape</span>
                 </span>
               </a>
             </div>
@@ -533,11 +784,11 @@ export default function Home() {
                       blank. The z-indexes lift every line's text
                       above all three fragment backgrounds, exactly
                       as on live. */}
-                  <span className="h1-line" style={{ position: "relative", zIndex: 2 }}>A web design and</span>
+                  <span className="h1-line" style={{ position: "relative", zIndex: 2 }}>A web design and<span style={{ fontSize: 0 }}>{"\u00a0\u00a0"}</span></span>
                   <br />
-                  <span className="h1-line" style={{ position: "relative", zIndex: 1 }}>branding agency</span>
+                  <span className="h1-line" style={{ position: "relative", zIndex: 1 }}>branding agency<span style={{ fontSize: 0 }}>{"\u00a0\u00a0"}</span></span>
                   <br />
-                  <span className="h1-line" style={{ position: "relative", zIndex: 0 }}>in Manchester</span>
+                  <span className="h1-line" style={{ position: "relative", zIndex: 0 }}>in Manchester<span style={{ fontSize: 0 }}>{"\u00a0\u00a0"}</span></span>
                 </h1>
                 <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
                   <defs>
@@ -558,13 +809,17 @@ export default function Home() {
                     after it — the replica's old link carried the arrow
                     inside, 129.9px wide. The group below reproduces
                     live's structure (link + arrow, no gap). */}
-                <span className="hero-meet-group">
+                <span className="hero-meet-group meet-group">
                   <a href="/meet-the-team/" className="text-link">
                     Meet the team
                   </a>
-                  <ArrowIcon style={{ marginTop: 2 }} />
+                  <MeetArrowPair style={{ marginTop: 2 }} />
                 </span>
                 <svg className="hero-actions-scoop" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+                </svg>
+                {/* R57 H: live bottom scoop below lg only (lg:hidden). */}
+                <svg className="hero-actions-bottom-scoop" viewBox="0 0 100 100" aria-hidden="true">
                   <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
                 </svg>
               </div>
@@ -596,13 +851,16 @@ export default function Home() {
                 space nodes bracketed by <!-- --> comments. */}
             <div>
               <h2 className="statement-text">
-                An independent <a href="https://madebyshape.co.uk/web-design/" target="_blank" rel="noreferrer noopener">web design</a> and <a href="https://madebyshape.co.uk/branding/" target="_blank" rel="noreferrer noopener">branding agency</a> in Manchester set up in 2010 who care, build relationships, have industry experience, and win awards.
+                An independent <a href="/web-design/" target="_blank" rel="noreferrer noopener">web design</a> and <a href="/branding/" target="_blank" rel="noreferrer noopener">branding agency</a> in Manchester set up in 2010 who care, build relationships, have industry experience, and win awards.
               </h2>
               <div className="statement-actions">
                 <GooeyButton href="/about/">About Shape</GooeyButton>
-                <a href="/meet-the-team/" className="text-link">
-                  Meet the Team <ArrowIcon style={{ verticalAlign: "-1px", marginLeft: 2 }} />
-                </a>
+                <span className="statement-meet-group meet-group">
+                  <a href="/meet-the-team/" className="text-link">
+                    Meet the Team
+                  </a>
+                  <MeetArrowPair style={{ marginTop: 2 }} />
+                </span>
               </div>
             </div>
           </div>
@@ -630,47 +888,7 @@ export default function Home() {
           inlines the SVGs; the rendered 144x56 contain-fit box is
           identical). Home-scoped classes only — .logo-marquee is
           shared with /about/ and /web-design/. */}
-      <div className="logo-marquee home-logo-marquee">
-        <style>{`
-          /* Live Swiper config (read from the live instance):
-             speed 8000ms per slide, autoplay delay 0, linear,
-             slidesPerView 3 @640 / 3.5 @768+1024 / 4 @1280+1400 /
-             5 @1600, outer xl:w-15/16. So one pitch takes 8s
-             (45px/s at 1920, pitch 360) and the 15-pitch loop
-             below takes 120s at every width. */
-          .home-logo-marquee { padding: 0; margin: 0 auto -20px; width: 100%; height: 80px; }
-          .home-logo-marquee .logo-marquee-track { gap: 0; align-items: stretch; animation: home-logo-marquee 120s linear infinite; }
-          .home-logo-slide { flex: 0 0 33.333vw; display: flex; align-items: center; justify-content: center; padding: 20px 8px; box-sizing: border-box; }
-          .home-logo-slide img { width: 128px; height: 40px; object-fit: contain; display: block; }
-          @keyframes home-logo-marquee { from { transform: translateX(-166.667vw); } to { transform: translateX(-666.667vw); } }
-          @media (min-width: 768px) {
-            .home-logo-slide { flex-basis: 28.571vw; }
-            @keyframes home-logo-marquee { from { transform: translateX(-142.857vw); } to { transform: translateX(-571.429vw); } }
-          }
-          @media (min-width: 1024px) {
-            .home-logo-marquee { height: 96px; }
-            .home-logo-slide { padding: 20px 16px; }
-            .home-logo-slide img { width: 144px; height: 56px; }
-          }
-          @media (min-width: 1280px) {
-            .home-logo-marquee { width: 93.75%; }
-            .home-logo-slide { flex-basis: 23.438vw; }
-            @keyframes home-logo-marquee { from { transform: translateX(-117.188vw); } to { transform: translateX(-468.75vw); } }
-          }
-          @media (min-width: 1600px) {
-            .home-logo-slide { flex-basis: 18.75vw; }
-            @keyframes home-logo-marquee { from { transform: translateX(-93.75vw); } to { transform: translateX(-375vw); } }
-          }
-        `}</style>
-        <div className="logo-marquee-track">
-          {[...CLIENT_LOGOS.slice(-5), ...CLIENT_LOGOS, ...CLIENT_LOGOS.slice(0, 5)].map((src, i) => (
-            <div key={i} className="home-logo-slide">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" />
-            </div>
-          ))}
-        </div>
-      </div>
+      <LogoMarquee />
 
       {/* ---------- WORK ---------- */}
       <section id="work">
@@ -705,6 +923,10 @@ export default function Home() {
             .work-head-mobile .work-head { margin-bottom: 0; gap: 12px; }
             .work-head-mobile .section-label { font-size: 14px; font-weight: 300; line-height: 21px; padding-top: 0; margin-bottom: 0; }
             .work-head-mobile .work-title { max-width: 384px; }
+            /* R57 I: Like-tile badge rendered widths (live). */
+            .like-badge { width: 149.31px; height: 39.94px; aspect-ratio: 400 / 107; }
+            @media (min-width: 768px) { .like-badge { width: 161.45px; height: 43.19px; } }
+            @media (min-width: 1280px) { .like-badge { width: 193.8px; height: 51.83px; } }
             .work-col-right .work-head { display: none; }
             @media (min-width: 1024px) {
               #work { padding-top: 96px; }
@@ -767,7 +989,7 @@ export default function Home() {
                 >
                   <h2
                     className="like-h2"
-                    style={{ fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                    style={{ fontWeight: 400, letterSpacing: "-0.025em", lineHeight: 1, margin: "0 0 20px" }}
                   >
                     Like what <br /> you see?
                   </h2>
@@ -776,17 +998,30 @@ export default function Home() {
                     href={GOOGLE_MAPS_PLACE}
                     target="_blank"
                     rel="noreferrer noopener"
-                    style={{ display: "block", marginTop: 12, marginBottom: -12 }}
+                    style={{ display: "block", marginTop: 12, marginBottom: -11.55 }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={GOOGLE_REVIEWS_BADGE}
-                      alt="Google reviews badge"
-                      width={400}
-                      height={108}
-                      loading="lazy"
-                      style={{ width: 193.8, height: "auto", display: "block" }}
-                    />
+                    {/* R57 I: live badge is a picture with a single
+                        400w candidate, sizes 100vw (natural reads
+                        viewport-sized), and its rendered width
+                        follows the tile content: 149.31 below md
+                        (button width), 161.45 at md/lg (heading
+                        width), 193.8 at xl. Widths in the work
+                        <style> (.like-badge). */}
+                    <picture>
+                      <source type="image/webp" srcSet={`${GOOGLE_REVIEWS_BADGE} 400w`} sizes="100vw" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className="like-badge"
+                        src={GOOGLE_REVIEWS_BADGE}
+                        srcSet={`${GOOGLE_REVIEWS_BADGE} 400w`}
+                        sizes="100vw"
+                        alt="Google reviews badge"
+                        width={400}
+                        height={107}
+                        loading="lazy"
+                        style={{ display: "block" }}
+                      />
+                    </picture>
                   </a>
                 </div>
               </div>
@@ -810,7 +1045,7 @@ export default function Home() {
                 >
                   <h2
                     className="like-h2"
-                    style={{ fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                    style={{ fontWeight: 400, letterSpacing: "-0.025em", lineHeight: 1, margin: "0 0 20px" }}
                   >
                     Like what <br /> you see?
                   </h2>
@@ -819,17 +1054,30 @@ export default function Home() {
                     href={GOOGLE_MAPS_PLACE}
                     target="_blank"
                     rel="noreferrer noopener"
-                    style={{ display: "block", marginTop: 12, marginBottom: -12 }}
+                    style={{ display: "block", marginTop: 12, marginBottom: -11.55 }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={GOOGLE_REVIEWS_BADGE}
-                      alt="Google reviews badge"
-                      width={400}
-                      height={108}
-                      loading="lazy"
-                      style={{ width: 193.8, height: "auto", display: "block" }}
-                    />
+                    {/* R57 I: live badge is a picture with a single
+                        400w candidate, sizes 100vw (natural reads
+                        viewport-sized), and its rendered width
+                        follows the tile content: 149.31 below md
+                        (button width), 161.45 at md/lg (heading
+                        width), 193.8 at xl. Widths in the work
+                        <style> (.like-badge). */}
+                    <picture>
+                      <source type="image/webp" srcSet={`${GOOGLE_REVIEWS_BADGE} 400w`} sizes="100vw" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className="like-badge"
+                        src={GOOGLE_REVIEWS_BADGE}
+                        srcSet={`${GOOGLE_REVIEWS_BADGE} 400w`}
+                        sizes="100vw"
+                        alt="Google reviews badge"
+                        width={400}
+                        height={107}
+                        loading="lazy"
+                        style={{ display: "block" }}
+                      />
+                    </picture>
                   </a>
                 </div>
               </div>
@@ -915,8 +1163,11 @@ export default function Home() {
                       // 15px/600 + 14px text made it 246.1 wide);
                       // padding-right tuned from live's 32px so the
                       // wider Space Grotesk text lands on live's width
-                      // (same compensation as the hero pill).
-                      padding: "6px 25.61px 6px 6px",
+                      // (same compensation as the hero pill). R57 I:
+                      // live pr-8 (32px) + fixed 252.13px width.
+                      padding: "6px 32px 6px 6px",
+                      width: 252.13,
+                      boxSizing: "border-box",
                       fontSize: 16,
                       fontWeight: 400,
                       lineHeight: 1.25,
@@ -947,16 +1198,21 @@ export default function Home() {
                       <svg width="12" height="12" viewBox="0 0 384 512" fill="#ffffff" aria-hidden="true" style={{ position: "relative", zIndex: 1 }}>
                         <path d="M384 256L0 32v448l384-224z" />
                       </svg>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={ANDY_PHOTO} alt="Andy" width={56} height={56} style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                      {/* R57 I: live alt + picture/srcset (200w,
+                          sizes 100vw), as the hero pill. */}
+                      <picture>
+                        <source type="image/webp" srcSet={`${ANDY_PHOTO} 200w`} sizes="100vw" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={ANDY_PHOTO} srcSet={`${ANDY_PHOTO} 200w`} sizes="100vw" alt="Shape April 2022 HR 186" width={200} height={200} loading="lazy" style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                      </picture>
                     </span>
-                    <span className="andy-text" style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                    <span className="andy-text" style={{ display: "flex", flexDirection: "column", lineHeight: 1.25, whiteSpace: "nowrap", flexShrink: 0 }}>
                       <span>Hear from Andy</span>
-                      <span style={{ fontWeight: 300, color: "#9ca3af" }}>Co-founder of Shape</span>
+                      <span style={{ fontWeight: 300, color: "rgb(52, 53, 53)" }}>Co-founder of Shape</span>
                     </span>
                   </a>
                 </div>
-                <div className="svc-right-col" style={{ flex: "1 1 480px", minWidth: 0 }}>
+                <div className="svc-right-col" style={{ minWidth: 0 }}>
                   {/* Live service rows (round 15): each service is a full-
                       width image LINK — a hover-expanding thumbnail (80px
                       on mobile, 144px at md, hidden until hover at lg)
@@ -971,13 +1227,24 @@ export default function Home() {
                        (pitch 209, no border on the row itself); the
                        replica's border-bottom made each row 209.
                        Shadow paints the divider in the 1px margin. */
-                    .svc-row { border-bottom: 0; box-shadow: 0 1px 0 var(--divider-dark); margin-bottom: 1px; }
-                    .svc-thumb { width: 80px; height: 64px; flex-shrink: 0; border-radius: 12px; overflow: hidden; position: relative; }
+                    /* R57 I: live row hover (lg+): hovered row
+                       opacity 1, siblings 0.3, 0.9s house easing;
+                       thumb width 0.7s house, thumb fade 0.9s house.
+                       Verified live at 1024 (dim+thumb+name shift;
+                       lime cursor circle itself is xl-only). */
+                    .svc-row { border-bottom: 0; box-shadow: 0 1px 0 var(--divider-dark); margin-bottom: 1px; transition: opacity 0.9s cubic-bezier(0.135, 0.9, 0.15, 1); }
+                    @media (min-width: 1024px) {
+                      .svc-right-col:hover .svc-row, .svc-right-col:focus-within .svc-row { opacity: 0.3; }
+                      .svc-right-col .svc-row:hover, .svc-right-col .svc-row:focus-visible { opacity: 1; }
+                    }
+                    .svc-thumb { width: 80px; height: 64px; flex-shrink: 0; border-radius: 12px; overflow: hidden; position: relative; transition: width 0.7s cubic-bezier(0.135, 0.9, 0.15, 1); }
                     .svc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
                     @media (min-width: 768px) { .svc-thumb { width: 144px; height: 112px; } }
                     @media (min-width: 1024px) {
-                      .svc-thumb { width: 0; border-radius: 16px; transition: width 0.7s ease; }
-                      .svc-thumb img { opacity: 0; transition: opacity 0.3s ease; }
+                      .svc-thumb { width: 0; border-radius: 16px; }
+                      .svc-thumb img { opacity: 0; transition: opacity 0.9s cubic-bezier(0.135, 0.9, 0.15, 1); }
+                    }
+                    @media (min-width: 1024px) {
                       .svc-row:hover .svc-thumb, .svc-row:focus-visible .svc-thumb { width: 144px; }
                       .svc-row:hover .svc-thumb img, .svc-row:focus-visible .svc-thumb img { opacity: 1; }
                     }
@@ -988,10 +1255,18 @@ export default function Home() {
                        leading-tighter 1.15 (154.6px box at 134.4px
                        font), not 1.05. */
                     @media (min-width: 1800px) { .svc-thumb { height: 160px; } }
-                    .svc-name { display: block; font-size: 8vw; line-height: 1.15; letter-spacing: -0.025em; font-weight: 400; color: #ffffff; transform: translateX(24px); transition: transform 0.2s ease; }
+                    /* R57 I: live name wrapper is translate-x-6 below
+                       lg, 0 at lg+, lg group-hover translate-x-6;
+                       transition transform 0.9s house with 0.1s delay.
+                       Row gap is 0 (the 24px is this transform only) —
+                       the old flex gap 24 added a second +24 inset at
+                       rest and on hover at every width. */
+                    .svc-name { display: block; font-size: 8vw; line-height: 1.15; letter-spacing: -0.025em; font-weight: 400; color: #ffffff; transform: translateX(24px); transition: transform 0.9s cubic-bezier(0.135, 0.9, 0.15, 1) 0.1s; }
                     @media (min-width: 1024px) {
                       .svc-name { font-size: 7vw; transform: none; }
-                      .svc-row:hover .svc-name { transform: translateX(24px); }
+                    }
+                    @media (min-width: 1024px) {
+                      .svc-row:hover .svc-name, .svc-row:focus-visible .svc-name { transform: translateX(24px); }
                     }
                     @media (min-width: 1920px) { .svc-name { font-size: 7vw; } }
                     /* R56 L (sweep fix): live's services panel is
@@ -1017,25 +1292,46 @@ export default function Home() {
                        is 16px/300 lh24 — the replica's 17px/29.75px
                        paragraph + 24px margin made the head 154px
                        tall vs live's 140px (panel +14px). */
-                    #services .expertise-intro p { font-size: 16px; line-height: 28px; margin-bottom: 20px; }
-                    #services .expertise-label { font-weight: 300; line-height: 24px; }
+                    /* R57 I: live para/label are Oldschool (Space
+                       Grotesk stack), -0.4px tracking. */
+                    #services .expertise-intro p { font-family: var(--font-display), "Space Grotesk", Inter, sans-serif; font-size: 16px; line-height: 28px; letter-spacing: -0.4px; margin-bottom: 20px; }
+                    #services .expertise-label { font-family: var(--font-display), "Space Grotesk", Inter, sans-serif; font-weight: 300; line-height: 24px; letter-spacing: -0.4px; }
                     /* R56 P: below lg live's label is 14/300 lh21 and
                        the H2 sits 30.5px below the label top (21 + ~9.5
                        gap); intro rows gap 20 (H2 mb-5). Head was
                        304/260 tall vs live 288/244 at 375/768. */
                     @media (max-width: 1023px) {
                       #services .expertise-head { gap: 9.5px; }
-                      #services .expertise-label { font-size: 14px; line-height: 21px; }
+                      /* Live label text sits 1.5px below the panel
+                         padding edge below lg. */
+                      #services .expertise-label { font-size: 14px; line-height: 21px; padding-top: 1.5px; }
                       #services .expertise-intro { gap: 20px; }
+                      /* R57 I: live below lg the rows come first
+                         (order-1) and the Andy pill after them
+                         (48px below the last row); the replica put
+                         the pill column first, pushing rows ~100px
+                         down (gap after See-all ~140 vs live 40) and
+                         shortening the panel. Stack in live order. */
+                      #services .svc-flex { flex-direction: column; gap: 48px; }
+                      #services .svc-right-col { order: 1; flex: none; width: 100%; }
+                      #services .svc-left-col { order: 2; flex: none; }
+                    }
+                    /* R57 I: live para column is 434px wide at 768. */
+                    @media (min-width: 768px) and (max-width: 1023px) {
+                      #services .expertise-intro > div { max-width: 434px; }
                     }
                     @media (min-width: 1280px) {
                       #services .expertise-intro p { font-size: 18px; }
                     }
                     .svc-flex { gap: 32px; }
                     .svc-left-col { flex: 0 0 280px; }
+                    .svc-right-col { flex: 1 1 480px; }
                     @media (min-width: 1024px) {
                       #services .expertise-head { margin-left: 0; margin-right: 0; gap: 0; grid-template-columns: calc((100vw - 48px) * 0.3125) 1fr; }
-                      #services .expertise-intro { grid-template-columns: 1fr calc((100vw - 48px) * 0.2578125 - 24px); }
+                      /* R57 I: live at 1024 intro is h2 353.44 +
+                         24 gap + para 269.56 (para = 27.625% of the
+                         976 outer content box). */
+                      #services .expertise-intro { grid-template-columns: 1fr calc((100vw - 48px) * 0.27625); gap: 24px; }
                       .svc-flex { gap: 0; }
                       .svc-left-col { flex-basis: calc((100vw - 48px) * 0.3125 - 12px); }
                       .svc-right-col { padding-left: 12px; }
@@ -1061,12 +1357,17 @@ export default function Home() {
                     <a
                       key={s.title}
                       href={s.href}
-                      className="expertise-row svc-row"
-                      style={{ display: "flex", alignItems: "center", gap: 24, textDecoration: "none" }}
+                      className="expertise-row svc-row js-cursor-trigger-drag"
+                      style={{ display: "flex", alignItems: "center", gap: 0, textDecoration: "none" }}
                     >
                       <span className="svc-thumb">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={s.image} alt={SERVICE_ALTS[s.title] ?? s.title} loading="lazy" />
+                        {/* R57 I: live thumb is a picture with a
+                            single 400w candidate, sizes 100vw. */}
+                        <picture>
+                          <source type="image/webp" srcSet={`${s.image} 400w`} sizes="100vw" />
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={s.image} srcSet={`${s.image} 400w`} sizes="100vw" alt={SERVICE_ALTS[s.title] ?? s.title} loading="lazy" />
+                        </picture>
                       </span>
                       <span className="svc-name">{s.title}</span>
                     </a>
@@ -1128,16 +1429,55 @@ export default function Home() {
              wrapper padding + cloned fragment padding scale with
              font size (12.5/6.5 at 48px). */
           .testi-col { top: 4px; left: 8px; width: max-content; max-width: calc(100% - 16px) !important; }
-          .testi-quote-icon { top: 14px; left: 14px; width: 24px; height: 24px; }
+          /* R57 J: play circle live geometry — 56x56 at +24/+24 below
+             md (x40 at 375), 64x64 at +24 at md, 64x64 at +40 at lg+
+             (replica was 64x64 at +40 everywhere). Icon 12px below
+             md, 16px at md+. */
+          .testi-play-link { padding: 24px; }
+          .testi-play-circle { width: 56px; height: 56px; }
+          .testi-play-circle svg { width: 12px; height: 12px; }
+          @media (min-width: 768px) {
+            .testi-play-circle { width: 64px; height: 64px; }
+            .testi-play-circle svg { width: 16px; height: 16px; }
+          }
+          @media (min-width: 1024px) { .testi-play-link { padding: 40px; } }
+          /* R57 J: author chip live geometry — 196.34x60 below lg,
+             243.33x80 at lg+ (replica 234.5x61.5 / 258.5x80). Name
+             16/20 ls-0.4, role 12/15 below lg and 14/17.5 at lg+
+             (replica role was 14/17.5 everywhere, no tracking).
+             Letter-spacing is font-compensated (-0.62px) so the
+             wider Inter role text lands on live's container width
+             (128.34 / 151.33) inside the fixed chip. */
+          .testi-chip { width: 196.34px; height: 60px; }
+          .testi-chip-name { font-size: 16px; line-height: 20px; letter-spacing: -0.62px; }
+          .testi-chip-role { font-size: 12px; line-height: 15px; letter-spacing: -0.62px; }
+          @media (min-width: 1024px) {
+            .testi-chip { width: 243.33px; height: 80px; }
+            .testi-chip-role { font-size: 14px; line-height: 17.5px; }
+          }
+          /* R57 J: quote column width font-compensated to live's
+             measured box (316.08 / 417.42@768 / 526.78@1024 /
+             628.14@1450; replica was 631.8 at desktop). The gooey
+             fragment ink/padding is unchanged; only the column box
+             stops at live's width. */
+          .testi-quote-wrap { width: 316.08px; }
+          @media (min-width: 768px) { .testi-quote-wrap { width: 417.42px; } }
+          @media (min-width: 1024px) { .testi-quote-wrap { width: 526.78px; } }
+          @media (min-width: 1450px) { .testi-quote-wrap { width: 628.14px; } }
+          .testi-quote-icon { top: 20px; left: 12px; width: 20px; height: 20px; }
           .testi-quote-wrap { height: 92px; padding-top: 6.25px; font-size: 24px; line-height: 24px; }
           .testi-quote-frag { padding: 3.25px 0; }
           .testi-line-1 { padding-left: 56px; padding-right: 12px; }
+          /* R57 J: live lines are forced <br> lines; Space Grotesk ink is wider, so nowrap keeps each fragment on one line (overflowing the compensated wrap width to live\u2019s fragment edge) instead of wrapping "ever" at 375. */
+          .testi-line-1, .testi-line-2, .testi-line-3 { white-space: nowrap; }
           .testi-line-2, .testi-line-3 { padding-left: 12px; padding-right: 12px; }
           .testi-chip { gap: 8px; padding: 12px; margin-top: -7px; }
-          .testi-chip-photo { width: 36px; height: 36px; }
+          .testi-chip-photo { width: 36px; height: 36px; flex-shrink: 0; }
+          .testi-chip-scoop { top: 6px; }
+          html[data-os="other"] .testi-chip-scoop { top: 10px; }
           @media (min-width: 768px) {
             .testi-col { top: 28px; left: 24px; }
-            .testi-quote-icon { top: 20px; left: 18px; width: 28px; height: 28px; }
+            .testi-quote-icon { top: 20px; left: 12px; width: 20px; height: 20px; }
             .testi-quote-wrap { height: 112px; padding-top: 8.3px; font-size: 32px; line-height: 32px; }
             .testi-quote-frag { padding: 4.3px 0; }
             .testi-chip { margin-top: -9px; }
@@ -1151,6 +1491,8 @@ export default function Home() {
             .testi-line-2, .testi-line-3 { padding-left: 20px; padding-right: 20px; }
             .testi-chip { gap: 12px; padding: 16px; margin-top: -13px; }
             .testi-chip-photo { width: 48px; height: 48px; }
+            .testi-chip-scoop { top: 12px; }
+            html[data-os="other"] .testi-chip-scoop { top: 16px; }
           }
           @media (min-width: 1450px) {
             .testi-quote-wrap { height: 168px; padding-top: 12.5px; font-size: 48px; line-height: 48px; }
@@ -1173,20 +1515,21 @@ export default function Home() {
                   e.preventDefault();
                   setTestimonialOpen(true);
                 }}
-                style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "flex-start", padding: 40 }}
+                className="testi-play-link"
+                style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "flex-start" }}
               >
                 <span className="sr-only">Play video</span>
                 {/* R55 worker E (item 9): live's play circle is 64×64 at
                     +40/+40 from the image corner (was 56px at +24/+24);
                     the link's padding sets it relative to the image. */}
-                <span className="testi-play-circle" style={{ flexShrink: 0, width: 64, height: 64, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center", transition: "transform 0.9s cubic-bezier(0.135, 0.9, 0.15, 1)" }}>
+                <span className="testi-play-circle" style={{ flexShrink: 0, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center", transition: "transform 0.9s cubic-bezier(0.135, 0.9, 0.15, 1)" }}>
                   <svg width="16" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                     <path d="M384 256L0 32v448l384-224z" />
                   </svg>
                 </span>
               </a>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={STONELETTERS_IMAGE} srcSet={`${STONELETTERS_IMAGE} 1600w`} sizes="100vw" alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+              <img src={STONELETTERS_SRC} srcSet={STONELETTERS_SRCSET} sizes="100vw" alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
 
               {/* Quote + author chip, top-left column on white (round 20,
                   live geometry 2026-12-09, 1440x900: the column sits
@@ -1250,15 +1593,15 @@ export default function Home() {
                     +223 from the image top, as live) with a concave
                     scoop at its top-right corner where it steps in
                     from the quote's third line, like live. */}
-                <div className="testi-chip" style={{ position: "relative", display: "flex", alignItems: "center", background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", pointerEvents: "none" }}>
-                  <svg viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", top: -40, right: -40, width: 40, height: 40, fill: "#ffffff", pointerEvents: "none" }}>
+                <div className="testi-chip" style={{ position: "relative", display: "flex", alignItems: "flex-end", background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", pointerEvents: "none", boxSizing: "border-box" }}>
+                  <svg className="testi-chip-scoop" viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", right: -31, width: 32, height: 32, fill: "#ffffff", pointerEvents: "none" }}>
                     <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" transform="scale(-1,1) translate(-100,0)" />
                   </svg>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="testi-chip-photo" src={HANNAH_PHOTO} alt="Hannah Wessel Profile image" loading="lazy" style={{ borderRadius: 8, objectFit: "cover" }} />
-                  <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
-                    <span style={{ fontSize: 16 }}>Hannah Wessel</span>
-                    <span style={{ fontWeight: 300, fontSize: 14, color: "#343535" }}>Co-Founder, Stoneletters</span>
+                  <img className="testi-chip-photo" src={HANNAH_PHOTO} srcSet={HANNAH_SRCSET} sizes="100vw" alt="Hannah Wessel Profile image" loading="lazy" style={{ borderRadius: 0, objectFit: "cover" }} />
+                  <span className="testi-chip-text" style={{ display: "flex", flexDirection: "column", whiteSpace: "nowrap" }}>
+                    <span className="testi-chip-name">Hannah Wessel</span>
+                    <span className="testi-chip-role" style={{ fontWeight: 300, color: "#343535" }}>Co-Founder, Stoneletters</span>
                   </span>
                 </div>
               </div>
@@ -1278,7 +1621,7 @@ export default function Home() {
                     chip slides +12px, no rotate (globals.css). */}
                 <span className="gooey-btn-group">
                   <a
-                    href="#"
+                    href=""
                     className="gooey-btn hide-below-lg testi-pill"
                     onClick={(e) => {
                       e.preventDefault();
@@ -1382,11 +1725,11 @@ export default function Home() {
              (bg rgb(245,245,245), padding 2px 4px, radius 6px,
              underline, weight 300, near-black, 0.5s transition, lime
              on xl hover) — the replica's were bare bold underlined
-             text with no background. Vertical padding is 0.5px not
-             live's 2px: Space Grotesk's inline box is ~3px taller
-             than Oldschool's at 18px, so 2px would paint a 25px pill
-             against live's 22px; 0.5px lands the same 22px pill. */
-          .sharing .sharing-body-col p a { background: #f5f5f5; padding: 0.5px 4px; border-radius: 6px; font-weight: 300; color: #010202; text-decoration: underline; text-underline-offset: auto; transition: background-color 0.5s cubic-bezier(0.135, 0.9, 0.15, 1); }
+             text with no background. R57 I: vertical padding is
+             live's 2px (the old 0.5px compensation predated the
+             paragraph font-stack/size fix; pill font-size follows
+             the paragraph — 16px below xl, 18px at xl+). */
+          .sharing .sharing-body-col p a { background: #f5f5f5; padding: 2px 4px; border-radius: 6px; font-weight: 300; color: #010202; text-decoration: underline; text-underline-offset: auto; transition: background-color 0.5s cubic-bezier(0.135, 0.9, 0.15, 1); }
           @media (min-width: 1280px) { .sharing .sharing-body-col p a:hover { background: var(--lime); } }
         `}</style>
         <div className="container">
@@ -1407,7 +1750,7 @@ export default function Home() {
                 <a href="/web-design/">Web Design</a>,{" "}
                 <a href="/branding/">Branding</a>,{" "}
                 <a href="/ecommerce/">eCommerce</a>, Digital Marketing and{" "}
-                <a href="/search-engine-optimisation-manchester/">Organic SEO</a>.
+                <a href="/search-engine-optimisation/">Organic SEO</a>.
               </p>
               <p>
                 Our content management system of choice is{" "}
@@ -1486,6 +1829,23 @@ export default function Home() {
         #blog .section-label { font-size: 14px; font-weight: 300; line-height: 1.5; padding-top: 0; margin-bottom: 0; }
         #blog .work-title { font-size: 32px; line-height: 1; letter-spacing: -0.025em; font-weight: 400; max-width: 320px; margin: 0; text-wrap: balance; }
         @media (min-width: 768px) { #blog .work-title { font-size: 40px; } }
+        /* R57 J: live H2 line structure per breakpoint (measured):
+           768-1023 two lines "The latest from / our design studio"
+           (320x80; replica wrapped to 3, 320x120), 1024-1279 three
+           lines "The latest / from our / design studio" (238x120;
+           replica 226x160), 1280-1439 natural 4 lines both, 1440-1799
+           three lines, 1800+ two lines (existing rule below). Space
+           Grotesk is wider, so the live breaks are forced with block
+           spans (ink may use the head padding, as at 1800+). */
+        @media (min-width: 768px) and (max-width: 1023px) {
+          #blog .work-title .blog-h2-line { display: block; white-space: nowrap; }
+        }
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          #blog .work-title .blog-h2-a, #blog .work-title .blog-h2-d { display: block; white-space: nowrap; }
+        }
+        @media (min-width: 1440px) and (max-width: 1799px) {
+          #blog .work-title .blog-h2-a, #blog .work-title .blog-h2-d { display: block; white-space: nowrap; }
+        }
         #blog .gooey-pill { font-size: 16px; font-weight: 400; line-height: 1.25; letter-spacing: -0.025em; padding: 8px 14.8px 8px 20px; }
         #blog .gooey-chip { width: 36px; height: 36px; margin-left: -4px; }
         #blog .blog-controls { display: flex; gap: 8px; }
@@ -1502,19 +1862,25 @@ export default function Home() {
         #blog .blog-card { display: flex; flex-direction: column; }
         @media (min-width: 768px) { #blog .blog-slide { flex-basis: calc(100% / 1.7); } }
         #blog .blog-card-media { aspect-ratio: 496 / 278.4; margin-bottom: 32px; }
-        #blog .blog-card-photo { transform: scale(1.1); transition: transform 0.3s; }
+        /* R57 J: live's card photo CSS box is card-width-1px, offset +1px
+           (measured 463.36x260.62 at x461 in a 464.36 card at 1536;
+           494.99 at x617 in 496 at 1920), object-fit:fill, height from
+           its 16/9 natural aspect — so the scale(1.1) rect is 509.7
+           wide, not the replica's 510.8 (+1.1px). */
+        #blog .blog-card-photo { transform: scale(1.1); transition: transform 0.3s; width: calc(100% - 1px); margin-left: 1px; height: auto; aspect-ratio: 16 / 9; object-fit: fill; }
         #blog .blog-card-read { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 300; line-height: 1.5; color: #010202; margin-bottom: 4px; }
         #blog .blog-card-title { display: block; font-size: 20px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 400; padding-right: 32px; margin: 0 0 20px; }
-        @media (min-width: 768px) { #blog .blog-card-title { font-size: 23px; } }
-        #blog .blog-card p { font-size: 18px; line-height: 27px; font-weight: 300; color: #010202; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        @media (min-width: 768px) { #blog .blog-card-title { font-size: 24px; } } /* R57 J: live 24px at 768 AND 1024 (was 23, card heights -2.3) */
+        #blog .blog-card p { font-size: 16px; line-height: 24px; letter-spacing: -0.4px; font-weight: 300; color: #010202; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* R57 J: live excerpt 16/24 below lg (was 18/27, cards +6), 18/27 at lg+ below */
         @media (min-width: 1024px) {
-          #blog .blog-head-col { flex: 0 0 25%; width: auto; padding: 0 12px; margin-bottom: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+          #blog .blog-head-col { flex: 0 0 25%; width: auto; min-width: 0; padding: 0 12px; margin-bottom: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; }
           #blog .blog-head-top { gap: 20px; }
           #blog .section-label { font-size: 16px; }
           #blog .work-title { max-width: 384px; }
-          #blog .blog-grid { flex: 0 0 75%; width: auto; }
+          #blog .blog-grid { flex: 0 0 75%; width: auto; min-width: 0; } /* R57 J: without min-width:0 the nowrap H2 + carousel min-content wrapped the grid below the head col at 1024 (+292px) */
           #blog .blog-slide { flex-basis: calc(100% / 2.2); padding: 0 12px; }
           #blog .blog-card-read { font-size: 16px; }
+          #blog .blog-card p { font-size: 18px; line-height: 27px; }
           #blog .blog-card-title { padding-right: 48px; } /* live lg:pr-16=64; Space Grotesk is ~18px wider on the Culture title (441.9 vs live 424), so pr-48 keeps it on live's single line */
         }
         @media (min-width: 1280px) {
@@ -1553,8 +1919,8 @@ export default function Home() {
                   are forced (nowrap spans, ink may use the head
                   padding). Below that the natural wrap matches live
                   (3 lines at 1536). */}
-              <span className="blog-h2-line">The latest from</span>{" "}
-              <span className="blog-h2-line">our design studio</span>
+              <span className="blog-h2-line"><span className="blog-h2-a">The latest</span>{" "}<span className="blog-h2-b">from</span></span>{" "}
+              <span className="blog-h2-line"><span className="blog-h2-c">our</span>{" "}<span className="blog-h2-d">design studio</span></span>
             </h2>
           {/* Live blog order (r18/home.html): heading → "View the blog"
               → Previous/Next controls → cards. "View the blog" sits
@@ -1565,13 +1931,13 @@ export default function Home() {
           </div>
           </div>
           <div className="blog-controls">
-            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-label="Previous Slide" aria-disabled={blogAtStart} style={{ opacity: blogAtStart ? 0.3 : 1 }}>
+            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-disabled={blogAtStart} style={{ opacity: blogAtStart ? 0.3 : 1 }}>
               <span className="sr-only">Previous Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
               </svg>
             </a>
-            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(1); }} aria-label="Next Slide" aria-disabled={blogAtEnd} style={{ opacity: blogAtEnd ? 0.3 : 1 }}>
+            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(1); }} aria-disabled={blogAtEnd} style={{ opacity: blogAtEnd ? 0.3 : 1 }}>
               <span className="sr-only">Next Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
@@ -1611,7 +1977,10 @@ export default function Home() {
                           for this card, which is the replica's old (wrong)
                           value; the override swaps the two live alts into
                           their correct places (see the article img below). */}
-                      <img className="blog-card-avatar" src={post.authorImg} alt={i === 5 ? "Ellaprofikle" : blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
+                      <picture style={{ display: "contents" }}>
+                        <source srcSet={HOME_BLOG_IMAGES[post.slug]?.authorWebp} sizes="100vw" type="image/webp" />
+                        <img className="blog-card-avatar" src={HOME_BLOG_IMAGES[post.slug]?.authorSrc ?? post.authorImg} srcSet={HOME_BLOG_IMAGES[post.slug]?.authorAuto} sizes="100vw" alt={i === 5 ? "Ellaprofikle" : blogAvatarAlt(post.author, post.authorImg)} loading="lazy" />
+                      </picture>
                     </span>
                   )}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1630,7 +1999,10 @@ export default function Home() {
                       live HTML in rounds 15/17. The alt map in
                       data/blog-post-meta.ts is not edited here; the
                       overrides live on the card itself.) */}
-                  <img className="blog-card-photo" src={post.image} alt={i === 5 ? "Mike and Tom share a joke during a game of cards" : i === 2 ? "The team go through some new website witreframes" : i === 3 ? "3d printer S on a desk beside some plants" : blogImageAlt(post.slug, post.image)} loading="eager" />
+                  <picture style={{ display: "contents" }}>
+                    <source srcSet={HOME_BLOG_IMAGES[post.slug]?.photoWebp} sizes="100vw" type="image/webp" />
+                    <img className="blog-card-photo" src={HOME_BLOG_IMAGES[post.slug]?.photoSrc ?? post.image} srcSet={HOME_BLOG_IMAGES[post.slug]?.photoAuto} sizes="100vw" alt={i === 5 ? "Mike and Tom share a joke during a game of cards" : i === 2 ? "The team go through some new website witreframes" : i === 3 ? "3d printer S on a desk beside some plants" : blogImageAlt(post.slug, post.image)} loading="eager" />
+                  </picture>
                 </div>
                 <div className="blog-card-body">
                   {post.readTime && <div className="blog-card-read"><span className="blog-card-dot" />{post.readTime}</div>}

@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 // Worker F's hover probe, 2026-12-11): one fixed 48px dot (.js-cursor /
 // z-cursor, lg only) that tracks the mouse 1:1 via top/left, containing
 // the 96px lime drag circle (.js-cursor-drag, xl only) which is scale-0
-// at rest and grows to scale-1 (~600ms) centred exactly on the cursor
+// at rest and grows to scale-1 (0.9s house easing, R57 I) centred exactly on the cursor
 // while the mouse is over a .js-cursor-trigger-drag element, collapsing
 // to 0 on leave. The circle carries live's diagonal arrow-up-right SVG
 // (40x40; same Font Awesome path as GooeyButton's ArrowIcon: viewBox
@@ -33,7 +33,7 @@ export default function WorkCursor() {
     if (!dot || !drag) return;
     // Track the mouse 1:1 (ref-only: no React re-render per move).
     // top/left are NOT transitioned (as on live), so the dot follows
-    // exactly; only the circle's scale animates (0.6s).
+    // exactly; only the circle's scale animates (0.9s house easing).
     const onMove = (e: MouseEvent) => {
       dot.style.left = `${e.clientX}px`;
       dot.style.top = `${e.clientY}px`;

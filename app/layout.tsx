@@ -35,9 +35,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* R57 H: data-os set pre-paint (same inline script as theme)
+            so the hero actions scoop gets live's Windows +11px /
+            non-Windows +15/+17px offset with no hydration mismatch
+            or flash. Detection: userAgentData.platform, then
+            navigator.platform, then UA string. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('weblodge-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('weblodge-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}try{var ua=navigator.userAgent||'';var plat='';try{plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';}catch(e){}var win=/windows/i.test(plat)||/win32|win64|windows/i.test(ua);document.documentElement.setAttribute('data-os',win?'windows':'other');}catch(e){}})();`,
           }}
         />
       </head>

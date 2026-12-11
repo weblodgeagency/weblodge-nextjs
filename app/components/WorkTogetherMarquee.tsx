@@ -17,8 +17,8 @@ import { useEffect, useRef, useState } from "react";
 // (see the drift effect). Round 54's
 // static-at-rest reading was wrong. This component now drifts both
 // rows in opposite directions by the same mechanism with a seamless
-// wrap over a duplicated
-// 3-item set, and keeps pointer drag per row (dragging pauses the
+// wrap over the 3-item set (per-cell modulo, R57 J), and keeps
+// pointer drag per row (dragging pauses the
 // drift for that row only while the pointer is down). Live's arrow
 // circle is xl:hidden (no arrow at 1920px). The sizes that live in
 // globals.css (.work-together-text etc.) are overridden in the
@@ -37,21 +37,34 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
   const [dragRow, setDragRow] = useState(0);
   // Drift offsets live in refs and are written straight to the track
   // transform each frame (no React re-render per frame).
-  const offRef = useRef({ r1: 0, r2: null as number | null });
+  const offRef = useRef({ r1: null as number | null, r2: null as number | null });
   const dragRowRef = useRef(0);
   const dragRef = useRef<{ row: number; startX: number; startOff: number; moved: boolean } | null>(null);
   const suppressClickRef = useRef(false);
 
-  // One seamless loop = the first 3 items (the track renders the set
-  // twice); wrapping the offset by that width is invisible.
-  const loopWidth = (row: number) => {
+  // R57 J: live renders exactly 3 items per row (6 links total), not
+  // a duplicated 6-per-row set. The seamless wrap is done per cell:
+  // each of the 3 cells is translated to ((i*pitch + offset) mod
+  // 3*pitch) - pitch - i*pitch, so the three cells always tile
+  // [-pitch, 3*pitch) with live's spacing cycle (one pitch) and no
+  // duplicate DOM/aria-hidden copies. Pitch = one cell's border-box
+  // width (text + arrow + cell padding).
+  const pitchOf = (row: number) => {
     const track = row === 1 ? track1Ref.current : track2Ref.current;
-    return track ? track.scrollWidth / 2 : 0;
+    const cell = track?.firstElementChild as HTMLElement | null;
+    return cell ? cell.getBoundingClientRect().width : 0;
   };
   const applyOff = (row: number) => {
     const track = row === 1 ? track1Ref.current : track2Ref.current;
     const v = row === 1 ? offRef.current.r1 : offRef.current.r2;
-    if (track && v !== null) track.style.transform = `translateX(${v}px)`;
+    if (!track || v === null) return;
+    const pitch = pitchOf(row);
+    if (!pitch) return;
+    const loop = pitch * 3;
+    Array.from(track.children).forEach((cell, i) => {
+      const pos = (((i * pitch + v) % loop) + loop) % loop;
+      (cell as HTMLElement).style.transform = `translateX(${pos - pitch - i * pitch}px)`;
+    });
   };
 
   // Continuous drift (r56, worker R re-measure): live's ticker is an
@@ -75,18 +88,19 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
     const step = window.matchMedia("(max-width: 768px)").matches ? 0.2 : 0.3;
     const timers = ([1, 2] as const).map((row) =>
       window.setInterval(() => {
-        const loop = loopWidth(row);
-        if (!loop) return;
+        const pitch = pitchOf(row);
+        if (!pitch) return;
         const key = row === 1 ? "r1" : "r2";
         if (offRef.current[key] === null) {
-          offRef.current[key] = row === 1 ? 0 : -loop + 281;
+          // Initial phase: row 1 cells at 0/pitch/2pitch (first item
+          // at the left edge, as live); row 2 justify-end phase — a
+          // cell's left edge at innerWidth-pitch (last item resting
+          // against the right edge, as live), i.e. offset ≡ W (mod
+          // pitch).
+          offRef.current[key] = row === 1 ? pitch : window.innerWidth;
         }
         if (!reduced && dragRowRef.current !== row) {
-          let v = (offRef.current[key] as number) + (row === 1 ? -step : step);
-          // Wrap into [-loop, 0) so the duplicated set covers the row.
-          v = ((v % loop) + loop) % loop - loop;
-          if (row === 1 && v === -loop) v = 0;
-          offRef.current[key] = v;
+          offRef.current[key] = (offRef.current[key] as number) + (row === 1 ? -step : step);
         }
         applyOff(row);
       }, 0)
@@ -102,7 +116,7 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
     // common ancestor of the down/up targets), so a plain click would
     // never reach the link. Capture is set lazily in onPointerMove
     // once a real drag starts (see below).
-    dragRef.current = { row, startX: e.clientX, startOff: (row === 1 ? offRef.current.r1 : offRef.current.r2) ?? 0, moved: false };
+    dragRef.current = { row, startX: e.clientX, startOff: (row === 1 ? offRef.current.r1 : offRef.current.r2) ?? (row === 1 ? pitchOf(1) : window.innerWidth), moved: false };
     if (row === 1) touchedRef.current.r1 = true;
     else touchedRef.current.r2 = true;
     dragRowRef.current = row;
@@ -124,9 +138,7 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
         /* capture unavailable - drag still works via bubbled moves */
       }
     }
-    const loop = loopWidth(d.row);
-    let v = d.startOff + dx;
-    if (loop) v = ((v % loop) + loop) % loop - loop;
+    const v = d.startOff + dx;
     if (d.row === 1) offRef.current.r1 = v;
     else offRef.current.r2 = v;
     applyOff(d.row);
@@ -161,9 +173,9 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
 
   const renderRowItems = () => (
     <>
-      {[0, 1, 2, 3, 4, 5].map((n) => (
-        <div key={n} className="work-together-cell" aria-hidden={n >= 3 || undefined}>
-          <a href={href} className="work-together-item" tabIndex={n >= 3 ? -1 : undefined}>
+      {[0, 1, 2].map((n) => (
+        <div key={n} className="work-together-cell">
+          <a href={href} className="work-together-item">
             <span className="work-together-text">Let&apos;s work together.</span>
             <span className="work-together-arrow" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">

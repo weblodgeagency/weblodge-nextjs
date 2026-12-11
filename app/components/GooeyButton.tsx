@@ -19,6 +19,23 @@ export function ArrowIcon({ style }: { style?: CSSProperties }) {
   );
 }
 
+/** R57 H: live "Meet the team" sliding arrow pair — primary arrow
+    plus a secondary offset (-12,+12) in a 12x12 overflow-hidden box;
+    group hover (>=1280, globals.css .meet-group) slides primary to
+    (+12,-12) and secondary to 0. Sibling of the anchor, as on live. */
+export function MeetArrowPair({ style }: { style?: CSSProperties }) {
+  return (
+    <span className="meet-arrow" style={style} aria-hidden="true">
+      <svg className="meet-arrow-primary" width="12" height="12" viewBox="0 0 384 512" fill="currentColor">
+        <path d={ARROW_PATH} />
+      </svg>
+      <svg className="meet-arrow-secondary" width="12" height="12" viewBox="0 0 384 512" fill="currentColor">
+        <path d={ARROW_PATH} />
+      </svg>
+    </span>
+  );
+}
+
 /** Long horizontal arrow icon, as in the live blog pagination's "Next page"
     link. `flip` renders it pointing left (Previous controls). */
 export function LongArrowIcon({ flip, style }: { flip?: boolean; style?: CSSProperties }) {

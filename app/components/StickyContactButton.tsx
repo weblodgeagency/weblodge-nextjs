@@ -29,13 +29,13 @@ export default function StickyContactButton() {
       // Live (fresh live HTML 2026-12-10, sticky-contact x-on:scroll):
       // show once scrolled past a third of the viewport, and hide when
       // the viewport bottom comes within 1000px of the document body's
-      // end — `innerHeight + scrollY >= document.body.offsetHeight - 1000`.
+      // end — `innerHeight + scrollY > document.body.offsetHeight - 1000` (probe2: visible at 6530, hidden at 6532 @1536x900).
       // The old `scrollHeight - innerHeight * 0.9` rule hid the button
       // ~100px too early on benefits-of-shopify (replica threshold y>8232
       // vs live y>=8328 at 1920x1000), so at a deep scroll it vanished on
       // the replica while live still showed it (check 47, item 2).
       const nearFooter =
-        window.innerHeight + y >= document.body.offsetHeight - 1000;
+        window.innerHeight + y > document.body.offsetHeight - 1000;
       setVisible(y > window.innerHeight / 3 && !nearFooter);
       // R56 (worker C): live's ring SVG rotates with scroll —
       // `rotate(scrollY / 10 deg)` in the same scroll handler — on top
@@ -68,7 +68,9 @@ export default function StickyContactButton() {
       style={{
         opacity: shown ? 1 : 0,
         pointerEvents: shown ? "auto" : "none",
-        transition: "opacity 0.3s ease",
+        // R57 J: live fade is the 0.9s house easing (transition
+        // 0.9s cubic-bezier(0.135,0.9,0.15,1) computed on live).
+        transition: "opacity 0.9s cubic-bezier(0.135, 0.9, 0.15, 1)",
         // R56 (worker C): live's button is w-28/h-28 = 112x112 at
         // right 32 (mx-8) / bottom 24 (my-6) — the globals values.
         // Round 54 had sized the replica link to 116.8 (the live

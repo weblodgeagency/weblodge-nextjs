@@ -317,7 +317,7 @@ export default function SiteFooter() {
                 Park Avenue<br>Atherton Manchester<br>M46 0SU" — so
                 that line stays. */}
               <div className="footer-col-learn">
-                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Learn</p>
+                <div className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Learn</div>
                 <ul>
                   <li><a href="/about/">About</a></li>
                   <li><a href="/culture/">Culture</a></li>
@@ -329,7 +329,7 @@ export default function SiteFooter() {
                 </ul>
               </div>
               <div className="footer-col-explore">
-                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Explore</p>
+                <div className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Explore</div>
                 <ul>
                   <li><a href="/">Home</a></li>
                   {/* Live footer: the "New" pill is a plain <div> beside the
@@ -344,9 +344,18 @@ export default function SiteFooter() {
                         color: "#010202",
                         borderRadius: 999,
                         fontSize: 12,
-                        lineHeight: 1.2,
-                        padding: "2px 8px",
-                        letterSpacing: "0.05em",
+                        // Live measured: 42.31x16.8, lh 13.8, ls -0.3,
+                        // pad 2/8/1, mt -2. Inter is wider, so the box
+                        // is fixed at live's size and tracking tightened
+                        // to keep the ink inside it.
+                        lineHeight: "13.8px",
+                        padding: "2px 8px 1px",
+                        letterSpacing: "-0.9px",
+                        width: 42.31,
+                        height: 16.8,
+                        boxSizing: "border-box",
+                        marginTop: -2,
+                        textAlign: "center",
                         textTransform: "uppercase",
                         pointerEvents: "none",
                       }}
@@ -375,7 +384,10 @@ export default function SiteFooter() {
                   <style> note above) — it holds its 512px max-width
                   instead of shrinking. All links/hrefs/order unchanged. */}
               <div className="footer-col-contact" style={{ flexBasis: "auto", width: "100%" }}>
-                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Get in touch</p>
+                {/* R57 J: live footer heads are <div>s; Get-in-touch head is
+                    fit-content width (85.2px at 1536), Learn/Explore
+                    span their columns. */}
+                <div className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12, width: "fit-content" }}>Get in touch</div>
                 {/* Round 19: the live footer shows a small icon before
                     every "Get in touch" line (fresh r19/home.html):
                     phone (viewBox 0 0 512 512), email (0 0 512 512),
@@ -393,12 +405,12 @@ export default function SiteFooter() {
                   </a>
                   <div className="footer-contact-row" style={{ marginTop: 24, marginBottom: 8 }}>
                     <svg className="footer-contact-pin" width={12} height={16} viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M192 512s192-208 192-320C384 86 298 0 192 0S0 86 0 192c0 112 192 320 192 320zm0-384a64 64 0 110 128 64 64 0 110-128z" /></svg>
-                    <div style={{ lineHeight: "28px" }}>
-                      <div>MadeByShape</div>
-                      <div>1 Gibfield Park Avenue</div>
-                      <div>Atherton Manchester</div>
-                      <div>M46 0SU</div>
-                    </div>
+                    {/* R57 J: live address is a <p> with U+2028 line
+                        separators + <br>s (textContent carries the
+                        separators), not stacked divs that lose them. */}
+                    <p style={{ lineHeight: "28px", margin: 0 }}>
+                      MadeByShape{"\u2028"}<br />1 Gibfield Park Avenue{"\u2028"}<br />Atherton Manchester{"\u2028"}<br />M46 0SU
+                    </p>
                   </div>
                   <a href="https://what3words.com/topped.little.pirate" target="_blank" rel="noopener noreferrer" className="footer-contact-row" style={{ color: "inherit", textDecoration: "none" }}>
                     <svg width={12} height={12} viewBox="0 0 11 11" fill="currentColor" aria-hidden="true"><path d="M10.998 5.5c0 .952.005 1.903-.002 2.854-.005.614-.119 1.2-.51 1.7-.4.512-.924.81-1.564.891a6.95 6.95 0 01-.857.051c-1.8.005-3.599.006-5.398 0-.495-.002-.984-.068-1.425-.318C.564 10.295.167 9.713.055 8.944a5.315 5.315 0 01-.052-.753C0 6.348 0 4.506.003 2.664c0-.532.08-1.05.369-1.513C.762.524 1.33.159 2.057.057a6.29 6.29 0 01.857-.053 930.1 930.1 0 015.424 0c.504.002 1 .072 1.447.332a2.278 2.278 0 011.16 1.725c.036.253.048.51.05.767.006.89.003 1.782.003 2.673zm-2.33-2.029c-.007-.178-.073-.295-.21-.369-.229-.123-.483-.015-.572.248-.24.71-.477 1.42-.715 2.13l-.635 1.898c-.084.251.01.465.234.545.226.081.437-.042.527-.31L8.632 3.62c.02-.056.028-.115.037-.15zm-2.48-.416c-.183 0-.32.102-.387.297l-.547 1.63-.802 2.397c-.074.22-.01.41.167.513.23.134.492.021.587-.258.216-.64.429-1.281.643-1.922.236-.706.473-1.41.707-2.117.093-.278-.088-.539-.368-.54zM2.332 7.528c.01.181.081.3.223.373.224.115.473.003.56-.254.177-.519.35-1.039.523-1.558l.827-2.469c.086-.256-.024-.49-.258-.554-.213-.059-.416.06-.496.296-.45 1.342-.898 2.684-1.346 4.026-.018.052-.025.107-.033.14z" /></svg>
