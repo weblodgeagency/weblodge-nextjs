@@ -10,14 +10,18 @@ import { useEffect, useRef, useState } from "react";
 // Round 54 (F3, home check): live's ticker is TWO rows of three items
 // (js-carousel-418135 twice - the second row justify-end, i.e. resting
 // on its last item) inside one 569.6px band, with 192px/400 text
-// (lh 220.8), and NO motion at rest - it is a drag-carousel
-// (js-cursor-trigger-drag), not the replica's auto-scrolling single row
-// (CSS animation `work-together-scroll`, 160px/700, band 272px). This
-// component renders both rows and implements pointer drag-to-scroll per
-// row; the track transform is static at rest. Live's arrow circle is
-// xl:hidden (no arrow at 1920px). The sizes that live in globals.css
-// (.work-together-text etc.) are overridden in the <style> below -
-// globals.css itself is owned by F2 and is NOT edited here.
+// (lh 220.8). It is a drag-carousel (js-cursor-trigger-drag).
+// Round 56 (worker D re-measure): the rows ALSO drift continuously -
+// row 1 LEFT, row 2 RIGHT, ~10px/s at 1920px (row 1 -20.1px and
+// row 2 +21.3px over 2s; hover does not pause it). Round 54's
+// static-at-rest reading was wrong. This component now drifts both
+// rows in opposite directions at that speed (scaled by item pitch,
+// so ~8.8px/s at 1680px) with a seamless wrap over a duplicated
+// 3-item set, and keeps pointer drag per row (dragging pauses the
+// drift for that row only while the pointer is down). Live's arrow
+// circle is xl:hidden (no arrow at 1920px). The sizes that live in
+// globals.css (.work-together-text etc.) are overridden in the
+// <style> below - globals.css itself is NOT edited here.
 export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: string }) {
   // Live ticker is plain <div>s (fresh live /work/, /web-design/ and
   // /work/fashion/ HTML 2026-12-09: zero aria-label="Let's work
@@ -29,47 +33,63 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
   const row2Ref = useRef<HTMLDivElement>(null);
   const track1Ref = useRef<HTMLDivElement>(null);
   const track2Ref = useRef<HTMLDivElement>(null);
-  const [off1, setOff1] = useState(0);
-  const [off2, setOff2] = useState(0);
   const [dragRow, setDragRow] = useState(0);
+  // Drift offsets live in refs and are written straight to the track
+  // transform each frame (no React re-render per frame).
+  const offRef = useRef({ r1: 0, r2: null as number | null });
+  const dragRowRef = useRef(0);
   const dragRef = useRef<{ row: number; startX: number; startOff: number; moved: boolean } | null>(null);
   const suppressClickRef = useRef(false);
 
-  const maxOff = (row: number) => {
-    const rowEl = row === 1 ? row1Ref.current : row2Ref.current;
+  // One seamless loop = the first 3 items (the track renders the set
+  // twice); wrapping the offset by that width is invisible.
+  const loopWidth = (row: number) => {
     const track = row === 1 ? track1Ref.current : track2Ref.current;
-    if (!rowEl || !track) return 0;
-    return Math.max(0, track.scrollWidth - rowEl.clientWidth);
+    return track ? track.scrollWidth / 2 : 0;
+  };
+  const applyOff = (row: number) => {
+    const track = row === 1 ? track1Ref.current : track2Ref.current;
+    const v = row === 1 ? offRef.current.r1 : offRef.current.r2;
+    if (track && v !== null) track.style.transform = `translateX(${v}px)`;
   };
 
-  // Row 2 rests right-aligned like live's justify-end row (its last item
-  // ends at the row's right edge): its rest offset is -maxOff, which is
-  // only known after layout and changes when fonts load, so set it on
-  // mount, when fonts settle, and on resize - but only until the user
-  // has dragged that row (a drag is the user's own position; never snap
-  // it back). Row 1 rests at 0. (margin-left:auto was tried first and
-  // does NOT work: Chrome resolves an auto margin to 0, not negative,
-  // when the track is wider than its row - verified by margin-test.)
+  // Continuous drift (r56): row 1 left, row 2 right, speed = pitch /
+  // 167 px/s (~10.3px/s at 1920px where the replica pitch is
+  // ~1726px, matching live's measured ~10px/s; scales down with the
+  // vw-sized text at narrower widths). Row 2 starts one loop left
+  // plus 281px so its visible item starts near live's phase
+  // (leaf x ~297 at 1920px) instead of flush left. Offsets wrap
+  // modulo one loop width. prefers-reduced-motion stops the drift.
   const touchedRef = useRef({ r1: false, r2: false });
   useEffect(() => {
-    const restRow2 = () => {
-      if (!touchedRef.current.r2) setOff2(-maxOff(2));
-    };
-    restRow2();
-    document.fonts.ready.then(restRow2).catch(() => {
-      /* fonts API unavailable - mount value stands */
-    });
-    const onResize = () => {
-      if (!touchedRef.current.r2) restRow2();
-      else {
-        const m2 = maxOff(2);
-        setOff2((v) => Math.max(-m2, Math.min(0, v)));
+    let raf = 0;
+    let last = performance.now();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tick = (now: number) => {
+      const dt = Math.min(1, (now - last) / 1000);
+      last = now;
+      for (const row of [1, 2] as const) {
+        const loop = loopWidth(row);
+        if (!loop) continue;
+        const key = row === 1 ? "r1" : "r2";
+        if (offRef.current[key] === null) {
+          offRef.current[key] = row === 1 ? 0 : -loop + 281;
+        }
+        if (!reduced && dragRowRef.current !== row) {
+          const speed = loop / 3 / 167;
+          let v = (offRef.current[key] as number) + (row === 1 ? -speed : speed) * dt;
+          // Wrap into [-loop, 0) so the duplicated set covers the row.
+          v = ((v % loop) + loop) % loop - loop;
+          if (row === 1 && v === -loop) v = 0;
+          offRef.current[key] = v;
+        }
+        applyOff(row);
       }
-      const m1 = maxOff(1);
-      setOff1((v) => Math.max(-m1, Math.min(0, v)));
+      raf = requestAnimationFrame(tick);
     };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onPointerDown = (row: number) => (e: React.PointerEvent<HTMLDivElement>) => {
@@ -79,9 +99,10 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
     // common ancestor of the down/up targets), so a plain click would
     // never reach the link. Capture is set lazily in onPointerMove
     // once a real drag starts (see below).
-    dragRef.current = { row, startX: e.clientX, startOff: row === 1 ? off1 : off2, moved: false };
+    dragRef.current = { row, startX: e.clientX, startOff: (row === 1 ? offRef.current.r1 : offRef.current.r2) ?? 0, moved: false };
     if (row === 1) touchedRef.current.r1 = true;
     else touchedRef.current.r2 = true;
+    dragRowRef.current = row;
     setDragRow(row);
   };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -100,8 +121,12 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
         /* capture unavailable - drag still works via bubbled moves */
       }
     }
-    if (d.row === 1) setOff1(Math.max(-maxOff(1), Math.min(0, d.startOff + dx)));
-    else setOff2(Math.max(-maxOff(2), Math.min(0, d.startOff + dx)));
+    const loop = loopWidth(d.row);
+    let v = d.startOff + dx;
+    if (loop) v = ((v % loop) + loop) % loop - loop;
+    if (d.row === 1) offRef.current.r1 = v;
+    else offRef.current.r2 = v;
+    applyOff(d.row);
   };
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const d = dragRef.current;
@@ -112,6 +137,7 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
       /* already released */
     }
     dragRef.current = null;
+    dragRowRef.current = 0;
     setDragRow(0);
   };
   // A drag must not also navigate: swallow the click that follows one.
@@ -132,9 +158,9 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
 
   const renderRowItems = () => (
     <>
-      {[0, 1, 2].map((n) => (
-        <div key={n} className="work-together-cell">
-          <a href={href} className="work-together-item">
+      {[0, 1, 2, 3, 4, 5].map((n) => (
+        <div key={n} className="work-together-cell" aria-hidden={n >= 3 || undefined}>
+          <a href={href} className="work-together-item" tabIndex={n >= 3 ? -1 : undefined}>
             <span className="work-together-text">Let&apos;s work together.</span>
             <span className="work-together-arrow" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -183,14 +209,12 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
         <div
           ref={track1Ref}
           className="work-together-track"
-          style={{ transform: `translateX(${off1}px)`, animation: "none" }}
+          style={{ animation: "none" }}
         >
           {renderRowItems()}
         </div>
       </div>
-      {/* Row 2 rests right-aligned via the JS rest offset in the effect
-          above (its track starts at -maxOff, last item at the row's
-          right edge); dragging right reveals the earlier items. */}
+      {/* Row 2 drifts right from one loop left (see effect above). */}
       <div
         ref={row2Ref}
         style={rowStyle(2)}
@@ -204,7 +228,7 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
         <div
           ref={track2Ref}
           className="work-together-track"
-          style={{ transform: `translateX(${off2}px)`, animation: "none" }}
+          style={{ animation: "none" }}
         >
           {renderRowItems()}
         </div>

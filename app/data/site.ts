@@ -258,7 +258,7 @@ export const ANDY_PHOTO = `${CDN}/images/India-2022/Individuals-Black-Wall/Shape
 export const ANDY_SQUARE = `${CDN}/images/profile-images-2024/square/Andy-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887838&s=a3727a6689993c73c4dd1f8906408096`;
 export const ELLA_PHOTO = `${CDN}/images/Ella-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704886333&s=ce9de567edaa6f19bb050b225410238e`;
 export const NATASIA_SQUARE = `${CDN}/images/profile-images-2024/square/Natasia-MadeByShape.jpg?w=400&h=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1704887831&s=f35bf13bbc7bb682624324009583ed8e`;
-export const STONELETTERS_IMAGE = `${CDN}/images/Stoneletters-testimonial-large-image.jpg?w=800&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=fb42fc6639f5899d477520c797b63d79`;
+export const STONELETTERS_IMAGE = `${CDN}/images/Stoneletters-testimonial-large-image.jpg?w=1600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1754560187&s=20b222f35571b106dc0d992a7dafa1bf`;
 export const HANNAH_PHOTO = `${CDN}/images/Hannah-Wessel-Profile-image.jpg?w=200&h=200&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1706092693&s=faf1949d42c584e5ae150f7d5f9986ef`;
 export const GOOGLE_BADGE_WHITE = `${CDN}/images/Google-Review-Badge-White.png?w=400&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1730706461&s=e43683f309f37723bac836d7b338a1e3`;
 export const MAILING_LIST_IMAGE = `${CDN}/images/mailing-list_2024-01-12-133559_zxft.png?w=1243&h=1238&q=100&auto=format&fit=crop&dm=1705066559&s=df04b4200d7e396951838bff005d9ba6`;

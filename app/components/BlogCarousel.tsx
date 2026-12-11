@@ -23,7 +23,16 @@ export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }:
 
   const scroll = (dir: number) => {
     const el = trackRef.current;
-    if (el) el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
+    if (!el) return;
+    // R56: live advances exactly one slide per click (homepage verified
+    // by worker C; /about/ cards are 496 + 32 gap). Step = pitch between
+    // the first two cards, falling back to one card width.
+    const cards = el.querySelectorAll<HTMLElement>(".blog-card");
+    const step =
+      cards.length > 1
+        ? cards[1].offsetLeft - cards[0].offsetLeft
+        : cards[0]?.getBoundingClientRect().width || el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
@@ -81,7 +90,7 @@ export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }:
           <a
             key={post.slug}
             href={`/web-design-blog/${post.slug}/`}
-            className="blog-card blog-carousel-card"
+            className="blog-card blog-carousel-card js-cursor-trigger-drag"
           >
             {post.image ? (
               <div className="blog-card-media">
@@ -109,9 +118,9 @@ export default function BlogCarousel({ posts, viewBlogLabel = "View the Blog" }:
                 </div>
               )}
               {/* Live card titles are plain text inside the link, not a
-                  heading — same 20px/700 styling as .blog-card h2, kept
-                  inline since globals.css must not change. */}
-              <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{post.title}</span>
+                  heading — R56: live xl:text-1xl 27.6px/400 via
+                  .blog-card-title in globals.css. */}
+              <span className="blog-card-title">{post.title}</span>
               <p>{post.excerpt}</p>
             </div>
           </a>

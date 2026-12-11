@@ -370,12 +370,17 @@ export default function SiteNav() {
                 restored here as a sibling before the link, exactly as
                 live has it (no aria-hidden — live's "13" is a text node
                 in the AX tree). .nav-item is position:relative, so the
-                badge hangs -12px above / -16px right of the link box. */}
+                badge hangs above / right of the link box. R56 L: the
+                offsets are -14/-12.9 (not live's -12/-16) because the
+                replica's Services link now sits at live's x722.3 y42
+                but is 62.2px wide in Space Grotesk (live 58px) and
+                the badge itself is 23.7px wide (live 22.5px) — these
+                land the badge at live's exact (773.7, 28) at 1920. */}
             <div
               style={{
                 position: "absolute",
-                top: -12,
-                right: -16,
+                top: -14,
+                right: -12.9,
                 pointerEvents: "none",
                 borderRadius: 9999,
                 zIndex: 20,
@@ -404,17 +409,16 @@ export default function SiteNav() {
                    transform override the globals centring (opacity /
                    visibility behaviour untouched). paddingTop 32 is
                    live's pt-8 (replica globals use 24px).
-                   R55 Worker D (nav thumbs): the replica's Services
-                   trigger sits 10.6px right of live's (nav-item x730.7
-                   vs ~720 — nav layout, not the dropdown), so the
-                   translate is -34.84% (-245.3px) to land the HR 219
-                   thumb at live's x963.6. paddingTop 33.2 (not 32)
-                   compensates the replica's nav item sitting 1.2px
-                   higher than live's (panel top 94.8 vs live 96), so
-                   the thumb lands at live's y272. */
+                   R56 L: the Services trigger now sits at live's
+                   x722.3 (62.2px wide in Space Grotesk vs live 58px),
+                   so the translate is -33.75% to keep the panel (and
+                   the HR 219 thumb at live's x963.6) where R55 landed
+                   it. paddingTop 34: the nav item bottom is y62 now
+                   (80px header, links y42 h20), so 34 lands the panel
+                   top at live's y96 and the thumb at y272. */
                 left: "66.667%",
-                transform: "translateX(-34.84%)",
-                paddingTop: 33.2,
+                transform: "translateX(-33.75%)",
+                paddingTop: 34,
               }}
             >
               <div style={panelStyle}>
@@ -498,14 +502,13 @@ export default function SiteNav() {
                 maxWidth: "calc(100vw - 24px)",
                 /* Round 54 (F3): same live left-2/3 / -translate-x-1/3
                    positioning as the Services panel (see above).
-                   R55 Worker D (nav thumbs): the replica's About trigger
-                   sits 4.9px right of live's, so the translate is
-                   -34.03% (-239.6px) to land the Sketch thumb at live's
-                   x1127.7; paddingTop 33.2 as on Services (panel top
-                   94.8 vs live 96). */
+                   R56 L: the About trigger now sits at live's x896.3
+                   (45.5px wide vs live 43px), so the translate is
+                   -33.57% to keep the Sketch thumb at live's x1127.7;
+                   paddingTop 34 as on Services (panel top y96). */
                 left: "66.667%",
-                transform: "translateX(-34.03%)",
-                paddingTop: 33.2,
+                transform: "translateX(-33.57%)",
+                paddingTop: 34,
               }}
             >
               <div style={panelStyle}>
@@ -653,7 +656,19 @@ export default function SiteNav() {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle mobile menu"
           >
-            ☰
+            {/* R56 P (responsive): live's burger is an SVG icon in a
+                40x48 hit area and swaps to an X while the menu is open
+                (measured 375/768); the replica showed a "☰" text glyph
+                that never changed. */}
+            {mobileOpen ? (
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+                <path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
@@ -661,123 +676,49 @@ export default function SiteNav() {
         // Live mobile menu is a plain div (js-mobile-menu), NOT a <nav>:
         // live has exactly one <nav> on the page. A second <nav> here
         // exposed a second navigation landmark live does not have.
+        // R56 P (responsive): rebuilt to live's measured design
+        // (375/768, menu open): "Have a look around..." eyebrow with
+        // dot, giant 48px/48 links, lime "13" badge on Services and a
+        // lime gooey "Start a project" pill. The old small list +
+        // plain-text CTA + "Watch our Showreel" card does not exist in
+        // live's mobile menu (that card is desktop-dropdown only), so
+        // it is removed. Header open height is 488px at both widths;
+        // the geometry lives in .mobile-menu in globals.css.
         <div className="mobile-menu">
-          {/* Round 24 (item 9): live mobile menu carries the same "13"
-              badge on Services (px-2, leading-tight variant). The wrapper
-              is relative + shrink-wrapped so the badge hangs off the link,
-              not the full menu width. */}
-          <span style={{ position: "relative", display: "inline-block", alignSelf: "flex-start" }}>
-            <a href="/services/">Services</a>
-            <div
-              style={{
-                position: "absolute",
-                top: -12,
-                right: -16,
-                pointerEvents: "none",
-                borderRadius: 9999,
-                zIndex: 20,
-                background: "#d0ff71",
-                color: "#010202",
-                fontSize: 12,
-                padding: "1px 8px 0",
-                lineHeight: 1.15,
-                letterSpacing: "-0.025em",
-              }}
-            >
-              13
-            </div>
-          </span>
-          <a href="/work/">Work</a>
-          <a href="/about/">About</a>
-          <a href="/web-design-blog/">Blog</a>
-          <a href="/contact/">Contact</a>
-          <a href="/project-planner/">Start a project</a>
-          {/* Live mobile menu: a "Watch our Showreel" card beside the
-              About links (same title, description and sketch image as the
-              desktop About-dropdown card) opening the showreel modal
-              (Vimeo 922839949). The replica's mobile menu lacked it. */}
-          <a
-            href="/#showreel"
-            className="nav-drop-link nav-drop-card"
-            style={{
-              border: 0,
-              borderRadius: 16,
-              padding: 20,
-              background: "var(--panel)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: 20,
-              marginTop: 12,
-            }}
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileOpen(false);
-              setShowreelOpen(true);
-            }}
-            onMouseEnter={() => setHoveredLink("mobile-showreel")}
-            onMouseLeave={() => setHoveredLink(null)}
-          >
-            <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <span
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: 12,
-                }}
-              >
-                <span className="nav-drop-title">Watch our Showreel</span>
-                <DropArrow visible={hoveredLink === "mobile-showreel"} />
-              </span>
-              <span className="nav-drop-desc">
-                Want a snippet of our work in under a minute? We’ve got just the thing for ya...
-              </span>
-            </span>
-            <span
-              style={{
-                position: "relative",
-                display: "block",
-                width: "100%",
-                paddingTop: "75%",
-                overflow: "hidden",
-                borderRadius: 16,
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={SKETCH}
-                alt="Sketch website"
-                loading="lazy"
+          <div className="mobile-menu-eyebrow">
+            <span className="mobile-menu-dot" aria-hidden="true" />
+            <span>Have a look around...</span>
+          </div>
+          <ul className="mobile-menu-links">
+            <li>
+              <a href="/services/">Services</a>
+              <div
                 style={{
                   position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
-              <span
-                style={{
-                  position: "absolute",
-                  left: 12,
-                  bottom: 12,
-                  width: 40,
-                  height: 40,
-                  borderRadius: 999,
-                  background: "var(--lime)",
+                  top: -12,
+                  right: -16,
+                  pointerEvents: "none",
+                  borderRadius: 9999,
+                  zIndex: 20,
+                  background: "#d0ff71",
                   color: "#010202",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  fontSize: 12,
+                  padding: "1px 8px 0",
+                  lineHeight: "15px",
+                  letterSpacing: "-0.025em",
                 }}
               >
-                <svg width={12} height={14} viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                  <path d="M384 256L0 32v448l384-224z" />
-                </svg>
-              </span>
-            </span>
-          </a>
+                13
+              </div>
+            </li>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/web-design-blog/">Blog</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+          <div className="mobile-menu-cta">
+            <GooeyButton href="/project-planner/">Start a project</GooeyButton>
+          </div>
         </div>
       )}
 

@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
 import SiteFooter from "./components/SiteFooter";
+import WorkCursor from "./components/WorkCursor";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,6 +45,10 @@ export default function RootLayout({
         <SiteNav />
         {children}
         <SiteFooter />
+        {/* R56 Worker K: live's site-wide custom cursor (96px lime drag
+            circle + 48px dot) — rendered once here so it exists on the
+            home page and /work/ alike, as on live. */}
+        <WorkCursor />
       </body>
     </html>
   );

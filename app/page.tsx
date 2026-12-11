@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import GooeyButton, { ArrowIcon } from "./components/GooeyButton";
 import WorkCard from "./components/WorkCard";
 import PhotoStrip from "./components/PhotoStrip";
@@ -53,6 +53,17 @@ const AI_LINKS = [
   { name: "Grok", href: `https://x.com/i/grok?text=${encodeURIComponent(AI_QUESTION).replaceAll("'", "%27")}` },
 ];
 
+// R56 AI fix: provider icons, same four marks the project already renders
+// on /about/ (app/about/page.tsx AI_ICONS, taken from the fresh live
+// /about/ HTML in round 53) — the home pills previously rendered no icon
+// at all. 24px at lg, 20px below (live: w-5 | lg:w-6).
+const AI_ICONS: Record<string, ReactNode> = {
+  OpenAI: (<svg width={24} height={24} viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M260.4 249.8L260.4 201.2C260.4 197.1 261.9 194 265.5 192L363.3 135.7C376.6 128 392.5 124.4 408.9 124.4C470.3 124.4 509.3 172 509.3 222.7C509.3 226.3 509.3 230.4 508.8 234.5L407.3 175.1C401.2 171.5 395 171.5 388.9 175.1L260.4 249.8zM488.7 439.2L488.7 323C488.7 315.8 485.6 310.7 479.5 307.1L351 232.4L393 208.3C396.6 206.3 399.7 206.3 403.2 208.3L501 264.7C529.2 281.1 548.1 315.9 548.1 349.7C548.1 388.6 525.1 424.5 488.7 439.3L488.7 439.3zM230.2 336.8L188.2 312.2C184.6 310.2 183.1 307.1 183.1 303L183.1 190.4C183.1 135.6 225.1 94.1 281.9 94.1C303.4 94.1 323.4 101.3 340.3 114.1L239.4 172.5C233.3 176.1 230.2 181.2 230.2 188.4L230.2 336.9L230.2 336.9zM320.6 389L260.4 355.2L260.4 283.5L320.6 249.7L380.8 283.5L380.8 355.2L320.6 389zM359.3 544.7C337.8 544.7 317.8 537.5 300.9 524.7L401.8 466.3C407.9 462.7 411 457.6 411 450.4L411 301.9L453.5 326.5C457.1 328.5 458.6 331.6 458.6 335.7L458.6 448.3C458.6 503.1 416.1 544.6 359.3 544.6L359.3 544.6zM237.8 430.5L140.1 374.2C111.9 357.8 93 323 93 289.2C93 249.8 116.6 214.4 152.9 199.6L152.9 316.3C152.9 323.5 156 328.6 162.1 332.2L290.1 406.4L248.1 430.5C244.5 432.5 241.4 432.5 237.9 430.5zM232.2 514.5C174.3 514.5 131.8 471 131.8 417.2C131.8 413.1 132.3 409 132.8 404.9L233.7 463.3C239.8 466.9 246 466.9 252.1 463.3L380.6 389.1L380.6 437.7C380.6 441.8 379.1 444.9 375.5 446.9L277.7 503.2C264.4 510.9 248.5 514.5 232.1 514.5L232.1 514.5zM359.2 575.4C421.2 575.4 472.9 531.4 484.6 473C541.9 458.1 578.8 404.4 578.8 349.6C578.8 313.8 563.4 278.9 535.8 253.9C538.4 243.1 539.9 232.4 539.9 221.6C539.9 148.4 480.5 93.6 411.9 93.6C398.1 93.6 384.8 95.6 371.5 100.3C348.5 77.8 316.7 63.4 281.9 63.4C219.9 63.4 168.2 107.4 156.5 165.8C99.2 180.6 62.3 234.4 62.3 289.2C62.3 325 77.7 359.9 105.3 384.9C102.7 395.7 101.2 406.4 101.2 417.2C101.2 490.4 160.6 545.2 229.2 545.2C243 545.2 256.3 543.2 269.6 538.5C292.6 561 324.4 575.4 359.2 575.4z" /></svg>),
+  Claude: (<svg width={24} height={24} viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M164.4 404.5L265.1 348L266.8 343.1L265.1 340.4L260.2 340.4L243.4 339.4L185.9 337.8L136 335.7L87.7 333.1L75.5 330.5L64.1 315.5L65.3 308L75.5 301.1L90.2 302.4C109.1 303.7 136.1 305.5 171.2 308L206.4 310.1L258.6 315.5L266.9 315.5L268.1 312.1L265.3 310L263.1 307.9L212.8 273.8L158.4 237.8L129.9 217.1L114.5 206.6L106.7 196.8L103.3 175.3L117.3 159.9L136.1 161.2L140.9 162.5L159.9 177.2L200.6 208.7L253.7 247.8L261.5 254.3L264.6 252.1L265 250.5L261.5 244.7L232.6 192.5L201.8 139.4L188.1 117.4L184.5 104.2C183.2 98.8 182.3 94.2 182.3 88.7L198.2 67.1L207 64.3L228.2 67.1L237.1 74.9L250.3 105.1L271.7 152.6L304.9 217.2L314.6 236.4L319.8 254.2L321.7 259.6L325.1 259.6L325.1 256.5L327.8 220.1L332.8 175.4L337.7 117.9L339.4 101.7L347.4 82.3L363.3 71.8L375.7 77.7L385.9 92.4L384.5 101.9L378.4 141.4L366.5 203.3L358.7 244.8L363.2 244.8L368.4 239.6L389.4 211.8L424.6 167.7L440.1 150.2L458.2 130.9L469.8 121.7L491.8 121.7L508 145.8L500.7 170.7L478 199.4L459.2 223.8L432.2 260.1L415.4 289.1L417 291.4L421 291L481.9 278L514.8 272.1L554.1 265.4L571.9 273.7L573.8 282.1L566.8 299.3L524.8 309.7L475.6 319.5L402.3 336.8L401.4 337.5L402.4 338.8L435.4 341.9L449.5 342.7L484.1 342.7L548.5 347.5L565.3 358.6L575.4 372.2L573.7 382.6L547.8 395.8C532.3 392.1 493.4 382.9 431.2 368.1L403.2 361.1L399.3 361.1L399.3 363.4L422.6 386.2L465.3 424.8L518.8 474.6L521.5 486.9L514.6 496.6L507.3 495.6L460.3 460.2L442.2 444.3L401.1 409.7L398.4 409.7L398.4 413.3L407.9 427.2L457.9 502.4L460.5 525.4L456.9 532.9L443.9 537.4L429.7 534.8L400.4 493.7L370.2 447.4L345.8 405.9L342.8 407.6L328.4 562.4L321.7 570.3L306.2 576.2L293.2 566.4L286.3 550.5L293.2 519L301.5 477.9L308.2 445.2L314.3 404.6L317.9 391.1L317.7 390.2L314.7 390.6L284.1 432.6L237.6 495.5L200.8 534.9L192 538.4L176.7 530.5L178.1 516.4L186.6 503.8L237.5 439L268.2 398.8L288 375.6L287.9 372.2L286.7 372.2L151.4 460L127.3 463.1L116.9 453.4L118.2 437.5L123.1 432.3L163.8 404.3L163.7 404.4L163.7 404.5z" /></svg>),
+  Google: (<svg width={24} height={24} viewBox="0 0 67 67" fill="currentColor" aria-hidden="true"><path d="M33.2 10.75c-.74 12.07-10.61 21.73-22.95 22.46v.08c12.34.73 22.21 10.39 22.96 22.46h.08c.75-12.07 10.62-21.73 22.96-22.46v-.08c-12.34-.73-22.21-10.39-22.96-22.46z" /></svg>),
+  Grok: (<svg width={24} height={24} viewBox="0 0 67 67" fill="currentColor" aria-hidden="true"><path d="m27.94 39.4 15.74-11.6c.77-.57 1.87-.35 2.24.54A12.88 12.88 0 0 1 29.04 45.2l-5.35 2.47c7.67 5.23 16.99 3.94 22.8-1.88a17.5 17.5 0 0 0 4.72-16.55l.01.01c-1.94-8.32.48-11.64 5.43-18.45l.35-.48-6.51 6.5v-.02zM24.69 42.21c-5.51-5.25-4.56-13.37.14-18.05a13.2 13.2 0 0 1 14.14-2.8l5.33-2.46a17.75 17.75 0 0 0-22.85 1.9A17.8 17.8 0 0 0 17.58 40c2.02 4.88-1.28 8.34-4.61 11.83-1.18 1.24-2.37 2.48-3.32 3.79z" /></svg>),
+};
+
 export default function Home() {
   const [andyOpen, setAndyOpen] = useState(false);
   const [expertiseAndyOpen, setExpertiseAndyOpen] = useState(false);
@@ -61,18 +72,11 @@ export default function Home() {
   // R54 F1c: live's Prev is disabled (opacity 0.3) at rest and enabled
   // after Next. Tracked from the track's own scroll position.
   const [blogAtStart, setBlogAtStart] = useState(true);
-  // First-frame gate (round 10): the showreel's own first ~1s of frames
-  // are blank beige (verified: the desktop file's t=0 frame is a plain
-  // beige field; the FORMA "BRINGING IDEAS TO LIFE" shot starts at ~0.9s),
-  // and the poster attribute is dropped the moment autoplay starts — so
-  // the container backgroundImage alone only covers the hero until the
-  // video's first frame arrives, after which the beige frames show through
-  // for as long as the 24 MB file takes to buffer. The video therefore
-  // stays transparent (opacity 0, poster frame showing through from the
-  // container background) until its currentTime has passed the beige
-  // intro, then fades in. Once set it never resets, so looping keeps the
-  // video visible exactly as live (live shows the beige frames each loop).
-  const [heroFrameReady, setHeroFrameReady] = useState(false);
+  const [blogAtEnd, setBlogAtEnd] = useState(false);
+  // R56 L: the round-10 first-frame gate (video transparent until
+  // currentTime > 0.9s, beige poster frame behind it) is removed —
+  // live has no poster and no gate: flat #f5f5f5 while buffering, then
+  // the video's own beige intro frames, exactly as live shows them.
 
   // Round 22 (Worker E — hero cycling): programmatic playback kick. The
   // <video> has muted+autoplay attributes and React does set the muted
@@ -84,9 +88,7 @@ export default function Home() {
   // call play() on mount, again when the video can play, and once more
   // after 2s if it is still paused. All attempts are no-ops once the
   // video is playing; a rejected promise is swallowed. The hero has no
-  // pause control, so nothing here can fight the user. The 0.9s fade-in
-  // gate above is unchanged — the video still stays transparent until
-  // currentTime passes the beige intro.
+  // pause control, so nothing here can fight the user.
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = heroVideoRef.current;
@@ -111,14 +113,85 @@ export default function Home() {
   // (The #showreel hash + "Watch our Showreel" open behaviour lives in
   // SiteNav, which owns the single always-mounted showreel modal.)
 
+  // R56 AI fix — mouse parallax on the 6 strip photos (worker B: the
+  // replica photos never moved; on live all 6 move with the cursor).
+  // Measured live (1920x1000, settled): the cursor offset from the
+  // viewport centre maps to a photo offset of (cursor px from centre)
+  // x 0.01 to the right / down, x 0.00851 to the left, x 0.0075 up —
+  // i.e. at the probe points (200,500) -6.47px, (1720,500) +7.60px,
+  // (960,120) -2.85px, (960,880) +3.80px, exact return to 0 at centre.
+  // Even-index photos (HR 204 / 189 / 34) follow the cursor offset,
+  // odd-index photos (HR 202 / 45 / 231) move opposite. Easing is fast
+  // (~97% in 150ms, settled by 300ms): exponential smoothing with
+  // tau 45ms. The offset is written to the CSS `translate` property of
+  // each <img>, so computed `transform` stays `none` on the photos —
+  // as on live, which moves the photo position, not a transform. No
+  // scroll-in animation exists on either site, so none is added.
+  const aiOverlayRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const overlay = aiOverlayRef.current;
+    if (!overlay) return;
+    const inner = overlay.closest(".photo-strip-inner");
+    if (!inner) return;
+    const imgs = Array.from(inner.querySelectorAll<HTMLElement>(".photo-strip-img"));
+    if (imgs.length === 0) return;
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let cx = 0;
+    let cy = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastT = 0;
+    let raf = 0;
+    const onMove = (e: MouseEvent) => {
+      mx = e.clientX;
+      my = e.clientY;
+    };
+    const tick = (t: number) => {
+      // Real frame dt (clamped): the loop must converge on time even
+      // when the browser throttles rAF (headless / background tab) —
+      // a fixed 16.7ms step stalls for seconds at ~5fps.
+      const dt = lastT ? Math.min(t - lastT, 100) : 16.7;
+      lastT = t;
+      const hw = window.innerWidth / 2;
+      const hh = window.innerHeight / 2;
+      const nx = Math.max(-1, Math.min(1, (mx - hw) / hw));
+      const ny = Math.max(-1, Math.min(1, (my - hh) / hh));
+      const tx = nx * (nx < 0 ? 8.17 : 9.6);
+      const ty = ny * (ny < 0 ? 3.75 : 5.0);
+      // tau 45ms: ~96% of the way in 150ms, settled by 300ms (live).
+      const k = 1 - Math.exp(-dt / 45);
+      cx += (tx - cx) * k;
+      cy += (ty - cy) * k;
+      if (Math.abs(tx - cx) < 0.005) cx = tx;
+      if (Math.abs(ty - cy) < 0.005) cy = ty;
+      if (Math.abs(cx - lastX) >= 0.005 || Math.abs(cy - lastY) >= 0.005) {
+        for (let i = 0; i < imgs.length; i++) {
+          const dir = i % 2 === 0 ? 1 : -1;
+          imgs[i].style.translate = `${(dir * cx).toFixed(2)}px ${(dir * cy).toFixed(2)}px`;
+        }
+        lastX = cx;
+        lastY = cy;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   const featured = HOME_WORK_SLUGS.map(
     (slug) => WORK_PROJECTS.find((p) => p.slug === slug)!
   );
   const [gary, sketch, nth, ymu] = featured;
 
   // R54 F1c: live's Next moves exactly ONE slide (528px at 1920), not
-  // 0.8x viewport (~2.5 cards). Step = the first card's rendered width
-  // (track gap is 0, so pitch == card width).
+  // 0.8x viewport (~2.5 cards). R56: the card element is now the slide
+  // itself (496px card + 16px padding each side = 528px pitch at 1920;
+  // 464.4 + 32 = 496.4 at 1536), track gap 0, so step = card width.
   const scrollBlog = (dir: number) => {
     const el = blogTrackRef.current;
     if (!el) return;
@@ -191,9 +264,78 @@ export default function Home() {
       <style
         dangerouslySetInnerHTML={{
           __html:
-            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:160px;padding:0;background:transparent;border-radius:0}.hero h1{padding-top:53px;padding-bottom:1px}.hero-actions{margin-bottom:-12px}}",
+            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:160px;padding:0;background:transparent;border-radius:0}.hero h1{padding-top:53px;padding-bottom:1px}.hero-actions{margin-bottom:-12px}}",
         }}
       />
+      {/* R56 P (responsive fix): home-scoped responsive overrides.
+          Container: live's content edge is 16px at 375; a globals
+          max-width:600px rule padded .container to 20px, pushing
+          hero/statement/work/services/testimonial/sharing content
+          to x20/w335 instead of x16/w343.
+          Hero below 1280: live's copy is absolute over the video
+          (video y80 at 375/768) as three white pieces — eyebrow,
+          per-line H1 fragments (inline + clone + #goo, same as the
+          >=1280 card), actions — with no "Meet the team" below lg.
+          The replica stacked copy above the video. Cloned H1
+          padding is font-compensated like the desktop card
+          (59/7 at 36px, 56/4 at 60px vs live's 64/12) and line
+          spans shift up 0.125em, as at >=1280.
+          Section spacing: testimonial image sits flush under the
+          services panel on live (no 96px top padding); blog has no
+          top padding (ticker pb supplies the gap) and pb 80/128;
+          the photo strip carries no top padding and pb 80/96/128,
+          inner height uncapped (70vh = 716.8 at 768, was capped
+          640). */}
+      <style>{`
+        @media (max-width: 639px) {
+          section.hero#showreel .container, .statement .container, #work .container,
+          .testimonial .container, .sharing .container,
+          #services .expertise-inner .container { padding-left: 16px; padding-right: 16px; }
+        }
+        @media (max-width: 1023px) {
+          #showreel .hero-panel-wrap { display: block; }
+          #showreel .hero-copy { position: absolute; top: 0; left: -12px; width: fit-content; max-width: none; padding: 0 0 32px; background: transparent; border-radius: 0; }
+          #showreel .hero-eyebrow { display: flex; width: fit-content; height: 37px; box-sizing: border-box; align-items: flex-start; font-size: 14px; line-height: 21px; margin: 0; padding: 2.5px 12px 0; }
+          #showreel .hero-eyebrow .dot { margin-top: 7.5px; }
+          #showreel .hero-h1-wrap { position: relative; line-height: 1; }
+          #showreel.hero h1 { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; filter: url(#goo); padding-top: 59px; padding-bottom: 7px; }
+          #showreel.hero h1 .h1-line { display: inline; position: relative; top: -0.125em; }
+          #showreel.hero h1 br { display: inline; }
+          #showreel .hero-actions { position: relative; margin-top: 10px; padding: 4px 12px 12px; gap: 0; border-radius: 0 0 12px 12px; align-items: center; }
+          #showreel .hero-meet-group { display: none; }
+          #showreel .hero-h1-scoop, #showreel .hero-actions-scoop { display: block; position: absolute; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
+          #showreel .hero-h1-scoop { top: 1px; right: 1px; transform: translate(100%, -40px); }
+          #showreel .hero-actions-scoop { display: none; }
+        }
+        @media (min-width: 768px) and (max-width: 1023px) {
+          #showreel.hero h1 { padding-top: 56px; padding-bottom: 4px; }
+        }
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          #showreel .hero-copy { background: transparent; border-radius: 0; padding-bottom: 32px; }
+          #showreel .hero-eyebrow { height: 37px; box-sizing: border-box; margin: 0; padding: 1px 24px 0; }
+          #showreel .hero-h1-wrap { position: relative; line-height: 1; }
+          #showreel.hero h1 { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; filter: url(#goo); padding-top: 56px; padding-bottom: 4px; }
+          #showreel.hero h1 .h1-line { display: inline; position: relative; top: -0.125em; }
+          #showreel.hero h1 br { display: inline; }
+          #showreel .hero-actions { position: relative; padding: 12px 21.3px 20px 20px; gap: 28px; border-radius: 0 0 16px 16px; align-items: center; }
+          #showreel .hero-actions .gooey-pill { font-size: 16px; font-weight: 400; padding: 8px 17.23px; }
+          #showreel .hero-actions .gooey-chip { width: 36px; height: 36px; }
+          #showreel .hero-actions .text-link { font-weight: 400; line-height: 24px; display: inline-flex; align-items: center; white-space: nowrap; padding: 4px 12px 4px 0; }
+          #showreel .hero-meet-group { display: inline-flex; align-items: center; }
+          #showreel .hero-h1-scoop, #showreel .hero-actions-scoop { display: block; position: absolute; width: 40px; height: 40px; fill: var(--surface); pointer-events: none; }
+          #showreel .hero-h1-scoop { top: 1px; right: 1px; transform: translate(100%, -40px); }
+          #showreel .hero-actions-scoop { top: 17px; right: 1px; transform: translateX(100%); }
+        }
+        section.testimonial { padding-top: 0; padding-bottom: 80px; }
+        @media (min-width: 1024px) { section.testimonial { padding-bottom: 96px; } }
+        @media (min-width: 1450px) { section.testimonial { padding-bottom: 128px; } }
+        #blog { padding-top: 0; padding-bottom: 80px; }
+        @media (min-width: 1024px) { #blog { padding-bottom: 128px; } }
+        .photo-strip { padding-top: 0; padding-bottom: 80px; }
+        .photo-strip-inner { max-height: none; }
+        @media (min-width: 1024px) { .photo-strip { padding-bottom: 96px; } }
+        @media (min-width: 1450px) { .photo-strip { padding-bottom: 128px; } }
+      `}</style>
       {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
       {/* Live homepage modal 430895 (dispatched by the hero "Hear from
           Andy" pill): Vimeo 822986690. Vimeo titles that video "MadeByShape
@@ -219,24 +361,15 @@ export default function Home() {
       <section className="hero" id="showreel">
         <div className="container">
           <div className="hero-panel-wrap">
-            <div
-              className="hero-panel-video"
-              style={{
-                // First-paint frame: both showreel files have their moov
-                // atom at the END of the file (desktop moov at byte
-                // 23,937,320 of 24,003,795; portrait moov at 4,610,420 of
-                // 4,622,276), so the browser cannot play a single frame
-                // until it has fetched the file tail — on a fresh load the
-                // <video> sat on its blank panel background for ~10s while
-                // the poster was dropped once autoplay started. Painting
-                // the poster frame as the container background puts the
-                // "BRINGING IDEAS TO LIFE" frame on screen at first paint
-                // no matter how long the video takes to start moving.
-                backgroundImage: "url(/showreel-poster.jpg)",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            >
+            {/* R56 L (sweep fix): live's behind-video layer is flat
+                #f5f5f5 (bg-gray-100 on the rounded overflow-hidden
+                wrapper, no poster on the <video>) — the replica's
+                beige poster frame painted as the container background
+                was visible for the whole buffering period and does not
+                exist on live (R56 worker E). The wrapper's own
+                background (var(--panel) = #f5f5f5 in globals.css) is
+                now the only layer behind the video, as on live. */}
+            <div className="hero-panel-video">
               {/* Live hero video markup: plain autoplay/muted/loop video
                   with two <source> children (portrait ≤1023px, desktop
                   ≥1024px), no controls — exactly as live. The live hero
@@ -246,13 +379,13 @@ export default function Home() {
                   inside its four Vimeo modals). preload="auto"
                   (the live loading="lazy" attribute is not emittable by
                   React; preload="none" stalls autoplay and leaves the hero
-                  stuck on its first frame). The poster is frame ~1s of the
-                  desktop showreel itself, so the hero shows content
-                  immediately while the 24 MB video buffers instead of a
-                  blank beige box. The <video> starts at opacity 0 (see
-                  heroFrameReady above): its own first frames are blank
-                  beige, so it stays hidden behind the container's poster
-                  background until playback has passed the beige intro. */}
+                  stuck on its first frame). R56 L: no poster attribute
+                  and no opacity gate — live's <video> has neither, so
+                  while it buffers the flat #f5f5f5 wrapper shows, and
+                  once playing its own beige intro frames show exactly
+                  as on live (the old poster + 0.9s fade-in gate made
+                  the loading hero a beige poster frame live never
+                  shows). */}
               <video
                 ref={heroVideoRef}
                 autoPlay
@@ -260,16 +393,6 @@ export default function Home() {
                 loop
                 playsInline
                 preload="auto"
-                poster="/showreel-poster.jpg"
-                style={{
-                  opacity: heroFrameReady ? 1 : 0,
-                  transition: "opacity 0.4s ease",
-                }}
-                onTimeUpdate={(e) => {
-                  if (!heroFrameReady && e.currentTarget.currentTime > 0.9) {
-                    setHeroFrameReady(true);
-                  }
-                }}
               >
                 <source src={SHOWREEL_MOBILE} type="video/mp4" media="(max-width: 1023px)" />
                 <source src={SHOWREEL_DESKTOP} type="video/mp4" media="(min-width: 1024px)" />
@@ -297,7 +420,7 @@ export default function Home() {
             <div className="hero-pill-wrap">
               <a
                 href="#"
-                className="hero-showreel-btn"
+                className="hero-showreel-btn andy-pill"
                 onClick={(e) => {
                   e.preventDefault();
                   setAndyOpen(true);
@@ -318,9 +441,13 @@ export default function Home() {
                   letterSpacing: "-0.025em",
                   boxShadow: "none",
                   textDecoration: "none",
-                }}
+                  // R56 buttons fix: measured live travel of the photo
+                  // circle on hover (globals.css .andy-pill:hover).
+                  "--andy-slide": "186.3px",
+                } as CSSProperties}
               >
                 <span
+                  className="andy-circle"
                   style={{
                     position: "relative",
                     width: 56,
@@ -335,13 +462,13 @@ export default function Home() {
                     justifyContent: "center",
                   }}
                 >
-                  <svg width="12" height="16" viewBox="0 0 384 512" fill="#ffffff" aria-hidden="true" style={{ position: "relative", zIndex: 1 }}>
+                  <svg width="12" height="12" viewBox="0 0 384 512" fill="#ffffff" aria-hidden="true" style={{ position: "relative", zIndex: 1 }}>
                     <path d="M384 256L0 32v448l384-224z" />
                   </svg>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={ANDY_PHOTO} alt="Shape April 2022 HR 186" width={56} height={56} style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                 </span>
-                <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                <span className="andy-text" style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
                   <span>Hear from Andy</span>
                   <span style={{ fontWeight: 300, color: "#9ca3af" }}>Co-Founder of Shape</span>
                 </span>
@@ -465,7 +592,7 @@ export default function Home() {
                 space nodes bracketed by <!-- --> comments. */}
             <div>
               <h2 className="statement-text">
-                An independent <a href="https://madebyshape.co.uk/web-design/" target="_blank" rel="noreferrer noopener" style={{ textDecoration: "underline" }}>web design</a> and <a href="https://madebyshape.co.uk/branding/" target="_blank" rel="noreferrer noopener" style={{ textDecoration: "underline" }}>branding agency</a> in Manchester set up in 2010 who care, build relationships, have industry experience, and win awards.
+                An independent <a href="https://madebyshape.co.uk/web-design/" target="_blank" rel="noreferrer noopener">web design</a> and <a href="https://madebyshape.co.uk/branding/" target="_blank" rel="noreferrer noopener">branding agency</a> in Manchester set up in 2010 who care, build relationships, have industry experience, and win awards.
               </h2>
               <div className="statement-actions">
                 <GooeyButton href="/about/">About Shape</GooeyButton>
@@ -483,11 +610,60 @@ export default function Home() {
           — a labelled <section> is an implicit region landmark, and the
           live site wraps its logo marquee in no region at all (plain
           div, no aria-label). */}
-      <div className="logo-marquee">
+      {/* R56 L (sweep fix): live's marquee is a Swiper (js-carousel-28)
+          inside an xl:w-15/16 mx-auto wrapper: 15 logos, loop
+          duplicates 5 before + 5 after = 25 slides, each slide
+          outer-width/5 wide (360px at 1920) with px-4 padding, the
+          logo centred in a py-5 cell at lg:w-36 lg:h-14 (144x56),
+          band 96px tall, mt-16 / -mb-5. The replica had 30 bare
+          <img>s at natural widths, gap 64, in a 112px band sitting
+          78px too low. Below: the same 25-slide sequence (last 5,
+          all 15, first 5) in fixed-pitch slides, animated from
+          -5 pitches to -20 pitches so the loop is seamless, at
+          live's measured speed (see report). The statement section's
+          64px bottom padding already supplies live's mt-16, so the
+          marquee itself has no top margin. Logos stay <img> (live
+          inlines the SVGs; the rendered 144x56 contain-fit box is
+          identical). Home-scoped classes only — .logo-marquee is
+          shared with /about/ and /web-design/. */}
+      <div className="logo-marquee home-logo-marquee">
+        <style>{`
+          /* Live Swiper config (read from the live instance):
+             speed 8000ms per slide, autoplay delay 0, linear,
+             slidesPerView 3 @640 / 3.5 @768+1024 / 4 @1280+1400 /
+             5 @1600, outer xl:w-15/16. So one pitch takes 8s
+             (45px/s at 1920, pitch 360) and the 15-pitch loop
+             below takes 120s at every width. */
+          .home-logo-marquee { padding: 0; margin: 0 auto -20px; width: 100%; height: 80px; }
+          .home-logo-marquee .logo-marquee-track { gap: 0; align-items: stretch; animation: home-logo-marquee 120s linear infinite; }
+          .home-logo-slide { flex: 0 0 33.333vw; display: flex; align-items: center; justify-content: center; padding: 20px 8px; box-sizing: border-box; }
+          .home-logo-slide img { width: 128px; height: 40px; object-fit: contain; display: block; }
+          @keyframes home-logo-marquee { from { transform: translateX(-166.667vw); } to { transform: translateX(-666.667vw); } }
+          @media (min-width: 768px) {
+            .home-logo-slide { flex-basis: 28.571vw; }
+            @keyframes home-logo-marquee { from { transform: translateX(-142.857vw); } to { transform: translateX(-571.429vw); } }
+          }
+          @media (min-width: 1024px) {
+            .home-logo-marquee { height: 96px; }
+            .home-logo-slide { padding: 20px 16px; }
+            .home-logo-slide img { width: 144px; height: 56px; }
+          }
+          @media (min-width: 1280px) {
+            .home-logo-marquee { width: 93.75%; }
+            .home-logo-slide { flex-basis: 23.438vw; }
+            @keyframes home-logo-marquee { from { transform: translateX(-117.188vw); } to { transform: translateX(-468.75vw); } }
+          }
+          @media (min-width: 1600px) {
+            .home-logo-slide { flex-basis: 18.75vw; }
+            @keyframes home-logo-marquee { from { transform: translateX(-93.75vw); } to { transform: translateX(-375vw); } }
+          }
+        `}</style>
         <div className="logo-marquee-track">
-          {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={src} alt="" loading="lazy" style={{ height: 56, width: "auto" }} />
+          {[...CLIENT_LOGOS.slice(-5), ...CLIENT_LOGOS, ...CLIENT_LOGOS.slice(0, 5)].map((src, i) => (
+            <div key={i} className="home-logo-slide">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" loading="lazy" />
+            </div>
           ))}
         </div>
       </div>
@@ -513,31 +689,47 @@ export default function Home() {
               as live (desktop after Sketch, mobile after YMU). */}
           <style>{`
             .like-tile-wrap { display: none; }
+            /* R56 P (responsive): live duplicates the work heading —
+               a full-width header row above both columns below lg
+               (label 14/300 lh21, gap 12, title 36@375 / 40@768,
+               mb-6), hidden at lg where the right-column head shows.
+               The replica had only the right-column head, so the
+               title sat between cards at 375 and in the right cell
+               at 768. */
+            #work { padding-top: 80px; }
+            .work-head-mobile { width: 100%; padding: 0 8px; margin-bottom: 24px; }
+            .work-head-mobile .work-head { margin-bottom: 0; gap: 12px; }
+            .work-head-mobile .section-label { font-size: 14px; font-weight: 300; line-height: 21px; padding-top: 0; margin-bottom: 0; }
+            .work-head-mobile .work-title { max-width: 384px; }
+            .work-col-right .work-head { display: none; }
             @media (min-width: 1024px) {
+              #work { padding-top: 96px; }
               .like-tile-wrap { display: block; }
               .like-tile-wrap-mobile { display: none; }
-              /* Heading inside the right column, as on live: live's label
-                 (24px) + space-y-5 (20px) puts its H2 44px below the column
-                 top, and its head wrapper carries mb-20 (80px) before Nth.
-                 The replica label is 38px tall (14px top padding + 24px
-                 line), so gap 6px lands the H2 at +44 and mb 80px lands
-                 Nth at +268 — live's offsets exactly. */
-              .work-col-right .work-head { grid-template-columns: 1fr; gap: 6px; margin-bottom: 80px; }
-            }
-            @media (min-width: 1800px) and (max-width: 2099px) {
-              /* Live's size is a fixed 72px (72px at 1860/1900/1920);
-                 the globals clamp(36px, 3.75vw, 72px) gives 69.75/71.25
-                 below 1920, so the H2 renders 139.5/142.5 tall instead of
-                 144. Pin it here, in this band only. */
-              #work .work-title { font-size: 72px; }
-              /* Live's H2 x follows 0.75W - 304 (1136 @1920, 1121 @1900,
-                 1091 @1860); the replica's right-column content edge is
-                 W - 176, so margin-right 0.25W - 320 centres the 448px
-                 block exactly as live at every width in this band. */
-              .work-head-top { width: 448px; margin-left: auto; margin-right: calc(25vw - 320px); grid-template-columns: 1fr; }
+              .work-head-mobile { display: none; }
+              /* Heading inside the right column, as on live: label
+                 16/300 lh24 + 20px gap puts the H2 44px below the
+                 column top; head mb-20 (80px) before Nth. Live's
+                 head is centred in the column at min(448px,
+                 column-80px) — x564/w384@1024, x712/w448@1280,
+                 x1136@1920 — replacing the old 1800-only margin
+                 formula. Title size is the globals stepped scale
+                 (48@1024, 72@1450), so the 1800 pin is gone. */
+              .work-col-right .work-head { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 80px; width: min(448px, calc(100% - 80px)); margin-left: auto; margin-right: auto; }
+              .work-col-right .section-label { font-size: 16px; font-weight: 300; line-height: 24px; padding-top: 0; margin-bottom: 0; }
             }
           `}</style>
           <div className="work-grid">
+            {/* R56 P: live's below-lg heading twin, full width above
+                both columns (hidden at lg; see style above). */}
+            <div className="work-head-mobile">
+              <div className="work-head">
+                <span className="section-label">
+                  <span className="dot" /> Our Work
+                </span>
+                <h2 className="work-title">Take a look at our projects</h2>
+              </div>
+            </div>
             {/* LEFT column — live's md:w-8/16 md:mt-20 column: Gary,
                 Sketch, then the desktop "Like what you see?" tile. The
                 work-grid-first margin-top:80px (globals) is live's
@@ -557,14 +749,21 @@ export default function Home() {
                   page. NOT a lime box and NOT a single link wrapping
                   the whole tile. Padding 0 + margin-bottom 40 match
                   live's tile footprint (content + mb-10); the old 40px
-                  padding + 80px card margin made it 673px tall. */}
+                  padding + 80px card margin made it 673px tall. R56
+                  (worker E): live's tile box is 204.3 tall with the
+                  badge overflowing 12px below it (badge y = button
+                  bottom + 12, box bottom = badge bottom - 12), so the
+                  badge link carries marginBottom -12; the Contact-us
+                  button is scoped to live's 16px/400, 36px pill in
+                  globals.css (.like-tile .gooey-pill). */}
               <div className="like-tile-wrap">
                 <div
                   className="work-card like-tile"
                   style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 0, marginBottom: 40, width: "100%" }}
                 >
                   <h2
-                    style={{ fontSize: "clamp(24px, 2.5vw, 48px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                    className="like-h2"
+                    style={{ fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
                   >
                     Like what <br /> you see?
                   </h2>
@@ -573,7 +772,7 @@ export default function Home() {
                     href={GOOGLE_MAPS_PLACE}
                     target="_blank"
                     rel="noreferrer noopener"
-                    style={{ display: "block", marginTop: 12 }}
+                    style={{ display: "block", marginTop: 12, marginBottom: -12 }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -606,7 +805,8 @@ export default function Home() {
                   style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 0, marginBottom: 40, width: "100%" }}
                 >
                   <h2
-                    style={{ fontSize: "clamp(24px, 2.5vw, 48px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
+                    className="like-h2"
+                    style={{ fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: "0 0 20px" }}
                   >
                     Like what <br /> you see?
                   </h2>
@@ -615,7 +815,7 @@ export default function Home() {
                     href={GOOGLE_MAPS_PLACE}
                     target="_blank"
                     rel="noreferrer noopener"
-                    style={{ display: "block", marginTop: 12 }}
+                    style={{ display: "block", marginTop: 12, marginBottom: -12 }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -691,6 +891,7 @@ export default function Home() {
                       LINK (r16/home.html, modal 430950), not a button. */}
                   <a
                     href="#"
+                    className="andy-pill"
                     onClick={(e) => {
                       e.preventDefault();
                       setExpertiseAndyOpen(true);
@@ -705,19 +906,49 @@ export default function Home() {
                       color: "#010202",
                       border: 0,
                       borderRadius: 999,
-                      padding: "6px 32px 6px 6px",
+                      // R56 buttons fix: live pill is 252.13x68 with
+                      // 16px/400 + 16px/300 text (the replica's
+                      // 15px/600 + 14px text made it 246.1 wide);
+                      // padding-right tuned from live's 32px so the
+                      // wider Space Grotesk text lands on live's width
+                      // (same compensation as the hero pill).
+                      padding: "6px 25.61px 6px 6px",
+                      fontSize: 16,
+                      fontWeight: 400,
+                      lineHeight: 1.25,
+                      letterSpacing: "-0.025em",
                       cursor: "pointer",
                       textAlign: "left",
                       textDecoration: "none",
                       boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
                       alignSelf: "flex-start",
-                    }}
+                      "--andy-slide": "182.92px",
+                    } as CSSProperties}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ANDY_PHOTO} alt="Andy" width={56} height={56} style={{ borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
-                    <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
-                      <span style={{ fontWeight: 600, fontSize: 15 }}>Hear from Andy</span>
-                      <span style={{ fontWeight: 300, fontSize: 14, color: "#666666" }}>Co-founder of Shape</span>
+                    <span
+                      className="andy-circle"
+                      style={{
+                        position: "relative",
+                        width: 56,
+                        height: 56,
+                        borderRadius: "50%",
+                        overflow: "hidden",
+                        flexShrink: 0,
+                        background: "#010202",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 384 512" fill="#ffffff" aria-hidden="true" style={{ position: "relative", zIndex: 1 }}>
+                        <path d="M384 256L0 32v448l384-224z" />
+                      </svg>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={ANDY_PHOTO} alt="Andy" width={56} height={56} style={{ position: "absolute", inset: 0, zIndex: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                    </span>
+                    <span className="andy-text" style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+                      <span>Hear from Andy</span>
+                      <span style={{ fontWeight: 300, color: "#9ca3af" }}>Co-founder of Shape</span>
                     </span>
                   </a>
                 </div>
@@ -740,26 +971,80 @@ export default function Home() {
                       .svc-row:hover .svc-thumb, .svc-row:focus-visible .svc-thumb { width: 144px; }
                       .svc-row:hover .svc-thumb img, .svc-row:focus-visible .svc-thumb img { opacity: 1; }
                     }
-                    @media (min-width: 1920px) { .svc-thumb { height: 160px; } }
-                    .svc-name { display: block; font-size: 8vw; line-height: 1.05; letter-spacing: -0.025em; font-weight: 400; color: #ffffff; transform: translateX(24px); transition: transform 0.2s ease; }
+                    /* R56 L: live's thumb is 160px tall from 1800px up
+                       (row h208 = 24+160+24 at 1800/1860/1900/1920),
+                       not only at 1920 — rows were 188.6/185.7 tall
+                       at 1900/1860. Title line-height is live's
+                       leading-tighter 1.15 (154.6px box at 134.4px
+                       font), not 1.05. */
+                    @media (min-width: 1800px) { .svc-thumb { height: 160px; } }
+                    .svc-name { display: block; font-size: 8vw; line-height: 1.15; letter-spacing: -0.025em; font-weight: 400; color: #ffffff; transform: translateX(24px); transition: transform 0.2s ease; }
                     @media (min-width: 1024px) {
                       .svc-name { font-size: 7vw; transform: none; }
                       .svc-row:hover .svc-name { transform: translateX(24px); }
                     }
                     @media (min-width: 1920px) { .svc-name { font-size: 7vw; } }
-                    /* R54 F1b: live's service list spans the full outer
-                       container (rows x676 w1068 at 1920), not the nested
-                       .container inset (rows x664 w904) — at 1800-2099px
-                       the flex row breaks out of the nested 176px padding
-                       and the pill column widens to 484px, landing the
-                       rows exactly on live's x676/w1068. Below 1800px the
-                       old 280px column + 32px gap are untouched. */
+                    /* R56 L (sweep fix): live's services panel is
+                       FULL-BLEED (x0, width = viewport, dark edge to
+                       edge at every width) — the replica's panel was
+                       inset by the outer .container (1568 wide at
+                       1920, white margins both sides). Removing the
+                       outer container's padding makes .expertise-inner
+                       full-bleed; the inner .container still lands
+                       content on live's edge (176 at 1920, 96 at 1680).
+                       Live's right column is lg:w-11/16 of the outer
+                       content box, so the label/pill column is 5/16 of
+                       it: (100vw - 2*outerPadding) * 5/16, with outer
+                       padding 160/80/48/24 across the 1800/1450/1280/
+                       1024 ranges. That lands H2 + rows on live's x at
+                       every width (676/669.8/657.3/638.5/571 at 1920/
+                       1900/1860/1800/1680) instead of only at 1920 —
+                       the old fixed 500px label column + -176px
+                       breakouts drifted +6.2/+18.7px at 1900/1860. */
+                    #services > .container { padding-left: 0; padding-right: 0; }
+                    /* R56 L: live intro paragraph is 18px/300 lh28
+                       (16px below xl), margin-bottom 20, and the label
+                       is 16px/300 lh24 — the replica's 17px/29.75px
+                       paragraph + 24px margin made the head 154px
+                       tall vs live's 140px (panel +14px). */
+                    #services .expertise-intro p { font-size: 16px; line-height: 28px; margin-bottom: 20px; }
+                    #services .expertise-label { font-weight: 300; line-height: 24px; }
+                    /* R56 P: below lg live's label is 14/300 lh21 and
+                       the H2 sits 30.5px below the label top (21 + ~9.5
+                       gap); intro rows gap 20 (H2 mb-5). Head was
+                       304/260 tall vs live 288/244 at 375/768. */
+                    @media (max-width: 1023px) {
+                      #services .expertise-head { gap: 9.5px; }
+                      #services .expertise-label { font-size: 14px; line-height: 21px; }
+                      #services .expertise-intro { gap: 20px; }
+                    }
+                    @media (min-width: 1280px) {
+                      #services .expertise-intro p { font-size: 18px; }
+                    }
                     .svc-flex { gap: 32px; }
                     .svc-left-col { flex: 0 0 280px; }
-                    @media (min-width: 1800px) and (max-width: 2099px) {
-                      .svc-flex { margin-left: -176px; margin-right: -176px; gap: 0; }
-                      .svc-left-col { flex-basis: 484px; }
+                    @media (min-width: 1024px) {
+                      #services .expertise-head { margin-left: 0; margin-right: 0; gap: 0; grid-template-columns: calc((100vw - 48px) * 0.3125) 1fr; }
+                      #services .expertise-intro { grid-template-columns: 1fr calc((100vw - 48px) * 0.2578125 - 24px); }
+                      .svc-flex { gap: 0; }
+                      .svc-left-col { flex-basis: calc((100vw - 48px) * 0.3125 - 12px); }
+                      .svc-right-col { padding-left: 12px; }
+                    }
+                    @media (min-width: 1280px) {
+                      #services .expertise-head { grid-template-columns: calc((100vw - 96px) * 0.3125) 1fr; }
+                      #services .expertise-intro { grid-template-columns: 1fr calc((100vw - 96px) * 0.2578125 - 32px); }
+                      .svc-left-col { flex-basis: calc((100vw - 96px) * 0.3125 - 16px); }
                       .svc-right-col { padding-left: 16px; }
+                    }
+                    @media (min-width: 1450px) {
+                      #services .expertise-head { grid-template-columns: calc((100vw - 160px) * 0.3125) 1fr; }
+                      #services .expertise-intro { grid-template-columns: 1fr calc((100vw - 160px) * 0.2578125 - 32px); }
+                      .svc-left-col { flex-basis: calc((100vw - 160px) * 0.3125 - 16px); }
+                    }
+                    @media (min-width: 1800px) {
+                      #services .expertise-head { grid-template-columns: calc((100vw - 320px) * 0.3125) 1fr; }
+                      #services .expertise-intro { grid-template-columns: 1fr calc((100vw - 320px) * 0.2578125 - 32px); }
+                      .svc-left-col { flex-basis: calc((100vw - 320px) * 0.3125 - 16px); }
                     }
                   `}</style>
                   {SERVICES.map((s) => (
@@ -817,6 +1102,54 @@ export default function Home() {
           "▶ Play video" button, which wrongly opened 822986690 (the
           workation video). */}
       <section className="testimonial">
+        {/* R56 (worker G): live's overlay play circle scales 64->70.4
+            (scale 1.1) on hover of the full-area link, xl only,
+            transition transform 0.9s cubic-bezier(0.135,0.9,0.15,1)
+            (measured computed style on live). */}
+        <style>{`
+          @media (min-width: 1280px) { .testimonial a:hover .testi-play-circle { transform: scale(1.1); } }
+          /* R56 P (responsive): live quote scale 24 / 32@768 /
+             40@1024 / 48@1450 / 60@2100, box heights 92/112/144/168,
+             box offset +16/+40/+52 from image top and +8/+24/+40
+             from image left, first-line pad 56 (96 lg), chip
+             60px tall below lg (36px photo) / 80px at lg (48px),
+             overlapping the quote box by 7/9/13px. Desktop values
+             (>=1450) are the previous inline geometry unchanged;
+             wrapper padding + cloned fragment padding scale with
+             font size (12.5/6.5 at 48px). */
+          .testi-col { top: 4px; left: 8px; width: max-content; max-width: calc(100% - 16px) !important; }
+          .testi-quote-icon { top: 14px; left: 14px; width: 24px; height: 24px; }
+          .testi-quote-wrap { height: 92px; padding-top: 6.25px; font-size: 24px; line-height: 24px; }
+          .testi-quote-frag { padding: 3.25px 0; }
+          .testi-line-1 { padding-left: 56px; padding-right: 12px; }
+          .testi-line-2, .testi-line-3 { padding-left: 12px; padding-right: 12px; }
+          .testi-chip { gap: 8px; padding: 12px; margin-top: -7px; }
+          .testi-chip-photo { width: 36px; height: 36px; }
+          @media (min-width: 768px) {
+            .testi-col { top: 28px; left: 24px; }
+            .testi-quote-icon { top: 20px; left: 18px; width: 28px; height: 28px; }
+            .testi-quote-wrap { height: 112px; padding-top: 8.3px; font-size: 32px; line-height: 32px; }
+            .testi-quote-frag { padding: 4.3px 0; }
+            .testi-chip { margin-top: -9px; }
+          }
+          @media (min-width: 1024px) {
+            .testi-col { top: 40px; left: 40px; }
+            .testi-quote-icon { top: 24px; left: 24px; width: 32px; height: 32px; }
+            .testi-quote-wrap { height: 144px; padding-top: 10.4px; font-size: 40px; line-height: 40px; }
+            .testi-quote-frag { padding: 5.4px 0; }
+            .testi-line-1 { padding-left: 96px; padding-right: 20px; }
+            .testi-line-2, .testi-line-3 { padding-left: 20px; padding-right: 20px; }
+            .testi-chip { gap: 12px; padding: 16px; margin-top: -13px; }
+            .testi-chip-photo { width: 48px; height: 48px; }
+          }
+          @media (min-width: 1450px) {
+            .testi-quote-wrap { height: 168px; padding-top: 12.5px; font-size: 48px; line-height: 48px; }
+            .testi-quote-frag { padding: 6.5px 0; }
+          }
+          @media (min-width: 2100px) {
+            .testi-quote-wrap { font-size: 60px; line-height: 60px; }
+          }
+        `}</style>
         <div className="container">
           <div style={{ position: "relative" }}>
             <div aria-hidden="true" style={{ position: "absolute", top: -48, left: 0, width: "100%", height: 320, background: "#010202", borderRadius: "24px 24px 0 0" }} />
@@ -836,14 +1169,14 @@ export default function Home() {
                 {/* R55 worker E (item 9): live's play circle is 64×64 at
                     +40/+40 from the image corner (was 56px at +24/+24);
                     the link's padding sets it relative to the image. */}
-                <span style={{ flexShrink: 0, width: 64, height: 64, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="14" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                <span className="testi-play-circle" style={{ flexShrink: 0, width: 64, height: 64, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center", transition: "transform 0.9s cubic-bezier(0.135, 0.9, 0.15, 1)" }}>
+                  <svg width="16" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                     <path d="M384 256L0 32v448l384-224z" />
                   </svg>
                 </span>
               </a>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={STONELETTERS_IMAGE} alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+              <img src={STONELETTERS_IMAGE} srcSet={`${STONELETTERS_IMAGE} 1600w`} sizes="100vw" alt="Stoneletters testimonial large image" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
 
               {/* Quote + author chip, top-left column on white (round 20,
                   live geometry 2026-12-09, 1440x900: the column sits
@@ -869,24 +1202,53 @@ export default function Home() {
                   live's 628 (residual is Space Grotesk metrics on L2);
                   the chip overlaps the quote by 13px (was 1px) so the
                   photo sits at +223 from the image top, as live. */}
-              <div style={{ position: "absolute", top: 40, left: 40, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(700px, 88%)" }}>
-                <svg width="32" height="32" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ position: "absolute", top: 24, left: 24, color: "#010202", background: "#ffffff", width: 32, height: 32 }}>
+              <div className="testi-col" style={{ position: "absolute", zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(700px, 88%)" }}>
+                <svg className="testi-quote-icon" width="32" height="32" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ position: "absolute", zIndex: 2, color: "#010202" }}>
                   <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
                 </svg>
-                <div style={{ background: "#ffffff", color: "#010202", display: "inline-block", padding: "12px 0", marginTop: 12, fontSize: "clamp(20px, 2.5vw, 48px)", lineHeight: 1, letterSpacing: "-0.02em", fontWeight: 400 }}>
-                  <span style={{ paddingLeft: 96 }}>Shape created</span>
-                  <br />
-                  <span style={{ paddingLeft: 20 }}>something better than I ever</span>
-                  <br />
-                  <span style={{ paddingLeft: 20 }}>could have imagined</span>
+                {/* R56 (worker D re-measure): live's quote box is NOT a
+                    rectangle - it is a gooey per-line stepped shape
+                    (each line its own white fragment, concave scoops
+                    on the right edge between lines), built the same
+                    way as the hero H1 card: display:inline +
+                    box-decoration-break:clone + filter url(#goo)
+                    (defs in the hero above; SourceGraphic atop goo
+                    keeps the glyphs sharp). Fixed 48px font (live),
+                    not the old clamp(20px,2.5vw,48px) that shrank to
+                    42px at 1680px. Cloned vertical padding is 6.5px,
+                    not live's 12px: Space Grotesk's inline box is
+                    ~59px at 48px font vs live's 48px, so 6.5+6.5
+                    lands the fragments (and the first line's top,
+                    flush with the quote icon) where live's do - the
+                    same compensation as the hero H1's 53/1 padding.
+                    Line spans carry 20px right padding like live, so
+                    each fragment's right edge sits 20px past the
+                    glyphs. The wrapper div keeps the box geometry
+                    (marginTop 12, height 168) for the chip overlap. */}
+                <div className="testi-quote-wrap" style={{ color: "#010202", marginTop: 12, boxSizing: "border-box", letterSpacing: "-0.034em", fontWeight: 400 }}>
+                  <span className="testi-quote-frag" style={{ display: "inline", background: "#ffffff", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", filter: "url(#goo)" }}>
+                    <span className="testi-line-1" style={{ position: "relative", zIndex: 2 }}>Shape created</span>
+                    <br />
+                    <span className="testi-line-2" style={{ position: "relative", zIndex: 1 }}>something better than I ever</span>
+                    <br />
+                    <span className="testi-line-3" style={{ position: "relative", zIndex: 0 }}>could have imagined</span>
+                  </span>
                 </div>
                 {/* Author chip, attached under the quote. */}
-                <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", padding: 16, marginTop: -13, pointerEvents: "none" }}>
+                {/* R56: chip top flush with the quote box bottom
+                    (paddingTop 3 + no overlap keeps the photo at
+                    +223 from the image top, as live) with a concave
+                    scoop at its top-right corner where it steps in
+                    from the quote's third line, like live. */}
+                <div className="testi-chip" style={{ position: "relative", display: "flex", alignItems: "center", background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", pointerEvents: "none" }}>
+                  <svg viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", top: -40, right: -40, width: 40, height: 40, fill: "#ffffff", pointerEvents: "none" }}>
+                    <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" transform="scale(-1,1) translate(-100,0)" />
+                  </svg>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={HANNAH_PHOTO} alt="Hannah Wessel Profile image" loading="lazy" style={{ width: 48, height: 48, borderRadius: 8, objectFit: "cover" }} />
+                  <img className="testi-chip-photo" src={HANNAH_PHOTO} alt="Hannah Wessel Profile image" loading="lazy" style={{ borderRadius: 8, objectFit: "cover" }} />
                   <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
                     <span style={{ fontSize: 16 }}>Hannah Wessel</span>
-                    <span style={{ fontWeight: 300, fontSize: 14, color: "#9ca3af" }}>Co-Founder, Stoneletters</span>
+                    <span style={{ fontWeight: 300, fontSize: 14, color: "#343535" }}>Co-Founder, Stoneletters</span>
                   </span>
                 </div>
               </div>
@@ -902,21 +1264,25 @@ export default function Home() {
                     live. Live it is an <a href=""> LINK (r16/home.html),
                     not a button — the testimonial carries two "Play video"
                     links (this pill + the full-area link above). */}
-                <a
-                  href="#"
-                  className="gooey-btn hide-below-lg testi-pill"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setTestimonialOpen(true);
-                  }}
-                >
-                  <span className="gooey-pill">Play video</span>
-                  <span className="gooey-chip">
-                    <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                      <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
-                    </svg>
-                  </span>
-                </a>
+                {/* R56 buttons fix: group wrapper like GooeyButton —
+                    chip slides +12px, no rotate (globals.css). */}
+                <span className="gooey-btn-group">
+                  <a
+                    href="#"
+                    className="gooey-btn hide-below-lg testi-pill"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setTestimonialOpen(true);
+                    }}
+                  >
+                    <span className="gooey-pill">Play video</span>
+                    <span className="gooey-chip">
+                      <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                        <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
+                      </svg>
+                    </span>
+                  </a>
+                </span>
                 {/* R55 worker E (item 8): wrapper scopes the black-pill
                     override (globals.css) to this instance only — the
                     hero "View our work" GooeyButton is untouched. */}
@@ -946,10 +1312,57 @@ export default function Home() {
             .testimonial + .sharing adjacency selectors, so the H2/paragraph
             overrides never matched and sharing rendered 56px/700. */}
         <style>{`
-          @media (min-width: 1800px) and (max-width: 2099px) {
-            .sharing-cols { display: flex; gap: 96px; align-items: flex-start; }
-            .sharing-head-col { flex: 0 0 804px; min-width: 0; }
-            .sharing-body-col { flex: 0 0 628px; min-width: 0; }
+          /* R56 L (sweep fix): live's columns are fractions of the
+             outer container's content box, not fixed pixels — left
+             lg:w-9/16, right lg:w-7/16, each px-4 at xl, head inner
+             lg:pr-16, body inner xl:pr-10 (measured live 1920/1900/
+             1860/1800/1680: H2 w 804/792.8/770.3/736.5/759, paras
+             x 1076/1064.8/1042.3/1008.5/951 w 628/619.3/601.8/575.5/
+             593). The old fixed 804+96+628 only matched at 1920 and
+             drifted +11.2/+33.7px at 1900/1860. The replica .container
+             already folds live's inner 16px into its padding, so the
+             row breaks out by -16px to live's outer content box and
+             the columns carry the inner padding themselves:
+             head 9/16 with 16px left / 80px right (16+64), body 7/16
+             with 16px left / 56px right (16+40). H2 is a fixed 48px
+             at xl on live (the globals clamp(32px,2.5vw,48px) only
+             reaches 48px at 1920); margin-bottom 12px (mb-3), and
+             paragraphs margin-bottom 24px (mb-6), as live. */
+          @media (min-width: 1024px) {
+            .sharing-cols { display: flex; align-items: flex-start; margin: 0 -12px; }
+            .sharing-head-col { flex: 0 0 56.25%; min-width: 0; padding: 0 76px 0 12px; box-sizing: border-box; }
+            .sharing-body-col { flex: 0 0 43.75%; min-width: 0; padding: 0 12px; box-sizing: border-box; }
+            .sharing .sharing-head-col h2 { margin-bottom: 12px; }
+            .sharing .sharing-body-col p { margin-bottom: 24px; }
+          }
+          /* R56 L: live's label is xl:absolute xl:top-2 xl:left-4
+             inside the head column and the H2 carries xl:indent-48,
+             so label and H2 share the column top (label y+8, H2
+             first line indented 192px past it) — the replica stacked
+             the label above the H2, pushing it 47px below the
+             paragraphs. Label is 16px/300 lh24. Section padding is
+             live's pb-20 | lg:pb-24 | 2xl:pb-32 with no top padding
+             (was 48px top / 96px bottom). */
+          .sharing { padding-top: 0; padding-bottom: 80px; }
+          /* R56 P: label 14/300 lh21 below lg (16/24 at lg+), H2
+             margin-bottom 12 at every width (was 32 below lg). */
+          .sharing .section-label { font-size: 14px; font-weight: 300; line-height: 21px; margin-bottom: 12px; }
+          .sharing .sharing-head-col h2 { margin-bottom: 12px; }
+          @media (min-width: 1024px) {
+            .sharing .section-label { font-size: 16px; line-height: 24px; }
+          }
+          @media (min-width: 1024px) {
+            .sharing { padding-bottom: 96px; }
+          }
+          @media (min-width: 1280px) {
+            .sharing-cols { margin: 0 -16px; }
+            .sharing-head-col { padding: 0 80px 0 16px; position: relative; }
+            .sharing-body-col { padding: 0 56px 0 16px; }
+            .sharing .sharing-head-col h2 { font-size: 48px; text-indent: 192px; }
+            .sharing .section-label { position: absolute; top: 8px; left: 16px; margin-bottom: 0; }
+          }
+          @media (min-width: 1450px) {
+            .sharing { padding-bottom: 128px; }
           }
         `}</style>
         <div className="container">
@@ -1016,50 +1429,119 @@ export default function Home() {
 
 
       {/* ---------- BLOG ---------- */}
-      {/* R54 F1c: live is side-by-side — heading column left (x176 w384:
-          H2 + "View the blog" + controls), carousel right, first card
-          x600 (384 + 40 gap). Scoped to 1800–2099px like the services
-          breakout (the 176px container padding only holds there); below
-          that the old stacked layout is untouched. The .work-head 1fr
-          override is needed because globals makes it 4fr/11fr at
-          >=1024px, which would squeeze the H2 into ~100px inside the
-          384px column. H2 48px/400 comes from F2's #blog .work-title
-          globals override. */}
+      {/* R56 blog fix (worker C measurements + fresh live home HTML):
+          live's blog row is a pl-only wrapper (pl-2 | sm:pl-6 |
+          xl:pl-12 | 2xl:pl-20 | 3xl:pl-40 | 4xl:pl-60, bleed to the
+          right edge) with head lg:w-4/16 (px-2 | lg:px-3 | xl:px-4,
+          flex-col justify-between, so the arrows sit at the BOTTOM of
+          the row, level with the tallest card) and carousel
+          lg:w-12/16; slides are px-2 | lg:px-3 | xl:px-4 with
+          slidesPerView 2.2 at 1536 (pitch 496.4, card 464.4) and 2.5
+          at 1920 (pitch 528, card 496, 32px gutter). The old replica
+          only went side-by-side at 1800-2099px with 528px gapless
+          cards inside the padded container, so at 1536 (the user's
+          viewport) it stacked with no text column beside the cards.
+          All rules below are #blog-scoped; card text/media values are
+          live's (media 496x278.4 mb-5+mb-3=32, read row font-light
+          text-sm/lg:text-base mb-1 with 6px dot, title xl:text-1xl
+          27.6px/400 leading-tighter pr-8/lg:pr-16 mb-5, excerpt
+          font-light lg:text-md 18/27 line-clamp-2, photo scale-110
+          with xl:group-hover:-translate-y-2.5). */}
       <style>{`
-        @media (min-width: 1800px) and (max-width: 2099px) {
-          .blog-cols { display: flex; gap: 40px; align-items: flex-start; }
-          .blog-head-col { flex: 0 0 384px; min-width: 0; }
-          .blog-head-col .work-head { grid-template-columns: 1fr; }
-          .blog-cols .blog-grid { flex: 1 1 auto; min-width: 0; }
+        #blog .container { padding-left: 8px; padding-right: 0; }
+        @media (min-width: 640px) { #blog .container { padding-left: 24px; } }
+        @media (min-width: 1280px) { #blog .container { padding-left: 48px; } }
+        @media (min-width: 1450px) { #blog .container { padding-left: 80px; } }
+        @media (min-width: 1800px) { #blog .container { padding-left: 160px; } }
+        @media (min-width: 2100px) { #blog .container { padding-left: 240px; } }
+        #blog .blog-cols { display: flex; flex-wrap: wrap; }
+        #blog .blog-head-col { width: 100%; padding: 0 8px; margin-bottom: 40px; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; }
+        @media (min-width: 768px) { #blog .blog-head-col { padding-right: 24px; } }
+        #blog .blog-head-top { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+        #blog .work-head { display: block; margin-bottom: 0; line-height: 1; }
+        #blog .section-label { font-size: 14px; font-weight: 300; line-height: 1.5; padding-top: 0; margin-bottom: 0; }
+        #blog .work-title { font-size: 32px; line-height: 1; letter-spacing: -0.025em; font-weight: 400; max-width: 320px; margin: 0; text-wrap: balance; }
+        @media (min-width: 768px) { #blog .work-title { font-size: 40px; } }
+        #blog .gooey-pill { font-size: 16px; font-weight: 400; line-height: 1.25; letter-spacing: -0.025em; padding: 8px 14.8px 8px 20px; }
+        #blog .gooey-chip { width: 36px; height: 36px; margin-left: -4px; }
+        #blog .blog-controls { display: flex; gap: 8px; }
+        #blog .blog-grid { display: flex; align-items: flex-start; overflow-x: auto; gap: 0; width: 100%; scroll-snap-type: x mandatory; scrollbar-width: none; }
+        #blog .blog-grid::-webkit-scrollbar { display: none; }
+        /* R56 P: live slide pitch is container/1.2 base, /1.7 at md,
+           /2.2 at lg (card 289.8@375, 421.6@768, 316.9@1024). */
+        #blog .blog-card { flex: 0 0 calc(100% / 1.2); padding: 0 8px; scroll-snap-align: start; }
+        @media (min-width: 768px) { #blog .blog-card { flex-basis: calc(100% / 1.7); } }
+        #blog .blog-card-media { aspect-ratio: 496 / 278.4; margin-bottom: 32px; }
+        #blog .blog-card-photo { transform: scale(1.1); transition: transform 0.3s; }
+        #blog .blog-card-read { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 300; line-height: 1.5; color: #010202; margin-bottom: 4px; }
+        #blog .blog-card-title { display: block; font-size: 20px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 400; padding-right: 32px; margin: 0 0 20px; }
+        @media (min-width: 768px) { #blog .blog-card-title { font-size: 23px; } }
+        #blog .blog-card p { font-size: 18px; line-height: 27px; font-weight: 300; color: #010202; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        @media (min-width: 1024px) {
+          #blog .blog-head-col { flex: 0 0 25%; width: auto; padding: 0 12px; margin-bottom: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+          #blog .blog-head-top { gap: 20px; }
+          #blog .section-label { font-size: 16px; }
+          #blog .work-title { max-width: 384px; }
+          #blog .blog-grid { flex: 0 0 75%; width: auto; }
+          #blog .blog-card { flex-basis: calc(100% / 2.2); padding: 0 12px; }
+          #blog .blog-card-read { font-size: 16px; }
+          #blog .blog-card-title { padding-right: 48px; } /* live lg:pr-16=64; Space Grotesk is ~18px wider on the Culture title (441.9 vs live 424), so pr-48 keeps it on live's single line */
+        }
+        @media (min-width: 1280px) {
+          #blog .blog-head-col { padding: 0 16px; }
+          #blog .work-title { font-size: 48px; }
+          #blog .blog-card { flex-basis: calc(100% / 2.2); padding: 0 16px; }
+          #blog .blog-card-title { font-size: 27.6px; }
+          #blog .blog-card:hover .blog-card-photo { transform: translateY(-10px) scale(1.1); }
+        }
+        @media (min-width: 1800px) {
+          #blog .blog-card { flex-basis: calc(100% / 2.5); }
+          #blog .work-title .blog-h2-line { display: block; white-space: nowrap; }
+        }
+        @media (min-width: 2100px) {
+          #blog .blog-head-col { flex-basis: 18.75%; }
+          #blog .blog-grid { flex-basis: 81.25%; }
+          #blog .work-title { font-size: 60px; }
+          #blog .blog-card-title { font-size: 32px; }
         }
       `}</style>
       <section id="blog">
         <div className="container">
           <div className="blog-cols">
             <div className="blog-head-col">
+          <div className="blog-head-top">
           <div className="work-head">
             <span className="section-label">
               <span className="dot" /> Blog
             </span>
-            <h2 className="work-title">
-              The latest from our design studio
-            </h2>
           </div>
+            <h2 className="work-title">
+              {/* R56: live wraps "The latest from / our design studio"
+                  (2 lines, h96) at 1920 in the 384px column; Space
+                  Grotesk is wider than live's Oldschool Grotesk and
+                  wrapped to 3 lines, so at >=1800px the two live lines
+                  are forced (nowrap spans, ink may use the head
+                  padding). Below that the natural wrap matches live
+                  (3 lines at 1536). */}
+              <span className="blog-h2-line">The latest from</span>{" "}
+              <span className="blog-h2-line">our design studio</span>
+            </h2>
           {/* Live blog order (r18/home.html): heading → "View the blog"
               → Previous/Next controls → cards. "View the blog" sits
               BEFORE the controls on live (offset 290522, before Previous
               292045 / Next 292670), not after the cards. */}
-          <div style={{ marginBottom: 24 }}>
+          <div>
             <GooeyButton href="/web-design-blog/">View the blog</GooeyButton>
           </div>
-          <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+          </div>
+          <div className="blog-controls">
             <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(-1); }} aria-label="Previous Slide" aria-disabled={blogAtStart} style={{ opacity: blogAtStart ? 0.3 : 1 }}>
               <span className="sr-only">Previous Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M25.4 278.6L2.7 256l22.6-22.6 144-144L192 66.7l45.2 45.3-22.6 22.6-89.4 89.4H448v64H125.3l89.4 89.4 22.5 22.6-45.2 45.3-22.6-22.6-144-144z" />
               </svg>
             </a>
-            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(1); }} aria-label="Next Slide">
+            <a href="#" className="carousel-nav-btn" onClick={(e) => { e.preventDefault(); scrollBlog(1); }} aria-label="Next Slide" aria-disabled={blogAtEnd} style={{ opacity: blogAtEnd ? 0.3 : 1 }}>
               <span className="sr-only">Next Slide</span>
               <svg width="14" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
                 <path d="M422.6 278.6l22.7-22.6-22.6-22.6-144-144L256 66.7 210.8 112l22.6 22.6 89.4 89.4H0v64h322.7l-89.4 89.4-22.5 22.6 45.2 45.3 22.6-22.6 144-144z" />
@@ -1070,15 +1552,13 @@ export default function Home() {
           <div
             ref={blogTrackRef}
             className="blog-grid"
-            onScroll={(e) => setBlogAtStart(e.currentTarget.scrollLeft <= 0)}
-            style={{ display: "flex", overflowX: "auto", gap: 0, scrollSnapType: "x mandatory", paddingBottom: 8 }}
+            onScroll={(e) => { const el = e.currentTarget; setBlogAtStart(el.scrollLeft <= 0); setBlogAtEnd(el.scrollLeft >= el.scrollWidth - el.clientWidth - 1); }}
           >
             {HOME_BLOG_POSTS.map((post, i) => (
               <a
                 key={post.slug}
                 href={`/web-design-blog/${post.slug}/`}
-                className="blog-card"
-                style={{ flex: "0 0 min(528px, 85vw)", scrollSnapAlign: "start" }}
+                className="blog-card js-cursor-trigger-drag"
               >
                 <div className="blog-card-media">
                   {/* Live card order (home.html): the AUTHOR image comes
@@ -1087,6 +1567,11 @@ export default function Home() {
                       positioned, so the swap changes no visuals. */}
                   {post.authorImg && (
                     <span className="blog-card-avatar-notch">
+                      {/* R56: live's notch has concave white fillets
+                          (48px at lg) above-left and below-right of the
+                          tab; decorative, aria-hidden. */}
+                      <svg aria-hidden="true" viewBox="0 0 100 100" style={{ width: 48, height: 48, position: "absolute", top: 1, left: 0, transform: "translateY(-100%) rotate(180deg)", fill: "#fff" }}><path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" /></svg>
+                      <svg aria-hidden="true" viewBox="0 0 100 100" style={{ width: 48, height: 48, position: "absolute", bottom: -1, right: 1, transform: "translateX(100%) rotate(180deg)", fill: "#fff" }}><path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" /></svg>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {/* Live alt for the 6th card's author avatar
                           (why-i-chose-to-work-for-a-small-design-agency,
@@ -1118,10 +1603,11 @@ export default function Home() {
                   <img className="blog-card-photo" src={post.image} alt={i === 5 ? "Mike and Tom share a joke during a game of cards" : i === 2 ? "The team go through some new website witreframes" : i === 3 ? "3d printer S on a desk beside some plants" : blogImageAlt(post.slug, post.image)} loading="eager" />
                 </div>
                 <div className="blog-card-body">
-                  {post.readTime && <div className="blog-card-read">{post.readTime}</div>}
+                  {post.readTime && <div className="blog-card-read"><span className="blog-card-dot" />{post.readTime}</div>}
                   {/* Live card titles are plain text inside the link, not a
-                      heading — same 20px/700 styling as .blog-card h2. */}
-                  <span style={{ display: "block", fontSize: 20, lineHeight: 1.25, letterSpacing: "-0.02em", fontWeight: 700, margin: "0 0 10px" }}>{post.title}</span>
+                      heading — R56: live xl:text-1xl 27.6px/400 (see the
+                      #blog .blog-card-title rules above). */}
+                  <span className="blog-card-title">{post.title}</span>
                   <p>{post.excerpt}</p>
                 </div>
               </a>
@@ -1147,7 +1633,7 @@ export default function Home() {
           own 48px/80px section padding stays: inner 600 + 128 = 728,
           live's band height. */}
       <style>{`
-        .photo-strip-ai { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .photo-strip-ai { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 24px; }
         .photo-strip-ai.ai-section { padding: 0; }
         /* R54 fix-first (coordinator): same page-level overrides /about/
            already carries (page.tsx:766-767) — live's HR-204 sits at
@@ -1156,6 +1642,33 @@ export default function Home() {
            home page, so other pages' strips are untouched. */
         .photo-strip-img-0 { top: 66.6667%; left: -40px; }
         .photo-strip-img-2 { left: 33.3333%; }
+        /* R56 AI fix — overlay text/buttons, live's values (fresh live
+           home HTML, ~/workspace/r18/live-home.html; same pattern
+           /about/ already carries): text column gap 20px (space-y-5),
+           overlay gap 24px (space-y-6), H1 margin 0 (the H1->buttons
+           gap is the 24px overlay gap, not the shared 32px); eyebrow
+           16px/300, -0.4px, near-black with the 6px dot before the
+           text (live: inline-flex, space-x-2, w-1.5 h-1.5 dot,
+           bg-gray-600 = the same near-black as the text); pills
+           16px/400 lime (bg-primary-600), 24px provider icon, padding
+           6px 20px 6px 12px, gap 6px, no border; hover goes dark
+           (live xl:hover:bg-gray-600 xl:hover:text-white). Below lg:
+           eyebrow 14px (text-sm), text gap 12px (space-y-3), buttons
+           gap 12px (gap-3), icon 20px (w-5). */
+        .photo-strip-ai h1 { margin-bottom: 0; }
+        .photo-strip-ai-text { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .photo-strip-ai .ai-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 24px; letter-spacing: -0.4px; font-weight: 300; color: var(--text); margin-bottom: 0; }
+        .photo-strip-ai .ai-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text); flex: none; }
+        .photo-strip-ai .ai-buttons { gap: 8px; padding: 0 40px; }
+        .photo-strip-ai .ai-buttons a { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; font-weight: 400; line-height: 24px; padding: 6px 20px 6px 12px; border: 0; border-radius: 9999px; background: var(--lime); color: #010202; transition: background-color 0.4s, color 0.4s; }
+        .photo-strip-ai .ai-buttons a:hover { background: var(--text); color: #fff; }
+        .photo-strip-ai .ai-buttons svg { flex: none; }
+        @media (max-width: 1023px) {
+          .photo-strip-ai .ai-eyebrow { font-size: 14px; line-height: 20px; }
+          .photo-strip-ai-text { gap: 12px; }
+          .photo-strip-ai .ai-buttons { gap: 12px; }
+          .photo-strip-ai .ai-buttons a svg { width: 20px; height: 20px; }
+        }
       `}</style>
       {/* R54 G3: live's strip band is full-bleed (1920 wide) — the
           replica's images sat inside the 1568 container. /about/ already
@@ -1165,13 +1678,16 @@ export default function Home() {
       <PhotoStrip
         fullBleed
         overlay={
-          <div className="photo-strip-ai ai-section">
-            <span className="ai-eyebrow">Don't believe the hype?</span>
-            <h1>See what AI has<br /> to say about us</h1>
+          <div className="photo-strip-ai ai-section" ref={aiOverlayRef}>
+            <div className="photo-strip-ai-text">
+              <span className="ai-eyebrow"><span className="ai-eyebrow-dot" aria-hidden="true" />Don't believe the hype?</span>
+              <h1>See what AI has<br /> to say about us</h1>
+            </div>
             <div className="ai-buttons">
               {AI_LINKS.map((l) => (
                 <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.name}
+                  {AI_ICONS[l.name]}
+                  <span style={{ marginTop: 2 }}>{l.name}</span>
                 </a>
               ))}
             </div>

@@ -304,7 +304,10 @@ export function WorkFilters({ active }: { active: string }) {
 function GaryCard({ project }: { project: WorkProject }) {
   const tags = project.services;
   return (
-    <a href={`/work/${project.slug}/`} className="work-card">
+    // R56 Worker K: `group js-cursor-trigger-drag`, scale-110 wrapper and
+    // notch row/corner SVGs — same as WorkCard (see the notes there);
+    // GaryCard is a local copy of WorkCard's markup with a poster.
+    <a href={`/work/${project.slug}/`} className="work-card group js-cursor-trigger-drag">
       <div className="work-media-wrap">
         {/* Round 35 (check 34 item 2): tags notch before the media,
             pills as separate <div>s — same as WorkCard, exactly as
@@ -312,6 +315,13 @@ function GaryCard({ project }: { project: WorkProject }) {
             .work-media inside the wrapper, as in WorkCard. */}
         {(tags.length > 0 || project.overflow || project.badge) && (
           <div className="work-tags">
+            <svg className="work-notch-corner work-notch-corner-tl" width="40" height="40" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+            </svg>
+            <svg className="work-notch-corner work-notch-corner-br" width="40" height="40" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+            </svg>
+            <div className="work-tags-row">
             {tags.slice(0, 2).map((t) => (
               <div key={t} className="work-tag">
                 {t}
@@ -328,9 +338,11 @@ function GaryCard({ project }: { project: WorkProject }) {
             {project.overflow && (
               <div className="work-tag-overflow">{project.overflow}</div>
             )}
+            </div>
           </div>
         )}
         <div className="work-media">
+        <div className="work-card-scale">
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         <video
           className="work-video"
@@ -343,6 +355,7 @@ function GaryCard({ project }: { project: WorkProject }) {
         >
           <source src={project.media?.src} type="video/mp4" />
         </video>
+        </div>
         </div>
       </div>
       {/* Round 30 (check 29): as in WorkCard — live's meta row separates

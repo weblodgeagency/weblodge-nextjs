@@ -43,10 +43,30 @@ export default function WorkCard({ project }: { project: WorkProject }) {
   // hover), so moving it first among its siblings changes no layout;
   // each pill is now its own
   // <div> exactly as on live, so Chrome spaces them in the name.
+  // R56 Worker K: live's card link carries `group js-cursor-trigger-drag`
+  // (fresh live home HTML) — the trigger class is what grows live's
+  // global 96px lime cursor circle over the card. The replica's plain
+  // `work-card` anchor had neither, so no lime arrow ever appeared.
   const media = (
     <div className="work-media-wrap">
       {(tags.length > 0 || project.overflow || project.badge) && (
         <div className="work-tags">
+          {/* R56 Worker K: live's two white quarter-circle corner SVGs
+              (fresh live home HTML, exact path/viewBox) — the concave
+              cutouts where the notch meets the media at its top-left
+              and bottom-right ends. Fill matches the notch background
+              (var(--surface)) in both themes, as live's dark variant
+              matches its dark notch. */}
+          <svg className="work-notch-corner work-notch-corner-tl" width="40" height="40" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+          </svg>
+          <svg className="work-notch-corner work-notch-corner-br" width="40" height="40" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+          </svg>
+          {/* R56 Worker K: live's inner pills row (flex, -mb-3/-mr-2 at
+              lg) — its negative margins are what make the notch 44.5px
+              tall instead of 62.8px (see globals.css .work-tags-row). */}
+          <div className="work-tags-row">
           {tags.slice(0, 2).map((t) => (
             <div key={t} className="work-tag">
               {t}
@@ -63,9 +83,17 @@ export default function WorkCard({ project }: { project: WorkProject }) {
           {project.overflow && (
             <div className="work-tag-overflow">{project.overflow}</div>
           )}
+          </div>
         </div>
       )}
       <div className="work-media">
+      {/* R56 Worker K: live's scale-110 wrapper (fresh live home HTML:
+          `w-full transform scale-110 transition-transform |
+          xl:group-hover:-translate-y-2.5`, 0.9s) — the image is zoomed
+          10% at rest and slides straight up 10px on hover, scale
+          unchanged. The replica had the bare img/video, so its rest
+          crop differed and nothing moved on hover. */}
+      <div className="work-card-scale">
       {project.media?.type === "video" ? (
         // Live card video markup: plain autoplay/muted/loop video with a
         // <source> child — no iframe, no controls, no poster. The live
@@ -100,6 +128,7 @@ export default function WorkCard({ project }: { project: WorkProject }) {
         </div>
       )}
       </div>
+      </div>
     </div>
   );
 
@@ -124,7 +153,7 @@ export default function WorkCard({ project }: { project: WorkProject }) {
   );
 
   return (
-    <a href={`/work/${project.slug}/`} className="work-card">
+    <a href={`/work/${project.slug}/`} className="work-card group js-cursor-trigger-drag">
       {media}
       {meta}
     </a>

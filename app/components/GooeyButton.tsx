@@ -54,12 +54,18 @@ export default function GooeyButton({
   rel?: string;
   children: ReactNode;
 }) {
+  // R56 buttons fix: the .gooey-btn-group wrapper mirrors live's parent
+  // `div.relative.group` — hovering any part of the button (pill or
+  // arrow zone) drives the chip's liquid slide (globals.css
+  // .gooey-btn-group:hover .gooey-chip), same pattern as the footer.
   return (
-    <a href={href} target={target} rel={rel} className={`gooey-btn${dark ? " dark" : ""}`}>
-      <span className="gooey-pill">{children}</span>
-      <span className="gooey-chip">
-        <ArrowIcon />
-      </span>
-    </a>
+    <span className="gooey-btn-group">
+      <a href={href} target={target} rel={rel} className={`gooey-btn${dark ? " dark" : ""}`}>
+        <span className="gooey-pill">{children}</span>
+        <span className="gooey-chip">
+          <ArrowIcon />
+        </span>
+      </a>
+    </span>
   );
 }

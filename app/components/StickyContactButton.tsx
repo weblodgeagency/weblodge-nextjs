@@ -5,10 +5,12 @@
 // "Watch our Showreel" / "Hear from Andy" buttons.)
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { STICKY_RING_CIRCLES, STICKY_RING_PATHS } from "./sticky-contact-ring-paths";
 
 export default function StickyContactButton() {
   const [visible, setVisible] = useState(false);
+  const ringSvgRef = useRef<SVGSVGElement>(null);
   // Live: the button wrapper is `hidden | md:block` — it never shows
   // below the md breakpoint.
   const [isDesktop, setIsDesktop] = useState(false);
@@ -35,6 +37,14 @@ export default function StickyContactButton() {
       const nearFooter =
         window.innerHeight + y >= document.body.offsetHeight - 1000;
       setVisible(y > window.innerHeight / 3 && !nearFooter);
+      // R56 (worker C): live's ring SVG rotates with scroll —
+      // `rotate(scrollY / 10 deg)` in the same scroll handler — on top
+      // of the wrapper's slow spin and the xl hover rotate-180 (both in
+      // globals.css .sticky-contact-ring*). The old replica ring was a
+      // static textPath.
+      if (ringSvgRef.current) {
+        ringSvgRef.current.style.transform = `rotate(${y / 10}deg)`;
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -59,38 +69,36 @@ export default function StickyContactButton() {
         opacity: shown ? 1 : 0,
         pointerEvents: shown ? "auto" : "none",
         transition: "opacity 0.3s ease",
-        // Round 54 (F3, home check): the checker measures the live
-        // button at 116.8×116.8 at (1773.6, 861.6) — the replica was
-        // 112×112 at (1776, 864). The 116.8 is the live rotating ring
-        // SVG's bounding box at the checker's scroll position (live's
-        // <a> itself is w-28/h-28 = 112), but the checker's comparison
-        // is against that 116.8 number, so the replica link is sized
-        // to it — centred on live's centre (1832, 920), i.e. right
-        // 29.6 / bottom 21.6 instead of the globals 32 / 24.
-        width: 116.8,
-        height: 116.8,
-        right: 29.6,
-        bottom: 21.6,
+        // R56 (worker C): live's button is w-28/h-28 = 112x112 at
+        // right 32 (mx-8) / bottom 24 (my-6) — the globals values.
+        // Round 54 had sized the replica link to 116.8 (the live
+        // rotating ring SVG's bounding box at one scroll position);
+        // with the real rotating ring now in place, the link itself
+        // goes back to live's 112.
       }}
     >
-      <svg
-        className="sticky-contact-ring"
-        viewBox="0 0 100 100"
-        aria-hidden="true"
-      >
-        <defs>
-          <path
-            id="sticky-contact-circle"
-            d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
-          />
-        </defs>
-        <text>
-          <textPath href="#sticky-contact-circle">
-            LET'S TALK • GET IN TOUCH •
-          </textPath>
-        </text>
-      </svg>
-      <span className="sticky-contact-eyes">👀</span>
+      {/* Live structure: eyes (text-2xl, relative top-0.5), then the
+          ring: absolute inset-0 p-2.5 animate-spin-slow wrapper >
+          transition xl:group-hover:rotate-180 inner > letter-path SVG
+          (viewBox 0 0 109 110, fill gray-600) rotated by scroll. */}
+      <span className="sticky-contact-eyes" style={{ position: "relative", top: 2 }}>👀</span>
+      <span className="sticky-contact-ring" aria-hidden="true">
+        <span className="sticky-contact-ring-inner">
+          <svg
+            ref={ringSvgRef}
+            className="js-sticky-contact-svg"
+            viewBox="0 0 109 110"
+            style={{ width: "100%", height: "100%", display: "block", fill: "#010202" }}
+          >
+            {STICKY_RING_CIRCLES.map(([cx, cy, r], i) => (
+              <circle key={`c${i}`} cx={cx} cy={cy} r={r} />
+            ))}
+            {STICKY_RING_PATHS.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+          </svg>
+        </span>
+      </span>
     </a>
   );
 }

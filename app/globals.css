@@ -269,6 +269,20 @@ section {
 }
 
 /* ---------- Gooey pill buttons (their exact shape: pill + circular arrow chip, merged by SVG filter) ---------- */
+/* R56 (buttons fix, worker G sweep): live's gooey button is 36px tall
+   everywhere — pill 16px/400, padding 8px 20px, lh 1.25; chip 36x36
+   overlapping by 4px — and on hover (xl and up, live's
+   xl:group-hover) ONLY the chip moves: translateX(12px) rotate(45deg),
+   transform 0.9s cubic-bezier(0.135,0.9,0.15,1), so the goo neck
+   stretches, the circle separates and the arrow rotates to point
+   right. No brightness dim on live. The .gooey-btn-group wrapper
+   (GooeyButton) mirrors live's parent div.relative.group so the
+   trigger covers the whole button; the anchor :hover rule covers
+   raw gooey anchors (testimonial "Play video"). */
+.gooey-btn-group {
+  display: inline-flex;
+}
+
 .gooey-btn {
   display: inline-flex;
   align-items: center;
@@ -279,14 +293,20 @@ section {
   padding: 0;
   text-decoration: none;
   font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #010202;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
+  transition: all 0.9s cubic-bezier(0.135, 0.9, 0.15, 1);
 }
 
 .gooey-pill {
   background: var(--lime);
   color: var(--text);
-  font-size: 15px;
-  font-weight: 700;
-  padding: 11px 20px;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 8px 20px;
   border-radius: 999px;
   white-space: nowrap;
   line-height: 1.25;
@@ -295,16 +315,17 @@ section {
 .gooey-chip {
   background: var(--lime);
   color: var(--text);
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 400;
   margin-left: -4px;
   flex-shrink: 0;
+  transition: transform 0.9s cubic-bezier(0.135, 0.9, 0.15, 1);
 }
 
 .gooey-btn.dark .gooey-pill,
@@ -313,9 +334,62 @@ section {
   color: var(--btn-dark-text);
 }
 
-.gooey-btn:hover .gooey-pill,
-.gooey-btn:hover .gooey-chip {
-  filter: brightness(0.96);
+@media (min-width: 1280px) {
+  .gooey-btn:hover .gooey-chip,
+  .gooey-btn-group:hover .gooey-chip {
+    transform: translateX(12px) rotate(45deg);
+  }
+
+  /* Testimonial "Play video" variant: live's chip slides +12px with
+     NO rotation (end matrix(1,0,0,1,12,0)). */
+  .gooey-btn.testi-pill:hover .gooey-chip {
+    transform: translateX(12px);
+  }
+}
+
+/* Round 56 (footer fix, FOOTER-SCOPED ONLY — other gooey buttons
+   site-wide are untouched; worker G owns those): live's footer "Start
+   a project" button is 169.8x36 — pill 137.8x36 at 16px/400, chip
+   36x36 — and on hover ONLY the chip moves: translateX(12px)
+   rotate(45deg), transform 0.9s cubic-bezier(0.135,0.9,0.15,1); the
+   pill/text/anchor never move and there is no brightness dim on live.
+   The group-hover selector mirrors live's parent `div.relative.group`:
+   hovering any part of the button (pill or arrow zone) moves the chip. */
+.footer .gooey-btn-group {
+  display: inline-flex;
+}
+
+/* Computed-style parity with live's anchor (16px/400, lh 24, colour
+   #010202, tracking -0.025em, transition all 0.9s same bezier). The
+   tracking also narrows the pill text toward live's width; the rest of
+   the width gap is Space Grotesk vs Oldschool Grotesk metrics. */
+.footer .gooey-btn {
+  color: #010202;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
+  transition: all 0.9s cubic-bezier(0.135, 0.9, 0.15, 1);
+}
+
+.footer .gooey-btn .gooey-pill {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  padding: 8px 20px;
+}
+
+.footer .gooey-btn .gooey-chip {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  font-weight: 400;
+  transition: transform 0.9s cubic-bezier(0.135, 0.9, 0.15, 1);
+}
+
+@media (min-width: 1280px) {
+  .footer .gooey-btn:hover .gooey-chip,
+  .footer .gooey-btn-group:hover .gooey-chip {
+    transform: translateX(12px) rotate(45deg);
+  }
 }
 
 /* Live hides some pills below the lg breakpoint (e.g. the testimonial
@@ -524,6 +598,9 @@ section {
 @media (min-width: 1024px) {
   .nav-inner {
     padding: 16px;
+    /* R56 L (sweep fix): live's header is 80px tall at lg+ (p-4
+       around the 48px toggle row), not 76px. */
+    height: 80px;
   }
 }
 
@@ -553,20 +630,55 @@ section {
   .wordmark {
     margin-left: 16px;
     margin-right: 24px;
+    /* R56 L: live's logo link box is 96x40 (the SVG wordmark) at
+       x41.6 y32 at 1920; the replica's text box was 93.8x30. The
+       fixed box also anchors the space-between nav centring. */
+    width: 96px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 
+/* R56 L (sweep fix): live nav links are 16px/300, line-height 20px,
+   tracking-tight, space-x-7 at lg / space-x-10 at xl — the replica's
+   15px/500 links sat +4..+8.4px too far right with the wrong weight.
+   Space Grotesk runs wider than Oldschool Grotesk at 16px (link
+   widths 62.2/36.3/45.5/33/59.9 vs live 58/36.1/43/31.4/57.2), so
+   instead of live's uniform 28px/40px gap each item carries the
+   margin that lands the next link on live's exact pitch
+   (97.9/76.1/83.1/71.3 at xl, 28px less at lg). */
 .nav-links {
   display: flex;
-  gap: 36px;
+  gap: 0;
   align-items: center;
 }
 
+.nav-links > *:nth-child(1) { margin-right: 23.8px; }
+.nav-links > *:nth-child(2) { margin-right: 27.8px; }
+.nav-links > *:nth-child(3) { margin-right: 25.5px; }
+.nav-links > *:nth-child(4) { margin-right: 26.4px; }
+
+@media (min-width: 1280px) {
+  .nav-links {
+    /* +4px margin shifts the space-between-centred row 2px right,
+       onto live's Services x (722.3 at 1920, 602.3 at 1680). */
+    margin-left: 4px;
+  }
+  .nav-links > *:nth-child(1) { margin-right: 35.7px; }
+  .nav-links > *:nth-child(2) { margin-right: 39.8px; }
+  .nav-links > *:nth-child(3) { margin-right: 37.6px; }
+  .nav-links > *:nth-child(4) { margin-right: 38.3px; }
+}
+
 .nav-links a {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: -0.025em;
   color: var(--text);
   position: relative;
+  display: block;
 }
 
 .nav-links a:hover {
@@ -576,7 +688,9 @@ section {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  /* R56 P: live's theme toggle + burger are adjacent 40x48 hit
+     areas below lg (no gap); the 8px gap is lg+ only. */
+  gap: 0;
   flex-shrink: 0;
   /* Round 23 (item 1): live right group is pr-2 (8px) at all widths and
      lg:space-x-2 (8px gap) at lg+ — with the 16px header padding that
@@ -602,6 +716,16 @@ section {
   border-radius: 50%;
 }
 
+/* R56 L: live's toggle is w-10 h-12 (40x48) at lg+ — its width is
+   part of the right group that centres the nav links. R56 P: it is
+   40x48 below lg too (measured x285.1 at 375, x676.2 at 768). */
+.theme-toggle {
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
 .theme-toggle:hover {
   opacity: 0.55;
 }
@@ -612,15 +736,10 @@ section {
   display: block;
 }
 
-.nav .gooey-pill,
-.nav .gooey-chip {
-  font-size: 14px;
-}
-
-.nav .gooey-chip {
-  width: 36px;
-  height: 36px;
-}
+/* R56 buttons fix: live's nav "Start a project" pill is the same
+   16px/400, 36px-tall gooey button as everywhere else (169.8x36);
+   the old 14px override made it 39.5px tall. Base .gooey-* rules
+   now carry the exact values, so no nav override is needed. */
 
 /* ---------- Hero ---------- */
 .hero {
@@ -900,6 +1019,15 @@ section {
 
   .hero h1 .h1-line {
     display: inline;
+    /* R56 L (sweep fix): the white fragments land exactly on live's
+       (53px/1px cloned padding, above), but Space Grotesk's glyphs sit
+       10px lower inside the 80px line box than Oldschool Grotesk's do
+       on live (pixel-measured at 1920, R56 worker E: glyph bodies
+       y230-260/310-340/390-420 vs live y220-250/300-330/380-410).
+       Shifting only the line spans up by 0.125em (10px at 80px font)
+       moves the glyphs onto live's baseline without moving the H1's
+       white fragment backgrounds, the card bite, or the actions row. */
+    top: -0.125em;
   }
 
   .hero h1 br {
@@ -978,7 +1106,7 @@ section {
   .hero-actions .gooey-pill {
     font-size: 16px;
     font-weight: 400;
-    padding: 8px 14.6px;
+    padding: 8px 17.23px; /* R56: recalibrated for -0.025em tracking (was 14.6) */
   }
 
   .hero-actions .gooey-chip {
@@ -1182,57 +1310,70 @@ section {
 }
 
 /* ---------- Statement ("Who are we?") ---------- */
+/* R56 P (responsive): live's statement starts flush at the hero
+   bottom at EVERY width (H2 y = section top at >=1024; label/H2
+   stacked below). The old 96px top padding (zeroed only at 1800+)
+   was the ~96px extra space below the hero at 1024-1440 and part of
+   the mobile height excess. .statement is home-only. */
 .statement {
-  padding: 96px 0 64px;
+  padding: 0 0 64px;
 }
 
-/* Round 54 (coordinator): live's H2 starts at the section top at 1920
-   (no top padding). Scoped to 1800px+ (same convention as the page.tsx
-   breakouts); the .statement classes are used only on the home page. */
-@media (min-width: 1800px) {
+@media (max-width: 1023px) {
+  /* R56 P: live's statement bottom spacing below lg is 40px, not
+     64 (work label sat 24-35px low at 375/768). */
   .statement {
-    padding-top: 0;
+    padding-bottom: 40px;
   }
 }
+
 
 .statement-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  /* R56 P: live label->H2 offset ~30.5px (21px label + 9.5 gap). */
+  gap: 9.5px;
   align-items: start;
 }
 
+/* R56 P: live's columns are label 4/16 + gap 1/16 + H2 11/16 of the
+   outer content box, with the inner padding folded in. In terms of
+   this container's content width the formulas below land the H2 on
+   live's x at 1024 (341), 1280 (434), 1440 (484), 1860 (657.3) and
+   1920 (676); the old 4fr/11fr + 48px gap (452px fixed at 1800+)
+   only matched at 1900/1920. */
 @media (min-width: 1024px) {
   .statement-grid {
-    grid-template-columns: 4fr 11fr;
-    gap: 48px;
+    grid-template-columns: calc(25% - 18px) 1fr;
+    gap: calc(6.25% + 25.5px);
   }
 }
 
-/* Round 54 (coordinator, fix-first): live's H2 sits at x676 at 1920 —
-   label column 452px + 48px gap. This rule MUST come after the 1024px
-   rule above (same specificity, later wins); the first attempt placed it
-   before and was dead. Scoped to 1800px+. */
-@media (min-width: 1800px) {
+@media (min-width: 1280px) {
   .statement-grid {
-    grid-template-columns: 452px 1fr;
+    grid-template-columns: calc(25% - 24px) 1fr;
+    gap: calc(6.25% + 34px);
   }
 }
 
+/* R56 P: live label is 14px/300 lh21 below lg, 16px/300 lh24 at lg+
+   with its text 16px below the section top. */
 .statement-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
   color: var(--text);
-  padding-top: 4px;
+  padding-top: 0;
 }
 
 @media (min-width: 1024px) {
   .statement-label {
     font-size: 16px;
-    padding-top: 14px;
+    line-height: 24px;
+    padding-top: 16px;
   }
 }
 
@@ -1270,16 +1411,51 @@ section {
   gap: 28px;
   align-items: center;
   flex-wrap: wrap;
+  /* R56 P: live's actions wrapper is 48px tall (36px button + 12px
+     bottom margin on the button wrapper). */
+  padding-bottom: 12px;
 }
 
+/* R56 buttons fix: live's "Meet the team" link is 16px/400 with a
+   permanent underline running under the text to the arrow, and no
+   hover fade (opacity stays 1). The underline is an ::after bar so
+   it spans the link's padding-right up to the arrow, as on live. */
 .text-link {
+  position: relative;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.025em;
   color: var(--text);
+  text-decoration: none;
+  transition: all 0.9s cubic-bezier(0.135, 0.9, 0.15, 1);
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background: currentColor;
 }
 
 .text-link:hover {
-  opacity: 0.55;
+  opacity: 1;
+}
+
+/* Statement instance: live is 32px tall (4px vertical padding around
+   the 24px line) with the arrow inside the link; the underline stops
+   before the arrow. */
+.statement-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.statement-actions .text-link::after {
+  right: 16px;
 }
 
 /* ---------- Trust / tech marks row ---------- */
@@ -1335,8 +1511,27 @@ section {
    "The latest from our design studio" inside #blog (48px/400). Both ids
    exist only on the home page (app/page.tsx), so these overrides cannot
    match any other page. */
+/* R56 P: live work-title scale (extra-width probe): 36 base,
+   40@768, 48@1024, 72@1450, 80@2100. The old vw clamp gave
+   36@768 / 38.4@1024 / 48@1280 / 54@1440. */
 #work .work-title {
-  font-size: clamp(36px, 3.75vw, 72px);
+  font-size: 36px;
+}
+
+@media (min-width: 768px) {
+  #work .work-title { font-size: 40px; }
+}
+
+@media (min-width: 1024px) {
+  #work .work-title { font-size: 48px; }
+}
+
+@media (min-width: 1450px) {
+  #work .work-title { font-size: 72px; }
+}
+
+@media (min-width: 2100px) {
+  #work .work-title { font-size: 80px; }
 }
 
 #blog .work-title {
@@ -1346,15 +1541,27 @@ section {
 /* Flat flex-wrap grid in DOM order, like the live site's js-grid:
    50% items on desktop, DOM order = visual order. The first item gets
    the live site's md:mt-20 offset on desktop. */
+/* R56 P: live's inner grid padding is 8px below lg, 12px at lg,
+   16px at xl (card widths 343@375, 344@768, 464@1024, 560@1280). */
 .work-grid {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 -12px -64px;
+  margin: 0 -8px -64px;
 }
 
 .work-grid-item {
   width: 100%;
-  padding: 0 12px;
+  padding: 0 8px;
+}
+
+@media (min-width: 1024px) {
+  .work-grid { margin: 0 -12px -64px; }
+  .work-grid-item { padding: 0 12px; }
+}
+
+@media (min-width: 1280px) {
+  .work-grid { margin: 0 -16px -64px; }
+  .work-grid-item { padding: 0 16px; }
 }
 
 @media (min-width: 768px) {
@@ -1618,6 +1825,46 @@ section {
   }
 }
 
+/* R56 Worker K (worker E sweep): live's home work cards sit 112px apart
+   vertically (replica 80 — systematic -32 across all card rows, incl.
+   Sketch -> Like tile and Nth -> YMU). Scoped to #work (the home work
+   section) so the /work/ grids keep their checked spacing; the Like
+   tile's inline marginBottom 40 (live's mb-10) still wins over this.
+   Same sweep: the gap from the Like tile's box bottom to the services
+   panel is 104px on live vs 72 on the replica — the same -32. Beyond
+   the tile's mb-10, live's spacing contributes 64px; the replica
+   contributed 32 (grid -64 bottom margin + 96 section padding), so the
+   section padding-bottom gains the missing 32. */
+@media (min-width: 1024px) {
+  #work .work-card {
+    margin-bottom: 112px;
+  }
+
+  #work {
+    padding-bottom: 128px;
+  }
+}
+
+/* R56 Worker K (worker E sweep): the Like tile's "Contact us" button
+   used the default gooey style (15px/700, 40.8px tall, 38px chip);
+   live's is the same 16px/400, 36px-tall pill + 36px chip as the hero /
+   testimonial / footer buttons (live 149.3x36). Scoped to .like-tile
+   like the other sections scope theirs. */
+.like-tile .gooey-pill {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  /* Padding-x tuned to live's 149.3px anchor width with Space Grotesk
+     16px/400 text (85px) — live's own padding-x is 20px, but Oldschool
+     Grotesk text is narrower (same tuning as the testimonial pills). */
+  padding: 8px 18.17px; /* R56: recalibrated for -0.025em tracking (was 16.2) */
+}
+
+.like-tile .gooey-chip {
+  width: 36px;
+  height: 36px;
+}
+
 /* R55: outer wrapper for the work card media + tag notch. The notch
    (.work-tags) is a sibling of .work-media inside this radius-0
    overflow-hidden wrapper (as on live), so the media's rounded clip
@@ -1652,6 +1899,95 @@ section {
   line-height: 1;
 }
 
+/* R56 Worker K — live's work-card image zoom/slide (fresh live home
+   HTML: scale wrapper `w-full transform scale-110 transition-transform
+   | xl:group-hover:-translate-y-2.5`, 0.9s): the image is zoomed 10% at
+   rest (img renders 844.8x633.6 in the 768x576 media) and slides
+   straight up 10px on hover with the scale unchanged, back on leave.
+   The wrapper is absolute inset-0 inside .work-media, whose rounded
+   overflow clip crops the 1.1x image exactly as on live. The -10px
+   hover slide is xl-only on live (the class is xl:group-hover), so
+   below 1280px the image stays zoomed but static. */
+.work-card-scale {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.1);
+  transition: transform 0.9s;
+}
+
+@media (min-width: 1280px) {
+  .work-card:hover .work-card-scale {
+    /* translate BEFORE scale in the list: live's matrix is
+       (1.1, 0, 0, 1.1, 0, -10) — the -10px is NOT scaled. Writing
+       scale(1.1) translateY(-10px) would give -11px visually. */
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+/* R56 Worker K — live's global custom cursor (fresh live home HTML +
+   Worker F's hover probe): one fixed 48px dot (.js-cursor / z-cursor,
+   lg only, z-index 104) tracking the mouse 1:1 via top/left — top/left
+   are NOT transitioned, so it follows exactly — containing the 96px
+   lime drag circle (.js-cursor-drag, xl only), scale-0 at rest growing
+   to scale-1 in 0.6s centred on the cursor while the mouse is over a
+   .js-cursor-trigger-drag element (work cards, blog cards;
+   .work-cursor-drag-on, toggled by WorkCursor.tsx — the modals' xmark
+   layers are excluded there, they have their own .case-video-cursor).
+   The dot is transparent, as on live; pointer-events none throughout,
+   so clicks still reach the card. The circle's arrow is 40x40. */
+.work-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 104;
+  display: none;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s, fill 0.3s, stroke 0.3s, opacity 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+@media (min-width: 1024px) {
+  .work-cursor {
+    display: block;
+  }
+}
+
+.work-cursor-drag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  background: var(--lime);
+  color: #010202;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s;
+}
+
+@media (min-width: 1280px) {
+  .work-cursor-drag {
+    display: flex;
+  }
+}
+
+.work-cursor-drag-on {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-cursor-arrow {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
 /* Real Lottie animation playing inside a work card (square, sized
    to the 4:3 media area so it never overflows). */
 .work-media .work-lottie {
@@ -1679,6 +2015,10 @@ section {
   align-items: center;
   gap: 12px;
   font-size: 14px;
+  /* R56 Worker K (worker E sweep): live's meta row line-height is 24px
+     at 16px font (1.5); the replica inherited body 1.6 (25.6px), making
+     every card 1.6px taller than live (670.4 vs 668.8). */
+  line-height: 1.5;
   color: var(--muted);
   margin-bottom: 8px;
   font-weight: 400;
@@ -2000,6 +2340,29 @@ section {
     align-items: center;
   }
 }
+
+/* R56 P: at md live's footer CTA is a row — H2 224px wide, actions
+   column beside it (x352 at 768) bottom-aligned, CTA 56px below the
+   H2 top. The replica stacked actions under the H2. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .like-col {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .like h2 {
+    flex: 0 0 224px;
+    max-width: 224px;
+  }
+
+  .like-actions {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+}
 @media (min-width: 1024px) {
   .like-actions {
     flex-direction: column;
@@ -2289,7 +2652,8 @@ section {
      leading-tighter, text-balance, max-w-1xs mb-5 pr-10 | lg:max-w-xs.
      Round 54 (coordinator): live footer H2 is 400/lh 1.15 (40px, lh 46);
      the footer is one shared component on live, so 400 is right site-wide. */
-  font-size: 20px;
+  /* R56 P: live footer H2 is 24px at base (measured 375), not 20. */
+  font-size: 24px;
   line-height: 1.15;
   letter-spacing: -0.025em;
   font-weight: 400;
@@ -3153,24 +3517,74 @@ section {
   border: 0;
   cursor: pointer;
   color: var(--text);
-  font-size: 24px;
-  line-height: 1;
-  padding: 6px;
+  /* R56 P: live's burger/close hit area is 40x48 (x325.1/y8 at 375,
+     x716.2/y8 at 768), adjacent to the theme toggle. */
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
+/* R56 P (responsive): live's open mobile/tablet menu (measured
+   375/768): header panel 488px tall total = 48px bar + 440px menu.
+   Eyebrow 21 + 16 gap + five 48px links + 24 gap + 36px CTA, with
+   33.5px top / 69.5px bottom padding; content inset 16px from the
+   panel edge (x27.3 at 375, x39 at 768). */
 .mobile-menu {
   display: none;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 24px 20px;
-  border-top: 1px solid var(--border);
+  gap: 0;
+  padding: 33.5px 16px 69.5px;
 }
 
-.mobile-menu a {
-  font-size: 18px;
-  font-weight: 600;
-  padding: 8px 0;
+.mobile-menu-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 21px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
   color: var(--text);
+}
+
+.mobile-menu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+  flex: none;
+}
+
+.mobile-menu-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mobile-menu-links li {
+  position: relative;
+}
+
+.mobile-menu-links a {
+  display: block;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 48px;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.mobile-menu-cta {
+  margin-top: 24px;
+  align-self: flex-start;
 }
 
 @media (max-width: 1023px) {
@@ -3186,7 +3600,9 @@ section {
     display: flex;
   }
 
-  .nav .gooey-btn {
+  /* R56 P: hide only the header-bar pill below lg; the menu's own
+     gooey CTA must stay visible. */
+  .nav-right .gooey-btn-group {
     display: none;
   }
 }
@@ -3240,6 +3656,35 @@ section {
 
 .hero-showreel-btn:hover {
   background: var(--lime);
+}
+
+/* R56 buttons fix (worker G): live's "Hear from Andy" pill — on hover
+   (lg and up, live's lg:group-hover) the 56px photo circle slides
+   from the left end to the right end (left, transition all 0.7s) and
+   the text block slides -48px (transform, 0.5s). --andy-slide is the
+   measured travel per instance (hero 186.3px, expertise 182.92px);
+   the pill widths are fixed-content, so the travel is constant. */
+.andy-circle {
+  position: relative;
+  left: 0;
+  z-index: 20;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.andy-text {
+  position: relative;
+  z-index: 10;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 1024px) {
+  .andy-pill:hover .andy-circle {
+    left: var(--andy-slide, 186.3px);
+  }
+
+  .andy-pill:hover .andy-text {
+    transform: translateX(-48px);
+  }
 }
 
 .showreel-modal {
@@ -3587,10 +4032,51 @@ section {
   flex-wrap: wrap;
   align-items: center;
   background: var(--surface);
-  padding: 12px 0 12px 12px;
+  /* R56 Worker K: live's notch padding is pt-px (1px) / pl-3 (12px) /
+     pb-3 (12px) — the old 12px top padding was the main reason the
+     notch measured 62.8px instead of live's 44.5px. */
+  padding: 1px 0 12px 12px;
   border-bottom-left-radius: 24px;
   max-width: 78%;
   transition: transform 0.3s;
+}
+
+/* R56 Worker K — live's notch corner cutouts (fresh live home HTML):
+   two 40x40 white quarter-circle SVGs, one hanging off the notch's
+   top-left edge (-translate-x-full) and one off its bottom-right
+   (translate-y-full). Fill matches the notch background in both
+   themes (live's dark variant matches its dark notch). */
+.work-notch-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  color: var(--surface);
+  fill: currentColor;
+}
+
+.work-notch-corner-tl {
+  top: 0;
+  left: 1px;
+  transform: translateX(-100%);
+}
+
+.work-notch-corner-br {
+  bottom: 1px;
+  right: 0;
+  transform: translateY(100%);
+}
+
+/* R56 Worker K — live's inner pills row (`flex flex-wrap items-center
+   -mb-2 lg:-mb-3 -mr-2`): the row's negative bottom margin cancels the
+   pills' bottom margin, so the notch is 44.5px tall (1px top padding +
+   31.5px pill + 12px pill margin - 12px row margin + 12px bottom
+   padding) instead of 62.8px; the -8px right margin cancels part of
+   the last pill's right margin, matching live's widths. */
+.work-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 -8px -8px 0;
 }
 
 @media (min-width: 1280px) {
@@ -3609,11 +4095,28 @@ section {
   color: var(--text);
   border-radius: 999px;
   font-size: 14px;
-  line-height: 1.2;
+  /* R56 Worker K: live's pills are leading-tight (1.25) with the
+     site's -0.4px body letter-spacing — the old 1.2 line-height and
+     default spacing made the pills (and the notch) wider/taller than
+     live's (Gary 272.7 vs 267.0, Sketch 346.0 vs 335.2). */
+  line-height: 1.25;
+  letter-spacing: -0.4px;
   padding: 8px 16px 6px;
   margin-right: 8px;
   margin-bottom: 8px;
   white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  /* R56 Worker K: live's pills are lg:mr-3 lg:mb-3 (12px) at lg+. */
+  .work-tags-row {
+    margin-bottom: -12px;
+  }
+
+  .work-tag {
+    margin-right: 12px;
+    margin-bottom: 12px;
+  }
 }
 
 .work-tag-desktop {
@@ -3633,6 +4136,7 @@ section {
 
 .work-tag-overflow {
   font-size: 14px;
+  letter-spacing: -0.4px;
   color: var(--muted);
   padding-right: 24px;
   margin-bottom: 8px;
@@ -3959,13 +4463,13 @@ section {
    "Play video" 78.7px -> pill 110.3, anchor 142.3). Live's own
    padding-x is 20px, but Oldschool Grotesk text is narrower. */
 .testimonial .testi-view-more .gooey-btn .gooey-pill {
-  padding-left: 11.8px;
-  padding-right: 11.8px;
+  padding-left: 16.18px; /* R56: recalibrated for -0.025em tracking (was 11.8) */
+  padding-right: 16.18px;
 }
 
 .testimonial .gooey-btn.testi-pill .gooey-pill {
-  padding-left: 15.8px;
-  padding-right: 15.8px;
+  padding-left: 17.83px; /* R56: recalibrated for -0.025em tracking (was 15.8) */
+  padding-right: 17.83px;
 }
 
 .testimonial .gooey-btn.testi-pill .gooey-chip,
@@ -4016,10 +4520,25 @@ section {
    H2 48px/400 lh 48; paragraphs 18px/300 lh 28. The shared .sharing h2
    / .sharing p rules above are left untouched — they also style case
    pages (bare h2s in app/work/[slug]/page.tsx) and service pages. */
+/* R56 P: live sharing-H2 scale 32 / 40@768 / 48@1280 / 60@2100
+   (the vw clamp gave 32 at 768/1024 and shrank below 48 at
+   1860/1900 where live caps). */
 .testimonial + .sharing h2 {
-  font-size: clamp(32px, 2.5vw, 48px);
+  font-size: 32px;
   line-height: 1;
   font-weight: 400;
+}
+
+@media (min-width: 768px) {
+  .testimonial + .sharing h2 { font-size: 40px; }
+}
+
+@media (min-width: 1280px) {
+  .testimonial + .sharing h2 { font-size: 48px; }
+}
+
+@media (min-width: 2100px) {
+  .testimonial + .sharing h2 { font-size: 60px; }
 }
 
 .testimonial + .sharing p {
@@ -4084,7 +4603,11 @@ section {
    post photo: the photo fills the media, the avatar stays small.
    Live behaviour: on xl screens the notch sits translated off the corner
    (down + left) at rest and slides in on card hover; below xl it is
-   always visible. */
+   always visible. R56: live notch padding is pt-2/pr-2 (lg:pt-3/lg:pr-3
+   = 12px) with rounded-tr-2xl (lg:rounded-tr-3xl = 24px), so the tab is
+   76x76 at lg and the avatar sits flush with the image's bottom-left
+   corner on hover; the avatar itself is a ROUNDED SQUARE (live wrapper
+   rounded-xl, lg:rounded-2xl = 16px in their radius scale), not a circle. */
 .blog-card-avatar-notch {
   position: absolute;
   left: 0;
@@ -4095,6 +4618,13 @@ section {
   padding: 8px 8px 0 0;
   display: flex;
   transition: transform 0.4s;
+}
+
+@media (min-width: 1024px) {
+  .blog-card-avatar-notch {
+    border-radius: 0 24px 0 0;
+    padding: 12px 12px 0 0;
+  }
 }
 
 @media (min-width: 1280px) {
@@ -4109,7 +4639,7 @@ section {
 .blog-card-avatar {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 12px;
   object-fit: cover;
   display: block;
 }
@@ -4118,7 +4648,34 @@ section {
   .blog-card-avatar {
     width: 64px;
     height: 64px;
+    border-radius: 16px;
   }
+}
+
+/* R56: live blog-card title (text-lg | md:text-xl | xl:text-1xl |
+   4xl:text-2xl, tracking-tight, leading-tighter, pr-8 | lg:pr-16, mb-5)
+   — 27.6px/400 at xl, NOT 20px/700. Used by BlogCarousel; the homepage
+   carries the same values scoped under #blog in app/page.tsx. */
+.blog-card-title {
+  display: block;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  padding-right: 32px;
+  margin: 0 0 20px;
+}
+@media (min-width: 768px) {
+  .blog-card-title { font-size: 23px; }
+}
+@media (min-width: 1024px) {
+  .blog-card-title { padding-right: 48px; } /* live lg:pr-16; see #blog note in app/page.tsx */
+}
+@media (min-width: 1280px) {
+  .blog-card-title { font-size: 27.6px; }
+}
+@media (min-width: 2100px) {
+  .blog-card-title { font-size: 32px; }
 }
 
 /* The post photo is the only image that fills the card media. (Previously
@@ -4248,12 +4805,13 @@ section {
   color: #f5f5f5;
   font-size: 13px;
   font-weight: 700;
+  transition: all 0.4s cubic-bezier(0.135, 0.9, 0.15, 1);
 }
 
 .footer-socials a:hover {
-  background: var(--lime);
-  color: #010202;
-  border-color: var(--lime);
+  background: #010202;
+  color: #ffffff;
+  border-color: #010202;
 }
 
 /* ---------- Footer "Let's work together." marquee ---------- */
@@ -4609,10 +5167,21 @@ section {
    (WorkTogetherMarquee on /work/, /web-design/ and service pages is
    never preceded by that chain). Live home ticker: 192px/400 lh 220.8
    (1.15). The shared .work-together-text rule above is left untouched. */
+/* R56 P: live ticker is 20vw base / 11vw@768 / 10vw@1024
+   (75px@375, 84.48px@768); this clamp overrode the component's own
+   correct vw rules and gave 48px@375, 76.8px@768. */
 .testimonial + .sharing + .work-together .work-together-text {
-  font-size: clamp(48px, 10vw, 192px);
+  font-size: 20vw;
   line-height: 1.15;
   font-weight: 400;
+}
+
+@media (min-width: 768px) {
+  .testimonial + .sharing + .work-together .work-together-text { font-size: 11vw; }
+}
+
+@media (min-width: 1024px) {
+  .testimonial + .sharing + .work-together .work-together-text { font-size: 10vw; }
 }
 
 .work-together-arrow {
@@ -4656,19 +5225,27 @@ section {
   text-decoration: none;
 }
 
+/* R56: live ring = absolute inset-0 p-2.5 animate-spin-slow wrapper,
+   inner transition transform with xl:group-hover:rotate-180, letter-path
+   SVG inside rotated by scroll (StickyContactButton). */
 .sticky-contact-ring {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  padding: 10px;
   animation: sticky-contact-spin 12s linear infinite;
 }
 
-.sticky-contact-ring text {
-  font-size: 11.5px;
-  letter-spacing: 2px;
-  fill: var(--text);
-  font-weight: 600;
+.sticky-contact-ring-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 1280px) {
+  .sticky-contact-btn:hover .sticky-contact-ring-inner {
+    transform: rotate(180deg);
+  }
 }
 
 @keyframes sticky-contact-spin {
@@ -5718,8 +6295,40 @@ section {
    /work/ or case pages. Live home card titles: 32px/400 lh 36.8 (1.15).
    The shared .work-card h2 rule above (48px at >=1920px) is left
    untouched for /work/. */
+/* R56 P: live home card titles are 24px below xl (32@1280 already
+   via the shared rule, 40@2100); the shared 20px base made cards
+   too short and titles one line where live wraps. */
 #work .work-card h2 {
+  font-size: 24px;
   font-weight: 400;
+}
+
+@media (min-width: 1280px) {
+  #work .work-card h2 { font-size: 32px; }
+}
+
+@media (min-width: 2100px) {
+  #work .work-card h2 { font-size: 40px; }
+}
+
+/* R56 P: "Like what you see?" tile heading scale 32 / 40@768 /
+   48@1280 / 60@2100, no right padding (the card-title 40px padding
+   made the heading box too wide). Replaces the inline vw clamp. */
+#work .like-tile h2.like-h2 {
+  font-size: 32px;
+  padding-right: 0;
+}
+
+@media (min-width: 768px) {
+  #work .like-tile h2.like-h2 { font-size: 40px; }
+}
+
+@media (min-width: 1280px) {
+  #work .like-tile h2.like-h2 { font-size: 48px; }
+}
+
+@media (min-width: 2100px) {
+  #work .like-tile h2.like-h2 { font-size: 60px; }
 }
 
 @media (min-width: 1920px) {
@@ -5843,8 +6452,16 @@ section {
    and the full-area pause overlay while a VideoPlayer is playing (live
    videoFile players toggle pause on the whole video area; sits under the
    bottom control bar, z-5). */
-.carousel-nav-btn { width: 40px; height: 40px; border-radius: 999px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: #f5f5f5; color: #010202; cursor: pointer; flex: none; }
-.carousel-nav-btn:hover { background: var(--lime); }
+/* R56 buttons fix (worker G): live's carousel arrows rest on
+   rgb(238,238,238), hover to lime at xl only, carry a 12x12 arrow,
+   and the disabled end (aria-disabled, e.g. prev at the first slide)
+   is opacity 0.3 + pointer-events none — not hoverable, never lime. */
+.carousel-nav-btn { width: 40px; height: 40px; border-radius: 9999px; border: 0; display: inline-flex; align-items: center; justify-content: center; background: #eeeeee; color: #010202; cursor: pointer; flex: none; transition: all 0.9s cubic-bezier(0.135, 0.9, 0.15, 1); }
+.carousel-nav-btn svg { width: 12px; height: 12px; }
+.carousel-nav-btn[aria-disabled="true"] { opacity: 0.3; pointer-events: none; }
+@media (min-width: 1280px) {
+  .carousel-nav-btn:not([aria-disabled="true"]):hover { background: var(--lime); }
+}
 
 /* Blog carousel chrome (BlogCarousel, round 53): the View / controls /
    track / card layout lives here as classes, not inline styles — the

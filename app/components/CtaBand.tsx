@@ -19,7 +19,16 @@ export default function CtaBand() {
           what you see?
         </h2>
         <div className="like-actions">
-        <GooeyButton href="/project-planner/">Start a project</GooeyButton>
+        {/* Round 56 (footer fix): the .gooey-btn-group wrapper mirrors
+            live's parent `div.relative.group` — on live the arrow zone is
+            covered by an overlay so the anchor itself is NOT :hover there,
+            yet the parent group stays hovered and keeps the chip moved.
+            The group-hover rule (globals.css, footer-scoped) drives the
+            chip from this wrapper, so the liquid effect is active across
+            the whole button, pill and arrow alike. */}
+        <div className="gooey-btn-group">
+          <GooeyButton href="/project-planner/">Start a project</GooeyButton>
+        </div>
         <a
           href={MAPS_URL}
           target="_blank"
