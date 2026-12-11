@@ -171,7 +171,36 @@ export default function SiteFooter() {
         .footer-like-row{width:100%;}
         .footer-like-row li{margin-bottom:0;line-height:24px;}
         .footer-like-row li+li{margin-top:4px;}
-        .footer-like-row li a{font-size:16px;line-height:24px;}
+        /* R56 residual (worker R): live footer links are block boxes
+           h24 (lh24) sitting on the li top; the replica's inline
+           anchors read h20 and 2px low. inline-block keeps the
+           text width with the full line-height box. */
+        .footer-like-row li a{display:inline-block;font-size:16px;line-height:24px;}
+        /* R56 residual: the bottom-row wordmark SVG is lg-only on
+           live (hidden | lg:inline-block) — those classes are dead
+           here, so it rendered at 375/768 and inflated the bottom
+           row by ~30px (footer +37/+34). Real rule instead. */
+        .footer-bottom svg{display:none;}
+        @media (min-width:1024px){.footer-bottom svg{display:inline-block;}}
+        /* R56 residual: back-to-top emoji is 16px/24px on live at
+           every width (tab h42 below lg); inheriting the link's
+           12px/18px made the tab h36. */
+        .footer-backtotop-tab .bounce{font-size:16px;line-height:24px;}
+        /* R56 residual: live bottom groups have no row gap, 8px
+           separator spacing below lg (mx-2, lg:mx-5), pr-8 on the
+           first group, and the "(you really care?)" parenthetical
+           is lg-only (hidden lg:inline — dead here, so it showed
+           and wrapped the 375/768 bottom row). */
+        .footer-bottom{row-gap:0;}
+        .footer-bottom a span{display:none;}
+        @media (max-width:1023px){
+          .footer-bottom>span{gap:8px !important;}
+          .footer-bottom>span:first-child{padding-right:32px;}
+        }
+        @media (min-width:1024px){.footer-bottom a span{display:inline;}}
+        /* R56 residual: address row margin-bottom is 4px below md on
+           live (8px at desktop) — the last 4px of the 375 footer. */
+        @media (max-width:767px){.footer-contact-row:has(.footer-contact-pin){margin-bottom:4px !important;}}
         .footer-contact-row{font-size:16px;line-height:24px;}
         /* R56 P (responsive): below md live's footer heads/links are
            text-sm 14/21, head mb-3 (12px); contact rows 14/21. The
@@ -288,7 +317,7 @@ export default function SiteFooter() {
                 Park Avenue<br>Atherton Manchester<br>M46 0SU" — so
                 that line stays. */}
               <div className="footer-col-learn">
-                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 16 }}>Learn</p>
+                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Learn</p>
                 <ul>
                   <li><a href="/about/">About</a></li>
                   <li><a href="/culture/">Culture</a></li>
@@ -300,7 +329,7 @@ export default function SiteFooter() {
                 </ul>
               </div>
               <div className="footer-col-explore">
-                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 16 }}>Explore</p>
+                <p className="footer-head" style={{ color: "rgb(153, 154, 154)", fontSize: 16, letterSpacing: "-0.025em", fontWeight: 300, lineHeight: "24px", marginBottom: 12 }}>Explore</p>
                 <ul>
                   <li><a href="/">Home</a></li>
                   {/* Live footer: the "New" pill is a plain <div> beside the

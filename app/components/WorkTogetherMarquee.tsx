@@ -11,12 +11,13 @@ import { useEffect, useRef, useState } from "react";
 // (js-carousel-418135 twice - the second row justify-end, i.e. resting
 // on its last item) inside one 569.6px band, with 192px/400 text
 // (lh 220.8). It is a drag-carousel (js-cursor-trigger-drag).
-// Round 56 (worker D re-measure): the rows ALSO drift continuously -
-// row 1 LEFT, row 2 RIGHT, ~10px/s at 1920px (row 1 -20.1px and
-// row 2 +21.3px over 2s; hover does not pause it). Round 54's
+// Round 56 (worker D re-measure, worker R mechanism): the rows ALSO
+// drift continuously - row 1 LEFT, row 2 RIGHT (hover does not pause
+// it). Live is setInterval(0) + 0.3px/tick, so px/s is timer-bound
+// (see the drift effect). Round 54's
 // static-at-rest reading was wrong. This component now drifts both
-// rows in opposite directions at that speed (scaled by item pitch,
-// so ~8.8px/s at 1680px) with a seamless wrap over a duplicated
+// rows in opposite directions by the same mechanism with a seamless
+// wrap over a duplicated
 // 3-item set, and keeps pointer drag per row (dragging pauses the
 // drift for that row only while the pointer is down). Live's arrow
 // circle is xl:hidden (no arrow at 1920px). The sizes that live in
@@ -53,42 +54,44 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
     if (track && v !== null) track.style.transform = `translateX(${v}px)`;
   };
 
-  // Continuous drift (r56): row 1 left, row 2 right, speed = pitch /
-  // 167 px/s (~10.3px/s at 1920px where the replica pitch is
-  // ~1726px, matching live's measured ~10px/s; scales down with the
-  // vw-sized text at narrower widths). Row 2 starts one loop left
-  // plus 281px so its visible item starts near live's phase
-  // (leaf x ~297 at 1920px) instead of flush left. Offsets wrap
-  // modulo one loop width. prefers-reduced-motion stops the drift.
+  // Continuous drift (r56, worker R re-measure): live's ticker is an
+  // Alpine component — carousels(418135, 0.3) — that runs
+  // setInterval(..., 0) and adds 0.3px per tick to the first item's
+  // negative margin (0.2px at <=768px, decided once at init). Its
+  // px/s is therefore timer-rate-bound, not a constant: ~62px/s in
+  // an idle headless Chromium (~206 ticks/s), 28-31px/s under the
+  // load of worker Q's probe, ~75px/s at Chrome's 250Hz timer clamp.
+  // Worker D's ~10px/s and the pitch/167 wall-clock speed built on
+  // it were both artefacts of short samples in a loaded browser.
+  // The replica now uses the same mechanism (one interval per row,
+  // 0.3/0.2px per tick), so it moves at live's speed in the same
+  // browser under the same load. Row 2 starts one loop left plus
+  // 281px so its visible item starts near live's phase (leaf x ~297
+  // at 1920px). Offsets wrap modulo one loop width.
+  // prefers-reduced-motion stops the drift (live does not check).
   const touchedRef = useRef({ r1: false, r2: false });
   useEffect(() => {
-    let raf = 0;
-    let last = performance.now();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tick = (now: number) => {
-      const dt = Math.min(1, (now - last) / 1000);
-      last = now;
-      for (const row of [1, 2] as const) {
+    const step = window.matchMedia("(max-width: 768px)").matches ? 0.2 : 0.3;
+    const timers = ([1, 2] as const).map((row) =>
+      window.setInterval(() => {
         const loop = loopWidth(row);
-        if (!loop) continue;
+        if (!loop) return;
         const key = row === 1 ? "r1" : "r2";
         if (offRef.current[key] === null) {
           offRef.current[key] = row === 1 ? 0 : -loop + 281;
         }
         if (!reduced && dragRowRef.current !== row) {
-          const speed = loop / 3 / 167;
-          let v = (offRef.current[key] as number) + (row === 1 ? -speed : speed) * dt;
+          let v = (offRef.current[key] as number) + (row === 1 ? -step : step);
           // Wrap into [-loop, 0) so the duplicated set covers the row.
           v = ((v % loop) + loop) % loop - loop;
           if (row === 1 && v === -loop) v = 0;
           offRef.current[key] = v;
         }
         applyOff(row);
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+      }, 0)
+    );
+    return () => timers.forEach((t) => window.clearInterval(t));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

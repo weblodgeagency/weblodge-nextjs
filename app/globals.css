@@ -616,7 +616,15 @@ section {
 }
 
 .wordmark {
-  font-size: 30px;
+  /* R56 residual (worker R): below lg live's logo is an 80x32 SVG
+     wordmark; the replica's 30px text rendered 93.8x30. Fixed 80x32
+     box with the text scaled to the same width. */
+  font-size: 25.6px;
+  width: 80px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -628,6 +636,8 @@ section {
 
 @media (min-width: 1024px) {
   .wordmark {
+    font-size: 30px;
+    margin-top: 0;
     margin-left: 16px;
     margin-right: 24px;
     /* R56 L: live's logo link box is 96x40 (the SVG wordmark) at
@@ -1416,10 +1426,12 @@ section {
   padding-bottom: 12px;
 }
 
-/* R56 buttons fix: live's "Meet the team" link is 16px/400 with a
-   permanent underline running under the text to the arrow, and no
-   hover fade (opacity stays 1). The underline is an ::after bar so
-   it spans the link's padding-right up to the arrow, as on live. */
+/* R56 buttons fix + R56 residual (worker R): live's "Meet the team"
+   link is 16px/400 with NO underline at rest or on hover and no hover
+   fade (opacity stays 1) — re-measured live 2026-12-11, both hero and
+   statement instances: ::after width 0, text-decoration none, border
+   0, screenshots confirm no line. Worker G's permanent-underline
+   reading was wrong; the ::after bar added from it is removed. */
 .text-link {
   position: relative;
   font-size: 16px;
@@ -1432,13 +1444,7 @@ section {
 }
 
 .text-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1px;
-  height: 1px;
-  background: currentColor;
+  content: none;
 }
 
 .text-link:hover {
@@ -1446,17 +1452,14 @@ section {
 }
 
 /* Statement instance: live is 32px tall (4px vertical padding around
-   the 24px line) with the arrow inside the link; the underline stops
-   before the arrow. */
+   the 24px line) with the arrow inside the link. */
 .statement-actions .text-link {
   display: inline-flex;
   align-items: center;
   padding: 4px 0;
 }
 
-.statement-actions .text-link::after {
-  right: 16px;
-}
+
 
 /* ---------- Trust / tech marks row ---------- */
 .trust-row {
@@ -2019,9 +2022,13 @@ section {
      at 16px font (1.5); the replica inherited body 1.6 (25.6px), making
      every card 1.6px taller than live (670.4 vs 668.8). */
   line-height: 1.5;
-  color: var(--muted);
+  /* R56 residual (worker R): live meta (year + client) is near-black
+     rgb(1,2,2), weight 300, tracking -0.025em — the replica's grey
+     rgb(90,90,90)/400 read visibly heavier on all four home cards. */
+  color: var(--text);
+  letter-spacing: -0.025em;
   margin-bottom: 8px;
-  font-weight: 400;
+  font-weight: 300;
 }
 
 @media (min-width: 1024px) {

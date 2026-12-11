@@ -23,10 +23,19 @@ const ABOUT_LINKS = [
 
 // Live mega-menu featured-card images (verified against the live homepage
 // header HTML, 2026-12-09).
+// R56 residual (worker R): live serves these as <picture> with a
+// webp source srcset (400/800/1200w, sizes 100vw) over the img's own
+// srcset — at 1920 the browser picks the 1200w file and naturalWidth
+// reads 1920 (density scaling). The replica's bare w=800 src read
+// 800x600 and looked softer. Signed URLs verbatim from live.
 const HR_219 =
-  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=94bdc666dd26f4e52f73acab1f096c71";
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=eacf3302cbf0f702c339077ed95bce06";
+const HR_219_WEBP = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=eacf3302cbf0f702c339077ed95bce06 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=94bdc666dd26f4e52f73acab1f096c71 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=1200&h=900&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=2deedf480c9c24ba1cd12e009d8a1b0c 1200w";
+const HR_219_SRCSET = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=400&h=300&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=dc95888b2b42d691958ba44d6f14cfa4 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=800&h=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=2a9e8afe599b77eea7f6ef6b2291dd0b 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/India-2022/People-in-Studio/Shape-April-2022-HR-219.jpg?w=1200&h=900&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1651143506&s=47408998810adbb0b9bdcc96a13b1ac1 1200w";
 const SKETCH =
-  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=8aada66e324d89bda82f3f617af21d0e";
+  "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=616287fc56a50b14248e688eb5430935";
+const SKETCH_WEBP = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=400&h=300&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=616287fc56a50b14248e688eb5430935 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=8aada66e324d89bda82f3f617af21d0e 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=1200&h=900&q=80&fm=webp&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=438e1e3662fb9fbb53df517ff93b4a4a 1200w";
+const SKETCH_SRCSET = "https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=400&h=300&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=2386de92f2dfb07ed312081fb21a328f 400w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=800&h=600&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=0668421925c4117a6ce4112b6e3f5ee3 800w, https://made-byshape.transforms.svdcdn.com/production/uploads/images/sketch-website.jpg?w=1200&h=900&q=95&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.5&dm=1707141871&s=cf032428cb0d3b4b3254c2e99d3dc63c 1200w";
 
 // Live diagonal arrow shown at the right of each mega-menu row on hover
 // (viewBox 0 0 384 512, same path the live header uses).
@@ -409,15 +418,15 @@ export default function SiteNav() {
                    transform override the globals centring (opacity /
                    visibility behaviour untouched). paddingTop 32 is
                    live's pt-8 (replica globals use 24px).
-                   R56 L: the Services trigger now sits at live's
-                   x722.3 (62.2px wide in Space Grotesk vs live 58px),
-                   so the translate is -33.75% to keep the panel (and
-                   the HR 219 thumb at live's x963.6) where R55 landed
-                   it. paddingTop 34: the nav item bottom is y62 now
+                   R56 residual (worker R): the Services trigger sits
+                   4.1px left of live's x722.3 (nav font widths), which
+                   dragged the panel/thumb to x959.5 vs live x963.6;
+                   translate -33.17% (0.58% of 704 = 4.1px) puts the
+                   panel back on live's x. paddingTop 34: the nav item bottom is y62 now
                    (80px header, links y42 h20), so 34 lands the panel
                    top at live's y96 and the thumb at y272. */
                 left: "66.667%",
-                transform: "translateX(-33.75%)",
+                transform: "translateX(-33.17%)",
                 paddingTop: 34,
               }}
             >
@@ -470,8 +479,12 @@ export default function SiteNav() {
                       }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <picture>
+                        <source srcSet={HR_219_WEBP} sizes="100vw" type="image/webp" />
                       <img
                         src={HR_219}
+                        srcSet={HR_219_SRCSET}
+                        sizes="100vw"
                         alt="Shape April 2022 HR 219"
                         loading="lazy"
                         style={{
@@ -482,6 +495,7 @@ export default function SiteNav() {
                           objectFit: "cover",
                         }}
                       />
+                      </picture>
                     </span>
                   </a>
                 </div>
@@ -502,12 +516,12 @@ export default function SiteNav() {
                 maxWidth: "calc(100vw - 24px)",
                 /* Round 54 (F3): same live left-2/3 / -translate-x-1/3
                    positioning as the Services panel (see above).
-                   R56 L: the About trigger now sits at live's x896.3
-                   (45.5px wide vs live 43px), so the translate is
-                   -33.57% to keep the Sketch thumb at live's x1127.7;
+                   R56 residual (worker R): About trigger likewise
+                   4.1px left of live, so translate -32.99% keeps the
+                   Sketch thumb at live's x1127.7;
                    paddingTop 34 as on Services (panel top y96). */
                 left: "66.667%",
-                transform: "translateX(-33.57%)",
+                transform: "translateX(-32.99%)",
                 paddingTop: 34,
               }}
             >
@@ -569,8 +583,12 @@ export default function SiteNav() {
                       }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <picture>
+                        <source srcSet={SKETCH_WEBP} sizes="100vw" type="image/webp" />
                       <img
                         src={SKETCH}
+                        srcSet={SKETCH_SRCSET}
+                        sizes="100vw"
                         alt="Sketch website"
                         loading="lazy"
                         style={{
@@ -581,6 +599,7 @@ export default function SiteNav() {
                           objectFit: "cover",
                         }}
                       />
+                      </picture>
                       <span
                         style={{
                           position: "absolute",

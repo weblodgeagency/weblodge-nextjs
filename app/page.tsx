@@ -117,8 +117,12 @@ export default function Home() {
   // replica photos never moved; on live all 6 move with the cursor).
   // Measured live (1920x1000, settled): the cursor offset from the
   // viewport centre maps to a photo offset of (cursor px from centre)
-  // x 0.01 to the right / down, x 0.00851 to the left, x 0.0075 up —
-  // i.e. at the probe points (200,500) -6.47px, (1720,500) +7.60px,
+  // x 0.01 left AND right / down, x 0.0075 up — worker R re-measured
+  // the full curve live (x 60..1860): offset is exactly
+  // 0.01 x (cursor x - centre) on both sides (-9.0 at x60, -7.6 at
+  // x200, -4.8 at x480, +4.8 at x1440, +9.0 at x1860). Worker B's
+  // -6.47 left reading was the outlier; the 8.17 left gain is gone.
+  // i.e. at the probe points (200,500) -7.60px, (1720,500) +7.60px,
   // (960,120) -2.85px, (960,880) +3.80px, exact return to 0 at centre.
   // Even-index photos (HR 204 / 189 / 34) follow the cursor offset,
   // odd-index photos (HR 202 / 45 / 231) move opposite. Easing is fast
@@ -157,7 +161,7 @@ export default function Home() {
       const hh = window.innerHeight / 2;
       const nx = Math.max(-1, Math.min(1, (mx - hw) / hw));
       const ny = Math.max(-1, Math.min(1, (my - hh) / hh));
-      const tx = nx * (nx < 0 ? 8.17 : 9.6);
+      const tx = nx * 9.6;
       const ty = ny * (ny < 0 ? 3.75 : 5.0);
       // tau 45ms: ~96% of the way in 150ms, settled by 300ms (live).
       const k = 1 - Math.exp(-dt / 45);
@@ -195,7 +199,7 @@ export default function Home() {
   const scrollBlog = (dir: number) => {
     const el = blogTrackRef.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>(".blog-card");
+    const card = el.querySelector<HTMLElement>(".blog-slide");
     const step = card ? card.getBoundingClientRect().width : 528;
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
@@ -962,6 +966,12 @@ export default function Home() {
                       gone. Thumbnail behaviour lives in the <style> below
                       because globals.css is not editable from this file. */}
                   <style>{`
+                    /* R56 residual (worker R): live rows are 208 tall
+                       (24+160+24) with a 1px separator BETWEEN rows
+                       (pitch 209, no border on the row itself); the
+                       replica's border-bottom made each row 209.
+                       Shadow paints the divider in the 1px margin. */
+                    .svc-row { border-bottom: 0; box-shadow: 0 1px 0 var(--divider-dark); margin-bottom: 1px; }
                     .svc-thumb { width: 80px; height: 64px; flex-shrink: 0; border-radius: 12px; overflow: hidden; position: relative; }
                     .svc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
                     @media (min-width: 768px) { .svc-thumb { width: 144px; height: 112px; } }
@@ -1364,6 +1374,16 @@ export default function Home() {
           @media (min-width: 1450px) {
             .sharing { padding-bottom: 128px; }
           }
+          /* R56 residual (worker R): live's inline links are grey pills
+             (bg rgb(245,245,245), padding 2px 4px, radius 6px,
+             underline, weight 300, near-black, 0.5s transition, lime
+             on xl hover) — the replica's were bare bold underlined
+             text with no background. Vertical padding is 0.5px not
+             live's 2px: Space Grotesk's inline box is ~3px taller
+             than Oldschool's at 18px, so 2px would paint a 25px pill
+             against live's 22px; 0.5px lands the same 22px pill. */
+          .sharing .sharing-body-col p a { background: #f5f5f5; padding: 0.5px 4px; border-radius: 6px; font-weight: 300; color: #010202; text-decoration: underline; text-underline-offset: auto; transition: background-color 0.5s cubic-bezier(0.135, 0.9, 0.15, 1); }
+          @media (min-width: 1280px) { .sharing .sharing-body-col p a:hover { background: var(--lime); } }
         `}</style>
         <div className="container">
           <div className="sharing-cols">
@@ -1469,8 +1489,14 @@ export default function Home() {
         #blog .blog-grid::-webkit-scrollbar { display: none; }
         /* R56 P: live slide pitch is container/1.2 base, /1.7 at md,
            /2.2 at lg (card 289.8@375, 421.6@768, 316.9@1024). */
-        #blog .blog-card { flex: 0 0 calc(100% / 1.2); padding: 0 8px; scroll-snap-align: start; }
-        @media (min-width: 768px) { #blog .blog-card { flex-basis: calc(100% / 1.7); } }
+        /* R56 residual (worker R): live's slide is a padded wrapper
+           div (x8 w305.8 at 375) around the card anchor (x16
+           w289.8); the replica's anchor WAS the slide (x8 w305.8,
+           media inset by its padding). Same visuals, but the anchor
+           box now matches live at every width. */
+        #blog .blog-slide { flex: 0 0 calc(100% / 1.2); padding: 0 8px; scroll-snap-align: start; box-sizing: border-box; }
+        #blog .blog-card { display: flex; flex-direction: column; }
+        @media (min-width: 768px) { #blog .blog-slide { flex-basis: calc(100% / 1.7); } }
         #blog .blog-card-media { aspect-ratio: 496 / 278.4; margin-bottom: 32px; }
         #blog .blog-card-photo { transform: scale(1.1); transition: transform 0.3s; }
         #blog .blog-card-read { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 300; line-height: 1.5; color: #010202; margin-bottom: 4px; }
@@ -1483,19 +1509,19 @@ export default function Home() {
           #blog .section-label { font-size: 16px; }
           #blog .work-title { max-width: 384px; }
           #blog .blog-grid { flex: 0 0 75%; width: auto; }
-          #blog .blog-card { flex-basis: calc(100% / 2.2); padding: 0 12px; }
+          #blog .blog-slide { flex-basis: calc(100% / 2.2); padding: 0 12px; }
           #blog .blog-card-read { font-size: 16px; }
           #blog .blog-card-title { padding-right: 48px; } /* live lg:pr-16=64; Space Grotesk is ~18px wider on the Culture title (441.9 vs live 424), so pr-48 keeps it on live's single line */
         }
         @media (min-width: 1280px) {
           #blog .blog-head-col { padding: 0 16px; }
           #blog .work-title { font-size: 48px; }
-          #blog .blog-card { flex-basis: calc(100% / 2.2); padding: 0 16px; }
+          #blog .blog-slide { flex-basis: calc(100% / 2.2); padding: 0 16px; }
           #blog .blog-card-title { font-size: 27.6px; }
           #blog .blog-card:hover .blog-card-photo { transform: translateY(-10px) scale(1.1); }
         }
         @media (min-width: 1800px) {
-          #blog .blog-card { flex-basis: calc(100% / 2.5); }
+          #blog .blog-slide { flex-basis: calc(100% / 2.5); }
           #blog .work-title .blog-h2-line { display: block; white-space: nowrap; }
         }
         @media (min-width: 2100px) {
@@ -1555,8 +1581,8 @@ export default function Home() {
             onScroll={(e) => { const el = e.currentTarget; setBlogAtStart(el.scrollLeft <= 0); setBlogAtEnd(el.scrollLeft >= el.scrollWidth - el.clientWidth - 1); }}
           >
             {HOME_BLOG_POSTS.map((post, i) => (
+              <div key={post.slug} className="blog-slide">
               <a
-                key={post.slug}
                 href={`/web-design-blog/${post.slug}/`}
                 className="blog-card js-cursor-trigger-drag"
               >
@@ -1611,6 +1637,7 @@ export default function Home() {
                   <p>{post.excerpt}</p>
                 </div>
               </a>
+              </div>
             ))}
           </div>
           </div>
@@ -1667,6 +1694,9 @@ export default function Home() {
           .photo-strip-ai .ai-eyebrow { font-size: 14px; line-height: 20px; }
           .photo-strip-ai-text { gap: 12px; }
           .photo-strip-ai .ai-buttons { gap: 12px; }
+          /* R56 residual (worker R): live pills below lg are 14px/21px
+             text (h35 = 6+23+6), not 16/24 (h38). */
+          .photo-strip-ai .ai-buttons a { font-size: 14px; line-height: 21px; }
           .photo-strip-ai .ai-buttons a svg { width: 20px; height: 20px; }
         }
       `}</style>
