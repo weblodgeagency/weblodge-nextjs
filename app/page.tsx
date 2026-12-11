@@ -1412,7 +1412,7 @@ export default function Home() {
           it inside the image to match live). Round 13 replaces the old side-by-side layout +
           "▶ Play video" button, which wrongly opened 822986690 (the
           workation video). */}
-      <section className="testimonial">
+      <section className="testimonial" style={{ position: "relative" }}>
         {/* R56 (worker G): live's overlay play circle scales 64->70.4
             (scale 1.1) on hover of the full-area link, xl only,
             transition transform 0.9s cubic-bezier(0.135,0.9,0.15,1)
@@ -1473,15 +1473,14 @@ export default function Home() {
           .testi-line-2, .testi-line-3 { padding-left: 12px; padding-right: 12px; }
           .testi-chip { gap: 8px; padding: 12px; margin-top: -7px; }
           .testi-chip-photo { width: 36px; height: 36px; flex-shrink: 0; }
-          /* R58: live scoop top-2 (8px) base, lg:top-4 (16px);
-             live's js-cross-browser drops it 4px on Windows at
-             375 and 1024-1279 (measured 6 / 12), 16 at 1280+. */
+          /* R59: live scoop top is chipTop+12 at lg+ (measured
+             1536/1877/1920 Windows: scoop y = goo bottom - 1).
+             R58's 16 left a 3.5px photo sliver between the quote
+             fragment's painted bottom (chipTop+12.5) and the scoop.
+             Base 8px, Windows <768 6px (R58 measurements). */
           .testi-chip-scoop { top: 8px; }
           @media (max-width: 767px) {
             html[data-os="windows"] .testi-chip-scoop { top: 6px; }
-          }
-          @media (min-width: 1024px) and (max-width: 1279px) {
-            html[data-os="windows"] .testi-chip-scoop { top: 12px; }
           }
           @media (min-width: 768px) {
             .testi-col { top: 28px; left: 24px; }
@@ -1499,7 +1498,7 @@ export default function Home() {
             .testi-line-2, .testi-line-3 { padding-left: 20px; padding-right: 20px; }
             .testi-chip { gap: 12px; padding: 16px; margin-top: -13px; }
             .testi-chip-photo { width: 48px; height: 48px; }
-            .testi-chip-scoop { top: 16px; }
+            .testi-chip-scoop { top: 12px; }
           }
           @media (min-width: 1450px) {
             .testi-quote-wrap { height: 168px; padding-top: 12.5px; font-size: 48px; line-height: 48px; }
@@ -1509,9 +1508,15 @@ export default function Home() {
             .testi-quote-wrap { font-size: 60px; line-height: 60px; }
           }
         `}</style>
+        {/* R59: live's black backdrop is full-width (absolute
+            -top-12 left-0 w-full h-80, radius 24 24 0 0) inside the
+            relative full-width wrapper, so black paints both side
+            margins down to imageTop+272. The old backdrop was
+            container-width and hidden behind the image, leaving
+            white margins below the preceding black section. */}
+        <div aria-hidden="true" style={{ position: "absolute", top: -48, left: 0, width: "100%", height: 320, background: "#010202", borderRadius: "24px 24px 0 0" }} />
         <div className="container">
           <div style={{ position: "relative" }}>
-            <div aria-hidden="true" style={{ position: "absolute", top: -48, left: 0, width: "100%", height: 320, background: "#010202", borderRadius: "24px 24px 0 0" }} />
             <div className="testimonial-img" style={{ position: "relative", borderRadius: 24, overflow: "hidden", background: "var(--panel)" }}>
               {/* Full-area link opening modal 426302 (Vimeo 743096229).
                   Live (r16/home.html): a bare <a href="#"> with a sr-only
@@ -1612,13 +1617,20 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-              {/* R54 F1b: live's bottom-right white tab (absolute bottom-0
-                  right-0, pl-4 pt-4, rounded-tl) holding the "Play video"
-                  pill + "View more testimonials" side by side — live's
-                  pill sits at (1344.1,5756.1). The old below-image row is
-                  gone; the tab sits inside the image, above the full-area
-                  link (z-30 vs the link's z-20), and keeps both links. */}
-              <div style={{ position: "absolute", bottom: 0, right: 0, zIndex: 30, display: "flex", gap: 24, alignItems: "center", background: "#ffffff", padding: "16px 0 0 16px", borderTopLeftRadius: 24 }}>
+            </div>
+            {/* R59: live's bottom-right white tab is a sibling of the
+                overflow-hidden image container (absolute bottom-0
+                right-0, pl-4 pt-4, rounded-tl-24, z-30), NOT inside
+                it — so its two 48px corner scoops and the gooey
+                pills' filter expansion paint past the image's
+                bottom/right edges instead of being clipped square. */}
+            <div className="testi-actions-bar" style={{ position: "absolute", bottom: 0, right: 0, zIndex: 30, display: "flex", gap: 24, alignItems: "center", background: "#ffffff", padding: "16px 0 0 16px", borderTopLeftRadius: 24 }}>
+              <svg className="testi-bar-scoop-bl" viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", left: -47, bottom: -1, width: 48, height: 48, fill: "#ffffff", transform: "rotate(180deg)", pointerEvents: "none" }}>
+                <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+              </svg>
+              <svg className="testi-bar-scoop-tr" viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", right: -1, top: -47, width: 48, height: 48, fill: "#ffffff", transform: "rotate(180deg)", pointerEvents: "none" }}>
+                <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+              </svg>
                 {/* Live "Play video" pill (GooeyButton style, lime pill +
                     play-triangle chip) opening modal 426302 — hidden below lg on
                     live. Live it is an <a href=""> LINK (r16/home.html),
@@ -1650,10 +1662,9 @@ export default function Home() {
                 {/* R55 worker E (item 8): wrapper scopes the black-pill
                     override (globals.css) to this instance only — the
                     hero "View our work" GooeyButton is untouched. */}
-                <span className="testi-view-more">
-                  <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
-                </span>
-              </div>
+              <span className="testi-view-more">
+                <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
+              </span>
             </div>
           </div>
         </div>
