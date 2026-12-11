@@ -1270,7 +1270,7 @@ export default function Home() {
                   link (z-30 vs the link's z-20), and keeps both links. */}
               <div style={{ position: "absolute", bottom: 0, right: 0, zIndex: 30, display: "flex", gap: 24, alignItems: "center", background: "#ffffff", padding: "16px 0 0 16px", borderTopLeftRadius: 24 }}>
                 {/* Live "Play video" pill (GooeyButton style, lime pill +
-                    arrow chip) opening modal 426302 — hidden below lg on
+                    play-triangle chip) opening modal 426302 — hidden below lg on
                     live. Live it is an <a href=""> LINK (r16/home.html),
                     not a button — the testimonial carries two "Play video"
                     links (this pill + the full-area link above). */}
@@ -1287,8 +1287,12 @@ export default function Home() {
                   >
                     <span className="gooey-pill">Play video</span>
                     <span className="gooey-chip">
+                      {/* R56 worker T: live's chip icon is the play
+                          triangle (12x12 svg, glyph 9x10.5 centred in
+                          the 36px chip, rgb(1,2,2)), NOT the diagonal
+                          arrow the other gooey buttons use. */}
                       <svg width="12" height="12" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                        <path d="M328 96h24v288h-48V177.9L81 401l-17 17-33.9-34 17-17 223-223H64V96h264z" />
+                        <path d="M384 256L0 32v448l384-224z" />
                       </svg>
                     </span>
                   </a>
