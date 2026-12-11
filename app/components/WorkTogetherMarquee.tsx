@@ -213,6 +213,7 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
       `}</style>
       <div
         ref={row1Ref}
+        className="js-cursor-trigger-drag"
         style={rowStyle(1)}
         onPointerDown={onPointerDown(1)}
         onPointerMove={onPointerMove}
@@ -232,6 +233,7 @@ export default function WorkTogetherMarquee({ href = "/contact/" }: { href?: str
       {/* Row 2 drifts right from one loop left (see effect above). */}
       <div
         ref={row2Ref}
+        className="js-cursor-trigger-drag"
         style={rowStyle(2)}
         onPointerDown={onPointerDown(2)}
         onPointerMove={onPointerMove}

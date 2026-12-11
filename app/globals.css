@@ -5412,9 +5412,9 @@ section {
   }
 }
 
-.work-together-item:hover .work-together-text {
-  color: var(--lime);
-}
+/* R58: live ticker text stays near-black on hover; the hover
+   affordance is the lime cursor circle (js-cursor-trigger-drag
+   on the ticker rows), not a lime text colour. */
 
 /* ---------- Sticky "👀" contact button ---------- */
 .sticky-contact-btn {

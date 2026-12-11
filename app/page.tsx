@@ -1473,8 +1473,16 @@ export default function Home() {
           .testi-line-2, .testi-line-3 { padding-left: 12px; padding-right: 12px; }
           .testi-chip { gap: 8px; padding: 12px; margin-top: -7px; }
           .testi-chip-photo { width: 36px; height: 36px; flex-shrink: 0; }
-          .testi-chip-scoop { top: 6px; }
-          html[data-os="other"] .testi-chip-scoop { top: 10px; }
+          /* R58: live scoop top-2 (8px) base, lg:top-4 (16px);
+             live's js-cross-browser drops it 4px on Windows at
+             375 and 1024-1279 (measured 6 / 12), 16 at 1280+. */
+          .testi-chip-scoop { top: 8px; }
+          @media (max-width: 767px) {
+            html[data-os="windows"] .testi-chip-scoop { top: 6px; }
+          }
+          @media (min-width: 1024px) and (max-width: 1279px) {
+            html[data-os="windows"] .testi-chip-scoop { top: 12px; }
+          }
           @media (min-width: 768px) {
             .testi-col { top: 28px; left: 24px; }
             .testi-quote-icon { top: 20px; left: 12px; width: 20px; height: 20px; }
@@ -1491,8 +1499,7 @@ export default function Home() {
             .testi-line-2, .testi-line-3 { padding-left: 20px; padding-right: 20px; }
             .testi-chip { gap: 12px; padding: 16px; margin-top: -13px; }
             .testi-chip-photo { width: 48px; height: 48px; }
-            .testi-chip-scoop { top: 12px; }
-            html[data-os="other"] .testi-chip-scoop { top: 16px; }
+            .testi-chip-scoop { top: 16px; }
           }
           @media (min-width: 1450px) {
             .testi-quote-wrap { height: 168px; padding-top: 12.5px; font-size: 48px; line-height: 48px; }
@@ -1595,7 +1602,7 @@ export default function Home() {
                     from the quote's third line, like live. */}
                 <div className="testi-chip" style={{ position: "relative", display: "flex", alignItems: "flex-end", background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", pointerEvents: "none", boxSizing: "border-box" }}>
                   <svg className="testi-chip-scoop" viewBox="0 0 100 100" aria-hidden="true" style={{ position: "absolute", right: -31, width: 32, height: 32, fill: "#ffffff", pointerEvents: "none" }}>
-                    <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" transform="scale(-1,1) translate(-100,0)" />
+                    <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
                   </svg>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="testi-chip-photo" src={HANNAH_PHOTO} srcSet={HANNAH_SRCSET} sizes="100vw" alt="Hannah Wessel Profile image" loading="lazy" style={{ borderRadius: 0, objectFit: "cover" }} />
