@@ -214,7 +214,6 @@ export default function SiteNav() {
   const panelStyle: React.CSSProperties = {
     display: "flex",
     background: "var(--surface)",
-    border: "1px solid var(--border)",
     borderRadius: 24,
     boxShadow: "0 24px 64px rgba(0, 0, 0, 0.18)",
     padding: 32,
@@ -404,10 +403,18 @@ export default function SiteNav() {
                    links column at x442.3 vs live x558.2. Inline left /
                    transform override the globals centring (opacity /
                    visibility behaviour untouched). paddingTop 32 is
-                   live's pt-8 (replica globals use 24px). */
+                   live's pt-8 (replica globals use 24px).
+                   R55 Worker D (nav thumbs): the replica's Services
+                   trigger sits 10.6px right of live's (nav-item x730.7
+                   vs ~720 — nav layout, not the dropdown), so the
+                   translate is -34.84% (-245.3px) to land the HR 219
+                   thumb at live's x963.6. paddingTop 33.2 (not 32)
+                   compensates the replica's nav item sitting 1.2px
+                   higher than live's (panel top 94.8 vs live 96), so
+                   the thumb lands at live's y272. */
                 left: "66.667%",
-                transform: "translateX(-33.333%)",
-                paddingTop: 32,
+                transform: "translateX(-34.84%)",
+                paddingTop: 33.2,
               }}
             >
               <div style={panelStyle}>
@@ -417,7 +424,7 @@ export default function SiteNav() {
                 <div style={cardColStyle}>
                   <a
                     href="/services/"
-                    className="nav-drop-link"
+                    className="nav-drop-link nav-drop-card"
                     style={{
                       border: 0,
                       borderRadius: 16,
@@ -490,10 +497,15 @@ export default function SiteNav() {
                 minWidth: 704,
                 maxWidth: "calc(100vw - 24px)",
                 /* Round 54 (F3): same live left-2/3 / -translate-x-1/3
-                   positioning as the Services panel (see above). */
+                   positioning as the Services panel (see above).
+                   R55 Worker D (nav thumbs): the replica's About trigger
+                   sits 4.9px right of live's, so the translate is
+                   -34.03% (-239.6px) to land the Sketch thumb at live's
+                   x1127.7; paddingTop 33.2 as on Services (panel top
+                   94.8 vs live 96). */
                 left: "66.667%",
-                transform: "translateX(-33.333%)",
-                paddingTop: 32,
+                transform: "translateX(-34.03%)",
+                paddingTop: 33.2,
               }}
             >
               <div style={panelStyle}>
@@ -503,7 +515,7 @@ export default function SiteNav() {
                 <div style={cardColStyle}>
                   <a
                     href="/#showreel"
-                    className="nav-drop-link"
+                    className="nav-drop-link nav-drop-card"
                     style={{
                       border: 0,
                       borderRadius: 16,
@@ -686,7 +698,7 @@ export default function SiteNav() {
               (Vimeo 922839949). The replica's mobile menu lacked it. */}
           <a
             href="/#showreel"
-            className="nav-drop-link"
+            className="nav-drop-link nav-drop-card"
             style={{
               border: 0,
               borderRadius: 16,

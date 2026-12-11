@@ -37,11 +37,14 @@ export default function WorkCard({ project }: { project: WorkProject }) {
   // replica had media-then-tags, so its AX link name put the image alt
   // before the category words while live's puts the tags first; the
   // adjacent <span> pills also joined ("BrandingWebsiteSEO+ 1"). The
-  // notch is position:absolute within .work-media, so moving it first
-  // among its siblings changes no layout; each pill is now its own
+  // notch is position:absolute within .work-media-wrap (R55: moved out
+  // of .work-media so the media's rounded overflow clip never cuts its
+  // square top-right corner — that clip produced a stray gray arc on
+  // hover), so moving it first among its siblings changes no layout;
+  // each pill is now its own
   // <div> exactly as on live, so Chrome spaces them in the name.
   const media = (
-    <div className="work-media">
+    <div className="work-media-wrap">
       {(tags.length > 0 || project.overflow || project.badge) && (
         <div className="work-tags">
           {tags.slice(0, 2).map((t) => (
@@ -62,6 +65,7 @@ export default function WorkCard({ project }: { project: WorkProject }) {
           )}
         </div>
       )}
+      <div className="work-media">
       {project.media?.type === "video" ? (
         // Live card video markup: plain autoplay/muted/loop video with a
         // <source> child — no iframe, no controls, no poster. The live
@@ -95,6 +99,7 @@ export default function WorkCard({ project }: { project: WorkProject }) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 

@@ -305,10 +305,11 @@ function GaryCard({ project }: { project: WorkProject }) {
   const tags = project.services;
   return (
     <a href={`/work/${project.slug}/`} className="work-card">
-      <div className="work-media">
+      <div className="work-media-wrap">
         {/* Round 35 (check 34 item 2): tags notch before the media,
             pills as separate <div>s — same as WorkCard, exactly as
-            on live (see the note there). */}
+            on live (see the note there). R55: notch is a sibling of
+            .work-media inside the wrapper, as in WorkCard. */}
         {(tags.length > 0 || project.overflow || project.badge) && (
           <div className="work-tags">
             {tags.slice(0, 2).map((t) => (
@@ -329,6 +330,7 @@ function GaryCard({ project }: { project: WorkProject }) {
             )}
           </div>
         )}
+        <div className="work-media">
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         <video
           className="work-video"
@@ -341,6 +343,7 @@ function GaryCard({ project }: { project: WorkProject }) {
         >
           <source src={project.media?.src} type="video/mp4" />
         </video>
+        </div>
       </div>
       {/* Round 30 (check 29): as in WorkCard — live's meta row separates
           year and client with whitespace; the {" "} nodes restore it

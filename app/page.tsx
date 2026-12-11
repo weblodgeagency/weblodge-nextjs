@@ -191,7 +191,7 @@ export default function Home() {
       <style
         dangerouslySetInnerHTML={{
           __html:
-            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:160px;padding:0}.hero h1{margin-top:-64px;padding-top:64px;padding-bottom:12px}.hero-actions{margin-bottom:-12px}}",
+            "section.hero#showreel{padding-top:80px;padding-bottom:40px}@media (min-width:1024px){section.hero#showreel{padding-top:128px;padding-bottom:64px}}@media (min-width:1280px){section.hero#showreel{padding-top:160px}}body{overflow-x:visible}.hero-pill-wrap{position:absolute;top:0;right:0;height:100%;display:flex;z-index:20;padding:16px 24px;pointer-events:none}@media (min-width:1024px){.hero-pill-wrap{padding:24px}}.testimonial-img{height:60vh}@media (min-width:768px) and (max-width:1023px){.testimonial-img{height:40vh}}@media (min-width:1024px){.hero-copy{left:68px;padding:0 12px 0 12px}.hero-eyebrow{padding:0 24px}}@media (min-width:1280px){.hero-copy{left:160px;padding:0;background:transparent;border-radius:0}.hero h1{padding-top:53px;padding-bottom:1px}.hero-actions{margin-bottom:-12px}}",
         }}
       />
       {/* ---------- HERO "HEAR FROM ANDY" MODAL ---------- */}
@@ -310,7 +310,7 @@ export default function Home() {
                   display: "inline-flex",
                   alignItems: "center",
                   borderRadius: 999,
-                  padding: "6px 32px 6px 6px",
+                  padding: "6px 25.6px 6px 6px",
                   background: "#ffffff",
                   fontSize: 16,
                   fontWeight: 400,
@@ -348,7 +348,27 @@ export default function Home() {
               </a>
             </div>
 
+            {/* R55 Worker D (hero card rebuild): live's hero card is NOT
+                one white block — it is three white pieces (eyebrow row,
+                H1 with per-line white fragments, actions row) plus the
+                white side block over the video's top-left corner and the
+                concave scoop SVGs at the piece corners. The old single
+                .hero-copy white block + its replica-only notch-br tab are
+                gone (live's HTML contains zero `notch` strings). The H1
+                keeps its exact text position (x336 y197); its white now
+                paints per line via display:inline +
+                box-decoration-break:clone + the #goo filter below (live's
+                own mechanism, fresh live home.html 2026-12-11). The
+                pieces only apply at >=1280px (globals.css); below that
+                the card keeps its previous stacked-block shape. */}
             <div className="hero-copy">
+              <div className="hero-side-block" aria-hidden="true" />
+              <svg className="hero-side-scoop hero-side-scoop-l" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+              </svg>
+              <svg className="hero-side-scoop hero-side-scoop-r" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M98.1 0h1.9v51.9h-1.9c0-27.6-22.4-50-50-50V0h50z" />
+              </svg>
               {/* R54 F1b: relative + z-index so the eyebrow stays visible
                   over the H1's white pt-16 area below (the H1 box now
                   starts at y133, overlapping the eyebrow). */}
@@ -356,44 +376,67 @@ export default function Home() {
                 <span className="dot" />
                 Hiya, we’re Shape <span className="wave">👋</span>
               </div>
-              {/* h1 size (round 23, Worker A): the round-10 comment below
-                  was WRONG about live's scale — fresh measurement from
-                  live's own stylesheet (2026-12-09, app-1ce29d0770.css:
-                  text-2-5xl/sm:text-4xl/md:text-5xl/xl:text-6xl/
-                  2xl:text-7xl/4xl:text-8xl = 36/48/60/72/80/96px at
-                  breakpoints 640/768/1280/1450/2100) shows live is 72px
-                  at 1440px and 80px at 1920px, NOT 60px/72px. The inline
-                  clamp (57.6px @1440, 70px @1920) that "reproduced live's
-                  scale" was therefore 15px too small at 1440px and 10px
-                  too small at 1920px, and it made the white intro card
-                  597px wide at 1920px vs live's 668px. The clamp is
-                  REMOVED: the H1 now uses the .hero h1 scale in
-                  globals.css, whose breakpoints were corrected to live's
-                  (1450px for 80px, 2100px for 96px) in the same round.
-                  The card's white box then matches live's geometry
-                  (same x, same font size); its exact width follows the
-                  replica's own font metrics, as before. */}
-              {/* R54 F1b: live's H1 carries pt-16 pb-3, so its box is
-                  (336,133) 668.1x316 while the text stays at y197 — see
-                  the >=1280px .hero h1 rule in the page <style> above
-                  (-64px top margin + 64px top padding), which reproduces
-                  that box exactly without moving the text. */}
-              <h1>
-                <span className="h1-line">A web design and</span>
-                <span className="h1-line">branding agency</span>
-                <span className="h1-line">in Manchester</span>
-              </h1>
+              {/* R55 Worker D: the H1 wrapper carries live's top-right
+                  scoop (the white crescent at the H1 box's top-right
+                  corner) and the #goo filter defs. The H1 itself is
+                  display:inline with box-decoration-break:clone (see
+                  globals.css): each line fragment paints its own white
+                  box, so the card's right edge steps in per line exactly
+                  as on live (1004.8 / 980 / 883 at 1920). No trailing
+                  &nbsp; after the lines (live has &nbsp;&nbsp;, but the
+                  replica's wider Space Grotesk lines land within ~1px
+                  of live's fragment edges without them). */}
+              <div className="hero-h1-wrap">
+                <svg className="hero-h1-scoop" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+                </svg>
+                <h1>
+                  {/* R55 Worker D: live's H1 line spans carry
+                      position:relative with DESCENDING z-indexes
+                      (2 / 1 / 0) — without them, each line's white
+                      fragment background paints over the PREVIOUS
+                      line's text where the fragments overlap
+                      (box-decoration-break:clone clones the pt/pb to
+                      every fragment), and the goo filter then erases
+                      the covered text: lines 1–2 came out nearly
+                      blank. The z-indexes lift every line's text
+                      above all three fragment backgrounds, exactly
+                      as on live. */}
+                  <span className="h1-line" style={{ position: "relative", zIndex: 2 }}>A web design and</span>
+                  <br />
+                  <span className="h1-line" style={{ position: "relative", zIndex: 1 }}>branding agency</span>
+                  <br />
+                  <span className="h1-line" style={{ position: "relative", zIndex: 0 }}>in Manchester</span>
+                </h1>
+                <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+                  <defs>
+                    <filter id="goo" colorInterpolationFilters="sRGB">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+                      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                    </filter>
+                  </defs>
+                </svg>
+              </div>
               <div className="hero-actions">
                 <GooeyButton href="/work/" dark>
                   View our work
                 </GooeyButton>
-                <a href="/meet-the-team/" className="text-link">
-                  Meet the team <ArrowIcon style={{ verticalAlign: "-1px", marginLeft: 2 }} />
-                </a>
+                {/* R55 Worker D: live's "Meet the team" is a text-only
+                    link (110.2px) with the arrow as a separate element
+                    after it — the replica's old link carried the arrow
+                    inside, 129.9px wide. The group below reproduces
+                    live's structure (link + arrow, no gap). */}
+                <span className="hero-meet-group">
+                  <a href="/meet-the-team/" className="text-link">
+                    Meet the team
+                  </a>
+                  <ArrowIcon style={{ marginTop: 2 }} />
+                </span>
+                <svg className="hero-actions-scoop" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M51.9 0v1.9c-27.6 0-50 22.4-50 50H0V0h51.9z" />
+                </svg>
               </div>
-              <svg className="notch notch-br" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M40 0H0V40C22 40 40 22 40 0Z" />
-              </svg>
             </div>
           </div>
         </div>
@@ -787,10 +830,13 @@ export default function Home() {
                   e.preventDefault();
                   setTestimonialOpen(true);
                 }}
-                style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "flex-start", padding: 24 }}
+                style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "flex-end", justifyContent: "flex-start", padding: 40 }}
               >
                 <span className="sr-only">Play video</span>
-                <span style={{ flexShrink: 0, width: 56, height: 56, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {/* R55 worker E (item 9): live's play circle is 64×64 at
+                    +40/+40 from the image corner (was 56px at +24/+24);
+                    the link's padding sets it relative to the image. */}
+                <span style={{ flexShrink: 0, width: 64, height: 64, borderRadius: 999, background: "var(--lime)", color: "#010202", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="14" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                     <path d="M384 256L0 32v448l384-224z" />
                   </svg>
@@ -811,19 +857,31 @@ export default function Home() {
                   role, 16px padding, 12px gap. The old bottom-right
                   chip (56px circle photo, 15px name) did not match
                   live, where the name sits top-left under the quote. */}
-              <div style={{ position: "absolute", top: 24, left: 40, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(700px, 88%)" }}>
-                <svg width="20" height="13" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ color: "#010202", background: "#ffffff", padding: "6px 8px 0", width: 34, height: 22, boxSizing: "content-box" }}>
+              {/* R55 worker E (items 7, 10, 11): live geometry — the column
+                  sits 40px down / 40px in from the image's top-left
+                  corner (was top 24); the quote icon is 32×32, absolutely
+                  positioned +24/+24 inside the column (was 50×28
+                  straddling the column's top-left corner); the quote box
+                  is 12px vertical padding only (was 8px 20px), with each
+                  line carrying its own left padding exactly like live's
+                  line spans (L1 96px so the text starts clear of the
+                  icon, L2/L3 20px) — box height 168, width ~631 vs
+                  live's 628 (residual is Space Grotesk metrics on L2);
+                  the chip overlaps the quote by 13px (was 1px) so the
+                  photo sits at +223 from the image top, as live. */}
+              <div style={{ position: "absolute", top: 40, left: 40, zIndex: 20, pointerEvents: "none", display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: "min(700px, 88%)" }}>
+                <svg width="32" height="32" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true" style={{ position: "absolute", top: 24, left: 24, color: "#010202", background: "#ffffff", width: 32, height: 32 }}>
                   <path d="M0 6.646C0 3.107 2.531 1.002 4.11.032c.2-.123.416.133.262.312A8.202 8.202 0 002.92 2.777 4.023 4.023 0 110 6.647zm8.955 0c0-3.539 2.531-5.644 4.11-6.613.2-.123.416.132.263.31a8.202 8.202 0 00-1.454 2.434 4.023 4.023 0 11-2.92 3.87z" />
                 </svg>
-                <div style={{ background: "#ffffff", color: "#010202", display: "inline-block", padding: "8px 20px", fontSize: "clamp(20px, 2.5vw, 48px)", lineHeight: 1, letterSpacing: "-0.02em", fontWeight: 400 }}>
-                  Shape created
+                <div style={{ background: "#ffffff", color: "#010202", display: "inline-block", padding: "12px 0", marginTop: 12, fontSize: "clamp(20px, 2.5vw, 48px)", lineHeight: 1, letterSpacing: "-0.02em", fontWeight: 400 }}>
+                  <span style={{ paddingLeft: 96 }}>Shape created</span>
                   <br />
-                  something better than I ever
+                  <span style={{ paddingLeft: 20 }}>something better than I ever</span>
                   <br />
-                  could have imagined
+                  <span style={{ paddingLeft: 20 }}>could have imagined</span>
                 </div>
                 {/* Author chip, attached under the quote. */}
-                <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", padding: 16, marginTop: -1, pointerEvents: "none" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#ffffff", color: "#010202", borderRadius: "0 0 12px 12px", padding: 16, marginTop: -13, pointerEvents: "none" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={HANNAH_PHOTO} alt="Hannah Wessel Profile image" loading="lazy" style={{ width: 48, height: 48, borderRadius: 8, objectFit: "cover" }} />
                   <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
@@ -846,7 +904,7 @@ export default function Home() {
                     links (this pill + the full-area link above). */}
                 <a
                   href="#"
-                  className="gooey-btn hide-below-lg"
+                  className="gooey-btn hide-below-lg testi-pill"
                   onClick={(e) => {
                     e.preventDefault();
                     setTestimonialOpen(true);
@@ -859,7 +917,12 @@ export default function Home() {
                     </svg>
                   </span>
                 </a>
-                <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
+                {/* R55 worker E (item 8): wrapper scopes the black-pill
+                    override (globals.css) to this instance only — the
+                    hero "View our work" GooeyButton is untouched. */}
+                <span className="testi-view-more">
+                  <GooeyButton href="/testimonials/">View more testimonials</GooeyButton>
+                </span>
               </div>
             </div>
           </div>

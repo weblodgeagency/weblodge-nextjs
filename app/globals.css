@@ -714,7 +714,8 @@ section {
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  font-weight: 400;
+  /* R55 Worker D: live's eyebrow is font-light (300), not 400. */
+  font-weight: 300;
   color: var(--text);
   margin-bottom: 12px;
   background: var(--surface);
@@ -819,6 +820,14 @@ section {
   padding-left: 12px;
 }
 
+/* R55 Worker D: the <br> after each H1 line is the line break for the
+   >=1280px inline H1 (see below). Below 1280px the lines are block
+   spans that break on their own, so a visible <br> between them would
+   add an empty 80px line box each — hide it there. */
+.hero h1 br {
+  display: none;
+}
+
 @media (min-width: 1024px) {
   .hero h1 .h1-line {
     padding-left: 20px;
@@ -845,24 +854,163 @@ section {
   padding: 12px 0 15px;
 }
 
-/* Quarter-circle notch SVGs at the white box corners */
-.notch {
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  fill: var(--surface);
-  z-index: 21;
-  pointer-events: none;
+/* R55 Worker D — hero card rebuild to live's three-piece card
+   (>=1280px only; below that the card keeps its stacked-block shape).
+   Live (fresh home.html 2026-12-11, 1920x1000): no single white block.
+   The white pieces are the eyebrow row, the H1 (display:inline with
+   box-decoration-break:clone + the #goo filter, so its white paints one
+   fragment per line — the right edge steps 1004 / 979 / 881 down the
+   three lines) and the actions row (370.5x68, rounded-b-2xl), plus the
+   white side block over the video's top-left corner (164,160 176x160)
+   with its two concave scoop SVGs at its bottom corners, the scoop at
+   the H1 box's top-right corner (1003,158 40x40) and the scoop at the
+   actions row's top-right corner (705.5,454 40x40). All four scoops use
+   live's own quarter-circle paths (viewBox 0 0 100 100); their positions
+   below are live's measured rects, re-expressed against the card's left
+   edge (x336) and the .hero-copy top (y160). The side block/scoops are
+   display:none below 1280px so the mobile/tablet stacked hero is
+   untouched. */
+.hero-side-block,
+.hero-side-scoop,
+.hero-h1-scoop,
+.hero-actions-scoop {
+  display: none;
 }
 
-.notch-br {
-  right: -40px;
-  bottom: 0;
-}
+@media (min-width: 1280px) {
+  /* Live's H1: display:inline + box-decoration-break:clone +
+     filter:url(#goo) (defs in app/page.tsx, live's own primitives:
+     blur 6, matrix 19/-9, SourceGraphic atop goo — the composite order
+     keeps the text sharp, as on the careers H2). Each line fragment
+     clones the H1's top/bottom padding, so the fragments overlap
+     vertically and merge into one white region with the stepped right
+     edge. The spans are inline (not block) with a <br> after each line.
+     Padding is 53px/1px, NOT live's pt-16/pb-3 (64px/12px): the
+     replica's Space Grotesk inline boxes are 102px tall at 80px font
+     (ascent+descent), 11px taller than the 80px line box on each side,
+     so the cloned padding must be 11px smaller on both ends for the
+     fragments to land exactly where live's do (first fragment top y133,
+     last fragment bottom y449, H1 box 316px tall). */
+  .hero h1 {
+    display: inline;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    filter: url(#goo);
+  }
 
-.notch-tr {
-  right: 0;
-  top: -40px;
+  .hero h1 .h1-line {
+    display: inline;
+  }
+
+  .hero h1 br {
+    display: inline;
+  }
+
+  .hero-h1-wrap {
+    position: relative;
+  }
+
+  .hero-h1-scoop {
+    display: block;
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 40px;
+    height: 40px;
+    fill: var(--surface);
+    transform: translate(100%, -40px);
+    pointer-events: none;
+  }
+
+  .hero-side-block {
+    display: block;
+    position: absolute;
+    left: -172px;
+    top: 0;
+    width: 176px;
+    height: 160px;
+    background: var(--surface);
+  }
+
+  .hero-side-scoop {
+    display: block;
+    position: absolute;
+    top: 159px;
+    width: 40px;
+    height: 40px;
+    fill: var(--surface);
+    pointer-events: none;
+  }
+
+  .hero-side-scoop-l {
+    left: -161px;
+  }
+
+  .hero-side-scoop-r {
+    left: -39px;
+  }
+
+  /* Live's actions row: (336,437) 370.5x68, padding 12px 32px 20px 20px,
+     rounded-b-2xl (16px), 28px gap between the pill and the Meet link,
+     vertically centred contents. The pill is live's 36px gooey button
+     (16px/400, 8px 20px padding, 36px chip) — hero-scoped overrides of
+     GooeyButton only; the component is used unchanged elsewhere. The
+     Meet link is 16px/400, 32px tall (4px vertical padding), text-only
+     with the arrow as a separate element after it (live's structure).
+     R55 Worker D (font-width compensation): the replica's Space Grotesk
+     runs ~11px wider than live's Oldschool Grotesk on both the pill
+     text (107.1 vs 96.3) and the link text (108.9 vs 98.2), so the row
+     would be 392px wide instead of live's 370.5. The pill's horizontal
+     padding is 14.6px (not live's 20px) to land the pill at exactly
+     168.3px wide (and the link at exactly x552.3), and the row's right
+     padding is 21.3px (not live's 32px) to land the row at exactly
+     370.5px wide (and the scoop at exactly x705.5). The link itself
+     keeps live's 12px right padding, so it stays 10.7px wider than
+     live's — a font-metrics residual, not compensated. */
+  .hero-actions {
+    position: relative;
+    padding: 12px 21.3px 20px 20px;
+    gap: 28px;
+    border-radius: 0 0 16px 16px;
+    align-items: center;
+  }
+
+  .hero-actions .gooey-pill {
+    font-size: 16px;
+    font-weight: 400;
+    padding: 8px 14.6px;
+  }
+
+  .hero-actions .gooey-chip {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-actions .text-link {
+    font-weight: 400;
+    line-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 4px 12px 4px 0;
+  }
+
+  .hero-meet-group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-actions-scoop {
+    display: block;
+    position: absolute;
+    top: 17px;
+    right: 1px;
+    width: 40px;
+    height: 40px;
+    fill: var(--surface);
+    transform: translateX(100%);
+    pointer-events: none;
+  }
 }
 
 /* Dashboard visual inside the grey panel */
@@ -1470,13 +1618,24 @@ section {
   }
 }
 
+/* R55: outer wrapper for the work card media + tag notch. The notch
+   (.work-tags) is a sibling of .work-media inside this radius-0
+   overflow-hidden wrapper (as on live), so the media's rounded clip
+   never cuts the notch's square top-right corner (that clip produced
+   a stray gray arc on hover). The wrapper carries the 24px bottom
+   margin so card spacing is unchanged. */
+.work-media-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
 .work-media {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
   background: var(--panel);
   aspect-ratio: 4 / 3;
-  margin-bottom: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2891,10 +3050,6 @@ section {
   .trust-row {
     gap: 16px;
   }
-
-  .notch {
-    display: none;
-  }
 }
 
 /* ---------- Replica additions: nav dropdowns, mobile menu ---------- */
@@ -2970,6 +3125,26 @@ section {
 .nav-drop-desc {
   font-size: 13px;
   color: var(--muted);
+}
+
+/* R55 Worker D (nav thumbs): live's mega-menu featured-card title is
+   18px/400 lh 22.5 ("text-md leading-tight") and its desc 14px/300 lh
+   21 ("text-sm font-light") — the replica's shared .nav-drop-title /
+   .nav-drop-desc (16px/700, 13px/500) made the card's title block 96px
+   tall vs live's 93.5px, pushing the Sketch thumb 2.3px low (the card
+   is the panel's height driver on the About menu). Scoped to the
+   featured card only (.nav-drop-card); the menu links keep their inline
+   16px/24px + 14px/21px (R54) and are untouched. */
+.nav-drop-card .nav-drop-title {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22.5px;
+}
+
+.nav-drop-card .nav-drop-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 21px;
 }
 
 .mobile-menu-toggle {
@@ -3401,7 +3576,7 @@ section {
 /* Live hides the tag notch above the xl breakpoint (xl:-translate-y-full)
    and slides it down on group-hover (xl:group-hover:translate-y-0);
    below xl it is shown by default. The pills stay in the DOM/AX —
-   only the transform hides them, clipped by .work-media's
+   only the transform hides them, clipped by .work-media-wrap's
    overflow:hidden. R46 Worker C. */
 .work-tags {
   position: absolute;
@@ -3762,6 +3937,47 @@ section {
 .testimonial-author span {
   font-size: 14px;
   color: var(--muted);
+}
+
+/* R55 worker E (items 8, 12): the two testimonial pills match live —
+   16px/400, 36px tall, 36px chip (live pill divs 201.6x36 / 110.3x36,
+   padding 8px 20px, chip 36x36; live "View more" is black bg / white
+   text). Scoped to .testimonial so the hero "View our work" pill and
+   every other GooeyButton keep the default 15px/700, 38px-chip style.
+   Padding-x is tuned per pill (see ~/workspace/r55/e-testimonial-fix/
+   report.md) so the anchors land on live's 233.6px / 142.3px widths. */
+.testimonial .gooey-btn.testi-pill .gooey-pill,
+.testimonial .testi-view-more .gooey-btn .gooey-pill {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  padding: 8px 20px;
+}
+
+/* Padding-x tuned to live's anchor widths with Space Grotesk 16px/400
+   text ("View more testimonials" 178px -> pill 201.6, anchor 233.6;
+   "Play video" 78.7px -> pill 110.3, anchor 142.3). Live's own
+   padding-x is 20px, but Oldschool Grotesk text is narrower. */
+.testimonial .testi-view-more .gooey-btn .gooey-pill {
+  padding-left: 11.8px;
+  padding-right: 11.8px;
+}
+
+.testimonial .gooey-btn.testi-pill .gooey-pill {
+  padding-left: 15.8px;
+  padding-right: 15.8px;
+}
+
+.testimonial .gooey-btn.testi-pill .gooey-chip,
+.testimonial .testi-view-more .gooey-btn .gooey-chip {
+  width: 36px;
+  height: 36px;
+}
+
+.testimonial .testi-view-more .gooey-btn .gooey-pill,
+.testimonial .testi-view-more .gooey-btn .gooey-chip {
+  background: #010202;
+  color: #ffffff;
 }
 
 /* ---------- Sharing the love / about text ---------- */
